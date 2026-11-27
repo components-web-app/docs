@@ -63,7 +63,7 @@ questions:
     author: llm-draft
 
   - id: deploy.scaled.shared-cache-check
-    version: 1
+    version: 2
     status: live
     level: advanced
     area: deployment
@@ -72,16 +72,16 @@ questions:
     difficulty: 3
     prompt: >-
       A production site runs in scaled mode. At the end of a deploy, three requests through the API's Service
-      all miss Redis, so the deploy's shared-cache check fails. What has the deploy done?
+      all miss Redis. What does the deploy do?
     why: >-
       If the pods don't share Redis, a purge on one pod leaves stale copies on the others, so editors' changes
       seem to come and go.
     since: [{ repo: components-web-app, version: '2.0.0-alpha.44' }]
     options:
-      - { id: a, text: 'Finished the deploy, after three requests through the API got no Redis hit' }
-      - { id: b, text: 'Rolled back to the previous release, because the cache is broken' }
-      - { id: c, text: 'Switched the API pods back to their own in-memory caches' }
-      - { id: d, text: 'Scaled the API down to one pod until Redis answers again' }
+      - { id: a, text: 'Prints a warning and finishes the deploy' }
+      - { id: b, text: 'Rolls back to the previous release, because the cache is broken' }
+      - { id: c, text: 'Switches the API pods back to their own in-memory caches' }
+      - { id: d, text: 'Scales the API down to one pod until Redis answers again' }
     answer:
       correct: a
       explanation: >-

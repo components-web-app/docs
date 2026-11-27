@@ -49,9 +49,9 @@ questions:
       correct: a
       explanation: >-
         The target is a share of the 100m CPU request, and the limit is 1000m. At 175% a pod is using about 175m,
-        roughly one 150ms render a second, before renders start to queue.
+        roughly one render a second, before renders start to queue.
     sources:
-      - { kind: docs, page: /deployment/kubernetes, anchor: nuxt-scales-out, sectionHash: 'sha256:a8e538571408aad4', title: 'Kubernetes & Helm › Nuxt scales out' }
+      - { kind: docs, page: /deployment/kubernetes, anchor: nuxt-scales-out, sectionHash: 'sha256:9a01ca5e1e490528', title: 'Kubernetes & Helm › Nuxt scales out' }
     author: llm-draft
 
   - id: deploy.cicd.purge-after-deploy

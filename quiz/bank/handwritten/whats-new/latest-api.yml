@@ -62,7 +62,7 @@ questions:
         c: An anchor sent with a `sortValue` is a `422`.
         d: A `PATCH` with no anchor and no change of group leaves the position where it is.
     sources:
-      - { kind: docs, page: /api/components/component-groups, anchor: how-positions-are-ordered, sectionHash: 'sha256:045660c17bca0706', title: 'Component Groups & Positions › How Positions Are Ordered' }
+      - { kind: docs, page: /api/components/component-groups, anchor: how-positions-are-ordered, sectionHash: 'sha256:7a2e4bf5ca7093c8', title: 'Component Groups & Positions › How Positions Are Ordered' }
     author: llm-draft
 
   - id: api.groups.order-partial-list
@@ -89,10 +89,10 @@ questions:
       correct: c
       explanation: >-
         You don't have to list every position. One you leave out stays right after the listed position it
-        follows now, so `C` goes with `B` and `E` with `D`. `A` comes before the first listed one, so it stays
-        at the start.
+        follows now, so `C` goes with `B` and `E` with `D`. `A` comes before every listed position, so it
+        stays at the start.
     sources:
-      - { kind: docs, page: /api/components/component-groups, anchor: reordering-a-group-in-one-request, sectionHash: 'sha256:63e28cbdbda5c174', title: 'Component Groups & Positions › Reordering a group in one request' }
+      - { kind: docs, page: /api/components/component-groups, anchor: reordering-a-group-in-one-request, sectionHash: 'sha256:aeb9b00d7995c8c2', title: 'Component Groups & Positions › Reordering a group in one request' }
     author: llm-draft
 
   - id: api.fixtures.load-variants
@@ -184,7 +184,7 @@ questions:
       optionNotes:
         a: '`redirect()` creates a separate route. The home page already has `/`, so the builder keeps that route and creates nothing.'
     sources:
-      - { kind: docs, page: /api/data-fixtures/builder-reference, anchor: a-page-that-redirects, sectionHash: 'sha256:6c32f6fea06ad301', title: 'Builder Reference › A Page That Redirects' }
+      - { kind: docs, page: /api/data-fixtures/builder-reference, anchor: a-page-that-redirects, sectionHash: 'sha256:a050a8be6a1b05c6', title: 'Builder Reference › A Page That Redirects' }
     author: llm-draft
 
   - id: api.storage.delete-stored-files-rows

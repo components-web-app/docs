@@ -578,7 +578,7 @@ questions:
     answer:
       correct: d
       explanation: >-
-        An alternative template goes in the component's `ui/` folder, beside the default `NavigationLink.vue`. It
+        An alternative UI goes in the component's `ui/` folder, beside the default `NavigationLink.vue`. It
         uses the same data, and editors pick it in the manager panel.
     sources:
       - { kind: docs, page: /guides/alternative-ui-variants, anchor: approach-2-ui-variants-ui-folder, sectionHash: 'sha256:b0e1a98f977b993b', title: 'Alternative UI Variants › Approach 2: UI Variants (ui/ folder)' }

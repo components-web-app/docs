@@ -3,7 +3,7 @@
 
 questions:
   - id: core.architecture.what-you-write
-    version: 1
+    version: 2
     status: live
     family: cwa-provides-vs-you-write
     level: beginner
@@ -14,7 +14,7 @@ questions:
     prompt: In a CWA project, which of these do you write yourself?
     options:
       - { id: a, text: 'The URL routing, written into your Vue files' }
-      - { id: b, text: The admin screens for editing content }
+      - { id: b, text: 'The admin pages under `/_cwa`, such as the page and route lists' }
       - { id: c, text: The sign-in and password reset pages }
       - { id: d, text: The Vue components that display content }
     answer:
@@ -150,7 +150,7 @@ questions:
     author: llm-draft
 
   - id: core.draft.reorder-timing
-    version: 2
+    version: 3
     status: live
     level: beginner
     area: core-concepts
@@ -164,7 +164,7 @@ questions:
       - { id: a, text: When the editor publishes the moved components }
       - { id: b, text: 'Straight away, because positions have no draft' }
       - { id: c, text: After the next deploy clears the page cache }
-      - { id: d, text: When the cached page reaches its `s-maxage` }
+      - { id: d, text: When the cached copy of the page expires }
     answer:
       correct: b
       explanation: >-
@@ -177,7 +177,7 @@ questions:
     author: llm-draft
 
   - id: core.admin.link-in-edit-mode
-    version: 3
+    version: 4
     status: live
     level: beginner
     area: core-concepts
@@ -185,7 +185,7 @@ questions:
     type: multiple-choice
     difficulty: 2
     prompt: >-
-      An editor has turned on edit mode (with **Edit** in the admin bar) and clicks a link to another page.
+      An editor has turned on edit mode (with **Edit** in the admin bar) and clicks a link to another page on the same site.
       What happens?
     options:
       - { id: a, text: The admin asks them to publish first }
@@ -225,7 +225,7 @@ questions:
     author: llm-draft
 
   - id: core.components.admin-tab-saving
-    version: 4
+    version: 5
     status: live
     level: beginner
     area: core-concepts
@@ -233,8 +233,8 @@ questions:
     type: multiple-choice
     difficulty: 2
     prompt: >-
-      An editor types into an input on a component's admin tab (the panel where editors change the
-      component's content). How is the change saved?
+      An editor types into an input on the admin tab (the panel where editors change a component's content)
+      of a component that's already on the page. How is the change saved?
     options:
       - { id: a, text: When they click Save at the foot of the tab }
       - { id: b, text: When they turn edit mode off again }
@@ -244,7 +244,8 @@ questions:
       correct: c
       explanation: >-
         The input's `field` binding sends each change to the API as a debounced PATCH, shortly after the editor
-        stops typing. There is no save button. For a publishable component, the PATCH changes the draft.
+        stops typing. There is no save button. A component that's still being added is saved when the editor clicks
+        **+ Draft** or **+ Add**. For a publishable component, the PATCH changes the draft.
       optionNotes:
         a: There is no Save button. Each change is sent on its own, shortly after typing stops.
     sources:

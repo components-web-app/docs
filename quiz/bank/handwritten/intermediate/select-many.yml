@@ -32,7 +32,7 @@ questions:
         admin is CWA content, served by the catch-all route.
       optionNotes:
         b: Using `cwa-root-layout` keeps the admin header, but the page still isn't CWA content, so it needs the flag.
-        c: '`disabled` stops every CWA fetch, including the one `cwa.fetch` asks for, so this page must leave it off.'
+        c: '`disabled` stops the page fetch, including the one `cwa.fetch` asks for (only a `cwa.layout` still loads), so this page must leave it off.'
         d: The flag is about the route fetch, not the layout. Your own page needs it with any layout.
         e: An editor's page is rendered by CWA's catch-all route. There's no file of yours to set the flag in.
     sources:
@@ -151,7 +151,7 @@ questions:
     author: llm-draft
 
   - id: api.security.component-readable
-    version: 2
+    version: 3
     status: live
     level: intermediate
     area: api
@@ -159,7 +159,7 @@ questions:
     type: select-many
     difficulty: 4
     prompt: >-
-      The API sets `routable_security`, as the template does, and no page has **Public without a route**
+      The API keeps `routable_security` on (the default, which the template keeps), and no page has **Public without a route**
       turned on. A signed-out visitor requests a component from the API by its IRI. In which of these cases
       can they read it?
     why: >-
@@ -184,7 +184,7 @@ questions:
         e: Page data is displayed with its template page, so the template page's components are reachable through the article.
     sources:
       - { kind: docs, page: /api/users/access-control, anchor: component-security, sectionHash: 'sha256:acfa01328748714a', title: 'Access Control › Component Security' }
-      - { kind: docs, page: /api/users/access-control, anchor: public-access-follows-routes, sectionHash: 'sha256:b59d08857fd0b19f', title: 'Access Control › Public Access Follows Routes' }
+      - { kind: docs, page: /api/users/access-control, anchor: public-access-follows-routes, sectionHash: 'sha256:cd1c23584eb6aead', title: 'Access Control › Public Access Follows Routes' }
     author: llm-draft
 
   - id: api.security.public-without-route
@@ -219,5 +219,5 @@ questions:
         b: Set the flag on the page data itself. Page data's flag makes its template readable, but not the other way round.
         e: Flagged pages are readable by IRI but aren't listed in `GET /_/pages`.
     sources:
-      - { kind: docs, page: /api/users/access-control, anchor: public-pages-without-a-route, sectionHash: 'sha256:77bd463062e3a607', title: 'Access Control › Public Pages Without a Route' }
+      - { kind: docs, page: /api/users/access-control, anchor: public-pages-without-a-route, sectionHash: 'sha256:83fe0ff2caff7e14', title: 'Access Control › Public Pages Without a Route' }
     author: llm-draft

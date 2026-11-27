@@ -63,7 +63,7 @@ questions:
     author: llm-draft
 
   - id: deploy.cicd.warm-after-fixtures
-    version: 2
+    version: 3
     status: live
     level: advanced
     area: deployment
@@ -71,7 +71,7 @@ questions:
     type: multiple-choice
     difficulty: 3
     prompt: >-
-      A deploy loads fixtures. When the load succeeds, the deploy flushes the whole HTTP cache, API responses
+      A production deploy loads fixtures. When the load succeeds, the deploy flushes the whole HTTP cache, API responses
       and pages alike. What does it do straight after the flush?
     why: >-
       Without the warm, the first visitors after a fixture load would make every API request a cache miss at
@@ -87,6 +87,7 @@ questions:
       explanation: >-
         After the flush, the deploy runs `warm_api_cache`, the same gzip and br passes of `warm-http-cache` a deploy
         runs after any full flush. Pages aren't warmed, and a failed pass only warns.
+        Staging and review apps warm only when `CWA_CI_API_WARM_HTTP_CACHE_MAX_TIME_<TRACK>` is set.
     sources:
-      - { kind: docs, page: /deployment/ci-cd, anchor: fixtures-on-a-deploy, sectionHash: 'sha256:bd195e42397313b6', title: 'CI/CD › Fixtures on a deploy' }
+      - { kind: docs, page: /deployment/ci-cd, anchor: fixtures-on-a-deploy, sectionHash: 'sha256:2e394ccbc54fc565', title: 'CI/CD › Fixtures on a deploy' }
     author: llm-draft

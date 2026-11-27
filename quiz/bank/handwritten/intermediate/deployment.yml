@@ -16,7 +16,7 @@ questions:
       `doctrine:fixtures:load --append`. What does `--append` do?
     why: >-
       It's what makes rerunning the load safe on a database you've been editing, though it still resets the
-      admin's password to `admin`.
+      admin's password and email to `ADMIN_PASSWORD` and `ADMIN_EMAIL`.
     options:
       - { id: a, text: It keeps existing data and creates what's missing }
       - { id: b, text: It adds the admin pages to the Nuxt app }

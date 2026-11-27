@@ -178,7 +178,7 @@ questions:
         folder. The deploy refuses a key for the media key's service account, and the Job gets the key in a
         Secret of its own that is deleted when it finishes.
       optionNotes:
-        b: 'Before this change the upload used `GCLOUD_JSON`. Now the deploy refuses the same service account.'
+        b: 'Backups never use `GCLOUD_JSON`, the media key the API pods hold. The deploy refuses a backup key for the same service account.'
     sources:
       - { kind: docs, page: /deployment/migrations-and-backups, anchor: the-backup-bucket, sectionHash: 'sha256:4c00ed94b6c95e7b', title: 'Migrations and Backups › The backup bucket' }
 
@@ -295,7 +295,7 @@ questions:
         for it, rolls out, flushes, warms and then turns maintenance off. Maintenance an admin turned on has no
         marker, so a deploy leaves it alone.
       optionNotes:
-        b: 'That was true before `abcc4a1`, and still is for a window left on before it, which has no marker.'
+        b: Every production deploy looks for the window's marker, with or without the variable.
     sources:
       - { kind: docs, page: /deployment/migrations-and-backups, anchor: when-the-window-fails, sectionHash: 'sha256:45499c30eab5cc79', title: 'Migrations and Backups › When the window fails' }
 

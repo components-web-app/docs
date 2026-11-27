@@ -58,7 +58,7 @@ questions:
       correct: c
       explanation: >-
         The load runs in a one-off Job from the suspended `<release>-console` CronJob, with its own memory
-        limit. Only the cache flush that follows runs in the API pod, where Souin is.
+        limit. Only the flush and the `/_api` warm that follow run in a ready API pod, where Souin is.
     sources:
       - { kind: docs, page: /deployment/kubernetes, anchor: console-jobs, sectionHash: 'sha256:a49cd71fbd6a1f4b', title: 'Kubernetes & Helm › Console Jobs' }
     author: llm-draft

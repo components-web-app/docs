@@ -1,0 +1,173 @@
+# Hand-written What's new questions about the bundle 2.0.0-alpha.47 to alpha.49: layouts by reference, page data
+# component properties, the Mercure cookie on another domain, and adminPreferences.
+# Format: quiz/README.md. Run `pnpm quiz:stamp <id>` to fill in or refresh the hashes.
+
+questions:
+  - id: api.users.admin-preferences-other-user
+    version: 1
+    status: live
+    level: intermediate
+    area: api
+    tags: [security, admin]
+    type: multiple-choice
+    difficulty: 3
+    prompt: >-
+      A super admin sends a `PATCH` to another user's IRI with a new `adminPreferences` object (the admin
+      settings the bundle stores on each user, such as their top bar). What happens?
+    why: >-
+      Admin preferences belong to one person, so no role can read or overwrite someone else's, and a
+      response that succeeds doesn't mean they changed.
+    since:
+      - { repo: api-components-bundle, version: 2.0.0-alpha.49 }
+    options:
+      - { id: a, text: 'The value is replaced, because a super admin outranks the user' }
+      - { id: b, text: 'The request is refused with a `403`' }
+      - { id: c, text: 'The request succeeds and the stored value doesn''t change' }
+      - { id: d, text: 'The request is refused with a `422` on `adminPreferences`' }
+    answer:
+      correct: c
+      explanation: >-
+        Only the signed-in user can see and change their own `adminPreferences`. In a write to another user
+        it's ignored: the `PATCH` succeeds, and the response leaves the field out. That holds whatever the
+        caller's roles.
+    sources:
+      - { kind: docs, page: /api/users/authentication, anchor: admin-preferences, sectionHash: 'sha256:a1f43baa2a964602', title: 'API Authentication › Admin Preferences' }
+    author: llm-draft
+
+  - id: api.users.admin-preferences-values
+    version: 1
+    status: live
+    level: advanced
+    area: api
+    tags: [security]
+    type: select-many
+    difficulty: 3
+    prompt: >-
+      A signed-in user sends a `PATCH` to their own user IRI. Which of these `adminPreferences` values are
+      refused with a `422`?
+    why: >-
+      The front end saves whatever shape it likes inside the object, but only an object, under 4096 bytes of
+      JSON, is stored.
+    since:
+      - { repo: api-components-bundle, version: 2.0.0-alpha.49 }
+    options:
+      - { id: a, text: '`["pages", "routes"]`' }
+      - { id: b, text: '`{ "topBar": ["pages", "routes"] }`' }
+      - { id: c, text: '`null`' }
+      - { id: d, text: '`"pages"`' }
+      - { id: e, text: '`{}`' }
+    answer:
+      correct: [a, d]
+      explanation: >-
+        `adminPreferences` must be an object or `null`, so a list or a string is a 422 (`Admin preferences
+        must be an object or null.`). `null` or an empty object clears it, and an object up to 4096 bytes of
+        JSON is stored. Changing your own needs no `oldPassword`.
+      optionNotes:
+        b: This is the object the Nuxt module saves for the top bar.
+        c: '`null` clears the preferences.'
+        e: An empty object clears them, like `null`.
+    sources:
+      - { kind: docs, page: /api/users/authentication, anchor: admin-preferences, sectionHash: 'sha256:a1f43baa2a964602', title: 'API Authentication › Admin Preferences' }
+    author: llm-draft
+
+  - id: api.layouts.read-by-reference
+    version: 1
+    status: live
+    level: intermediate
+    area: api
+    tags: [layouts-and-pages, http-caching]
+    type: multiple-choice
+    difficulty: 2
+    prompt: >-
+      A layout has the `reference` `main`. A client sends `GET /_/layouts/main`. What is the `@id` in the
+      response?
+    why: >-
+      A layout read by its reference is the same layout, so a save to it purges the cached copy too.
+    since:
+      - { repo: api-components-bundle, version: 2.0.0-alpha.47 }
+    options:
+      - { id: a, text: 'The reference IRI, `/_/layouts/main`' }
+      - { id: b, text: 'There is none: the request is a `404`' }
+      - { id: c, text: 'The IRI of the route that uses the layout' }
+      - { id: d, text: 'The id IRI, `/_/layouts/<uuid>`' }
+    answer:
+      correct: d
+      explanation: >-
+        A single layout can be read or written by its `reference` as well as its id. The response's `@id`
+        and its cache tags stay the id IRI, so a write to the layout purges a copy read by reference.
+      optionNotes:
+        b: 'Layouts are looked up by reference first, then by id, so `main` is found.'
+    sources:
+      - { kind: docs, page: /api, anchor: layout, sectionHash: 'sha256:a4ca74231c4821a7', title: 'API Bundle Overview › Layout' }
+    author: llm-draft
+
+  - id: api.page-data.component-properties
+    version: 1
+    status: live
+    level: intermediate
+    area: api
+    tags: [dynamic-pages]
+    type: select-many
+    difficulty: 3
+    prompt: >-
+      A page data class has several Doctrine associations. A component position on its template page can
+      take its component from a page data property. Which of these properties can a position link to?
+    why: >-
+      Page data can also hold ordinary relations, such as a product's variants, without the API trying to
+      treat them as components.
+    since:
+      - { repo: api-components-bundle, version: 2.0.0-alpha.48 }
+    options:
+      - { id: a, text: 'A `OneToMany` to the product''s variants' }
+      - { id: b, text: 'A `ManyToMany` to a list of `Quote` components' }
+      - { id: c, text: 'A `ManyToOne` to an `Image` component, an API resource' }
+      - { id: d, text: 'A `ManyToOne` to a `Supplier` entity that isn''t an API resource' }
+      - { id: e, text: 'A `OneToOne` to an `HtmlContent` component, an API resource' }
+    answer:
+      correct: [c, e]
+      explanation: >-
+        Only a single-valued association (`ManyToOne` or `OneToOne`) to a class that is an API resource can
+        hold a component. To-many associations and associations to classes that aren't API resources are left
+        out: they work as ordinary Doctrine relations, but no position can link to them.
+      optionNotes:
+        b: To-many associations are left out even when their target is a component.
+        d: The target must be an API resource.
+    sources:
+      - { kind: docs, page: /api/dynamic-pages, anchor: which-properties-hold-a-component, sectionHash: 'sha256:2dd33619487bc326', title: 'Page Data & Nested Pages › Which Properties Hold a Component' }
+    author: llm-draft
+
+  - id: api.realtime.cookie-other-domain
+    version: 1
+    status: live
+    level: advanced
+    area: api
+    tags: [real-time, auth]
+    type: multiple-choice
+    difficulty: 4
+    prompt: >-
+      The Mercure hub's public URL is `https://example.com/.well-known/mercure`. The site is also served on an
+      alias, `www.example.org`. An admin signs in on the alias. What happens?
+    why: >-
+      An alias or a tunnel on another domain looks fine until editors notice that nothing updates live, and
+      the API log is where it says why.
+    since:
+      - { repo: api-components-bundle, version: 2.0.0-alpha.47 }
+    options:
+      - { id: a, text: 'Sign-in fails, because the Mercure cookie can''t be set' }
+      - { id: b, text: 'They sign in, with no real-time updates, and the API logs a warning' }
+      - { id: c, text: 'They sign in, and the cookie is set for `example.com` instead' }
+      - { id: d, text: 'They sign in, and updates arrive after the next JWT refresh' }
+    answer:
+      correct: b
+      explanation: >-
+        The subscriber cookie must be set for a domain that covers the hub's host, and `www.example.org` shares
+        none with `example.com`. The bundle sends no Mercure cookie there and logs `No Mercure subscriber
+        cookie can be set for the host …`. Sign-in, refresh and sign-out still work. For real-time on that
+        host, serve a hub under its own domain.
+      optionNotes:
+        a: Only the Mercure cookie is left out. The sign-in itself works.
+        c: 'On that host the bundle sends no Mercure cookie at all.'
+        d: A refresh is on the same host, so it sets no Mercure cookie either.
+    sources:
+      - { kind: docs, page: /api/real-time, anchor: on-a-host-outside-the-hubs-domain, sectionHash: 'sha256:d7c1f7c196fcadec', title: 'Real-Time Updates (Mercure) › On a host outside the hub''s domain' }
+    author: llm-draft

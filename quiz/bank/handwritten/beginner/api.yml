@@ -121,7 +121,7 @@ questions:
         `componentPositions`. Fields such as a title are yours to add, and `publishedAt` comes from the
         publishable trait.
     sources:
-      - { kind: docs, page: /api/components/creating-components, anchor: what-abstractcomponent-gives-you, sectionHash: 'sha256:81118f548996b5fb', title: 'Creating Components › What AbstractComponent Gives You' }
+      - { kind: docs, page: /api/components/creating-components, anchor: what-abstractcomponent-gives-you, sectionHash: 'sha256:0d66b1a463ed2bc6', title: 'Creating Components › What AbstractComponent Gives You' }
     author: llm-draft
 
   - id: api.publishable.what-it-adds

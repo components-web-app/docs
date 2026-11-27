@@ -304,7 +304,7 @@ questions:
     author: llm-draft
 
   - id: nuxt.setup.fetch-and-disabled
-    version: 1
+    version: 2
     status: live
     level: intermediate
     area: nuxt-module
@@ -318,7 +318,7 @@ questions:
       Copying the `disabled: true` rule onto a page that uses `fetch` leaves it rendering no CWA content at all.
     options:
       - { id: a, text: 'Yes: every page of your own needs it' }
-      - { id: b, text: 'No: `disabled` stops every fetch, including this one' }
+      - { id: b, text: 'No: `disabled` stops the page fetch, including this one' }
       - { id: c, text: 'Yes, or the module also fetches a route for the path' }
       - { id: d, text: 'Only when the page sets its own `layout`' }
     answer:

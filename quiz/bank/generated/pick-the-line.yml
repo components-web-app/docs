@@ -1337,7 +1337,7 @@ questions:
       - kind: docs
         page: /api/data-fixtures/builder-reference
         anchor: seeding-redirects
-        sectionHash: sha256:fe8818e54b4db4be
+        sectionHash: sha256:48833fb32c4647f2
         title: Builder Reference › Seeding Redirects
       - kind: docs
         page: /api/data-fixtures/writing-a-scaffold
@@ -1379,7 +1379,7 @@ questions:
       - kind: docs
         page: /api/data-fixtures/builder-reference
         anchor: seeding-redirects
-        sectionHash: sha256:fe8818e54b4db4be
+        sectionHash: sha256:48833fb32c4647f2
         title: Builder Reference › Seeding Redirects
       - kind: docs
         page: /api/data-fixtures/builder-reference
@@ -1430,7 +1430,7 @@ questions:
       - kind: docs
         page: /api/data-fixtures/builder-reference
         anchor: seeding-redirects
-        sectionHash: sha256:fe8818e54b4db4be
+        sectionHash: sha256:48833fb32c4647f2
         title: Builder Reference › Seeding Redirects
       - kind: docs
         page: /api/data-fixtures/appending

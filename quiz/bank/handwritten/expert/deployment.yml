@@ -113,8 +113,8 @@ questions:
       A deploy loads fixtures into a site that people have open in their browsers. The fixture command runs
       with `SKIP_MERCURE_PUBLISH=true`. What does that change?
     why: >-
-      Without it, a fixture load would push an update to open browsers for every change it makes, while
-      people are using the site.
+      The bundle already publishes nothing during a load. The template's flag also silences anything else that
+      publishes through the hub in that process, such as your own listeners.
     options:
       - { id: a, text: 'The API stops publishing to Mercure until the next deploy' }
       - { id: b, text: 'Updates are queued and published once the load finishes' }

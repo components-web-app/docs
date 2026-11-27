@@ -331,7 +331,7 @@ questions:
         `#[UploadedImage]` accepts an SVG and skips the width, height, pixel, ratio and corruption checks, because
         an SVG has no pixel size. `maxSize` and `mimeTypes` still apply. `allowSvg: false` refuses SVGs.
       optionNotes:
-        a: That is what a plain `Assert\Image` does. `#[UploadedImage]` lets SVGs through.
+        a: '`#[UploadedImage]` accepts any SVG and skips its size checks. A plain `Assert\Image` reads an SVG''s size from the file and refuses one it can''t size.'
         b: Imagine filters only run on raster images. An SVG returns its primary media object with no variants.
         d: '`allowSvg` is `true` by default. Set it to `false` to refuse SVGs.'
     since: [{ repo: api-components-bundle, version: '2.0.0-alpha.23' }]

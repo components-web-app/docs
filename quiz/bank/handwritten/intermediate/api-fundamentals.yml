@@ -15,8 +15,9 @@ questions:
       A component entity has `#[ORM\Column(nullable: true)] public ?string $caption = null;` and no validation
       constraint. On PostgreSQL, an editor saves a 300-character caption. What does the API return?
     why: >-
-      A 500 on long text is easy to miss in development, because SQLite doesn't enforce the length and a local
-      SQLite setup saves the value.
+      Validation passes, so the failure only shows when the database refuses the insert, as a 500 with no
+      violation for the client to show. Tests that run on SQLite never catch it, because SQLite doesn't enforce
+      the length.
     options:
       - { id: a, text: 'A `422` with a violation on `caption`' }
       - { id: b, text: 'A `500`, because the database rejects the insert' }
@@ -33,7 +34,7 @@ questions:
     author: llm-draft
 
   - id: api.page-data.unmapped-property
-    version: 2
+    version: 3
     status: live
     level: intermediate
     area: api
@@ -44,20 +45,20 @@ questions:
       You add `public ?string $headline = null;` to your page data class (it extends `AbstractPageData`), but
       give it no Doctrine attribute such as `#[ORM\Column]`. What happens to `headline`?
     why: >-
-      If a new field never shows up in the API or the admin, check its Doctrine mapping before anything on the
-      front end.
+      A property that comes back `null` after you saved a value usually has no Doctrine mapping.
     options:
       - { id: a, text: 'It is saved as a text column by the bundle' }
       - { id: b, text: 'It is in the API payload but never saved' }
       - { id: c, text: 'It is never saved and never in the API payload' }
       - { id: d, text: 'The migration diff fails until you map it' }
     answer:
-      correct: c
+      correct: b
       explanation: >-
-        Your own properties need an explicit Doctrine mapping, such as `#[ORM\Column]` or `#[ORM\ManyToOne]` for
-        a component. Without one, Doctrine ignores the property.
+        Without a Doctrine mapping, such as `#[ORM\Column]`, nothing is saved. The bundle still gives every page
+        data property its serialization groups, so `headline` appears in responses as `null`, and a value you
+        send is accepted and then lost.
     sources:
-      - { kind: docs, page: /api/dynamic-pages, anchor: creating-a-pagedata-entity, sectionHash: 'sha256:fce7ca48fdec004c', title: 'Page Data & Nested Pages › Creating a PageData Entity' }
+      - { kind: docs, page: /api/dynamic-pages, anchor: creating-a-pagedata-entity, sectionHash: 'sha256:8275c57ccec98222', title: 'Page Data & Nested Pages › Creating a PageData Entity' }
     author: llm-draft
 
   - id: api.page-data.current-record
@@ -174,7 +175,7 @@ questions:
     author: llm-draft
 
   - id: api.nested.title-tag
-    version: 1
+    version: 2
     status: live
     level: intermediate
     area: api
@@ -183,7 +184,7 @@ questions:
     difficulty: 3
     prompt: >-
       A visitor opens `/conference/programme`: the `Programme` page is nested under the `Conference` page, and
-      both have a `title`. What is the page's HTML `<title>`?
+      both have a `title`. Which title does `<CwaPage />` set, before the site's name is added?
     why: >-
       Knowing the order tells you which titles to write: a child's title only needs to name the child, because
       the parent's is added after it.
@@ -196,7 +197,8 @@ questions:
       correct: c
       explanation: >-
         `<CwaPage />` collects the titles from every depth, leaf first, joined with ` | `. A flat page's title has
-        no separator.
+        no separator. The root layout then adds ` | ` and the site's name, unless site config's `concatTitle` is
+        off.
     sources:
       - { kind: docs, page: /api/dynamic-pages, anchor: seo-titles-and-meta-descriptions-for-nested-pages, sectionHash: 'sha256:627d78f24975f4f1', title: 'Page Data & Nested Pages › SEO Titles and Meta Descriptions for Nested Pages' }
     author: llm-draft
@@ -255,7 +257,7 @@ questions:
     author: llm-draft
 
   - id: api.fixtures.template-argument
-    version: 2
+    version: 3
     status: live
     level: intermediate
     area: api
@@ -263,7 +265,7 @@ questions:
     type: spot-the-mistake
     difficulty: 3
     prompt: >-
-      This scaffold builds a blog template page and one article that renders through it. One line is wrong.
+      This scaffold builds a blog template page and one article that uses it for its design. One line is wrong.
       Click it.
     why: >-
       A scaffold names things three ways (reference, route name and path), and passing the wrong one is the most
@@ -291,7 +293,7 @@ questions:
       fix: "    $cwa->pageData($pageData, template: 'blog-template', route: '/blog/first-post', routeName: 'article-1');"
       explanation: >-
         `pageData(template: …)` takes the template page's reference, the first argument of `page()`:
-        `'blog-template'`. `BlogPageTemplate` is its `uiComponent`, the name of the Vue component that displays it.
+        `'blog-template'`. `'BlogPageTemplate'` is the UI name, which the builder stores as the `uiComponent` `CwaPageBlogPageTemplate`.
     sources:
       - { kind: docs, page: /api/data-fixtures/getting-started, anchor: complete-example, sectionHash: 'sha256:bf3d624568ee73b6', title: 'Getting Started with Fixtures › Complete Example', block: 0, blockHash: 'sha256:80311eeb89bf5f14' }
       - { kind: docs, page: /api/data-fixtures/writing-a-scaffold, anchor: references-route-names-and-paths, sectionHash: 'sha256:03d81e735ac1b09c', title: 'Writing a Scaffold › References, Route Names and Paths' }

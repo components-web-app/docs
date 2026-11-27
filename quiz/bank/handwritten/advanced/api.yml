@@ -190,7 +190,7 @@ questions:
         So the parent renders at its depth on the child's URL. It isn't listed in `GET /_/pages`, which only
         lists records with their own live route.
     sources:
-      - { kind: docs, page: /api/users/access-control, anchor: public-access-follows-routes, sectionHash: 'sha256:b59d08857fd0b19f', title: 'Access Control › Public Access Follows Routes' }
+      - { kind: docs, page: /api/users/access-control, anchor: public-access-follows-routes, sectionHash: 'sha256:cd1c23584eb6aead', title: 'Access Control › Public Access Follows Routes' }
       - { kind: docs, page: /api/users/access-control, anchor: routable_security, sectionHash: 'sha256:97506b9d0d1fc14e', title: 'Access Control › routablesecurity' }
     author: llm-draft
 
@@ -255,7 +255,7 @@ questions:
     author: llm-draft
 
   - id: api.publishable.permission-writes
-    version: 3
+    version: 4
     status: live
     level: advanced
     area: api
@@ -269,10 +269,10 @@ questions:
       A member or guest account can't edit the site by accident: editing rights come from
       `publishable.permission`, not from being signed in.
     options:
-      - { id: a, text: 'Its draft, which an admin must publish' }
+      - { id: a, text: 'The `PATCH` saves to the draft, which an admin must publish' }
       - { id: b, text: 'Nothing: the API answers `403`' }
-      - { id: c, text: A new draft twin is created for them }
-      - { id: d, text: 'The published version, directly' }
+      - { id: c, text: The API creates a new draft for them }
+      - { id: d, text: 'The `PATCH` updates the published version directly' }
     answer:
       correct: b
       explanation: >-

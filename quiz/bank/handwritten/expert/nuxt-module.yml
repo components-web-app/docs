@@ -330,8 +330,9 @@ questions:
     answer:
       correct: c
       explanation: >-
-        The route middleware asks the resources manager to confirm. A "Discard new resource?" dialog
-        opens: cancel stops the navigation, and confirm drops the unsaved component and carries on.
+        The route middleware asks the resources manager to confirm. A *Discard this new component?*
+        dialog opens: **Keep editing** stops the navigation, and **Discard** drops the unsaved component and
+        carries on.
     sources:
       - { kind: code, repo: cwa-nuxt-module, path: src/runtime/route-middleware.ts, lines: [35, 38], commit: 19b89cb52ddd844f6b66bc145cb33ce084ad6865, linesHash: 'sha256:41d40238906ac0f0' }
       - { kind: code, repo: cwa-nuxt-module, path: src/runtime/resources/resources-manager.ts, lines: [553, 562], commit: 19b89cb52ddd844f6b66bc145cb33ce084ad6865, linesHash: 'sha256:0c7c8d823040a6a1' }

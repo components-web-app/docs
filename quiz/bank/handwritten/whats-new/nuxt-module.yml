@@ -128,7 +128,7 @@ questions:
     author: llm-draft
 
   - id: nuxt.admin.add-page-data-route
-    version: 3
+    version: 4
     status: live
     level: intermediate
     area: nuxt-module
@@ -145,17 +145,18 @@ questions:
       URL until someone adds its route.
     since: [{ repo: cwa-nuxt-module, version: '2.0.0-alpha.15' }]
     options:
-      - { id: a, text: 'The editor adds it in the Routes tab, which opens next' }
-      - { id: b, text: 'From a `route` query parameter on the same link' }
+      - { id: a, text: 'The editor sets it in the form''s Routes tab, before or after saving' }
+      - { id: b, text: 'From a `route` query parameter added to the same link to the form' }
       - { id: c, text: 'It is generated from the title when the form saves' }
-      - { id: d, text: 'It is copied from the parent page data''s route' }
+      - { id: d, text: 'It is copied from the route of the parent page data, with its title added' }
     answer:
       correct: a
       explanation: >-
-        The path isn't a property of the page data, so a link can't fill it in. After saving, the form opens the **Routes**
-        tab, where the editor adds the route.
+        The path isn't a property of the page data, so a link can't fill it in. The add form has a **Routes** tab
+        where the editor can type a path before saving, and the route is created with the record. Left empty, the
+        record is saved without a route, and the Routes tab opens so one can be added.
       optionNotes:
-        c: Creating page data in the admin never creates a route. The editor generates or adds one in the Routes tab.
+        c: Creating page data never makes a route by itself. The editor types the path in the Routes tab.
     sources:
-      - { kind: docs, page: /nuxt-module/cwa-layer/admin-panel, anchor: linking-to-the-add-page-data-form, sectionHash: 'sha256:de5fd5abe0771819', title: 'Admin Panel Reference › Linking to the add page data form' }
+      - { kind: docs, page: /nuxt-module/cwa-layer/admin-panel, anchor: linking-to-the-add-page-data-form, sectionHash: 'sha256:850d6ea23a4d4098', title: 'Admin Panel Reference › Linking to the add page data form' }
     author: llm-draft

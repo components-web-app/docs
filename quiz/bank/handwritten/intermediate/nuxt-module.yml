@@ -74,7 +74,7 @@ questions:
         so the template is never filled in.
     since: [{ repo: cwa-nuxt-module, version: '2.0.0-alpha.15' }]
     sources:
-      - { kind: docs, page: /nuxt-module/cwa-layer/admin-panel, anchor: linking-to-the-add-page-data-form, sectionHash: 'sha256:de5fd5abe0771819', title: 'Admin Panel Reference › Linking to the add page data form', block: 0, blockHash: 'sha256:cbd5be71df6d7a72' }
+      - { kind: docs, page: /nuxt-module/cwa-layer/admin-panel, anchor: linking-to-the-add-page-data-form, sectionHash: 'sha256:850d6ea23a4d4098', title: 'Admin Panel Reference › Linking to the add page data form', block: 0, blockHash: 'sha256:cbd5be71df6d7a72' }
     author: llm-draft
 
   - id: nuxt.page-data.read-in-computed
@@ -291,7 +291,8 @@ questions:
       explanation: >-
         The dialog's button reads **Add now** and the component is saved straight away. Without it, the button
         reads **Add**: the component appears unsaved with the manager panel open, and the editor fills in its
-        tabs, then clicks **+ Draft** (or **Add and publish**).
+        tabs, then clicks **+ Draft** (**+ Add** for a component that
+        isn't publishable).
     sources:
       - { kind: docs, page: /core-concepts/admin-panel, anchor: adding-a-component, sectionHash: 'sha256:c78ab333ab22ea96', title: 'The Admin Panel › Adding a Component' }
     author: llm-draft

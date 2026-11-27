@@ -4,14 +4,14 @@
 
 questions:
   - id: core.routes.new-page-url
-    version: 1
+    version: 2
     status: live
     level: beginner
     area: core-concepts
     tags: [architecture, routes]
     type: multiple-choice
     difficulty: 1
-    prompt: An editor wants a new page at `/contact`. What gives the site that URL?
+    prompt: An editor creates a new page in the admin at `/contact`. What gives that page its URL?
     why: >-
       Because the API owns the routes, editors add and move pages without a developer or a deploy.
     options:
@@ -25,7 +25,7 @@ questions:
         Routes are owned by the API, not defined in Vue files. A route record maps the path `/contact` to a
         page, and the module looks it up when a visitor opens that path.
       optionNotes:
-        b: CWA's Vue files are layouts, page templates and components. None of them sets a URL.
+        b: A file in Nuxt's own pages folder would be a page outside CWA, which an editor can't create or edit. CWA's layouts, page templates and components never set a URL.
     sources:
       - { kind: docs, page: /core-concepts/architecture, anchor: what-you-never-write, sectionHash: 'sha256:1b43f41f0f1125b5', title: 'How It All Works › What You Never Write' }
       - { kind: docs, page: /core-concepts/the-data-model, anchor: route, sectionHash: 'sha256:48c85cc1328f40b5', title: 'The Data Model › Route' }
@@ -182,7 +182,7 @@ questions:
     author: llm-draft
 
   - id: core.data-model.position-holds
-    version: 2
+    version: 3
     status: live
     level: beginner
     area: core-concepts
@@ -194,8 +194,8 @@ questions:
       `main`). What can one position hold?
     options:
       - { id: a, text: 'Any number of components, in their order' }
-      - { id: b, text: 'One component, or a binding to a page data field' }
-      - { id: c, text: One component group and all its components }
+      - { id: b, text: 'One component, or a binding to a page data property' }
+      - { id: c, text: One whole component group and all of its components }
       - { id: d, text: A route and the page that it points to }
     answer:
       correct: b

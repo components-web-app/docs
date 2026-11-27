@@ -205,7 +205,7 @@ questions:
     author: llm-draft
 
   - id: api.internals.route-name-conflict
-    version: 2
+    version: 3
     status: live
     level: expert
     area: api
@@ -214,7 +214,7 @@ questions:
     difficulty: 5
     docsCoverage: undocumented
     prompt: >-
-      You generate a route for a new page titled "My Post". No route uses the path `/my-post`, but an
+      A fixture scaffold creates a page titled "My Post" with no `route:`. No route uses the path `/my-post`, but an
       existing route is named `my-post`. Which path does the new page get?
     why: >-
       A new page can get `/my-post-1` although `/my-post` looks free. When a generated URL has a number

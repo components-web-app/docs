@@ -32,14 +32,14 @@ questions:
     author: llm-draft
 
   - id: core.stack.migrations
-    version: 1
+    version: 2
     status: live
     level: beginner
     area: core-concepts
     tags: [architecture]
     type: multiple-choice
     difficulty: 1
-    prompt: You add a property to a component's PHP entity, and the database needs a new column. Which project's migrations do you write for it?
+    prompt: You add a property to a component's PHP entity, and the database needs a new column. Which tool's migrations add it?
     options:
       - { id: a, text: API Platform's }
       - { id: b, text: PostgreSQL's }
@@ -52,7 +52,7 @@ questions:
         change how they work, so Doctrine's docs apply.
       optionNotes:
         a: API Platform serves the entity over HTTP. It reads Doctrine's mapping but doesn't change the schema.
-        b: PostgreSQL is the template's database server, but you don't write raw SQL migrations for it.
+        b: PostgreSQL is the template's database server. The migration is a Doctrine class that `doctrine:migrations:diff` generates for you.
     sources:
       - { kind: docs, page: /core-concepts/architecture, anchor: what-cwa-is-built-on, sectionHash: 'sha256:5a1b8352e317b360', title: 'How It All Works › What CWA Is Built On' }
     author: llm-draft

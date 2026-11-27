@@ -1,0 +1,241 @@
+# Hand-written What's new questions about the Nuxt module 2.0.0-alpha.41 to alpha.44: extension admin areas,
+# page data tabs and lists, and the admin top bar.
+# Format: quiz/README.md. Run `pnpm quiz:stamp <id>` to fill in or refresh the hashes.
+
+questions:
+  - id: nuxt.extend.admin-area-path
+    version: 1
+    status: live
+    level: intermediate
+    area: nuxt-module
+    tags: [admin]
+    type: multiple-choice
+    difficulty: 2
+    prompt: >-
+      An extension (a package that adds its own features to a CWA site) registers with the prefix
+      `SilverbackShop` and an admin page whose `path` is `orders`. Where does an admin open that page?
+    why: >-
+      A link or bookmark to an extension's admin page uses the area's kebab-case name, not the prefix as written.
+    since:
+      - { repo: cwa-nuxt-module, version: 2.0.0-alpha.41 }
+    options:
+      - { id: a, text: '`/_cwa/orders`' }
+      - { id: b, text: '`/_cwa/extensions/orders`' }
+      - { id: c, text: '`/_cwa/silverback-shop/orders`' }
+      - { id: d, text: '`/_cwa/SilverbackShop/orders`' }
+    answer:
+      correct: c
+      explanation: >-
+        Each extension with admin pages gets one area at `/_cwa/<segment>`, where the segment is its prefix in
+        kebab-case. Its pages sit under that area, so `orders` is `/_cwa/silverback-shop/orders`.
+      optionNotes:
+        a: 'Extension pages never sit at the top of `/_cwa`; they belong to the extension''s own area.'
+        b: '`/_cwa/extensions` is the page that lists the extensions, not the parent of their pages.'
+        d: The prefix is turned into kebab-case for the URL.
+    sources:
+      - { kind: docs, page: /extending-the-cwa/admin-pages, anchor: the-extensions-area, sectionHash: 'sha256:5516178b25a58314', title: 'Admin Pages › The Extension''s Area' }
+    author: llm-draft
+
+  - id: nuxt.extend.reserved-area-names
+    version: 1
+    status: live
+    level: intermediate
+    area: nuxt-module
+    tags: [admin]
+    type: select-many
+    difficulty: 3
+    prompt: >-
+      An extension's admin area is at `/_cwa/<its prefix in kebab-case>`. Which of these prefixes fail the
+      build because the area would take a built-in admin page's name?
+    why: >-
+      Picking a prefix such as `Users` for an extension stops the whole site building, so choose one that
+      can't clash.
+    since:
+      - { repo: cwa-nuxt-module, version: 2.0.0-alpha.41 }
+    options:
+      - { id: a, text: '`Shop`' }
+      - { id: b, text: '`Users`' }
+      - { id: c, text: '`Blog`' }
+      - { id: d, text: '`Reports`' }
+      - { id: e, text: '`Settings`' }
+    answer:
+      correct: [b, e]
+      explanation: >-
+        `/_cwa/users` and `/_cwa/settings` are built-in admin pages, so those areas are taken. The others
+        taken are `account`, `data`, `extensions`, `index`, `layouts`, `orphaned`, `pages` and `routes`.
+        `shop`, `blog` and `reports` are free.
+      optionNotes:
+        a: '`/_cwa/shop` isn''t a built-in page, so an extension can have it.'
+        c: '`/_cwa/blog` isn''t a built-in page, so an extension can have it.'
+        d: '`/_cwa/reports` isn''t a built-in page. An extension can also have a page called `reports` inside its own area.'
+    sources:
+      - { kind: docs, page: /extending-the-cwa/admin-pages, anchor: the-extensions-area, sectionHash: 'sha256:5516178b25a58314', title: 'Admin Pages › The Extension''s Area' }
+    author: llm-draft
+
+  - id: nuxt.extend.admin-route-helper
+    version: 1
+    status: live
+    level: intermediate
+    area: nuxt-module
+    tags: [admin]
+    type: multiple-choice
+    difficulty: 3
+    prompt: >-
+      A shop extension's `reports` admin page has no `item` dialog. During development, a link calls
+      `cwaAdminRoute('shop', 'reports', report['@id'])`. What happens?
+    why: >-
+      Links to an extension's admin pages break quietly when a page is renamed or loses its dialog, unless
+      something checks them.
+    since:
+      - { repo: cwa-nuxt-module, version: 2.0.0-alpha.41 }
+    options:
+      - { id: a, text: 'It returns the `reports` page and drops the IRI' }
+      - { id: b, text: 'It returns a route that shows a 404 when followed' }
+      - { id: c, text: 'It returns the area''s first tab the user can open' }
+      - { id: d, text: 'It throws, because that page has no item dialog' }
+    answer:
+      correct: d
+      explanation: >-
+        `cwaAdminRoute(segment, page, iri?)` builds the route to an area's page, or with an `iri` to its item
+        dialog. In development it throws when there's no such page or the page has no item dialog, so a broken
+        link shows up straight away.
+    sources:
+      - { kind: docs, page: /extending-the-cwa/admin-pages, anchor: linking-to-an-admin-page, sectionHash: 'sha256:4adbe734d7fe6e89', title: 'Admin Pages › Linking to an Admin Page' }
+    author: llm-draft
+
+  - id: nuxt.extend.page-data-default-roles
+    version: 1
+    status: live
+    level: advanced
+    area: nuxt-module
+    tags: [admin, security]
+    type: multiple-choice
+    difficulty: 4
+    prompt: >-
+      A shop extension declares a page data tab and a page data list, both matched to `variants` and neither
+      with a `role`. An editor's only admin role is `ROLE_CMS_ADMIN`. What do they get?
+    why: >-
+      Content editors can work on an extension's tab inside the page data dialog without being able to open
+      the extension's own admin area.
+    since:
+      - { repo: cwa-nuxt-module, version: 2.0.0-alpha.41 }
+    options:
+      - { id: a, text: 'The list in the shop area, but not the tab' }
+      - { id: b, text: 'The tab in the page data dialog, but not the list' }
+      - { id: c, text: 'Both, because either one is page data' }
+      - { id: d, text: 'Neither, because both need `ROLE_ADMIN`' }
+    answer:
+      correct: b
+      explanation: >-
+        A page data tab defaults to `ROLE_CMS_ADMIN`, the role that opens the page data dialog. A page data
+        list is a page of the extension's area, so it defaults to `ROLE_ADMIN`, as admin pages do, and
+        `ROLE_CMS_ADMIN` alone doesn't include that.
+    sources:
+      - { kind: docs, page: /extending-the-cwa/page-data-tabs-and-lists, anchor: a-tab-in-the-page-data-dialog, sectionHash: 'sha256:a0e5d643a69f35a1', title: 'Page Data Tabs and Lists › A Tab in the Page Data Dialog' }
+      - { kind: docs, page: /extending-the-cwa/page-data-tabs-and-lists, anchor: a-list-of-page-data-in-the-extensions-area, sectionHash: 'sha256:9c7bd31de61972de', title: 'Page Data Tabs and Lists › A List of Page Data in the Extension''s Area' }
+    author: llm-draft
+
+  - id: nuxt.extend.hide-page-data-tab
+    version: 1
+    status: live
+    level: intermediate
+    area: nuxt-module
+    tags: [admin, dynamic-pages]
+    type: multiple-choice
+    difficulty: 3
+    prompt: >-
+      A shop extension adds a **Formats and prices** tab (key `formats`) to the page data dialog of every page
+      data type with a `variants` property. The site's `BookPageData` has `variants`, but the site doesn't
+      want the tab there. What does the site change?
+    why: >-
+      A site can keep an extension's tab off one of its types without forking the extension or removing the
+      property.
+    since:
+      - { repo: cwa-nuxt-module, version: 2.0.0-alpha.41 }
+    options:
+      - { id: a, text: 'A `role` on the tab, set so that book editors don''t have it' }
+      - { id: b, text: 'Rename the property, since tabs match the type''s name' }
+      - { id: c, text: '`cwa.pageData.BookPageData.hideExtensionTabs: [''formats'']` in `nuxt.config`' }
+      - { id: d, text: 'Nothing it can change: tabs follow the API property alone, on every type' }
+    answer:
+      correct: c
+      explanation: >-
+        Tabs are matched by property, so every type with `variants` gets it. The site turns it off for one
+        type with `hideExtensionTabs` in that type's `pageData` config.
+      optionNotes:
+        a: 'The tab''s `role` is set by the extension and applies to every type, not one.'
+        b: 'Tabs are matched by the property named in `forTypesWithProperty`, never by the type''s name.'
+    sources:
+      - { kind: docs, page: /extending-the-cwa/page-data-tabs-and-lists, anchor: hiding-a-tab-for-one-type, sectionHash: 'sha256:ead42ae2ba426c3d', title: 'Page Data Tabs and Lists › Hiding a Tab for One Type' }
+    author: llm-draft
+
+  - id: nuxt.admin.top-bar-choice
+    version: 1
+    status: live
+    level: intermediate
+    area: nuxt-module
+    tags: [admin]
+    type: multiple-choice
+    difficulty: 3
+    prompt: >-
+      A site's `nuxt.config` sets `cwa.admin.topBar: ['pages', 'routes']`. One admin, who has both
+      `ROLE_CMS_ADMIN` and `ROLE_USER_ADMIN`, has saved **Users** then **Pages** on **My account › Admin top
+      bar**. Which shortcuts follow the house icon in their top bar?
+    why: >-
+      Each admin can arrange the top bar for the work they do, while the site's list is only the starting
+      point.
+    since:
+      - { repo: cwa-nuxt-module, version: 2.0.0-alpha.44 }
+      - { repo: api-components-bundle, version: 2.0.0-alpha.49 }
+    options:
+      - { id: a, text: 'Pages, then Routes' }
+      - { id: b, text: 'Pages, Routes, then Users' }
+      - { id: c, text: 'Layouts, Pages, Data, Routes and Users' }
+      - { id: d, text: 'Users, then Pages' }
+    answer:
+      correct: d
+      explanation: >-
+        The admin's own choice, saved on their user as `adminPreferences`, comes first. The site's
+        `cwa.admin.topBar` applies only to admins who haven't chosen, and the built-in default only when
+        neither is set. A list is complete and kept in its order.
+      optionNotes:
+        a: 'The site''s list is the default, used only by admins with no choice of their own.'
+        b: 'Lists aren''t merged. The first one set is used as it is.'
+        c: 'The built-in default applies only when neither the admin nor the site has set a list.'
+    sources:
+      - { kind: docs, page: /nuxt-module/cwa-layer/admin-panel, anchor: the-admin-top-bar, sectionHash: 'sha256:49db640a215bbc18', title: 'Admin Panel Reference › The Admin Top Bar' }
+    author: llm-draft
+
+  - id: nuxt.admin.top-bar-new-extension
+    version: 1
+    status: live
+    level: advanced
+    area: nuxt-module
+    tags: [admin]
+    type: multiple-choice
+    difficulty: 4
+    prompt: >-
+      A site sets `cwa.admin.topBar: ['pages', 'routes']`. Later it installs a shop extension that registers
+      with an `icon`, admin pages and `topBar: true`. An admin who has never saved their own top bar can open
+      the shop's pages. Is the shop in their top bar?
+    why: >-
+      Installing an extension doesn't change a top bar the site has already chosen, so add its id to the
+      list if editors should see it.
+    since:
+      - { repo: cwa-nuxt-module, version: 2.0.0-alpha.44 }
+    options:
+      - { id: a, text: 'Yes: an extension with an icon is always in the top bar' }
+      - { id: b, text: 'No: the site''s list leaves out anything it doesn''t name' }
+      - { id: c, text: 'Yes: `topBar: true` adds it after the listed shortcuts' }
+      - { id: d, text: 'No: extensions can only be added from My account' }
+    answer:
+      correct: b
+      explanation: >-
+        A list, the admin's or the site's, is complete: a shortcut it doesn't name stays off, including an
+        extension installed later. `topBar: true` only puts the extension in the built-in default, which a
+        site list replaces. Add `ext:shop` to the list to show it.
+      optionNotes:
+        d: 'The site''s `cwa.admin.topBar` can name an extension too, as `ext:<area>`.'
+    sources:
+      - { kind: docs, page: /nuxt-module/cwa-layer/admin-panel, anchor: the-admin-top-bar, sectionHash: 'sha256:49db640a215bbc18', title: 'Admin Panel Reference › The Admin Top Bar' }
+    author: llm-draft

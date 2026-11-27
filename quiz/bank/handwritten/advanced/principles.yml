@@ -147,7 +147,7 @@ questions:
     author: llm-draft
 
   - id: api.real-time.secure-subscriptions
-    version: 1
+    version: 2
     status: live
     level: advanced
     area: api
@@ -158,21 +158,21 @@ questions:
       A resource has `mercure: true` and the security expression `is_granted('ROLE_MEMBER')`.
       `mercure.secure_subscriptions` is left at its default. Who can receive its real-time updates?
     why: >-
-      On a site with role-gated resources, leaving this off lets their changes reach visitors over Mercure even
-      though the API refuses to serve them.
+      A resource that visitors can't read never sends them its changes, so a members-only page doesn't leak
+      over Mercure.
     options:
       - { id: a, text: 'Only signed-in users with `ROLE_MEMBER`' }
       - { id: b, text: 'Only admins, because the update is private' }
       - { id: c, text: 'Any browser that subscribes to the resource' }
       - { id: d, text: 'Nobody, until its topic is added to the cookie' }
     answer:
-      correct: c
+      correct: b
       explanation: >-
-        By default the subscriber cookie includes every resource topic, whatever the user's access level. With
-        `secure_subscriptions: true`, the bundle checks each resource's security expression when it issues the
-        cookie and leaves out the topics the user can't access.
+        A public update carries what an anonymous `GET` returns. This resource refuses anonymous reads, so no
+        public update goes out. The signed-in view is sent privately on `?draft=1`, which only admins' cookies
+        grant, whatever `secure_subscriptions` says.
     sources:
-      - { kind: docs, page: /api/real-time, anchor: secure-subscriptions, sectionHash: 'sha256:a55d9bda5bdb92a1', title: 'Real-Time Updates (Mercure) › Secure Subscriptions' }
+      - { kind: docs, page: /api/real-time, anchor: secure-subscriptions, sectionHash: 'sha256:95fcade367482f0f', title: 'Real-Time Updates (Mercure) › Secure Subscriptions' }
     author: llm-draft
 
   - id: api.orphans.delete-rescan
@@ -500,10 +500,11 @@ questions:
     answer:
       correct: b
       explanation: >-
-        Staging runs under the production environment and gets production's variables. With an external
-        `DATABASE_URL` it uses production's database, so a fixture load there would write to production.
+        Staging deploys into production's namespace and, on GitLab, gets production's variables. With an
+        external `DATABASE_URL` it can use production's database, so a fixture load there would write to
+        production.
     sources:
-      - { kind: docs, page: /deployment/ci-cd, anchor: fixtures-on-a-deploy, sectionHash: 'sha256:bd195e42397313b6', title: 'CI/CD › Fixtures on a deploy' }
+      - { kind: docs, page: /deployment/ci-cd, anchor: fixtures-on-a-deploy, sectionHash: 'sha256:2e394ccbc54fc565', title: 'CI/CD › Fixtures on a deploy' }
     author: llm-draft
 
   - id: deploy.cloudflare.api-accept
