@@ -31,7 +31,7 @@ questions:
         it's ignored: the `PATCH` succeeds, and the response leaves the field out. That holds whatever the
         caller's roles.
     sources:
-      - { kind: docs, page: /api/users/authentication, anchor: admin-preferences, sectionHash: 'sha256:a1f43baa2a964602', title: 'API Authentication › Admin Preferences' }
+      - { kind: docs, page: /api/users/authentication, anchor: admin-preferences, sectionHash: 'sha256:d91c60ebc031a1c5', title: 'API Authentication › Admin Preferences' }
     author: llm-draft
 
   - id: api.users.admin-preferences-values
@@ -67,7 +67,7 @@ questions:
         c: '`null` clears the preferences.'
         e: An empty object clears them, like `null`.
     sources:
-      - { kind: docs, page: /api/users/authentication, anchor: admin-preferences, sectionHash: 'sha256:a1f43baa2a964602', title: 'API Authentication › Admin Preferences' }
+      - { kind: docs, page: /api/users/authentication, anchor: admin-preferences, sectionHash: 'sha256:d91c60ebc031a1c5', title: 'API Authentication › Admin Preferences' }
     author: llm-draft
 
   - id: api.layouts.read-by-reference

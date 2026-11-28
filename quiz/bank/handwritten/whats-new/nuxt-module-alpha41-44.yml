@@ -4,7 +4,7 @@
 
 questions:
   - id: nuxt.extend.admin-area-path
-    version: 1
+    version: 2
     status: live
     level: intermediate
     area: nuxt-module
@@ -30,14 +30,14 @@ questions:
         kebab-case. Its pages sit under that area, so `orders` is `/_cwa/silverback-shop/orders`.
       optionNotes:
         a: 'Extension pages never sit at the top of `/_cwa`; they belong to the extension''s own area.'
-        b: '`/_cwa/extensions` is the page that lists the extensions, not the parent of their pages.'
+        b: 'There''s no `/_cwa/extensions` parent: each extension has its own area at the top of `/_cwa`.'
         d: The prefix is turned into kebab-case for the URL.
     sources:
-      - { kind: docs, page: /extending-the-cwa/admin-pages, anchor: the-extensions-area, sectionHash: 'sha256:5516178b25a58314', title: 'Admin Pages › The Extension''s Area' }
+      - { kind: docs, page: /extending-the-cwa/admin-pages, anchor: the-extensions-area, sectionHash: 'sha256:1759979a6e07152e', title: 'Admin Pages › The Extension''s Area' }
     author: llm-draft
 
   - id: nuxt.extend.reserved-area-names
-    version: 1
+    version: 2
     status: live
     level: intermediate
     area: nuxt-module
@@ -62,14 +62,14 @@ questions:
       correct: [b, e]
       explanation: >-
         `/_cwa/users` and `/_cwa/settings` are built-in admin pages, so those areas are taken. The others
-        taken are `account`, `data`, `extensions`, `index`, `layouts`, `orphaned`, `pages` and `routes`.
+        taken are `account`, `data`, `index`, `layouts`, `orphaned`, `pages` and `routes`.
         `shop`, `blog` and `reports` are free.
       optionNotes:
         a: '`/_cwa/shop` isn''t a built-in page, so an extension can have it.'
         c: '`/_cwa/blog` isn''t a built-in page, so an extension can have it.'
         d: '`/_cwa/reports` isn''t a built-in page. An extension can also have a page called `reports` inside its own area.'
     sources:
-      - { kind: docs, page: /extending-the-cwa/admin-pages, anchor: the-extensions-area, sectionHash: 'sha256:5516178b25a58314', title: 'Admin Pages › The Extension''s Area' }
+      - { kind: docs, page: /extending-the-cwa/admin-pages, anchor: the-extensions-area, sectionHash: 'sha256:1759979a6e07152e', title: 'Admin Pages › The Extension''s Area' }
     author: llm-draft
 
   - id: nuxt.extend.admin-route-helper
@@ -203,7 +203,7 @@ questions:
         b: 'Lists aren''t merged. The first one set is used as it is.'
         c: 'The built-in default applies only when neither the admin nor the site has set a list.'
     sources:
-      - { kind: docs, page: /nuxt-module/cwa-layer/admin-panel, anchor: the-admin-top-bar, sectionHash: 'sha256:49db640a215bbc18', title: 'Admin Panel Reference › The Admin Top Bar' }
+      - { kind: docs, page: /nuxt-module/cwa-layer/admin-panel, anchor: the-admin-top-bar, sectionHash: 'sha256:196ff83e54596788', title: 'Admin Panel Reference › The Admin Top Bar' }
     author: llm-draft
 
   - id: nuxt.admin.top-bar-new-extension
@@ -237,5 +237,5 @@ questions:
       optionNotes:
         d: 'The site''s `cwa.admin.topBar` can name an extension too, as `ext:<area>`.'
     sources:
-      - { kind: docs, page: /nuxt-module/cwa-layer/admin-panel, anchor: the-admin-top-bar, sectionHash: 'sha256:49db640a215bbc18', title: 'Admin Panel Reference › The Admin Top Bar' }
+      - { kind: docs, page: /nuxt-module/cwa-layer/admin-panel, anchor: the-admin-top-bar, sectionHash: 'sha256:196ff83e54596788', title: 'Admin Panel Reference › The Admin Top Bar' }
     author: llm-draft

@@ -166,8 +166,8 @@ questions:
         b: A component type is a PHP entity plus Vue files. The admin only adds components of types that already exist.
         d: Vue files are code in your app. The admin's **Page UI** select only picks which page template a page uses.
     sources:
-      - { kind: docs, page: /nuxt-module/cwa-layer/admin-panel, anchor: admin-routes, sectionHash: 'sha256:397d906dea810c64', title: 'Admin Panel Reference › Admin Routes' }
-      - { kind: docs, page: /core-concepts/admin-panel, anchor: the-admin-bar, sectionHash: 'sha256:cb971e1b0ac4d4a4', title: 'The Admin Panel › The Admin Bar' }
+      - { kind: docs, page: /nuxt-module/cwa-layer/admin-panel, anchor: admin-routes, sectionHash: 'sha256:0151b246a272712d', title: 'Admin Panel Reference › Admin Routes' }
+      - { kind: docs, page: /core-concepts/admin-panel, anchor: the-admin-bar, sectionHash: 'sha256:b5bcdb395f9c310d', title: 'The Admin Panel › The Admin Bar' }
     author: llm-draft
 
   - id: core.admin.edit-mode-effects
