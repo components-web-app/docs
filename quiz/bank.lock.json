@@ -5704,11 +5704,15 @@
     },
     "nuxt.extend.admin-area-path": {
       "status": "live",
-      "version": 1,
+      "version": 2,
       "versions": {
         "1": {
           "fingerprint": "sha256:9e79b3cbdb8c2845",
           "docsCommit": "769d52fc711ba88ab60e307dbb36a5585e71e99e"
+        },
+        "2": {
+          "fingerprint": "sha256:9e79b3cbdb8c2845",
+          "docsCommit": "033fe1f5627a2dc7f604704ffe32b4ff956800c4"
         }
       }
     },
@@ -5754,11 +5758,15 @@
     },
     "nuxt.extend.reserved-area-names": {
       "status": "live",
-      "version": 1,
+      "version": 2,
       "versions": {
         "1": {
           "fingerprint": "sha256:9d5a5cd826d96b73",
           "docsCommit": "769d52fc711ba88ab60e307dbb36a5585e71e99e"
+        },
+        "2": {
+          "fingerprint": "sha256:9d5a5cd826d96b73",
+          "docsCommit": "033fe1f5627a2dc7f604704ffe32b4ff956800c4"
         }
       }
     },
