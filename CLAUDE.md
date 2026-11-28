@@ -31,6 +31,7 @@ If a change is documented, move it to **Documented** below. If it is intentional
 
 ### Repo watch: last reviewed
 - Module `origin/dev` `4d90f2ee` (#519 Dashboard and a spec fix, after 2.0.0-alpha.44; `main` `fecc9854`); bundle `origin/main` `ceaa5265` (2.0.0-alpha.49); ecommerce extension (GitLab silverbackpublishing `main`) `2f8f2edc` (bundle alpha.49 and module alpha.44 bump), plus `feature/checkout-payment-methods`, `feature/shop-admin`, `feature/shop-cwa-pages`. Update these after each review.
+- **Waiting on module PR #521 (fixes #520, head `7fe9e968`, open): docs #365.** `CwaComponentNames`/`Uis`/`Styles` gain the built-in `Form` (`BUILT_IN_RENDERERS`). When it's on `dev`, update cwa-component-group's Allowed Components line and guide 1's line about what `CwaComponentNames` lists; no page uses `'/component/forms'` in `allowedComponents`.
 
 ### 2026-11-25
 - Template #129 (admin-editable site settings) is a proposal only.
