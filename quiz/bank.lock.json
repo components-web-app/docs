@@ -5232,21 +5232,29 @@
     },
     "nuxt.admin.top-bar-choice": {
       "status": "live",
-      "version": 1,
+      "version": 2,
       "versions": {
         "1": {
           "fingerprint": "sha256:327048ed25fb563d",
           "docsCommit": "769d52fc711ba88ab60e307dbb36a5585e71e99e"
+        },
+        "2": {
+          "fingerprint": "sha256:bf42522d5c58a938",
+          "docsCommit": "d24f473d7e08e212fc9049693ca67a81c8ec19d9"
         }
       }
     },
     "nuxt.admin.top-bar-new-extension": {
       "status": "live",
-      "version": 1,
+      "version": 2,
       "versions": {
         "1": {
           "fingerprint": "sha256:4c2331245bd2895b",
           "docsCommit": "769d52fc711ba88ab60e307dbb36a5585e71e99e"
+        },
+        "2": {
+          "fingerprint": "sha256:24e665dfb68c9ef3",
+          "docsCommit": "d24f473d7e08e212fc9049693ca67a81c8ec19d9"
         }
       }
     },
