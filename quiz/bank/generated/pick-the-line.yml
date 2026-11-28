@@ -1178,7 +1178,7 @@ questions:
       - kind: docs
         page: /nuxt-module/cwa-components/cwa-component-group
         anchor: allowed-components
-        sectionHash: sha256:f1a4b7fc708d567c
+        sectionHash: sha256:6647244bdf3a1e6d
         title: <CwaComponentGroup /> › Allowed Components
       - kind: docs
         page: /core-concepts/layouts-and-pages
@@ -1243,12 +1243,12 @@ questions:
       - kind: docs
         page: /nuxt-module/cwa-components/cwa-component-group
         anchor: allowed-components
-        sectionHash: sha256:f1a4b7fc708d567c
+        sectionHash: sha256:6647244bdf3a1e6d
         title: <CwaComponentGroup /> › Allowed Components
       - kind: docs
         page: /guides/your-first-layout
         anchor: the-file
-        sectionHash: sha256:837085f1b693046a
+        sectionHash: sha256:b8d5c358e00320b0
         title: Your First Layout › The File
         block: 0
         blockHash: sha256:c0afc0d0d892216a
@@ -1285,7 +1285,7 @@ questions:
       - kind: docs
         page: /nuxt-module/cwa-components/cwa-component-group
         anchor: allowed-components
-        sectionHash: sha256:f1a4b7fc708d567c
+        sectionHash: sha256:6647244bdf3a1e6d
         title: <CwaComponentGroup /> › Allowed Components
         block: 0
         blockHash: sha256:5671f480ab1307de

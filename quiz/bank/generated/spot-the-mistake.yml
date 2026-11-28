@@ -1490,7 +1490,7 @@ questions:
       - kind: docs
         page: /guides/your-first-layout
         anchor: the-file
-        sectionHash: sha256:837085f1b693046a
+        sectionHash: sha256:b8d5c358e00320b0
         title: Your First Layout › The File
         block: 0
         blockHash: sha256:c0afc0d0d892216a
