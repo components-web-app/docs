@@ -30,7 +30,7 @@ If a change is documented, move it to **Documented** below. If it is intentional
 ## Pending Documentation Review
 
 ### Repo watch: last reviewed
-- Module `origin/dev` `020b4bab` (#519, #521–#523, after 2.0.0-alpha.44; `main` `fecc9854`); bundle `origin/main` `ceaa5265` (2.0.0-alpha.49); ecommerce extension (GitLab silverbackpublishing `main`) `2f8f2edc` (bundle alpha.49 and module alpha.44 bump), plus `feature/checkout-payment-methods`, `feature/shop-admin`, `feature/shop-cwa-pages`. Update these after each review.
+- Module `origin/dev` `a4967202` (#519, #521–#524, after 2.0.0-alpha.44; `main` `fecc9854`; #524 only sizes the Dashboard's house icon, no docs); bundle `origin/main` `ceaa5265` (2.0.0-alpha.49); ecommerce extension (GitLab silverbackpublishing `main`) `328dbd23` (a local `accounting` extension: `cwa:extend` with one admin page, no `dir`; read, nothing to file), plus `feature/checkout-payment-methods`, `feature/shop-admin`, `feature/shop-cwa-pages`. Update these after each review.
 
 ### 2026-11-25
 - Template #129 (admin-editable site settings) is a proposal only.
