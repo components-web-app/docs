@@ -29,6 +29,8 @@ If a change is documented, move it to **Documented** below. If it is intentional
 
 ## Pending Documentation Review
 
+- **2026-12-07 — docs #369: module #544, #547, #548, #549, #550 (and #543, #545, #546), merged to dev `fe1164c8`, unreleased.** Add component dialog (`hide-component-search`), link menu only inside components, draft dot, TipTap reference fixes (template #240), `data-cwa-page-field`/`data-cwa-page-tab`/`data-cwa-page`, `data-cwa-editing`. Module #551 (login page redirect, quieter add search) and a docs review fix are still to come.
+
 ### Repo watch: last reviewed
 - Module `origin/dev` `a4967202` (#519, #521–#524, after 2.0.0-alpha.44; `main` `fecc9854`; #524 only sizes the Dashboard's house icon, no docs); bundle `origin/main` `ceaa5265` (2.0.0-alpha.49); ecommerce extension (GitLab silverbackpublishing `main`) `328dbd23` (a local `accounting` extension: `cwa:extend` with one admin page, no `dir`; read, nothing to file), plus `feature/checkout-payment-methods`, `feature/shop-admin`, `feature/shop-cwa-pages`. Update these after each review.
 
