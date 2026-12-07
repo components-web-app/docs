@@ -114,7 +114,7 @@ questions:
       - kind: docs
         page: /guides/your-first-component
         anchor: the-vue-file
-        sectionHash: sha256:e2ea4b2fafd60aeb
+        sectionHash: sha256:cb8c948a9760339d
         title: Your First Component › The Vue file
         block: 1
         blockHash: sha256:4c90d3669fe2bd37

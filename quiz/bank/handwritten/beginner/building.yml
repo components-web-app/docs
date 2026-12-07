@@ -132,7 +132,7 @@ questions:
       optionNotes:
         d: Tabs are found from the `admin/` folder. `defineCwaConfig` doesn't list them.
     sources:
-      - { kind: docs, page: /guides/your-first-component, anchor: the-vue-file, sectionHash: 'sha256:e2ea4b2fafd60aeb', title: 'Your First Component › The Vue file' }
+      - { kind: docs, page: /guides/your-first-component, anchor: the-vue-file, sectionHash: 'sha256:cb8c948a9760339d', title: 'Your First Component › The Vue file' }
     author: llm-draft
 
   - id: nuxt.layout.no-config
@@ -389,26 +389,26 @@ questions:
     author: llm-draft
 
   - id: nuxt.cli.where-to-run
-    version: 2
+    version: 3
     status: live
     level: beginner
     area: nuxt-module
     tags: [components]
     type: multiple-choice
     difficulty: 2
-    prompt: Where do you run `pnpm exec cwa make:component` in a template project?
+    prompt: The template's dev stack is running. Where do you run `pnpm exec cwa make:component`?
     options:
-      - { id: a, text: 'In `app/`, because it writes the file relative to where you are' }
-      - { id: b, text: 'In the project root, so it can see both `api/` and `app/`' }
-      - { id: c, text: 'Inside the `php` container, through `docker compose exec`' }
-      - { id: d, text: 'In `app/app/cwa/components/`, where the file must end up' }
+      - { id: a, text: 'In the `app` container, which holds the Nuxt project' }
+      - { id: b, text: 'In the project root on your own machine' }
+      - { id: c, text: 'In the `php` container, which holds the API' }
+      - { id: d, text: 'In the `database` container, which stores the component' }
     answer:
       correct: a
       explanation: >-
-        The generator writes `app/cwa/components/<Name>/` relative to the current directory, so run it in `app/`,
-        the Nuxt project. That's also where `@cwa/nuxt`, which provides the command, is installed.
+        Use `docker compose exec app pnpm exec cwa make:component`. The command comes with `@cwa/nuxt`, which the
+        `app` container has installed, and it writes the Vue file into the Nuxt project.
     sources:
-      - { kind: docs, page: /guides/your-first-component, anchor: the-vue-file, sectionHash: 'sha256:e2ea4b2fafd60aeb', title: 'Your First Component › The Vue file' }
+      - { kind: docs, page: /guides/your-first-component, anchor: the-vue-file, sectionHash: 'sha256:cb8c948a9760339d', title: 'Your First Component › The Vue file' }
     author: llm-draft
 
   - id: nuxt.cli.api-command
