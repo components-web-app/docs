@@ -102,6 +102,24 @@ export const COMPARISON_PRODUCTS: ComparisonProduct[] = [
     ]
   },
   {
+    id: 'emdash',
+    name: 'EmDash',
+    asOf: 'December 2026',
+    sources: [
+      { label: 'Working with content', url: 'https://docs.emdashcms.com/guides/working-with-content/' },
+      { label: 'Blocks', url: 'https://docs.emdashcms.com/guides/blocks/' },
+      { label: 'Sections', url: 'https://docs.emdashcms.com/guides/sections/' },
+      { label: 'Route caching', url: 'https://docs.emdashcms.com/deployment/route-caching/' },
+      { label: 'Content lifecycle', url: 'https://docs.emdashcms.com/reference/content-lifecycle/' },
+      { label: 'Configuration', url: 'https://docs.emdashcms.com/reference/configuration/' },
+      { label: 'Authentication', url: 'https://docs.emdashcms.com/guides/authentication/' },
+      { label: 'SEO', url: 'https://docs.emdashcms.com/guides/seo/' },
+      { label: 'Cloudflare deployment', url: 'https://docs.emdashcms.com/deployment/cloudflare/' },
+      { label: 'Node.js deployment', url: 'https://docs.emdashcms.com/deployment/nodejs/' },
+      { label: 'Repository and licence', url: 'https://github.com/emdash-cms/emdash' }
+    ]
+  },
+  {
     id: 'drupal',
     name: 'Drupal',
     sources: [
@@ -146,6 +164,7 @@ export const COMPARISON_ROWS: ComparisonRow[] = [
       sanity: c('partly', 'Preview frame in Studio; overlays on your site open Studio to edit'),
       payload: c('partly', 'Preview frame in the admin; a visual editor is coming for Enterprise'),
       apostrophe: c('yes', 'On the live site, in edit mode, with its own templates or an Astro front end'),
+      emdash: c('partly', 'Text is edited on the live Astro page; blocks are added and ordered in the admin'),
       drupal: c('partly', 'On pages Drupal renders; a separate front end needs add-ons'),
       webflow: c('partly', 'On the live page, but only for sites built in Webflow'),
       wix: c('partly', 'On the live page, but only for sites built in Wix')
@@ -162,6 +181,7 @@ export const COMPARISON_ROWS: ComparisonRow[] = [
       sanity: c('yes', 'Allowed types in each schema field'),
       payload: c('yes', 'Allowed blocks per field'),
       apostrophe: c('yes', 'Allowed widgets per area, and style options developers define'),
+      emdash: c('yes', 'Allowed block types per field; developers define each block\'s options'),
       drupal: c('partly', 'Layout Builder restrictions come from a contributed module'),
       webflow: c('yes', 'Designer-approved blocks and a content-only editing role'),
       wix: c('partly', 'Roles and per-page permissions; elements can\'t be locked')
@@ -178,6 +198,7 @@ export const COMPARISON_ROWS: ComparisonRow[] = [
       sanity: c('partly', 'Automatic on the Next.js App Router; elsewhere webhooks you write'),
       payload: c('no', 'Its website template calls Next.js revalidation; the rest is yours'),
       apostrophe: c('partly', 'Optional ETags show which pages changed; it doesn\'t purge your CDN'),
+      emdash: c('yes', 'By cache tag on Cloudflare; on Node.js, only that server process\'s own cache'),
       drupal: c('yes', 'In core, by cache tag; a CDN needs contributed modules'),
       webflow: c('yes', 'Managed, on Webflow\'s own hosting'),
       wix: c('partly', 'Managed; caches are cleared site-wide on publish')
@@ -194,6 +215,7 @@ export const COMPARISON_ROWS: ComparisonRow[] = [
       sanity: c('paid', 'Drafts free; scheduled drafts on paid plans'),
       payload: c('yes', 'Drafts and scheduling; scheduling needs a jobs runner'),
       apostrophe: c('yes', 'Drafts per page or item; scheduling with a free module and a cron job'),
+      emdash: c('yes', 'Built in, per page or entry'),
       drupal: c('yes', 'Drafts in core; scheduling with the free Scheduler module'),
       webflow: c('paid', 'Scheduling on the CMS plans'),
       wix: c('yes', 'Scheduling for CMS items and blog posts (plan not checked)')
@@ -210,6 +232,7 @@ export const COMPARISON_ROWS: ComparisonRow[] = [
       sanity: c('yes', 'References'),
       payload: c('yes', 'Relationship fields'),
       apostrophe: c('yes', 'Relationship fields'),
+      emdash: c('partly', 'Widget areas, and sections placed by a template; a section an editor inserts is a copy'),
       drupal: c('unknown', 'Not checked for this table'),
       webflow: c('unknown', 'Not checked for this table'),
       wix: c('yes', 'Global sections')
@@ -226,6 +249,7 @@ export const COMPARISON_ROWS: ComparisonRow[] = [
       sanity: c('yes', 'Real-time editing and presence on every plan'),
       payload: c('no', 'One editor per document at a time'),
       apostrophe: c('no', 'One editor per document at a time; another can take control'),
+      emdash: c('yes', 'Off by default; when on, rich text merges as you type, with live cursors'),
       drupal: c('no', 'Not in core'),
       webflow: c('yes', 'Real-time collaboration'),
       wix: c('yes', 'Several people can edit at once')
@@ -242,6 +266,7 @@ export const COMPARISON_ROWS: ComparisonRow[] = [
       sanity: c('partly', 'The Studio is MIT; your content is hosted by Sanity'),
       payload: c('yes', 'MIT'),
       apostrophe: c('yes', 'MIT core, on your own servers; Pro extensions are paid'),
+      emdash: c('yes', 'MIT, on Cloudflare or your own Node.js server'),
       drupal: c('yes', 'GPLv2 or later'),
       webflow: c('no', 'Hosted service'),
       wix: c('no', 'Hosted service')
@@ -258,6 +283,7 @@ export const COMPARISON_ROWS: ComparisonRow[] = [
       sanity: c('text', 'Per seat, plus API requests'),
       payload: c('text', 'Free to self-host'),
       apostrophe: c('text', 'Free to self-host; Pro is monthly, plus a fee per editor after five'),
+      emdash: c('text', 'Free; you pay for your hosting'),
       drupal: c('text', 'Free'),
       webflow: c('text', 'Per site, plus per-seat workspace plans'),
       wix: c('text', 'Per site')
@@ -274,6 +300,7 @@ export const COMPARISON_ROWS: ComparisonRow[] = [
       sanity: c('partly', 'An image pipeline; no visitor sign-in or forms'),
       payload: c('partly', 'Sign-in, image sizes, and form and SEO plugins; deployment is yours'),
       apostrophe: c('partly', 'Sign-in, image sizes, and free form and SEO modules; visitor sign-up is Pro, deployment is yours or its managed hosting'),
+      emdash: c('partly', 'Sign-in, a forms plugin, images and SEO; Docker and Cloudflare setup, but no Kubernetes or CI in its docs'),
       drupal: c('partly', 'Users and image styles in core; forms and SEO are contributed modules'),
       webflow: c('partly', 'Hosting, forms and SEO; member sign-in ended in January 2026'),
       wix: c('yes', 'Hosting, SEO tools, members and forms (members and forms not re-checked)')
