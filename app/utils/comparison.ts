@@ -193,7 +193,7 @@ export const COMPARISON_ROWS: ComparisonRow[] = [
       contentful: c('paid', 'Scheduling on paid plans'),
       sanity: c('paid', 'Drafts free; scheduled drafts on paid plans'),
       payload: c('yes', 'Drafts and scheduling; scheduling needs a jobs runner'),
-      apostrophe: c('yes', 'Drafts in core; scheduling with a free module and a cron job'),
+      apostrophe: c('yes', 'Drafts per page or item; scheduling with a free module and a cron job'),
       drupal: c('yes', 'Drafts in core; scheduling with the free Scheduler module'),
       webflow: c('paid', 'Scheduling on the CMS plans'),
       wix: c('yes', 'Scheduling for CMS items and blog posts (plan not checked)')
