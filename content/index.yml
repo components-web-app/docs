@@ -8,7 +8,7 @@ hero:
   links:
     - label: Open the playground
       icon: i-heroicons-play-circle
-      to: 'https://preview.cwa.rocks/login'
+      to: 'https://trycwa.com'
       target: _blank
       size: xl
     - label: Get started

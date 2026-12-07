@@ -16,7 +16,7 @@ hero:
       variant: subtle
     - label: Open the playground
       icon: i-ph-play-duotone
-      to: 'https://preview.cwa.rocks/login'
+      to: 'https://trycwa.com'
       target: _blank
       size: xl
 pageCards:
@@ -129,7 +129,7 @@ cta:
   links:
     - label: Open the playground
       icon: i-ph-play-duotone
-      to: 'https://preview.cwa.rocks/login'
+      to: 'https://trycwa.com'
       target: _blank
       size: xl
     - label: Get started
