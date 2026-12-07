@@ -294,7 +294,7 @@ questions:
         tabs, then clicks **+ Draft** (**+ Add** for a component that
         isn't publishable).
     sources:
-      - { kind: docs, page: /core-concepts/admin-panel, anchor: adding-a-component, sectionHash: 'sha256:c78ab333ab22ea96', title: 'The Admin Panel › Adding a Component' }
+      - { kind: docs, page: /core-concepts/admin-panel, anchor: adding-a-component, sectionHash: 'sha256:1f351f6650fb73f7', title: 'The Admin Panel › Adding a Component' }
     author: llm-draft
 
   - id: nuxt.real-time.visitor-notice

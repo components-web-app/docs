@@ -91,7 +91,7 @@ questions:
       - kind: docs
         page: /nuxt-module/cwa-layer/admin-panel
         anchor: edit-mode
-        sectionHash: sha256:b4a6e117668a3bd1
+        sectionHash: sha256:580c53f2cfc6f591
         title: Admin Panel Reference › Edit Mode
       - kind: docs
         page: /nuxt-module/building-your-ui/creating-components
@@ -148,7 +148,7 @@ questions:
       - kind: docs
         page: /nuxt-module/cwa-layer/admin-panel
         anchor: edit-mode
-        sectionHash: sha256:b4a6e117668a3bd1
+        sectionHash: sha256:580c53f2cfc6f591
         title: Admin Panel Reference › Edit Mode
       - kind: docs
         page: /nuxt-module/component-helpers/images-and-uploads
@@ -199,7 +199,7 @@ questions:
       - kind: docs
         page: /nuxt-module/cwa-layer/admin-panel
         anchor: edit-mode
-        sectionHash: sha256:b4a6e117668a3bd1
+        sectionHash: sha256:580c53f2cfc6f591
         title: Admin Panel Reference › Edit Mode
       - kind: docs
         page: /nuxt-module/component-helpers/rich-text-editor
@@ -242,7 +242,7 @@ questions:
       - kind: docs
         page: /nuxt-module/cwa-layer/admin-panel
         anchor: edit-mode
-        sectionHash: sha256:b4a6e117668a3bd1
+        sectionHash: sha256:580c53f2cfc6f591
         title: Admin Panel Reference › Edit Mode
       - kind: docs
         page: /nuxt-module/component-helpers/rich-text-editor

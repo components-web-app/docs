@@ -29,7 +29,7 @@ If a change is documented, move it to **Documented** below. If it is intentional
 
 ## Pending Documentation Review
 
-- **2026-12-07 — docs #369: module #544, #547, #548, #549, #550 (and #543, #545, #546), merged to dev `fe1164c8`, unreleased.** Add component dialog (`hide-component-search`), link menu only inside components, draft dot, TipTap reference fixes (template #240), `data-cwa-page-field`/`data-cwa-page-tab`/`data-cwa-page`, `data-cwa-editing`. Module #551 (login page redirect, quieter add search) and a docs review fix are still to come.
+- **2026-12-07 — docs #369: part written (module dev `210c3984`, #543–#546, #548, #551, #552, unreleased).** Done: draft dot, `data-cwa-editing`, `hide-component-search`, add dialog, Quick links wording, Dashboard tiles, View site, Public without a route wording, signed-in people sent on from `/login`. **Waiting for the module:** `data-cwa-page-field`/`data-cwa-page-tab`/`data-cwa-page` (#550; the default page may change), `cwa.auth.loginPath`, `'cwa-login': false`. #547's "link menu only inside a component" is being reverted: don't document it. The TipTap fixes (#549) wait for template #240.
 
 ### Repo watch: last reviewed
 - Module `origin/dev` `a4967202` (#519, #521–#524, after 2.0.0-alpha.44; `main` `fecc9854`; #524 only sizes the Dashboard's house icon, no docs); bundle `origin/main` `ceaa5265` (2.0.0-alpha.49); ecommerce extension (GitLab silverbackpublishing `main`) `328dbd23` (a local `accounting` extension: `cwa:extend` with one admin page, no `dir`; read, nothing to file), plus `feature/checkout-payment-methods`, `feature/shop-admin`, `feature/shop-cwa-pages`. Update these after each review.
