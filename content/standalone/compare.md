@@ -1,11 +1,11 @@
 ---
 title: How CWA Compares
-description: CWA side by side with WordPress, Storyblok, Contentful, Sanity, Payload, Drupal, Webflow and Wix Studio, and with the main ways to give clients an editable website.
+description: CWA side by side with WordPress, Storyblok, Contentful, Sanity, Payload, ApostropheCMS, Drupal, Webflow and Wix Studio, and with the main ways to give clients an editable website.
 ---
 
 ## Product by product
 
-The table puts CWA beside three of the eight products teams often weigh it against (one on a phone). Choose each product from the menu at the top of its column; the other columns stay where they are. **Accurate as of October 2026:** products and prices change quickly, so check each one's current documentation and pricing before you decide.
+The table puts CWA beside three of the nine products teams often weigh it against (one on a phone). Choose each product from the menu at the top of its column; the other columns stay where they are. **Accurate as of October 2026 (ApostropheCMS: December 2026):** products and prices change quickly, so check each one's current documentation and pricing before you decide.
 
 ::comparison-table
 ::
@@ -33,7 +33,11 @@ There are several ways to give clients an editable website. This table compares 
 Examples of each approach: hosted visual CMSs such as Storyblok; headless CMSs such as Strapi, Payload and Directus; Git-based editors such as Nuxt Studio; PHP CMSs such as Sulu, Statamic and Craft.
 
 ::callout{icon="i-heroicons-information-circle"}
-CWA's closest neighbours are Symfony content platforms. If your team already runs Symfony and API Platform and wants a Nuxt front end with page building, CWA is built for that.
+**ApostropheCMS is the closest product to CWA, and doesn't fit one column.** It's also open source, self-hosted and edited on the live page. It runs on Node.js with MongoDB, PostgreSQL or SQLite, and pages use its own templates or Astro. Its free edition includes version history and content in several languages, which CWA doesn't have built in. CWA adds editing together in real time and cache purging out to the CDN.
+::
+
+::callout{icon="i-heroicons-information-circle"}
+On the PHP side, CWA's closest neighbours are Symfony content platforms. If your team already runs Symfony and API Platform and wants a Nuxt front end with page building, CWA is built for that.
 ::
 
 ## Is CWA right for you?

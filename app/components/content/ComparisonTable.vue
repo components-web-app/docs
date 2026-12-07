@@ -24,7 +24,7 @@ onMounted(() => {
   mounted.value = true
 })
 const isPhone = computed(() => mounted.value && phoneQuery.value)
-const slots = ref<string[]>(['wordpress', 'storyblok', 'sanity'])
+const slots = ref<string[]>(['wordpress', 'storyblok', 'apostrophe'])
 const visibleSlots = computed(() => slots.value.slice(0, isPhone.value ? 1 : 3))
 const choices = COMPARISON_PRODUCTS.filter(product => product.id !== 'cwa').map(product => ({ label: product.name, value: product.id }))
 // Picking a product another column already shows swaps the two, so no product appears twice.

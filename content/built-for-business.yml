@@ -179,3 +179,5 @@ faq:
         The template includes a k6 load-testing harness so you can measure your own site. See <a href="/deployment/load-testing">Load Testing</a>.
     - label: Where do we get help?
       content: Ask questions and report bugs in the <a href="https://github.com/components-web-app">GitHub repositories</a>, where the core project is developed. For help with your own site, ask the developer or agency that built it.
+    - label: Can we get paid support?
+      content: Yes. <a href="https://silverbackwebapps.com/">Silverback Web Apps</a>, who created CWA and maintain it, offer paid support for CWA sites, including help with setup, upgrades and building components. Email <a href="mailto:hello@cwa.rocks">hello@cwa.rocks</a> and tell us about your site. CWA itself stays free and MIT licensed, with every feature included.

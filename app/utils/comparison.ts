@@ -1,6 +1,7 @@
 // How CWA compares with other ways to build an editable website, product by product.
-// One source for the full table on /compare and the five-row summary on the home page and Built for Business.
-// Every cell came from the product's own docs, feature or pricing pages, read on COMPARISON_AS_OF.
+// One source for the full table on /compare and the six-row summary on the home page and Built for Business.
+// Every cell came from the product's own docs, feature or pricing pages, read on COMPARISON_AS_OF,
+// or on the product's own `asOf` if it was read at another time.
 // Re-check prices and plan limits before changing a cell: they move often.
 
 export const COMPARISON_AS_OF = 'October 2026'
@@ -15,6 +16,7 @@ export interface ComparisonCell {
 export interface ComparisonProduct {
   id: string
   name: string
+  asOf?: string
   sources: { label: string, url: string }[]
 }
 
@@ -79,6 +81,27 @@ export const COMPARISON_PRODUCTS: ComparisonProduct[] = [
     ]
   },
   {
+    id: 'apostrophe',
+    name: 'ApostropheCMS',
+    asOf: 'December 2026',
+    sources: [
+      { label: 'Astro integration', url: 'https://github.com/apostrophecms/apostrophe/tree/main/packages/apostrophe-astro' },
+      { label: 'Areas and widgets', url: 'https://apostrophecms.com/docs/guide/areas-and-widgets.html' },
+      { label: 'Widget styles', url: 'https://apostrophecms.com/docs/guide/widget-styles.html' },
+      { label: 'Caching', url: 'https://apostrophecms.com/docs/guide/caching.html' },
+      { label: 'Scheduled publishing', url: 'https://apostrophecms.com/extensions/scheduled-publishing' },
+      { label: 'Relationships', url: 'https://apostrophecms.com/docs/guide/relationships.html' },
+      { label: 'Document locking (source code)', url: 'https://github.com/apostrophecms/apostrophe/blob/main/packages/apostrophe/modules/%40apostrophecms/ui/ui/apos/composables/useAdvisoryLock.js' },
+      { label: 'Document versions', url: 'https://apostrophecms.com/docs/guide/document-versions.html' },
+      { label: 'Databases', url: 'https://apostrophecms.com/docs/guide/choosing-a-database.html' },
+      { label: 'Media', url: 'https://apostrophecms.com/docs/guide/media.html' },
+      { label: 'Sign-up extension', url: 'https://apostrophecms.com/extensions/signup' },
+      { label: 'Hosting', url: 'https://apostrophecms.com/hosting' },
+      { label: 'Repository and licence', url: 'https://github.com/apostrophecms/apostrophe' },
+      { label: 'Pricing', url: 'https://apostrophecms.com/pricing' }
+    ]
+  },
+  {
     id: 'drupal',
     name: 'Drupal',
     sources: [
@@ -122,6 +145,7 @@ export const COMPARISON_ROWS: ComparisonRow[] = [
       contentful: c('partly', 'Preview frame with links to each field; Studio drag and drop is React-only, on Premium'),
       sanity: c('partly', 'Preview frame in Studio; overlays on your site open Studio to edit'),
       payload: c('partly', 'Preview frame in the admin; a visual editor is coming for Enterprise'),
+      apostrophe: c('yes', 'On the live site, in edit mode, with its own templates or an Astro front end'),
       drupal: c('partly', 'On pages Drupal renders; a separate front end needs add-ons'),
       webflow: c('partly', 'On the live page, but only for sites built in Webflow'),
       wix: c('partly', 'On the live page, but only for sites built in Wix')
@@ -137,6 +161,7 @@ export const COMPARISON_ROWS: ComparisonRow[] = [
       contentful: c('yes', 'Validations on which content types a field accepts'),
       sanity: c('yes', 'Allowed types in each schema field'),
       payload: c('yes', 'Allowed blocks per field'),
+      apostrophe: c('yes', 'Allowed widgets per area, and style options developers define'),
       drupal: c('partly', 'Layout Builder restrictions come from a contributed module'),
       webflow: c('yes', 'Designer-approved blocks and a content-only editing role'),
       wix: c('partly', 'Roles and per-page permissions; elements can\'t be locked')
@@ -152,6 +177,7 @@ export const COMPARISON_ROWS: ComparisonRow[] = [
       contentful: c('partly', 'Its own API CDN purges on publish; your site\'s cache is webhooks you write'),
       sanity: c('partly', 'Automatic on the Next.js App Router; elsewhere webhooks you write'),
       payload: c('no', 'Its website template calls Next.js revalidation; the rest is yours'),
+      apostrophe: c('partly', 'Optional ETags show which pages changed; it doesn\'t purge your CDN'),
       drupal: c('yes', 'In core, by cache tag; a CDN needs contributed modules'),
       webflow: c('yes', 'Managed, on Webflow\'s own hosting'),
       wix: c('partly', 'Managed; caches are cleared site-wide on publish')
@@ -167,6 +193,7 @@ export const COMPARISON_ROWS: ComparisonRow[] = [
       contentful: c('paid', 'Scheduling on paid plans'),
       sanity: c('paid', 'Drafts free; scheduled drafts on paid plans'),
       payload: c('yes', 'Drafts and scheduling; scheduling needs a jobs runner'),
+      apostrophe: c('yes', 'Drafts per page or item; scheduling with a free module and a cron job'),
       drupal: c('yes', 'Drafts in core; scheduling with the free Scheduler module'),
       webflow: c('paid', 'Scheduling on the CMS plans'),
       wix: c('yes', 'Scheduling for CMS items and blog posts (plan not checked)')
@@ -182,6 +209,7 @@ export const COMPARISON_ROWS: ComparisonRow[] = [
       contentful: c('yes', 'References'),
       sanity: c('yes', 'References'),
       payload: c('yes', 'Relationship fields'),
+      apostrophe: c('yes', 'Relationship fields'),
       drupal: c('unknown', 'Not checked for this table'),
       webflow: c('unknown', 'Not checked for this table'),
       wix: c('yes', 'Global sections')
@@ -197,6 +225,7 @@ export const COMPARISON_ROWS: ComparisonRow[] = [
       contentful: c('paid', 'Live collaboration on paid plans'),
       sanity: c('yes', 'Real-time editing and presence on every plan'),
       payload: c('no', 'One editor per document at a time'),
+      apostrophe: c('no', 'One editor per document at a time; another can take control'),
       drupal: c('no', 'Not in core'),
       webflow: c('yes', 'Real-time collaboration'),
       wix: c('yes', 'Several people can edit at once')
@@ -212,6 +241,7 @@ export const COMPARISON_ROWS: ComparisonRow[] = [
       contentful: c('no', 'Hosted service'),
       sanity: c('partly', 'The Studio is MIT; your content is hosted by Sanity'),
       payload: c('yes', 'MIT'),
+      apostrophe: c('yes', 'MIT core, on your own servers; Pro extensions are paid'),
       drupal: c('yes', 'GPLv2 or later'),
       webflow: c('no', 'Hosted service'),
       wix: c('no', 'Hosted service')
@@ -227,6 +257,7 @@ export const COMPARISON_ROWS: ComparisonRow[] = [
       contentful: c('text', 'Per plan'),
       sanity: c('text', 'Per seat, plus API requests'),
       payload: c('text', 'Free to self-host'),
+      apostrophe: c('text', 'Free to self-host; Pro is monthly, plus a fee per editor after five'),
       drupal: c('text', 'Free'),
       webflow: c('text', 'Per site, plus per-seat workspace plans'),
       wix: c('text', 'Per site')
@@ -242,6 +273,7 @@ export const COMPARISON_ROWS: ComparisonRow[] = [
       contentful: c('partly', 'An image API; no visitor sign-in or forms'),
       sanity: c('partly', 'An image pipeline; no visitor sign-in or forms'),
       payload: c('partly', 'Sign-in, image sizes, and form and SEO plugins; deployment is yours'),
+      apostrophe: c('partly', 'Sign-in, image sizes, and free form and SEO modules; visitor sign-up is Pro, deployment is yours or its managed hosting'),
       drupal: c('partly', 'Users and image styles in core; forms and SEO are contributed modules'),
       webflow: c('partly', 'Hosting, forms and SEO; member sign-in ended in January 2026'),
       wix: c('yes', 'Hosting, SEO tools, members and forms (members and forms not re-checked)')
@@ -250,5 +282,5 @@ export const COMPARISON_ROWS: ComparisonRow[] = [
 ]
 
 // The home page shows the rows where CWA differs most, against the products people ask about most.
-export const COMPARISON_HOME_ROWS = ['live-page', 'cache', 'scheduling', 'open-source', 'included']
+export const COMPARISON_HOME_ROWS = ['live-page', 'realtime', 'cache', 'scheduling', 'open-source', 'included']
 export const COMPARISON_HOME_PRODUCTS = ['cwa', 'wordpress', 'storyblok', 'sanity', 'payload', 'webflow']
