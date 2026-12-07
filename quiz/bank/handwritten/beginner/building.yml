@@ -132,7 +132,7 @@ questions:
       optionNotes:
         d: Tabs are found from the `admin/` folder. `defineCwaConfig` doesn't list them.
     sources:
-      - { kind: docs, page: /guides/your-first-component, anchor: the-vue-file, sectionHash: 'sha256:11bf0b7805d1ee90', title: 'Your First Component › The Vue file' }
+      - { kind: docs, page: /guides/your-first-component, anchor: the-vue-file, sectionHash: 'sha256:e2ea4b2fafd60aeb', title: 'Your First Component › The Vue file' }
     author: llm-draft
 
   - id: nuxt.layout.no-config
@@ -389,14 +389,14 @@ questions:
     author: llm-draft
 
   - id: nuxt.cli.where-to-run
-    version: 1
+    version: 2
     status: live
     level: beginner
     area: nuxt-module
     tags: [components]
     type: multiple-choice
     difficulty: 2
-    prompt: Where do you run `npx cwa make:component` in a template project?
+    prompt: Where do you run `pnpm exec cwa make:component` in a template project?
     options:
       - { id: a, text: 'In `app/`, because it writes the file relative to where you are' }
       - { id: b, text: 'In the project root, so it can see both `api/` and `app/`' }
@@ -405,21 +405,21 @@ questions:
     answer:
       correct: a
       explanation: >-
-        The generator writes `app/cwa/components/<Name>/` relative to the current directory, so run it in `app/`.
-        From the project root it writes to `app/cwa/components/`, which Nuxt never reads.
+        The generator writes `app/cwa/components/<Name>/` relative to the current directory, so run it in `app/`,
+        the Nuxt project. That's also where `@cwa/nuxt`, which provides the command, is installed.
     sources:
-      - { kind: docs, page: /guides/your-first-component, anchor: the-vue-file, sectionHash: 'sha256:11bf0b7805d1ee90', title: 'Your First Component › The Vue file' }
+      - { kind: docs, page: /guides/your-first-component, anchor: the-vue-file, sectionHash: 'sha256:e2ea4b2fafd60aeb', title: 'Your First Component › The Vue file' }
     author: llm-draft
 
   - id: nuxt.cli.api-command
-    version: 2
+    version: 3
     status: live
     level: beginner
     area: nuxt-module
     tags: [components]
     type: multiple-choice
     difficulty: 2
-    prompt: What does `npx cwa make:component` do about the component's PHP class in the API?
+    prompt: What does `pnpm exec cwa make:component` do about the component's PHP class in the API?
     options:
       - { id: a, text: 'It writes the PHP class into `api/src/Entity/`' }
       - { id: b, text: 'It runs `make:api-component` in the `php` container' }
@@ -610,7 +610,7 @@ questions:
     author: llm-draft
 
   - id: nuxt.component.ui-registration
-    version: 1
+    version: 2
     status: live
     level: beginner
     area: nuxt-module
@@ -624,7 +624,7 @@ questions:
       - { id: a, text: 'Add it under the component in `nuxt.config`' }
       - { id: b, text: 'Add a `YouTube` option to the PHP entity' }
       - { id: c, text: 'Nothing: the module finds it by its location' }
-      - { id: d, text: 'Run `npx cwa make:component` for the variant' }
+      - { id: d, text: 'Run `pnpm exec cwa make:component` for the variant' }
     answer:
       correct: c
       explanation: >-
