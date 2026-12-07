@@ -86,5 +86,5 @@ questions:
         The upload field holds the file in the browser while the component is unsaved, and uploads it straight
         after the component is created.
     sources:
-      - { kind: docs, page: /nuxt-module/component-helpers/images-and-uploads, anchor: admin-upload-tab, sectionHash: 'sha256:650b540ebe25fa7b', title: 'Images & Media › Admin Upload Tab' }
+      - { kind: docs, page: /nuxt-module/component-helpers/images-and-uploads, anchor: admin-upload-tab, sectionHash: 'sha256:ecae9466797c961a', title: 'Images & Media › Admin Upload Tab' }
     author: llm-draft

@@ -131,7 +131,7 @@ questions:
         list is a page of the extension's area, so it defaults to `ROLE_ADMIN`, as admin pages do, and
         `ROLE_CMS_ADMIN` alone doesn't include that.
     sources:
-      - { kind: docs, page: /extending-the-cwa/page-data-tabs-and-lists, anchor: a-tab-in-the-page-data-dialog, sectionHash: 'sha256:a0e5d643a69f35a1', title: 'Page Data Tabs and Lists › A Tab in the Page Data Dialog' }
+      - { kind: docs, page: /extending-the-cwa/page-data-tabs-and-lists, anchor: a-tab-in-the-page-data-dialog, sectionHash: 'sha256:9ed54d9e1d423c50', title: 'Page Data Tabs and Lists › A Tab in the Page Data Dialog' }
       - { kind: docs, page: /extending-the-cwa/page-data-tabs-and-lists, anchor: a-list-of-page-data-in-the-extensions-area, sectionHash: 'sha256:9c7bd31de61972de', title: 'Page Data Tabs and Lists › A List of Page Data in the Extension''s Area' }
     author: llm-draft
 
