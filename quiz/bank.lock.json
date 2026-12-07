@@ -5340,7 +5340,7 @@
     },
     "nuxt.cli.where-to-run": {
       "status": "live",
-      "version": 2,
+      "version": 3,
       "versions": {
         "1": {
           "fingerprint": "sha256:f6eeb8e523d9e8dc",
@@ -5349,6 +5349,10 @@
         "2": {
           "fingerprint": "sha256:2de5c084522c410a",
           "docsCommit": "fe71bdd928c213b047da334f4e62a862f4294a9b"
+        },
+        "3": {
+          "fingerprint": "sha256:f39caee2d195ca17",
+          "docsCommit": "d182ed9a4663034bf23796d8e354f3ca4534f6cc"
         }
       }
     },
