@@ -82,7 +82,7 @@ questions:
         treats it as an app route and adds `baseURL` again. With it, the path is sent as it is, with the
         308 at once.
     sources:
-      - { kind: code, repo: cwa-nuxt-module, path: src/runtime/route-middleware.ts, lines: [69, 80], commit: 19b89cb52ddd844f6b66bc145cb33ce084ad6865, linesHash: 'sha256:a34819719ff1112b' }
+      - { kind: code, repo: cwa-nuxt-module, path: src/runtime/route-middleware.ts, lines: [60, 71], commit: c44ff70c82d7643730e245863860c7f0fe4bc74a, linesHash: 'sha256:a34819719ff1112b' }
     author: llm-draft
 
   - id: nuxt.internals.disabled-page-fetch
@@ -111,7 +111,7 @@ questions:
         The middleware calls `clearPrimaryFetch()` and returns. Only a page that also names a CWA layout with
         `cwa.layout` goes on to fetch something: that layout.
     sources:
-      - { kind: code, repo: cwa-nuxt-module, path: src/runtime/route-middleware.ts, lines: [26, 51], commit: 19b89cb52ddd844f6b66bc145cb33ce084ad6865, linesHash: 'sha256:b8a59c071d566f33' }
+      - { kind: code, repo: cwa-nuxt-module, path: src/runtime/route-middleware.ts, lines: [17, 42], commit: c44ff70c82d7643730e245863860c7f0fe4bc74a, linesHash: 'sha256:b8a59c071d566f33' }
     author: llm-draft
 
   - id: nuxt.internals.hydration-middleware
@@ -142,7 +142,7 @@ questions:
         a: Changes after the render arrive over Mercure. The middleware doesn't fetch again on hydration.
         d: It checks that `from` and `to` are the same path, and nothing in the payload.
     sources:
-      - { kind: code, repo: cwa-nuxt-module, path: src/runtime/route-middleware.ts, lines: [98, 108], commit: 19b89cb52ddd844f6b66bc145cb33ce084ad6865, linesHash: 'sha256:d3eaab0bdf60df73' }
+      - { kind: code, repo: cwa-nuxt-module, path: src/runtime/route-middleware.ts, lines: [89, 99], commit: c44ff70c82d7643730e245863860c7f0fe4bc74a, linesHash: 'sha256:d3eaab0bdf60df73' }
     author: llm-draft
 
   - id: nuxt.internals.stale-redirect
@@ -171,8 +171,8 @@ questions:
         Each run of the middleware takes a new token. When the first route arrives, its token is no
         longer the current one, so its redirect is dropped.
     sources:
-      - { kind: code, repo: cwa-nuxt-module, path: src/runtime/route-middleware.ts, lines: [114, 125], commit: 210c3984cd2c9dd4d2e9f6b6636e728cb368c321, linesHash: 'sha256:4274538ab20a44e5' }
-      - { kind: code, repo: cwa-nuxt-module, path: src/runtime/route-middleware.ts, lines: [26, 28], commit: 210c3984cd2c9dd4d2e9f6b6636e728cb368c321, linesHash: 'sha256:31b0ff80c9ca159b' }
+      - { kind: code, repo: cwa-nuxt-module, path: src/runtime/route-middleware.ts, lines: [105, 116], commit: c44ff70c82d7643730e245863860c7f0fe4bc74a, linesHash: 'sha256:4274538ab20a44e5' }
+      - { kind: code, repo: cwa-nuxt-module, path: src/runtime/route-middleware.ts, lines: [17, 19], commit: c44ff70c82d7643730e245863860c7f0fe4bc74a, linesHash: 'sha256:31b0ff80c9ca159b' }
     author: llm-draft
 
   - id: nuxt.internals.response-cache-directives
@@ -304,7 +304,7 @@ questions:
         On the server it starts `siteConfig.loadConfig()` without awaiting it, and a failure is only
         logged. Then it awaits the route.
     sources:
-      - { kind: code, repo: cwa-nuxt-module, path: src/runtime/route-middleware.ts, lines: [89, 96], commit: 19b89cb52ddd844f6b66bc145cb33ce084ad6865, linesHash: 'sha256:7eb0e48ffdf5d468' }
+      - { kind: code, repo: cwa-nuxt-module, path: src/runtime/route-middleware.ts, lines: [80, 87], commit: c44ff70c82d7643730e245863860c7f0fe4bc74a, linesHash: 'sha256:7eb0e48ffdf5d468' }
     author: llm-draft
 
   - id: nuxt.internals.navigate-while-adding
@@ -334,8 +334,8 @@ questions:
         dialog opens: **Keep editing** stops the navigation, and **Discard** drops the unsaved component and
         carries on.
     sources:
-      - { kind: code, repo: cwa-nuxt-module, path: src/runtime/route-middleware.ts, lines: [35, 38], commit: 19b89cb52ddd844f6b66bc145cb33ce084ad6865, linesHash: 'sha256:41d40238906ac0f0' }
-      - { kind: code, repo: cwa-nuxt-module, path: src/runtime/resources/resources-manager.ts, lines: [553, 562], commit: 19b89cb52ddd844f6b66bc145cb33ce084ad6865, linesHash: 'sha256:0c7c8d823040a6a1' }
+      - { kind: code, repo: cwa-nuxt-module, path: src/runtime/route-middleware.ts, lines: [26, 29], commit: c44ff70c82d7643730e245863860c7f0fe4bc74a, linesHash: 'sha256:41d40238906ac0f0' }
+      - { kind: code, repo: cwa-nuxt-module, path: src/runtime/resources/resources-manager.ts, lines: [553, 562], commit: c44ff70c82d7643730e245863860c7f0fe4bc74a, linesHash: 'sha256:0c7c8d823040a6a1' }
     author: llm-draft
 
   - id: nuxt.internals.page-cache-fallback

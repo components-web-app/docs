@@ -688,7 +688,7 @@ questions:
       - kind: docs
         page: /nuxt-module/authentication
         anchor: customising-the-login-page
-        sectionHash: sha256:0f605f849c9db54b
+        sectionHash: sha256:efd933ec4e0a4acf
         title: Front-End Authentication › Customising the Login Page
         block: 0
         blockHash: sha256:2b94d9514f6c538a
