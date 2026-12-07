@@ -5322,7 +5322,7 @@
     },
     "nuxt.cli.api-command": {
       "status": "live",
-      "version": 2,
+      "version": 3,
       "versions": {
         "1": {
           "fingerprint": "sha256:9e5660a06782f163",
@@ -5331,16 +5331,24 @@
         "2": {
           "fingerprint": "sha256:1393792453ad1945",
           "docsCommit": "9ff81ee4322ec1346c58b0cfb3bff98d6e868932"
+        },
+        "3": {
+          "fingerprint": "sha256:5727bc24b98df41f",
+          "docsCommit": "fe71bdd928c213b047da334f4e62a862f4294a9b"
         }
       }
     },
     "nuxt.cli.where-to-run": {
       "status": "live",
-      "version": 1,
+      "version": 2,
       "versions": {
         "1": {
           "fingerprint": "sha256:f6eeb8e523d9e8dc",
           "docsCommit": "5a77f55ee091789ec3f314638209e92ca359558c"
+        },
+        "2": {
+          "fingerprint": "sha256:2de5c084522c410a",
+          "docsCommit": "fe71bdd928c213b047da334f4e62a862f4294a9b"
         }
       }
     },
@@ -5620,11 +5628,15 @@
     },
     "nuxt.component.ui-registration": {
       "status": "live",
-      "version": 1,
+      "version": 2,
       "versions": {
         "1": {
           "fingerprint": "sha256:50b82cfcd12b5c29",
           "docsCommit": "5a77f55ee091789ec3f314638209e92ca359558c"
+        },
+        "2": {
+          "fingerprint": "sha256:0f98b42c194cb3af",
+          "docsCommit": "fe71bdd928c213b047da334f4e62a862f4294a9b"
         }
       }
     },
