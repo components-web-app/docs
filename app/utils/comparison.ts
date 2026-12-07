@@ -1,5 +1,5 @@
 // How CWA compares with other ways to build an editable website, product by product.
-// One source for the full table on /compare and the five-row summary on the home page and Built for Business.
+// One source for the full table on /compare and the six-row summary on the home page and Built for Business.
 // Every cell came from the product's own docs, feature or pricing pages, read on COMPARISON_AS_OF,
 // or on the product's own `asOf` if it was read at another time.
 // Re-check prices and plan limits before changing a cell: they move often.
@@ -282,5 +282,5 @@ export const COMPARISON_ROWS: ComparisonRow[] = [
 ]
 
 // The home page shows the rows where CWA differs most, against the products people ask about most.
-export const COMPARISON_HOME_ROWS = ['live-page', 'cache', 'scheduling', 'open-source', 'included']
+export const COMPARISON_HOME_ROWS = ['live-page', 'realtime', 'cache', 'scheduling', 'open-source', 'included']
 export const COMPARISON_HOME_PRODUCTS = ['cwa', 'wordpress', 'storyblok', 'sanity', 'payload', 'webflow']
