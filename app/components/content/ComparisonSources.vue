@@ -11,14 +11,14 @@ const products = COMPARISON_PRODUCTS.filter(product => product.sources.length)
       Where the comparison comes from
     </p>
     <p class="mt-1">
-      Each product's cells come from these pages, read in {{ COMPARISON_AS_OF }}.
+      Each product's cells come from these pages, read in {{ COMPARISON_AS_OF }} unless another month is given.
     </p>
     <ul class="mt-2 space-y-1">
       <li
         v-for="product in products"
         :key="product.id"
       >
-        <span class="mr-1 font-medium text-muted">{{ product.name }}:</span>
+        <span class="mr-1 font-medium text-muted">{{ product.name }}{{ product.asOf ? ` (${product.asOf})` : '' }}:</span>
         <span
           v-for="source in product.sources"
           :key="source.url"
