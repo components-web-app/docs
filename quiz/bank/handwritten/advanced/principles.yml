@@ -556,7 +556,7 @@ questions:
         `path` request header, and the API sends `Vary: path`. Souin honours it, but Cloudflare ignores `Vary`.
         The API rule must leave out `/_api/_/component_positions/`.
     sources:
-      - { kind: docs, page: /deployment/cloudflare, anchor: api-responses-optional, sectionHash: 'sha256:395c2b5cce8c289b', title: 'Cloudflare › API responses (optional)' }
+      - { kind: docs, page: /deployment/cloudflare, anchor: api-responses-optional, sectionHash: 'sha256:366339605f2fe48d', title: 'Cloudflare › API responses (optional)' }
     author: llm-draft
 
   - id: deploy.cloudflare.edge-ttl-override

@@ -159,7 +159,7 @@ questions:
         redirect makes no exception, so while the origin's certificate is missing or expired, the challenge
         fails and no certificate can be issued.
     sources:
-      - { kind: docs, page: /deployment/cloudflare, anchor: each-deploy-track, sectionHash: 'sha256:7a1ff302b8717771', title: 'Cloudflare › Each deploy track' }
+      - { kind: docs, page: /deployment/cloudflare, anchor: each-deploy-track, sectionHash: 'sha256:4785c65ef6f99c3f', title: 'Cloudflare › Each deploy track' }
     author: llm-draft
 
   - id: deploy.origin.query-allowlist
