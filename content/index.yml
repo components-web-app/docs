@@ -71,7 +71,7 @@ benefits:
       image: '/images/home/home-workflow.svg'
       features:
         - name: Draft, refine, publish
-          description: Every change is a private draft until it's ready to go live.
+          description: Edits stay in a private draft until you publish.
           icon: i-heroicons-pencil-square
         - name: Schedule it
           description: Choose when new content goes live, and it publishes itself.
