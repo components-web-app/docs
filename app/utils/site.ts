@@ -25,7 +25,7 @@ export const siteLinks: SiteLink[] = [
   {
     label: 'Try It Out',
     icon: 'i-ph-play-duotone',
-    to: 'https://trycwa.com',
+    to: 'https://trycwa.com/start',
     target: '_blank'
   }
 ]
