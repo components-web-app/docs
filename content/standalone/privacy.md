@@ -3,7 +3,7 @@ title: Privacy
 description: What cwa.rocks collects when you visit, who it is shared with, and how to ask us to remove it.
 ---
 
-This page covers the cwa.rocks website and its documentation. It doesn't cover the CWA software you install: a site you build with CWA has its own privacy policy, and what it collects is up to you.
+This page covers the cwa.rocks website, its documentation and the demo sites at trycwa.com. It doesn't cover the CWA software you install: a site you build with CWA has its own privacy policy, and what it collects is up to you.
 
 The site is run by **Silverback Internet Services Limited**. Contact us about anything on this page at [hello@cwa.rocks](mailto:hello@cwa.rocks).
 
@@ -41,9 +41,21 @@ Anthropic handles what we send under its commercial terms. It doesn't use it to 
 
 Please don't put personal or confidential details in your questions.
 
+## Trying CWA at trycwa.com
+
+[trycwa.com](https://trycwa.com) gives you a CWA site of your own to try. It's a separate website, also run by us. It runs on Google Cloud in London, behind Cloudflare.
+
+- **What you put in your demo** is deleted when the demo ends: after 15 minutes without use, or when you start again. There are no backups.
+- **Your IP address** is stored only as a scrambled code, to limit how many demos one connection can start. It's deleted within a day or so.
+- **Our server's logs** list the pages opened in each demo, without IP addresses, for up to 30 days. We also keep daily totals, such as how many demos were started, for a year.
+- **Cookies:** one on trycwa.com remembers which demo, or place in the queue, is yours, for a day. Your demo uses its own cookies to keep you signed in.
+- **Cloudflare** carries the traffic and checks that you're a person, so it sees your IP address and may set a cookie.
+
+Please don't put personal or confidential information in a demo.
+
 ## Cookies and storage in your browser
 
-We don't use advertising or tracking cookies. The site stores these small values in your browser:
+We don't use advertising or tracking cookies. cwa.rocks stores these small values in your browser:
 
 | Name | Type | What it's for | How long |
 |------|------|---------------|----------|
