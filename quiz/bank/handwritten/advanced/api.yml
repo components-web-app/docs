@@ -320,7 +320,7 @@ questions:
         keeps the config independent of the bundle's version. 1.0 tokens then need the `iss`, `sub` and
         `client_id` claims.
     sources:
-      - { kind: docs, page: /api/real-time, anchor: mercureyaml, sectionHash: 'sha256:d44a2522865ee839', title: 'Real-Time Updates (Mercure) › mercure.yaml', block: 0, blockHash: 'sha256:46bd4d8c83cac316' }
+      - { kind: docs, page: /api/real-time, anchor: mercureyaml, sectionHash: 'sha256:7fed7db4790ddace', title: 'Real-Time Updates (Mercure) › mercure.yaml', block: 0, blockHash: 'sha256:46bd4d8c83cac316' }
     author: llm-draft
 
   - id: api.real-time.cookie-name
@@ -354,7 +354,7 @@ questions:
         On 0.6, a hub with no `cookie_name` names the subscriber cookie `mercure_access_token` while
         `kernel.debug` is on, and a hub expecting `__Secure-mercure_access_token` doesn't read it. Pin the name.
     sources:
-      - { kind: docs, page: /api/real-time, anchor: mercureyaml, sectionHash: 'sha256:d44a2522865ee839', title: 'Real-Time Updates (Mercure) › mercure.yaml', block: 0, blockHash: 'sha256:46bd4d8c83cac316' }
+      - { kind: docs, page: /api/real-time, anchor: mercureyaml, sectionHash: 'sha256:7fed7db4790ddace', title: 'Real-Time Updates (Mercure) › mercure.yaml', block: 0, blockHash: 'sha256:46bd4d8c83cac316' }
       - { kind: docs, page: /api/real-time, anchor: the-subscriber-cookie, sectionHash: 'sha256:c2f7cbc75e62c873', title: 'Real-Time Updates (Mercure) › The Subscriber Cookie' }
     author: llm-draft
 

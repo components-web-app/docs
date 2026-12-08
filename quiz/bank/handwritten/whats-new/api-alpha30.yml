@@ -183,7 +183,7 @@ questions:
       optionNotes:
         a: 'The admin''s view goes out only on the private `<iri>?draft=1` topic, and only when it differs from the public payload.'
     sources:
-      - { kind: docs, page: /api/real-time, anchor: public-and-admin-updates, sectionHash: 'sha256:7ef8b3a86dcbe4f0', title: 'Real-Time Updates (Mercure) › Public and Admin Updates' }
+      - { kind: docs, page: /api/real-time, anchor: public-and-admin-updates, sectionHash: 'sha256:48cb1be601af795e', title: 'Real-Time Updates (Mercure) › Public and Admin Updates' }
     author: llm-draft
 
   - id: api.real-time.write-hides-resource
@@ -214,7 +214,7 @@ questions:
       optionNotes:
         a: Nothing goes out publicly only when the resource wasn't readable and the write didn't hide it.
     sources:
-      - { kind: docs, page: /api/real-time, anchor: public-and-admin-updates, sectionHash: 'sha256:7ef8b3a86dcbe4f0', title: 'Real-Time Updates (Mercure) › Public and Admin Updates' }
+      - { kind: docs, page: /api/real-time, anchor: public-and-admin-updates, sectionHash: 'sha256:48cb1be601af795e', title: 'Real-Time Updates (Mercure) › Public and Admin Updates' }
     author: llm-draft
 
   - id: api.real-time.cookie-session-end
