@@ -112,7 +112,7 @@ questions:
     author: llm-draft
 
   - id: core.admin.reorder-where
-    version: 3
+    version: 4
     status: live
     level: intermediate
     area: core-concepts
@@ -120,24 +120,23 @@ questions:
     type: multiple-choice
     difficulty: 2
     prompt: >-
-      An editor wants to drag the components of a component group (a named list of components, such as
-      `main`) into a new order on the page. What do they turn on first, and where?
+      An editor using a mouse wants to drag a component to a new place in its component group (a named list
+      of components, such as `main`). In edit mode, how do they do it?
     why: >-
-      If an editor asks how to drag components into place, point them to the group's own tab: a component's
-      Order tab only moves it one place at a time.
+      Editors often ask how to move things around. The handle appears only when they point at a component,
+      so it's easy to miss.
     options:
-      - { id: a, text: '**Enable reordering**, in the selected group''s **Group** tab' }
-      - { id: b, text: '**Enable reordering**, in the selected component''s **Order** tab' }
-      - { id: c, text: 'Nothing: components can be dragged whenever edit mode is on' }
-      - { id: d, text: 'A **Reorder** setting on the page in `/_cwa/pages`' }
+      - { id: a, text: 'Point at the component and drag the small handle that appears' }
+      - { id: b, text: 'Select the component, then drag it by its text' }
+      - { id: c, text: 'Select the group, then drag the components listed in its **Group** tab' }
+      - { id: d, text: 'Open the page in `/_cwa/pages` and drag the components listed there' }
     answer:
       correct: a
       explanation: >-
-        Select the group itself, for example by right-clicking a component in it and choosing the group, and turn
-        on **Enable reordering** in its **Group** tab. A component's **Order** tab has a **Position** field with
-        **Move up** and **Move down** instead.
+        Pointing at a component shows a dashed outline and a handle to drag. On a phone, or with a keyboard, use
+        **Move up** and **Move down** in the component's **Order** tab instead.
     sources:
-      - { kind: docs, page: /core-concepts/admin-panel, anchor: reordering, sectionHash: 'sha256:bedf46c74e5e3c43', title: 'The Admin Panel › Reordering' }
+      - { kind: docs, page: /core-concepts/admin-panel, anchor: reordering, sectionHash: 'sha256:3af2d32904d5fbce', title: 'The Admin Panel › Reordering' }
     author: llm-draft
 
   - id: core.caching.save-refreshes-pages
