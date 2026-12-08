@@ -872,7 +872,7 @@ questions:
       - kind: docs
         page: /guides/your-first-component
         anchor: the-vue-file
-        sectionHash: sha256:cb8c948a9760339d
+        sectionHash: sha256:2193df9d18ebfd28
         title: Your First Component › The Vue file
         block: 1
         blockHash: sha256:4c90d3669fe2bd37
@@ -1056,7 +1056,7 @@ questions:
       name: spot-the-mistake
       ref: subpath-import
   - id: gen.mistake.layout-builder-prefix.1
-    version: 1
+    version: 2
     status: live
     level: intermediate
     area: api
@@ -1075,24 +1075,20 @@ questions:
 
         declare(strict_types=1);
 
-        namespace App\DataFixtures\Parts;
+        namespace App\DataFixtures;
 
+        use Silverback\ApiComponentsBundle\Fixture\AbstractCwaScaffold;
         use Silverback\ApiComponentsBundle\Fixture\CwaFixtureBuilder;
 
-        class LandingScaffoldPart implements ScaffoldPartInterface
+        class LandingScaffold extends AbstractCwaScaffold
         {
-            public static function getPriority(): int
-            {
-                return 50;
-            }
-
-            public function build(CwaFixtureBuilder $cwa, ScaffoldState $state): void
+            public function build(CwaFixtureBuilder $cwa): void
             {
                 $cwa->layout('landing', 'CwaLayoutLanding');
             }
         }
     answer:
-      line: 18
+      line: 14
       fix: "        $cwa->layout('landing', 'Landing');"
       explanation: "`layout()` takes the suffix of the layout's component name and adds `CwaLayout` itself. Passing
         the full name doubles the prefix, such as `CwaLayoutCwaLayoutPrimary`, which no Vue file registers."
@@ -1105,15 +1101,15 @@ questions:
       - kind: docs
         page: /guides/your-first-layout
         anchor: via-fixtures
-        sectionHash: sha256:55e036fee4a219a8
+        sectionHash: sha256:addc381965f5dafb
         title: Your First Layout › Via fixtures
         block: 0
-        blockHash: sha256:e65412420a5eda6f
+        blockHash: sha256:47d97dec89a10cd7
     generator:
       name: spot-the-mistake
       ref: layout-builder-prefix
   - id: gen.mistake.layout-builder-prefix.2
-    version: 1
+    version: 2
     status: live
     level: intermediate
     area: api
@@ -1128,7 +1124,7 @@ questions:
     code:
       lang: php
       text: |-
-        public function build(CwaFixtureBuilder $cwa, ScaffoldState $state): void
+        public function build(CwaFixtureBuilder $cwa): void
         {
             $cwa->layout('landing', 'CwaLayoutLanding');
 
@@ -1149,15 +1145,15 @@ questions:
       - kind: docs
         page: /guides/your-first-page-template
         anchor: via-fixtures
-        sectionHash: sha256:a8e964245cc7df96
+        sectionHash: sha256:0965d88f71d7b857
         title: Your First Page Template › Via fixtures
         block: 0
-        blockHash: sha256:06332e002924b0a9
+        blockHash: sha256:0b917e62972f23ec
     generator:
       name: spot-the-mistake
       ref: layout-builder-prefix
   - id: gen.mistake.layout-builder-prefix.3
-    version: 2
+    version: 3
     status: live
     level: intermediate
     area: api
@@ -1176,7 +1172,7 @@ questions:
 
         // ...
 
-        public function build(CwaFixtureBuilder $cwa, ScaffoldState $state): void
+        public function build(CwaFixtureBuilder $cwa): void
         {
             $cwa->layout('landing', 'CwaLayoutLanding');
 
@@ -1203,10 +1199,10 @@ questions:
       - kind: docs
         page: /guides/your-first-component
         anchor: via-fixtures
-        sectionHash: sha256:8ca1245ddc22e4b3
+        sectionHash: sha256:2771d99d3894fbc1
         title: Your First Component › Via fixtures
         block: 0
-        blockHash: sha256:825d8146891df7f1
+        blockHash: sha256:8b1f6953b6063cdf
     generator:
       name: spot-the-mistake
       ref: layout-builder-prefix
@@ -1435,7 +1431,7 @@ questions:
       name: spot-the-mistake
       ref: layout-slot
   - id: gen.mistake.layout-slot.2
-    version: 2
+    version: 3
     status: live
     level: beginner
     area: nuxt-module
@@ -1454,7 +1450,6 @@ questions:
               <CwaComponentGroup
                 reference="banner"
                 :location="$cwa.resources.layoutIri.value"
-                :allowed-components="[CwaComponentNames.Title]"
               />
             </header>
 
@@ -1477,7 +1472,7 @@ questions:
         })
         </script>
     answer:
-      line: 12
+      line: 11
       fix: "      <slot />"
       explanation: A CWA layout is a component, and the module passes the page into its default slot. `<slot />`
         marks where the page renders. With `<NuxtPage />` there, the page passed in is never shown.
@@ -1490,10 +1485,10 @@ questions:
       - kind: docs
         page: /guides/your-first-layout
         anchor: the-file
-        sectionHash: sha256:b8d5c358e00320b0
+        sectionHash: sha256:583aeaf73b8dd698
         title: Your First Layout › The File
         block: 0
-        blockHash: sha256:c0afc0d0d892216a
+        blockHash: sha256:bb2b5cf0626f39db
     generator:
       name: spot-the-mistake
       ref: layout-slot
@@ -1718,7 +1713,7 @@ questions:
       - kind: docs
         page: /guides/your-first-component
         anchor: the-vue-file
-        sectionHash: sha256:cb8c948a9760339d
+        sectionHash: sha256:2193df9d18ebfd28
         title: Your First Component › The Vue file
         block: 1
         blockHash: sha256:4c90d3669fe2bd37
@@ -2160,6 +2155,8 @@ questions:
   - id: gen.mistake.static-layout-nuxt-name.1
     version: 1
     status: retired
+    retired:
+      reason: "stale-source: the source block is gone or no longer matches the catalogue entry"
     level: advanced
     area: nuxt-module
     tags:
@@ -2198,11 +2195,11 @@ questions:
       explanation: "`staticLayout` takes a registered component name, such as `CwaLayoutPrimary` for
         `app/app/cwa/layouts/primary.vue`. It renders inside `cwa-root-layout`, so it isn't a Nuxt layout
         name."
-    retired:
-      reason: "stale-source: the source block is gone or no longer matches the catalogue entry"
   - id: gen.mistake.static-layout-nuxt-name.2
     version: 2
     status: retired
+    retired:
+      reason: "stale-source: the source block is gone or no longer matches the catalogue entry"
     level: advanced
     area: nuxt-module
     tags:
@@ -2251,8 +2248,6 @@ questions:
       explanation: "`staticLayout` takes a registered component name, such as `CwaLayoutPrimary` for
         `app/app/cwa/layouts/primary.vue`. It renders inside `cwa-root-layout`, so it isn't a Nuxt layout
         name."
-    retired:
-      reason: "stale-source: the source block is gone or no longer matches the catalogue entry"
   - id: gen.mistake.is-editing-value.5
     version: 1
     status: retired
