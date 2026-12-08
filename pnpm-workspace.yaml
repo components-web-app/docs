@@ -20,7 +20,7 @@ overrides:
   # the newest major instead of the patch — linkify-it jumped 5 -> 6 that way and broke the
   # build (markdown-exit imports its dropped default export).
   "@nuxt/devtools": ">=3.3.1 <4" # CRITICAL — unauthenticated DevTools RPC → RCE on the dev host
-  tar: ">=7.5.21 <8" # CRITICAL — decompression/parse DoS (package extraction)
+  tar: ">=8.0.2 <9" # only @mapbox/node-pre-gyp uses it, to install native packages; every 7.x has open advisories
   brace-expansion: ">=5.0.9 <6" # ReDoS — every consumer (all minimatch) is on the 5.x line
   fast-uri: ">=3.1.5 <4"
   js-yaml: ">=4.3.1 <5"
@@ -34,10 +34,12 @@ overrides:
   valibot: ">=1.4.2 <2"
   fflate: ">=0.7.5 <0.8" # 2026-10-13: satori 0.33 pins 0.7.3 (malformed-ZIP infinite loop)
   "undici@6": ">=6.29.1 <7" # 2026-11-01: alerts #248, #249, #251–#253 (@nuxt/scripts pins 6.29.0)
-  # Not overridden (2026-11-01), all build-time only on our own files:
-  # - node-forge (listhen, dev HTTPS), braces and deepmerge (nitropack's rollup): no patched release.
+  "@vercel/nft>glob": ">=14.0.6 <15" # 2026-12-08: alert #270, fixed only in glob 14
+  "engine.io-client>ws": ">=8.23.0 <9" # 2026-12-08: dev server's socket.io client, which pins 8.21
+  # Not overridden (2026-12-08), all build-time only on our own files:
+  # - braces and deepmerge (nitropack's rollup): no patched release.
   # - zod 3 (@nuxt/content requires ^3.25.76): the fix is only in zod 4.6.6, alert #250.
-  # - minimatch (archiver, eslint) and glob (archiver, @vercel/nft): fixed only in minimatch 11 and
-  #   glob 14, new majors their consumers don't accept; alerts #255, #256.
+  # - minimatch (archiver, eslint): fixed only in minimatch 11, a new major its consumers don't accept;
+  #   alerts #255, #256.
 
 
