@@ -1684,7 +1684,7 @@
     },
     "core.admin.reorder-where": {
       "status": "live",
-      "version": 3,
+      "version": 4,
       "versions": {
         "1": {
           "fingerprint": "sha256:ed8b0d350eac9b1f",
@@ -1697,6 +1697,10 @@
         "3": {
           "fingerprint": "sha256:b303375e9d6ce798",
           "docsCommit": "39101df1c9ddc88e6c4fe8baa80a0c5a0152eef6"
+        },
+        "4": {
+          "fingerprint": "sha256:0a37fee602a0cb0f",
+          "docsCommit": "b6cb8c7923908013e5fcff68d14f1fe181fee06f"
         }
       }
     },
