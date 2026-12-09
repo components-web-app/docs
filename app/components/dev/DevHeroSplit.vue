@@ -5,7 +5,8 @@ import type { CodeSample } from '#shared/code-samples'
  * The hero's picture: Sign.vue on the left, Cheese & Co on the right. A pointer clicks the sign, the text
  * is retyped and the template line that binds it lights up, then Publish now. It loops while it's in
  * view, and stops while the pointer or focus is on it. With less motion asked for it's the last frame.
- * It stands in for a recording: give `video` and the browser half plays that instead.
+ * It stands in for a recording: give `video` and the browser half plays that instead. Or give the default slot,
+ * and the frame holds that alone, with none of the above.
  */
 const props = withDefaults(defineProps<{
   sample?: CodeSample
@@ -27,6 +28,9 @@ const props = withDefaults(defineProps<{
     play: 'Play the animation'
   })
 })
+
+// Another picture in the frame, from the slot: the loop and the pointer never start
+const custom = !!useSlots().default
 
 // The loop, in milliseconds
 const LOOP = 9400
@@ -119,6 +123,9 @@ watch(playing, (on) => {
 let observer: IntersectionObserver | undefined
 let resize: ResizeObserver | undefined
 onMounted(() => {
+  if (custom) {
+    return
+  }
   const motion = matchMedia('(prefers-reduced-motion: reduce)')
   const settle = () => {
     still.value = motion.matches
@@ -148,17 +155,22 @@ const pointer = computed(() => points.value?.[scene.value.cursor])
   <figure
     ref="root"
     class="dh"
-    :class="{ 'dh-still': still }"
+    :class="{ 'dh-still': still, 'dh-custom': custom }"
     @pointerenter="over = true"
     @pointerleave="over = false"
     @focusin="over = !($event.target as HTMLElement).closest('.dh-pause')"
     @focusout="over = false"
   >
-    <figcaption class="sr-only">
+    <slot v-if="custom" />
+    <figcaption
+      v-if="!custom"
+      class="sr-only"
+    >
       {{ copy.description }}
     </figcaption>
 
     <div
+      v-if="!custom"
       ref="stage"
       class="dh-shot"
       aria-hidden="true"
@@ -248,6 +260,7 @@ const pointer = computed(() => points.value?.[scene.value.cursor])
     </div>
 
     <div
+      v-if="!custom"
       class="dh-editor cb"
       aria-hidden="true"
     >
@@ -277,7 +290,7 @@ const pointer = computed(() => points.value?.[scene.value.cursor])
     </div>
 
     <button
-      v-if="!still"
+      v-if="!still && !custom"
       type="button"
       class="dh-pause"
       :aria-label="paused ? copy.play : copy.pause"

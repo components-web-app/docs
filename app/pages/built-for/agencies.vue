@@ -1,5 +1,5 @@
 <script setup lang="ts">
-// The copy is in content/built-for/agencies.yml, and the table's marks in utils/comparison.ts.
+// The copy is in content/built-for/agencies.yml, and the comparison's marks in utils/comparison.ts.
 definePageMeta({ colorMode: 'dark' })
 const page = await useNightPage('/built-for/agencies')
 const { data: samples } = await useCodeSamples()
@@ -16,7 +16,9 @@ defineOgImage('Docs.satori', {
   title: page.value.title,
   description: page.value.description
 })
-const products = COMPARISON_CLOSEST.products.map(id => COMPARISON_PRODUCTS.find(product => product.id === id)!)
+// The comparison: CWA vs one product at a time, ApostropheCMS first, on the shortlist's rows
+const others = COMPARISON_PRODUCTS.filter(product => product.id !== 'cwa').map(product => product.id)
+const shortlist = COMPARISON_CLOSEST.rows.map(row => row.id)
 
 // The sites' strip scrolls sideways by touch, trackpad, Tab or the arrow buttons; the buttons move one card
 const strip = useTemplateRef('strip')
@@ -234,38 +236,13 @@ onMounted(edges)
               :links="page.fit.links"
             />
           </div>
-          <table class="cmp">
-            <caption>{{ page.fit.caption }}</caption>
-            <thead>
-              <tr>
-                <th><span class="vh">What</span></th>
-                <th
-                  v-for="product in products"
-                  :key="product.id"
-                  scope="col"
-                >
-                  {{ product.name }}
-                </th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr
-                v-for="row in COMPARISON_CLOSEST.rows"
-                :key="row.id"
-              >
-                <th scope="row">
-                  {{ row.short ?? row.label }}
-                </th>
-                <td
-                  v-for="product in products"
-                  :key="product.id"
-                  :class="`v-${row.cells[product.id]?.value}`"
-                >
-                  {{ COMPARISON_MARKS[row.cells[product.id]?.value ?? 'unknown'] }}
-                </td>
-              </tr>
-            </tbody>
-          </table>
+          <NightCompare
+            :products="others"
+            :rows="shortlist"
+            first="apostrophe"
+            :caption="page.fit.caption"
+            short
+          />
         </div>
       </div>
     </section>

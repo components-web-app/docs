@@ -73,7 +73,6 @@ export default defineContentConfig({
         performance: z.record(z.string(), z.any()).optional(),
         groups: z.array(z.any()).optional(),
         glance: z.record(z.string(), z.any()).optional(),
-        product: z.record(z.string(), z.any()).optional(),
         approaches: z.record(z.string(), z.any()).optional(),
         // content/extensions-and-themes.yml
         how: z.record(z.string(), z.any()).optional(),

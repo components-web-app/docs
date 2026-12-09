@@ -678,8 +678,9 @@
     padding-right: 16px;
     padding-left: calc(20px + var(--i) * 1ch);
   }
-  .bit {
-    margin-top: var(--s4);
+  /* Two classes, so code.css's .cb { margin: 0 } can't win whichever file loads last */
+  .cb.bit {
+    margin-top: var(--s3);
   }
   .bit .cap {
     min-height: 44px;
@@ -1267,45 +1268,12 @@
     content: "– ";
     color: var(--cwa-teal);
   }
-  .cmp {
-    width: 100%;
-    margin-top: var(--s5);
-    border-collapse: collapse;
-    font-size: 16px;
-  }
-  .cmp caption {
-    padding-bottom: var(--s2);
-    text-align: left;
-    color: var(--cwa-muted);
-  }
-  .cmp :is(th, td) {
-    padding: 12px 16px 12px 0;
-    border-bottom: 1px solid var(--cwa-line);
-    text-align: left;
-  }
-  .cmp thead th {
-    color: var(--cwa-text);
-  }
-  .cmp tbody th {
-    font-weight: 400;
-    color: var(--cwa-para);
-  }
-  .cmp td {
-    font-weight: 700;
-  }
-  .cmp td:first-of-type {
-    color: var(--cwa-text);
-  }
-
   /* The marks in every table */
   .v-yes {
     color: var(--cwa-teal);
   }
   :is(.v-partly, .v-paid) {
     color: var(--cwa-mark-partly);
-  }
-  .cmp .v-no {
-    color: var(--cwa-mark-no);
   }
   .v-no {
     color: var(--cwa-muted);
@@ -1399,26 +1367,15 @@
   }
 
   /* Features */
-  .ftop .wrap,
-  .ctop .wrap {
+  .ftop .wrap {
     padding-top: var(--s6);
   }
-  :is(.ftop, .ctop) h1 {
+  .ftop h1 {
     max-width: 16em;
   }
-  :is(.ftop, .ctop) p {
+  .ftop p {
     margin-top: var(--s3);
     font-size: 1.1em;
-  }
-  .ctop .small {
-    max-width: 40em;
-    font-size: 16px;
-  }
-  .kick {
-    margin: 0 0 var(--s3);
-    font-size: 16px !important;
-    font-weight: 700;
-    color: var(--cwa-teal);
   }
   .jump {
     display: flex;
@@ -1496,144 +1453,20 @@
   }
 
   /* Compare */
-  .mx-wrap {
-    margin-top: var(--s4);
-  }
-  .mx {
-    width: 100%;
-    border-collapse: collapse;
-    table-layout: fixed;
-    font-size: 15px;
-    line-height: 1.35;
-  }
-  .mx caption {
-    padding-bottom: var(--s3);
-    font-size: 16px;
-    text-align: left;
-    color: var(--cwa-muted);
-  }
-  .mx :is(th, td) {
-    padding: 12px 6px;
-    border-bottom: 1px solid var(--cwa-line);
-    text-align: left;
-    vertical-align: top;
-  }
-  .mx thead th {
-    font-size: 14px;
-    font-weight: 700;
-    vertical-align: bottom;
-    color: var(--cwa-text);
-  }
-  .mx thead th:first-child {
-    width: 21%;
-  }
-  .mx thead th:nth-child(2) {
-    color: var(--cwa-teal);
-  }
-  .mx thead a {
-    display: inline-block;
-    overflow-wrap: anywhere;
-    padding: 6px 0;
-    color: var(--cwa-text);
-    text-decoration: underline;
-    text-decoration-color: var(--cwa-line-bold);
-    text-underline-offset: .25em;
-  }
-  .mx thead a:hover {
-    color: var(--cwa-teal);
-  }
-  .mx tbody th {
-    padding-right: 20px;
-    font-weight: 400;
+  .glance-lead {
+    max-width: 44em;
+    margin: var(--s3) 0 var(--s4);
     color: var(--cwa-para);
-  }
-  .mx td {
-    font-weight: 700;
-  }
-  .mx td:nth-child(2) {
-    background: var(--cwa-panel);
   }
   .legend {
     max-width: 56em;
+    margin-top: var(--s3);
   }
-  .legend.ph {
-    display: none;
-  }
-  .pick {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    margin-bottom: var(--s5);
-  }
-  .pick button {
-    min-height: 44px;
-    padding: 0 16px;
-    border: 1px solid var(--cwa-line-bold);
-    background: var(--cwa-bg);
-    font-size: 16px;
-    font-weight: 600;
-    color: var(--cwa-text);
-  }
-  .pick button:hover {
-    border-color: var(--cwa-teal);
-  }
-  .pick [aria-pressed=true] {
-    border-color: var(--cwa-teal);
-    box-shadow: inset 0 -2px var(--cwa-teal);
-    color: var(--cwa-teal);
-  }
-  .pane h3 {
-    font-size: 1.3em;
-  }
-  .asof {
-    margin-top: 6px;
-    font-size: 16px;
-    color: var(--cwa-muted);
-  }
-  .vs,
   .ap {
     width: 100%;
     border-collapse: collapse;
     table-layout: fixed;
     font-size: 16px;
-  }
-  .vs {
-    margin-top: var(--s4);
-    line-height: 1.5;
-  }
-  .vs :is(th, td) {
-    padding: 14px 24px 14px 0;
-    border-bottom: 1px solid var(--cwa-line);
-    text-align: left;
-    vertical-align: top;
-  }
-  .vs thead th {
-    font-weight: 700;
-    color: var(--cwa-text);
-  }
-  .vs thead th:first-child {
-    width: 28%;
-  }
-  .vs tbody th {
-    font-weight: 600;
-    color: var(--cwa-text);
-  }
-  .vs td {
-    color: var(--cwa-para);
-  }
-  .vs td b {
-    display: block;
-    margin-bottom: 2px;
-  }
-  .vs td i {
-    display: none;
-  }
-  .srcs {
-    max-width: 60em;
-    margin-top: var(--s4);
-    font-size: 16px;
-  }
-  .ap {
     line-height: 1.45;
   }
   .ap :is(th, td) {
@@ -2037,12 +1870,6 @@
       width: 56px;
       height: 56px;
     }
-    .cmp {
-      font-size: 15px;
-    }
-    .cmp :is(th, td) {
-      padding: 10px 8px 10px 0;
-    }
     .fl li {
       font-size: 16px;
     }
@@ -2066,61 +1893,21 @@
       align-items: center;
       min-height: 44px;
     }
-    .glance {
-      display: none;
-    }
-    .legend.ph {
-      display: block;
-    }
-    .pick {
-      gap: 6px;
-    }
-    .pick button {
-      padding: 0 12px;
-      font-size: 15px;
-    }
-    .vs thead,
     .ap thead {
       display: none;
     }
-    :is(.vs, .ap) :is(tbody, tr, th, td),
-    .vs,
+    .ap :is(tbody, tr, th, td),
     .ap {
       display: block;
       width: auto;
     }
-    :is(.vs, .ap) tr {
+    .ap tr {
       padding: 16px 0;
       border-bottom: 1px solid var(--cwa-line);
     }
-    :is(.vs, .ap) :is(th, td) {
+    .ap :is(th, td) {
       padding: 0;
       border: 0;
-    }
-    .vs tbody th {
-      margin-bottom: 10px;
-      font-size: 17px;
-    }
-    .vs td {
-      font-size: 15px;
-    }
-    .vs td + td {
-      margin-top: 10px;
-    }
-    .vs td i {
-      display: inline;
-      margin-right: 10px;
-      font-style: normal;
-      font-weight: 600;
-      color: var(--cwa-muted);
-    }
-    .vs td b {
-      display: inline;
-      margin: 0;
-    }
-    .vs td span {
-      display: block;
-      margin-top: 2px;
     }
     .ap tbody th {
       margin-bottom: 8px;

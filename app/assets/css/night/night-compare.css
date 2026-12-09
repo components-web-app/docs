@@ -1,0 +1,282 @@
+/* The comparison table (NightCompare.vue): CWA on its panel beside one other product */
+.nc table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+  font-size: 16px;
+  line-height: 1.45;
+}
+.nc caption {
+  padding-bottom: var(--s3, 24px);
+  text-align: left;
+  color: var(--cwa-muted);
+}
+.nc :is(th, td) {
+  padding: 14px 20px;
+  border-bottom: 1px solid var(--cwa-line);
+  text-align: left;
+  vertical-align: top;
+}
+.nc :is(th, td):first-child {
+  width: 30%;
+  padding-left: 0;
+}
+.nc thead th {
+  vertical-align: bottom;
+  font-weight: 700;
+  color: var(--cwa-text);
+}
+.nc tbody th {
+  font-weight: 600;
+  color: var(--cwa-text);
+}
+.nc td {
+  color: var(--cwa-para);
+}
+.nc .nc-cwa {
+  background: var(--cwa-panel);
+}
+.nc thead .nc-cwa {
+  padding-bottom: 22px;
+  color: var(--cwa-teal);
+}
+.nc td b {
+  display: block;
+  margin-bottom: 2px;
+  font-weight: 700;
+}
+.nc td span {
+  display: block;
+  font-size: 15px;
+  color: var(--cwa-muted);
+}
+.nc-label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--cwa-muted);
+}
+.nc-select {
+  position: relative;
+  display: block;
+}
+.nc-select::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: 16px;
+  width: 8px;
+  height: 8px;
+  border: solid var(--cwa-teal);
+  border-width: 0 2px 2px 0;
+  transform: translateY(-70%) rotate(45deg);
+  pointer-events: none;
+}
+.nc select {
+  width: 100%;
+  min-height: 48px;
+  padding: 0 44px 0 14px;
+  border: 1px solid var(--cwa-line-bold);
+  border-radius: 6px;
+  background: var(--cwa-raised);
+  font: 700 17px/1.2 var(--cwa-font);
+  color: var(--cwa-text);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  cursor: pointer;
+  appearance: none;
+}
+.nc select:hover {
+  border-color: var(--cwa-teal);
+}
+.nc select:focus-visible {
+  border-color: var(--cwa-teal);
+  outline: 2px solid var(--cwa-focus);
+  outline-offset: 3px;
+}
+.nc option {
+  background: var(--cwa-menu);
+  color: var(--cwa-text);
+}
+.nc-after {
+  max-width: 60em;
+  margin-top: var(--s3, 24px);
+  font-size: 16px;
+  color: var(--cwa-para);
+}
+.nc-after b {
+  color: var(--cwa-text);
+}
+.nc-after .srcs {
+  margin-top: 8px;
+  color: var(--cwa-muted);
+}
+
+.nc-anchor {
+  display: block;
+  height: 0;
+}
+
+/* Phones: the row's label above, CWA and the other product side by side under it */
+@media (max-width: 700px) {
+  .nc :is(table, caption, thead, tbody) {
+    display: block;
+  }
+  .nc tr {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    border-bottom: 1px solid var(--cwa-line);
+  }
+  .nc thead tr {
+    align-items: end;
+  }
+  .nc :is(th, td),
+  .nc :is(th, td):first-child {
+    width: auto;
+    padding: 10px 8px;
+    border: 0;
+  }
+  .nc tbody th {
+    grid-column: 1 / -1;
+    padding: 16px 0 4px;
+    font-size: 17px;
+  }
+  .nc thead th:first-child {
+    display: none;
+  }
+  .nc thead .nc-cwa {
+    padding-bottom: 20px;
+  }
+  .nc td {
+    font-size: 15px;
+  }
+  .nc td span {
+    font-size: 14px;
+    overflow-wrap: break-word;
+  }
+  .nc select {
+    padding: 0 26px 0 8px;
+    font-size: 15px;
+  }
+  .nc-select::after {
+    right: 10px;
+    width: 7px;
+    height: 7px;
+  }
+}
+
+/* Compact: the hero's card, marks only, the other product changing by itself */
+.nc-compact {
+  position: relative;
+  padding: 28px 40px 24px;
+}
+.nc-compact table {
+  font-size: 17px;
+}
+.nc-compact :is(th, td) {
+  padding: 13px 20px;
+  vertical-align: middle;
+}
+.nc-compact :is(th, td):first-child {
+  width: 46%;
+  padding-left: 0;
+}
+.nc-compact thead th {
+  font-size: 18px;
+}
+.nc-compact thead th:last-child {
+  white-space: nowrap;
+}
+.nc-compact tbody th {
+  font-weight: 500;
+  color: var(--cwa-para);
+}
+.nc-compact tbody tr:last-child :is(th, td) {
+  border-bottom: 0;
+}
+.nc-compact .nc-cwa {
+  background: color-mix(in srgb, var(--cwa-teal) 7%, transparent);
+}
+.nc-compact thead .nc-cwa {
+  padding-bottom: 13px;
+}
+.nc-compact td b {
+  display: inline-block;
+  margin: 0;
+}
+.nc-fade-enter-active,
+.nc-fade-leave-active {
+  transition: opacity .25s ease;
+}
+.nc-fade-enter-from,
+.nc-fade-leave-to {
+  opacity: 0;
+}
+.nc-pause {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border: 1px solid var(--cwa-line-bold);
+  border-radius: 50%;
+  background: var(--cwa-raised);
+  color: var(--cwa-text);
+  cursor: pointer;
+  opacity: .75;
+}
+.nc-pause:hover,
+.nc-pause:focus-visible {
+  border-color: var(--cwa-teal);
+  opacity: 1;
+}
+.nc-pause:focus-visible {
+  outline: 2px solid var(--cwa-focus);
+  outline-offset: 2px;
+}
+
+/* In the hero's frame (DevHeroSplit.vue with its slot) */
+:where(.promo) .dh.dh-custom {
+  display: block;
+  height: auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nc-fade-enter-active,
+  .nc-fade-leave-active {
+    transition: none;
+  }
+}
+
+@media (max-width: 700px) {
+  .nc-compact {
+    padding: 48px 16px 8px;
+  }
+  .nc-compact :is(th, td):first-child {
+    width: auto;
+  }
+  .nc-compact :is(th, td) {
+    padding: 8px 12px;
+  }
+  .nc-compact tbody th {
+    padding: 12px 0 4px;
+  }
+  .nc-compact thead th:first-child {
+    display: none;
+  }
+  .nc-compact tbody th {
+    font-size: 16px;
+  }
+  .nc-compact thead th {
+    font-size: 16px;
+  }
+}
+
+/* Compare's hero: the note on when it was checked, under the card */
+:where(.promo) .dev-top .dh-custom + .small {
+  max-width: 44em;
+  margin-top: var(--s3);
+}

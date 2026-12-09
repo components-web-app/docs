@@ -172,33 +172,8 @@
     color: var(--cwa-para);
   }
 
-  /* The comparison: CWA's column on a panel, its marks coloured like the others' */
-  .cmp :is(thead th, td):nth-child(2) {
-    padding-left: 16px;
-    background: var(--cwa-panel);
-  }
-  .cmp thead th:nth-child(2) {
-    color: var(--cwa-teal);
-  }
-  .cmp td.v-yes {
-    color: var(--cwa-teal);
-  }
-  .cmp td.v-no {
-    color: var(--cwa-mark-no);
-  }
-  .cmp td:is(.v-partly, .v-paid) {
-    color: var(--cwa-mark-partly);
-  }
-  .cmp caption {
-    caption-side: bottom;
-    padding: var(--s2) 0 0;
-    font-size: 14px;
-  }
   .cmp-more {
     margin-top: var(--s3);
-  }
-  .ref .cmp {
-    margin-top: 0;
   }
 
   @media (max-width: 900px) {

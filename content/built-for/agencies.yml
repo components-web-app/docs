@@ -28,7 +28,6 @@ sections:
     code:
       sample: Sign.styles.ts
       caption: 'Sign.vue: the four styles in its menu'
-    small: Each box on your wireframe becomes a component like this one. Build it once, then restyle it for the next client.
     clip:
       wide: styles-desktop
       tall: styles-portrait
@@ -79,7 +78,7 @@ costs:
 performance:
   text: Around 3,500 cached requests a second, 35 ms for the slowest 5%. Measured across nine live CWA sites on Cloudflare’s free plan, each on one PHP container using under one CPU core.
   note: 'October 2026: 50 visitors at once, each loading a page and its data.'
-  spec: 'Runs on a small server: 2 CPUs and 4 GB of memory to start, 4 CPUs and 8 GB with room to grow.'
+  spec: 'Runs on a small server: 2 CPUs and 2 GB of memory to start, 4 GB with room to grow.'
 questions:
   title: For whoever <em>signs it off.</em>
   items:
@@ -101,7 +100,7 @@ questions:
 # The table's rows and marks are in utils/comparison.ts
 fit:
   title: How it <em>compares.</em>
-  caption: CWA vs the two closest products, as of December 2026
+  caption: Choose the product to compare in the right-hand column’s heading.
   links:
     - label: Compare in full
       to: /compare
