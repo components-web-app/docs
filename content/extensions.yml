@@ -2,7 +2,7 @@
 # Only public ones, and only what their repository says: the README, theme.json or extension.json, and the docs.
 # `shots`: a picture from public/images/built-for (`src`, with `alt`), or `needed`, which shows a placeholder
 # saying which screenshot is still to come (with `alt`, what it will show). `install.steps` may hold <code> and links.
-# `status` and `version` mark an early release (the extensions are 0.1.0-alpha.1); the themes have no version of their own.
+# `status` and `version` mark an extension still being built (0.1.0-alpha.1), with `note`, one line on its page saying what that means; the themes have no version of their own.
 items:
   - slug: base
     name: Base
@@ -69,7 +69,8 @@ items:
     name: E-commerce
     type: Extension
     text: 'A shop for digital goods: catalogue, basket, coupons, checkout, orders, downloads, receipts and sales reports.'
-    status: Early alpha
+    status: In development
+    note: Being built now. Try it, but expect changes before the first release.
     version: 0.1.0-alpha.1
     summary: A shop for digital goods, added to any CWA site as packages, so it updates like any other dependency.
     adds:
@@ -99,7 +100,8 @@ items:
     name: Opayo payments
     type: Extension
     text: 'Adds Opayo to the E-commerce extension: cards with 3-D Secure, PayPal, Apple Pay and Google Pay.'
-    status: Early alpha
+    status: In development
+    note: Being built now. Try it, but expect changes before the first release.
     version: 0.1.0-alpha.1
     summary: 'Adds Opayo to the E-commerce extension: cards with 3-D Secure, PayPal, Apple Pay and Google Pay, as payment methods in its checkout.'
     adds:

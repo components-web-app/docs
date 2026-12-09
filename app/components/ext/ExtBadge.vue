@@ -1,5 +1,5 @@
 <script setup lang="ts">
-// "Early alpha" and the like, beside an item's type. Calm: the warning colour as a thin outline.
+// "In development" and the like, beside an item's type. Calm: the warning colour as a thin outline.
 defineProps<{ label: string }>()
 </script>
 

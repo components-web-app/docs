@@ -34,6 +34,12 @@ defineOgImage('Docs.satori', {
           /></span>
           <h1>{{ item.name }}</h1>
           <p>{{ item.summary }}</p>
+          <p
+            v-if="item.note"
+            class="note"
+          >
+            {{ item.note }}
+          </p>
         </header>
 
         <ExtShot
@@ -125,6 +131,11 @@ h1 {
 header p {
   margin-top: var(--s3);
   font-size: 1.1em;
+}
+header .note {
+  margin-top: 12px;
+  font-size: 16px;
+  color: var(--cwa-muted);
 }
 .ext-shot {
   margin-top: var(--s5);
