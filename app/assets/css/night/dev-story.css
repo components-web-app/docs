@@ -21,7 +21,7 @@
     /* Where the screen's top pins: the middle of the window under the bar, a little low */
     --ds-pin: calc(var(--bar) + (100svh - var(--bar) - var(--ds-h)) / 2 + 20px);
     /* How far a step's text travels past the pinned screen; the script reads it */
-    --ds-travel: 30svh;
+    --ds-travel: 20svh;
     position: relative;
   }
   .ds-rail {
@@ -34,6 +34,14 @@
     visibility: hidden;
     opacity: 0;
     transition: opacity .3s ease-out, visibility 0s .3s;
+  }
+  /*
+   * No scroll anchor in the story: the screen moves between rails and the script sets the steps' top
+   * margin, so an anchor in here would land somewhere else on a reload, thousands of pixels up
+   */
+  .ds,
+  .ds * {
+    overflow-anchor: none;
   }
   .ds-ready .ds-rail {
     visibility: visible;
@@ -93,11 +101,16 @@
     display: flex;
     align-items: center;
     box-sizing: border-box;
-    height: calc(50svh + var(--ds-h) + var(--ds-row) + var(--ds-travel) + 40px);
+    height: calc(50svh + var(--ds-h) + var(--ds-row) + var(--ds-travel) + 92px);
   }
-  /* After the last step nothing comes back: its line only needs room to be read */
+  /*
+   * After the last step nothing comes back: its line comes up only once the screen has left (half
+   * the screen, the row and a quarter window below where the last text leaves it), then the page goes on
+   */
   .ds-steps > li:last-child .ds-beat {
-    height: 70svh;
+    align-items: flex-start;
+    height: auto;
+    padding: calc(var(--ds-h) / 2 + var(--ds-row) + 25svh) 0 30svh;
   }
   .ds-steps .ds-beat p {
     max-width: 22em;
@@ -629,6 +642,11 @@
     opacity: 0;
     scale: .96;
   }
+  /* A crossfade: the leaving screen sits over the one coming in, so there's never an empty frame */
+  .ds-morph-leave-active {
+    position: absolute;
+    inset: 0;
+  }
   .ds-sign.ds-fresh {
     animation: ds-flash .8s ease-out;
   }
@@ -726,17 +744,6 @@
     background: #fff;
     font-size: 12px;
     color: #57534e;
-  }
-  .ds-badge {
-    flex: none;
-    margin-left: auto;
-    white-space: nowrap;
-    padding: 3px 9px;
-    border-radius: 99px;
-    background: #2563eb;
-    font: 600 12px/1.2 var(--cwa-font);
-    font-style: normal;
-    color: #fff;
   }
   .ds-notice {
     position: absolute;
@@ -1108,7 +1115,7 @@
       --ds-h: min(48svh, 400px);
       --ds-row-gap: 8px;
       /* The slot: the header's room, the count's row and the screen; the cards pin just under it */
-      --ds-slot: calc(44px + var(--ds-row) + var(--ds-h));
+      --ds-slot: calc(44px + var(--ds-row) + var(--ds-h) + 52px);
       --ds-card: calc(var(--ds-slot) + 12px);
     }
     .ds-rail {
@@ -1118,6 +1125,9 @@
     .ds-slot {
       top: 0;
       padding: calc(44px + var(--ds-row)) var(--side) 0;
+    }
+    /* Only the slot with the screen in it covers what scrolls under it */
+    .ds-slot:has(.ds-stage) {
       background: linear-gradient(var(--cwa-bg) 88%, transparent);
     }
     .ds-screen {
@@ -1133,10 +1143,14 @@
       min-height: 40svh;
     }
     .ds-beat {
-      height: calc(100svh + var(--ds-slot));
+      height: calc(60svh + var(--ds-slot) + 200px);
+      /* The line near the top of its gap: clear of the screen leaving and of the next one coming up */
+      align-items: flex-start;
+      padding-top: 30svh;
     }
     .ds-steps > li:last-child .ds-beat {
-      height: 60svh;
+      height: auto;
+      padding: 15svh 0 30svh;
     }
     .ds-text {
       width: auto;
@@ -1315,6 +1329,32 @@
   /* The switch sits on the count's row, just above the screen: both keep the same place on every step */
   .ds-screen.ds-bare {
     overflow: visible;
+  }
+  /* Play, pause and replay, at the bottom right under the screen: the home page's clip button */
+  .ds-controls {
+    display: flex;
+    justify-content: flex-end;
+    padding-top: 8px;
+  }
+  .ds-play {
+    width: 44px;
+    height: 44px;
+    padding: 12px;
+    border: 0;
+    border-radius: 50%;
+    background: rgba(5, 5, 4, .72);
+    color: var(--cwa-text);
+    cursor: pointer;
+  }
+  .ds-play svg {
+    display: block;
+    width: 20px;
+    height: 20px;
+    fill: currentColor;
+  }
+  .ds-play:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 3px;
   }
   .ds-switch {
     position: absolute;

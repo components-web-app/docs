@@ -234,7 +234,7 @@ test('developers - the screen follows the story as it scrolls past', async ({ pa
   }
 })
 
-test('developers - a step’s code types by itself once the step comes in, and runs back above it', async ({ page }) => {
+test('developers - a step plays once when it comes in, then stays finished; its button replays it', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 })
   await page.goto('/built-for/developers')
   await page.waitForLoadState('networkidle')
@@ -243,14 +243,34 @@ test('developers - a step’s code types by itself once the step comes in, and r
   await reachStep(page, 3, -1.5)
   await expect(page.locator('.ds')).toHaveAttribute('data-screen', 'php')
   await expect(editor).not.toContainText('#[ORM\\Column')
-  // In view, it types without any more scrolling
+  // In view, it types without any more scrolling, then the migration runs in its terminal
   await reachStep(page, 3, 0)
   await expect(editor).toContainText('#[ORM\\Column')
-  // Then the migration runs in its terminal, at its own pace
-  await expect(page.locator('.ds-under')).toContainText('/_api/component/signs', { timeout: 15000 })
-  // Scrolling back above the step takes the typing back
+  await expect(page.locator('.ds-under')).toContainText('/_api/component/signs', { timeout: 10000 })
+  const play = page.locator('.ds-play')
+  await expect(play).toHaveAccessibleName(/^Replay: /)
+  // Scrolling back above it and down again shows its end, not a replay
   await reachStep(page, 3, -1.5)
+  await reachStep(page, 3, 0)
+  await expect(page.locator('.ds-under')).toContainText('/_api/component/signs')
+  // The button plays it again from the start, and can pause it
+  await play.click()
   await expect(editor).not.toContainText('#[ORM\\Column')
+  await expect(play).toHaveAccessibleName(/^Pause: /)
+  await play.click()
+  await expect(play).toHaveAccessibleName(/^Play: /)
+  await play.focus()
+  await page.keyboard.press('Enter')
+  await expect(editor).toContainText('#[ORM\\Column')
+})
+
+test('developers - a step the page opens on shows finished', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 })
+  // Scrolled there before the story's script starts, as a reload there would be
+  await page.goto('/built-for/developers', { waitUntil: 'domcontentloaded' })
+  await reachStep(page, 3)
+  await page.waitForLoadState('networkidle')
+  await expect(page.locator('.ds-under')).toContainText('/_api/component/signs', { timeout: 1500 })
 })
 
 test('developers - scrolling on finishes the step before at once', async ({ page }) => {
@@ -275,6 +295,8 @@ test('developers - each terminal ends with its last line in view', async ({ brow
     for (const index of [0, 2]) {
       await reachStep(page, index)
       await expect(page.locator('.ds')).toHaveAttribute('data-screen', index ? 'gen' : 'term')
+      // A jump from step 1 to step 3 crossfades one terminal into the other: wait for the old one to go
+      await expect(page.locator('.ds-term-body')).toHaveCount(1)
       await expect.poll(() => page.locator('.ds-term-body').evaluate((body) => {
         const last = body.querySelector('.ds-line:last-child')!.getBoundingClientRect()
         const room = body.getBoundingClientRect()

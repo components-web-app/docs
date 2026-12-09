@@ -146,6 +146,21 @@ export function useDottedLine(art: Ref<SVGSVGElement | null>, plan?: (line: Line
         circle.setAttribute('r', String(R * (1 + wobble() * 0.45)))
         dots.push(circle)
       }
+      // Where the line loops back up, the loop's dots share one depth and would show in a single
+      // frame: each waits its share of the way to the next depth, so the loop draws with the scroll
+      for (let i = 0; i < lowest.length;) {
+        let j = i
+        while (j + 1 < lowest.length && lowest[j + 1] === lowest[i]) {
+          j++
+        }
+        const next = lowest[j + 1]
+        if (next !== undefined) {
+          for (let k = i + 1; k <= j; k++) {
+            lowest[k] = lowest[i]! + (next - lowest[i]!) * (k - i) / (j + 1 - i)
+          }
+        }
+        i = j + 1
+      }
       dots.push(arrow(guide.getPointAtLength(length), guide.getPointAtLength(length - em)))
       lowest.push(lowest.at(-1)!)
       along.push(length)

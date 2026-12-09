@@ -229,6 +229,13 @@ export default defineNuxtConfig({
 
   fonts: {
     families: [
+      // The page's own face: the headline weight is preloaded, so the hero wraps the same on first paint
+      {
+        name: 'DM Sans',
+        weights: [400, 500, 600, 700],
+        styles: ['normal', 'italic'],
+        preload: { weights: [700], styles: ['normal'], subsets: ['latin'] }
+      },
       {
         name: 'Caveat',
         weights: [400],

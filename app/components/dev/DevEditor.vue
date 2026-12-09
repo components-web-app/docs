@@ -177,10 +177,19 @@ function go(smooth: boolean) {
   const at = fold && shift.value >= fold.start && shift.value <= fold.end ? fold.start : shift.value
   const line = pre.value.querySelector<HTMLElement>(`code > span[data-n="${at + 1}"]`)
   const top = peeking.value || !line ? 0 : line.offsetTop - parseFloat(getComputedStyle(pre.value).paddingTop)
+  ownUntil = performance.now() + (smooth ? 700 : 50)
   pre.value.scrollTo({ top, behavior: smooth ? 'smooth' : 'instant' })
 }
+// Only when the file itself moved: a wheel over it that scrolls the page instead changes nothing,
+// and neither does the file's own scrolling to the typed line
+let ownUntil = 0
 function readerScrolled() {
-  following.value = false
+  const before = pre.value?.scrollTop
+  requestAnimationFrame(() => {
+    if (pre.value && pre.value.scrollTop !== before && performance.now() > ownUntil) {
+      following.value = false
+    }
+  })
 }
 function latest() {
   following.value = true

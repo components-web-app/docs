@@ -22,9 +22,9 @@ const props = defineProps<{ steps: Step[], samples: Record<string, CodeSample>, 
 
 const SCREENS = ['term', 'lit', 'gen', 'php', 'vue', 'add', 'style', 'publish'] as const
 type Screen = typeof SCREENS[number]
-// The longest a file takes to type, in seconds. Terminals, and what follows the code, play in real
-// time, at the cadence their scripts set
+// The longest a file takes to type, in seconds; terminals keep their scripts' cadence, faster
 const TYPE_MAX = 2.5
+const SPEED = 2
 const TERMINALS: Screen[] = ['term', 'gen']
 const PHONE = '(max-width: 700px)'
 
@@ -42,8 +42,8 @@ const reduced = ref(false)
 const clock = ref<number[]>(props.steps.map(() => 0))
 const done = ref<boolean[]>(props.steps.map(() => false))
 const screen = computed<Screen>(() => SCREENS[active.value] ?? 'term')
-// The result's window crossfades only when its page changes: the home page, the shop page
-const scene = computed(() => result.value === 'inline' ? 'home' : 'shop')
+// The result's window crossfades only when its page changes: /cheeses (step 5), then the Suluguni product page (steps 6 to 8)
+const scene = computed(() => result.value === 'inline' ? 'cheeses' : 'product')
 const sample = (name: string) => props.samples[name]
 
 /*
@@ -134,9 +134,9 @@ const fitStyle = computed(() => fit.value && !['gen', 'php'].includes(screen.val
  */
 const written = computed(() => storyLines(props.samples))
 const total = computed(() => Object.values(written.value).reduce((sum, count) => sum + count, 0))
-// A step's lines count once its code is typed
+// A step's lines count once its code is typed and the reader is at it or past it
 function writtenBy(index: number) {
-  return reduced.value ? index <= active.value : Boolean(done.value[index])
+  return index <= active.value && (reduced.value || Boolean(done.value[index]))
 }
 const remaining = computed(() => SCREENS.reduce((left, name, index) => writtenBy(index) ? left - (written.value[name] ?? 0) : left, total.value))
 const shown = ref(remaining.value)
@@ -161,7 +161,7 @@ type Geo = {
 let geo: Geo | undefined
 let title: HTMLElement | null = null
 
-function layout() {
+function layout(depth = 0) {
   const el = root.value
   const count = counter()
   title = el?.closest('section')?.querySelector<HTMLElement>('.head h2') ?? null
@@ -189,15 +189,28 @@ function layout() {
   const centres = tops.map((at, index) => at + heights[index]! / 2)
   /*
    * The steps' text scrolls with the page, and the screen pins while it passes. On a computer the
-   * screen pins as its chapter's first text is a little below the screen's middle and leaves as the
-   * last is as far above it. On a phone it pins with the first card in view under it, and leaves
+   * screen comes up level with its chapter's first text, the two centred on each other, and pins
+   * there; the text goes on up, and the screen leaves once the last text is well above its middle. On a phone it pins with the first card in view under it, and leaves
    * once the last has gone under it.
    */
   const card = slotTop + slotHeight + 12
-  const middle = phone ? (card + vh) / 2 : slotTop + row + (slotHeight - row) / 2
-  const travel = vh * 0.3
-  const startLine = (index: number) => phone ? vh - 20 - heights[index]! / 2 : middle + travel / 2
-  const endLine = phone ? card - 10 : middle - travel / 2
+  // The screen's own middle: the play button's row under it doesn't count
+  const screenHeight = stage.querySelector<HTMLElement>('.ds-screen')?.offsetHeight ?? slotHeight - row
+  const middle = phone ? (card + vh) / 2 : slotTop + row + screenHeight / 2
+  const travel = vh * 0.2
+  const startLine = (index: number) => phone ? card + heights[index]! / 2 + 60 : middle
+  const endLine = phone ? card - 10 : middle - travel
+  // The screen, and the count's row above it, come up clear of the title: the steps start low
+  // enough for that
+  const list = el.querySelector<HTMLElement>('.ds-steps')!
+  const lead = parseFloat(list.style.marginTop) || 0
+  const clear = title.getBoundingClientRect().bottom + y + (phone ? 24 : 40)
+  const want = Math.max(0, lead + clear - (centres[0]! - startLine(0) + slotTop))
+  if (Math.abs(want - lead) > 0.5 && depth < 3) {
+    list.style.marginTop = `${want}px`
+    layout(depth + 1)
+    return
+  }
   const railTops = chapters.value.map((chapter, c) => {
     const first = chapter[0]!
     const start = centres[first]! - startLine(first) + slotTop
@@ -288,7 +301,10 @@ function pop() {
     .fromTo(words, { textShadow: '0 0 0px rgb(94 234 212 / 0)' }, { textShadow: '0 0 18px rgb(94 234 212 / .85)', duration: 0.3, ease: 'power1.out', yoyo: true, repeat: 1 }, 0.05)
 }
 watch(remaining, (to) => {
-  if (!gsap || reduced.value) {
+  // Until the story shows, and with reduced motion, the number is just set
+  if (!gsap || reduced.value || !ready.value) {
+    gsap?.killTweensOf(roll)
+    roll.value = to
     shown.value = to
     return
   }
@@ -312,51 +328,78 @@ watch(remaining, (to) => {
   })
 })
 
+/*
+ * Each step's script plays once, to the end, the first time its step comes in, and then stays
+ * finished: scrolling back and on again shows its end. Scrolling on before it ends finishes it at
+ * once. A terminal can be replayed.
+ */
 const plays: (ReturnType<typeof Gsap.timeline> | undefined)[] = []
+// True while the page first measures, so a step the page opens on shows finished
+let booting = true
+const ended = ref<boolean[]>(props.steps.map(() => false))
+const paused = ref<boolean[]>(props.steps.map(() => false))
+// The button at the bottom right of the screen: pause while a step plays, play when paused, replay at its end
+const control = computed(() => ended.value[active.value] ? 'replay' : paused.value[active.value] ? 'play' : 'pause')
+function toggle() {
+  const index = active.value
+  const timeline = plays[index]
+  if (ended.value[index] || !timeline) {
+    replay(index)
+  } else if (paused.value[index]) {
+    paused.value[index] = false
+    timeline.play()
+  } else {
+    paused.value[index] = true
+    timeline.pause()
+  }
+}
 function play(index: number) {
-  // A step the reader scrolled past before it finished is finished now
   for (let earlier = 0; earlier < index; earlier++) {
     finish(earlier)
   }
-  let timeline = plays[index]
-  if (!timeline || timeline.progress() === 0) {
-    timeline?.kill()
-    const name = SCREENS[index] ?? 'term'
-    const { typing, total } = script(name)
-    const state = { t: 0 }
-    const update = () => {
-      clock.value[index] = state.t
-      done.value[index] = state.t >= typing
-    }
-    timeline = gsap!.timeline({ paused: true, onUpdate: update })
-    if (typing > 0) {
-      timeline.to(state, { t: typing, duration: TERMINALS.includes(name) ? typing / 1000 : Math.min(TYPE_MAX, typing / 1000), ease: 'none' })
-    }
-    if (total > typing) {
-      timeline.to(state, { t: total, duration: (total - typing) / 1000, ease: 'none' })
-    }
-    plays[index] = timeline
+  if (!ended.value[index] && !plays[index]) {
+    start(index)
   }
-  timeline.timeScale(1).play()
+}
+function start(index: number) {
+  const name = SCREENS[index] ?? 'term'
+  const { typing, total } = script(name)
+  const state = { t: 0 }
+  const timeline = gsap!.timeline({
+    onUpdate: () => {
+      clock.value[index] = state.t
+      done.value[index] ||= state.t >= typing
+    },
+    onComplete: () => {
+      ended.value[index] = true
+    }
+  })
+  // Everything runs at twice its script's pace, its rhythm kept; a file types in 2.5s at most
+  if (typing > 0) {
+    timeline.to(state, { t: typing, duration: Math.min(TERMINALS.includes(name) ? Number.POSITIVE_INFINITY : TYPE_MAX, typing / 1000 / SPEED), ease: 'none' })
+  }
+  if (total > typing) {
+    timeline.to(state, { t: total, duration: (total - typing) / 1000 / SPEED, ease: 'none' })
+  }
+  plays[index] = timeline
 }
 function finish(index: number) {
-  const timeline = plays[index]
-  if (timeline) {
-    timeline.progress(1).pause()
-  } else {
-    clock.value[index] = 1e9
-    done.value[index] = true
-  }
+  plays[index]?.progress(1).kill()
+  plays[index] = undefined
+  paused.value[index] = false
+  clock.value[index] = 1e9
+  done.value[index] = true
+  ended.value[index] = true
 }
-function rewind(index: number) {
-  // The count goes back up at once; the typing runs back quickly
-  done.value[index] = false
-  const timeline = plays[index]
-  if (timeline) {
-    timeline.timeScale(3).reverse()
-  } else {
-    clock.value[index] = 0
-  }
+function replay(index: number) {
+  plays[index]?.kill()
+  ended.value[index] = false
+  paused.value[index] = false
+  clock.value[index] = 0
+  // The switch goes back to flipping by itself
+  chosen.value = undefined
+  pickedAt.value = undefined
+  start(index)
 }
 
 let media: ReturnType<typeof Gsap.matchMedia> | undefined
@@ -370,6 +413,9 @@ onMounted(async () => {
   gsap = loaded
   docked.value = true
   await nextTick()
+  if (unmounted || !root.value) {
+    return
+  }
   media = gsap.matchMedia()
   media.add({ motion: '(prefers-reduced-motion: no-preference)', calm: '(prefers-reduced-motion: reduce)', phone: PHONE }, (context) => {
     const { motion, phone } = context.conditions as { motion: boolean, phone: boolean }
@@ -422,26 +468,30 @@ onMounted(async () => {
         start: () => g().steps[index]!.typeStart,
         end: () => g().steps[index]!.pinEnd,
         invalidateOnRefresh: true,
-        onEnter: () => play(index),
-        onLeave: () => finish(index),
-        onLeaveBack: () => rewind(index)
+        // Scrolling down into it plays it, unless the page opened already scrolled to it or past it
+        onEnter: () => booting && scrollY > 8 ? finish(index) : play(index),
+        // Coming to it from below shows its end. Scrolling on, it keeps playing; the next step's
+        // start finishes it, by when its screen has gone
+        onEnterBack: () => finish(index)
       })
     })
 
     // The lines between chapters lag the page by a quarter, and fade in and out in their gap
     lines.forEach((line, index) => {
-      const lag = () => 0.125 * (g().vh + g().beats[index]!.height)
+      // Tied to the scroll exactly, so it never lags behind a wheel notch and springs back. On a
+      // phone it lags less and goes sooner, so the next screen coming up never catches it
+      const lag = () => (phone ? 0.06 : 0.125) * (g().vh + g().beats[index]!.height)
       gsap!.timeline({
         scrollTrigger: {
           start: () => g().beats[index]!.top - g().vh,
           end: () => g().beats[index]!.top + g().beats[index]!.height,
-          scrub: 0.5,
+          scrub: true,
           invalidateOnRefresh: true
         }
       })
         .fromTo(line, { y: () => -lag() }, { y: lag, duration: 1, ease: 'none' }, 0)
         .fromTo(line, { opacity: 0 }, { opacity: 1, duration: 0.25, ease: 'power1.out' }, 0)
-        .to(line, { opacity: 0, duration: 0.25, ease: 'power1.in' }, 0.7)
+        .to(line, { opacity: 0, duration: 0.25, ease: 'power1.in' }, phone ? 0.55 : 0.7)
     })
 
     // On phones each card fades as it goes under the screen
@@ -465,6 +515,15 @@ onMounted(async () => {
   })
   unwatch = refreshOnLayout(ScrollTrigger)
   ScrollTrigger.refresh()
+  // Opened already scrolled into the story (a reload, a link): the step in view, and every one
+  // before it, shows its end at once
+  track()
+  if (scrollY > 8 && !reduced.value) {
+    for (let index = 0; index <= active.value; index++) {
+      finish(index)
+    }
+  }
+  booting = false
   requestAnimationFrame(() => {
     ready.value = true
   })
@@ -523,7 +582,7 @@ onBeforeUnmount(() => {
               >
                 <Transition
                   name="ds-morph"
-                  mode="out-in"
+                  :css="ready"
                 >
                   <DevTerm
                     v-if="screen === 'term'"
@@ -639,6 +698,17 @@ onBeforeUnmount(() => {
                   </div>
                 </Transition>
               </figure>
+              <div
+                v-if="!reduced && docked"
+                class="ds-controls"
+              >
+                <HomePlayButton
+                  class="ds-play"
+                  :state="control"
+                  :name="steps[active]?.title"
+                  @click="toggle"
+                />
+              </div>
             </div>
           </Teleport>
         </div>
