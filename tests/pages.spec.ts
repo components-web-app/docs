@@ -127,29 +127,40 @@ test('home - readable without JavaScript', async ({ browser, baseURL }) => {
 })
 
 test('developers - the hero stays on a step until one is picked', async ({ page }) => {
-  for (const width of [1440, 390]) {
-    await page.setViewportSize({ width, height: 900 })
-    await page.goto('/built-for/developers')
-    await page.waitForLoadState('networkidle')
-    const tabs = page.locator('.step-tabs').getByRole('tab')
-    const caption = page.locator('.step-caption')
-    await expect(tabs.first()).toHaveAttribute('aria-selected', 'true')
-    // Its frames play through once, then nothing changes
-    await page.waitForTimeout(7000)
-    await expect(tabs.first()).toHaveAttribute('aria-selected', 'true')
-    await expect(page.locator('.step-code .cb-path')).toContainText('base theme · api/src/Entity/Title.php')
-    await page.locator('.step-moves .next').click()
-    await expect(tabs.nth(1)).toHaveAttribute('aria-selected', 'true')
-    await expect(caption).toHaveText('Your component, in their menu.')
-    // The arrow keys, Home and End move between the steps
-    await tabs.nth(1).press('ArrowRight')
-    await expect(tabs.nth(2)).toHaveAttribute('aria-selected', 'true')
-    await tabs.nth(2).press('End')
-    await expect(tabs.nth(3)).toHaveAttribute('aria-selected', 'true')
-    await expect(page.locator('.step-code .shown')).toHaveText(':max-components="1"')
-    await tabs.nth(3).press('Home')
-    await expect(tabs.first()).toHaveAttribute('aria-selected', 'true')
-  }
+  await page.setViewportSize({ width: 1440, height: 900 })
+  await page.goto('/built-for/developers')
+  await page.waitForLoadState('networkidle')
+  const steps = page.locator('.demo-steps > li > button')
+  await expect(steps.first()).toHaveAttribute('aria-expanded', 'true')
+  // Its frames play through once, then nothing changes
+  await page.waitForTimeout(7000)
+  await expect(steps.first()).toHaveAttribute('aria-expanded', 'true')
+  await expect(page.locator('.step-code figcaption')).toContainText('base theme · api/src/Entity/Title.php')
+  await page.locator('.demo-next').click()
+  await expect(steps.nth(1)).toHaveAttribute('aria-expanded', 'true')
+  await expect(page.locator('.demo-detail > p')).toHaveText('Title appears in the Add dialog’s Text group, with its icon and description.')
+  // The arrow keys, Home and End move along the list
+  await steps.nth(1).press('ArrowDown')
+  await expect(steps.nth(2)).toHaveAttribute('aria-expanded', 'true')
+  await steps.nth(2).press('End')
+  await expect(steps.nth(3)).toHaveAttribute('aria-expanded', 'true')
+  await expect(page.locator('.step-code code')).toContainText(':max-components="1"')
+  await expect(page.locator('.step-code a')).toHaveAttribute('href', 'https://github.com/components-web-app/themes/blob/452ff40/cheese-shop/app/app/cwa/pages/HomePageTemplate.vue')
+  await steps.nth(3).press('Home')
+  await expect(steps.first()).toHaveAttribute('aria-expanded', 'true')
+})
+
+test('developers - on phones the hero steps through with previous and next', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 })
+  await page.goto('/built-for/developers')
+  await page.waitForLoadState('networkidle')
+  const bar = page.locator('.demo-bar p')
+  await expect(bar).toHaveText('1 of 4 · One line becomes a field')
+  await page.getByRole('button', { name: 'Next step' }).click()
+  await expect(bar).toHaveText('2 of 4 · Your component, in their menu')
+  await page.getByRole('button', { name: 'Previous step' }).click()
+  await page.getByRole('button', { name: 'Previous step' }).click()
+  await expect(bar).toHaveText('4 of 4 · The server says no too')
 })
 
 test('developers - picking a part of the page shows its file, and nothing below moves', async ({ page }) => {

@@ -223,180 +223,140 @@
     margin-top: 12px;
   }
 
-  /* Developers' hero: a few lines of a real file beside what they make, a step at a time */
+  /* Developers' hero: the words, then a calm demo. A quiet list of steps on the left, the open one with a
+     line or two and its few lines of code; the picture on the right, alone, with room round it for the ring. */
   .dev-top .wrap {
-    grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
-    grid-template-rows: auto auto;
-    align-items: end;
-    row-gap: var(--s4);
+    display: block;
+    min-height: 0;
+    padding-top: var(--s5);
+    padding-bottom: 120px;
+  }
+  .dev-top .say {
+    max-width: 760px;
   }
   .dev-top h1 {
     font-size: clamp(36px, min(3.6vw, 7vh), 88px);
   }
   .dev-top .act {
-    grid-column: 2;
-    grid-row: 1;
-    align-self: end;
-    margin: 0;
+    margin-top: var(--s4);
   }
-  .hero-run {
-    grid-column: 1 / 3;
-  }
-  .hero-intro {
-    margin: 0 0 var(--s2);
-    font-size: 17px;
-    font-weight: 700;
-    color: var(--cwa-muted);
-  }
-  .hero-after {
-    max-width: none;
-    margin: var(--s3) 0 0;
-    padding-top: var(--s2);
-    border-top: 1px solid var(--cwa-line);
-    font-size: 16px;
-    color: var(--cwa-para);
-  }
-  .step-tabs button {
-    flex: 1 1 auto;
-    white-space: nowrap;
-    font-size: 15px;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 10px;
-  }
-  .step-tabs .num {
+  .demo {
     display: grid;
-    flex: none;
-    place-items: center;
-    width: 28px;
-    height: 28px;
-    border-radius: 50%;
-    background: var(--cwa-control);
-    font-size: 14px;
-    color: var(--cwa-text);
-  }
-  .step-tabs [aria-selected=true] .num {
-    background: var(--cwa-teal);
-    color: var(--cwa-on-teal);
-  }
-  .step-caption {
-    max-width: none;
-    margin: var(--s3) 0 var(--s2);
-    font-size: clamp(22px, 2vw, 30px);
-    font-weight: 700;
-    line-height: 1.25;
-    color: var(--cwa-text);
-  }
-  .step-pair {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    gap: var(--s4);
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    gap: var(--s5);
     align-items: start;
+    margin-top: 120px;
   }
-  .file-tabs {
-    display: flex;
-    flex-wrap: wrap;
+  .demo-steps {
+    display: grid;
+    gap: var(--s4);
     margin: 0;
     padding: 0;
     list-style: none;
   }
-  .file-tabs li {
-    padding: 8px 14px;
-    border: 1px solid var(--cwa-line);
-    border-bottom: 0;
-    font: 14px/1.3 var(--cwa-mono);
-    color: var(--cwa-dim);
+  .demo-steps > li > button {
+    display: block;
+    width: 100%;
+    padding: 4px 0 4px 18px;
+    border: 0;
+    border-left: 2px solid transparent;
+    background: none;
+    font-size: 18px;
+    line-height: 1.4;
+    color: var(--cwa-muted);
+    text-align: left;
   }
-  .file-tabs li + li {
-    margin-left: -1px;
-  }
-  .file-tabs .on {
-    background: var(--cwa-panel);
+  .demo-steps > li > button:hover {
     color: var(--cwa-text);
   }
-  /* Long lines wrap, hanging, so the block never scrolls */
-  .step-code .cb pre {
-    overflow: hidden;
+  .demo-steps > .on > button {
+    border-left-color: var(--cwa-teal);
+    color: var(--cwa-text);
+  }
+  .demo-detail {
+    padding-left: 20px;
+  }
+  .demo-detail > p {
+    max-width: none;
+    margin: 12px 0 0;
     font-size: 16px;
+    line-height: 1.55;
+    color: var(--cwa-muted);
+  }
+  .step-code.cb {
+    margin-top: var(--s3);
+    border: 0;
+    background: none;
+  }
+  .step-code figcaption {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 12px;
+    font-size: 14px;
+    line-height: 1.4;
+    color: var(--cwa-dim);
+  }
+  .step-code figcaption span {
+    overflow-wrap: anywhere;
+  }
+  .step-code figcaption a {
+    color: var(--cwa-muted);
+    white-space: nowrap;
+  }
+  .step-code figcaption a:hover {
+    color: var(--cwa-teal);
+  }
+  /* Long lines wrap, hanging, so the block never scrolls */
+  .step-code.cb pre {
+    margin: 12px 0 0;
+    padding: 0;
+    background: none;
+    overflow: hidden;
+    font: 14px/1.7 var(--cwa-mono);
     white-space: pre-wrap;
     overflow-wrap: anywhere;
   }
-  .step-code .cb code {
+  .step-code.cb code {
     width: auto;
+    padding: 0;
   }
-  .step-code .cb code > span {
-    padding-right: 16px;
-    padding-left: calc(21px + var(--i) * 1ch + 2ch);
+  .step-code.cb code > span {
+    display: block;
+    min-height: 0;
+    padding: 0 0 0 calc(var(--i) * 1ch + 2ch);
+    border: 0;
     text-indent: -2ch;
-    opacity: .5;
-    transition: opacity .3s, background-color .3s;
+    color: var(--cwa-text);
   }
-  .step-code .cb code > .shown {
-    opacity: 1;
-    background: var(--cwa-control);
-    border-left-color: var(--cwa-teal);
-  }
-  :is(.whole, .note) {
-    display: inline-block;
-    min-height: 44px;
-    margin-top: 4px;
+  .demo-next {
+    margin-top: var(--s3);
     padding: 0;
     border: 0;
     background: none;
     font-size: 15px;
     color: var(--cwa-teal);
-    text-align: left;
+  }
+  .demo-next:hover {
     text-decoration: underline;
     text-underline-offset: 3px;
   }
-  .note {
-    color: var(--cwa-muted);
+  /* Room on every side for the ring and its word */
+  .demo-pic {
+    padding: 8px var(--s4) var(--s5);
   }
-  .setup {
-    margin: var(--s2) 0 0;
-    font-size: 14px;
-    line-height: 1.6;
-    color: var(--cwa-dim);
-  }
-  .setup code {
-    font: 13px var(--cwa-mono);
-  }
-  .setup .say {
-    display: block;
-  }
-  .step-moves {
-    display: flex;
-    justify-content: flex-end;
-    gap: 12px;
-    margin-top: var(--s2);
-  }
-  .step-moves button {
-    min-height: 48px;
-    padding: 10px 20px;
-    border: 1px solid var(--cwa-line-strong);
-    font-size: 16px;
-    font-weight: 700;
-    color: var(--cwa-text);
-  }
-  .step-moves .next {
-    border-color: var(--cwa-teal);
-    background: var(--cwa-teal);
-    color: var(--cwa-on-teal);
-  }
-  .step-moves .next:hover {
-    background: var(--cwa-teal-hover);
-  }
+
   /* The picture, and over it a layer that may run past its edges */
   .step-pic {
     position: relative;
+    width: 100%;
     margin: 0;
   }
   .step-pics {
     position: relative;
     display: grid;
-    aspect-ratio: 8 / 5;
+    height: 100%;
     overflow: hidden;
+    border: 1px solid rgb(255 236 214 / .22);
     background: var(--cwa-panel);
   }
   .step-pics > img {
@@ -418,13 +378,9 @@
     fill: rgb(0 0 0 / .3);
     animation: step-fade .4s both;
   }
-  /* Over the picture, its shape, so a ring and its word stay on the same spot at any width */
   .step-over {
     position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    aspect-ratio: 8 / 5;
+    inset: 0;
     pointer-events: none;
   }
   .sketch {
@@ -463,17 +419,14 @@
     opacity: .9;
     animation: step-write .16s ease-out both;
   }
-
-
   /* Comes in once the picture under it has settled */
   .inset {
     position: absolute;
-    right: 12px;
-    bottom: 12px;
-    width: 42%;
-    border: 2px solid var(--cwa-text);
+    right: 16px;
+    bottom: 22%;
+    width: 40%;
+    border: 1px solid rgb(255 236 214 / .5);
     background: var(--cwa-bg);
-    box-shadow: 0 8px 24px rgb(0 0 0 / .5);
     animation: step-inset .4s .6s both;
   }
   .inset img {
@@ -484,78 +437,15 @@
   .inset-label {
     display: block;
     padding: 2px 8px;
-    font-size: 12px;
+    font-size: 13px;
     font-weight: 700;
     color: var(--cwa-text);
   }
-
-  .request {
-    position: absolute;
-    right: 12px;
-    bottom: 12px;
-    left: 30%;
-    padding: 12px 14px;
-    border: 1px solid var(--cwa-line-strong);
-    background: var(--cwa-raised);
-    box-shadow: 0 8px 24px rgb(0 0 0 / .5);
-  }
-  .req-line {
-    font: 13px var(--cwa-mono);
-    color: var(--cwa-muted);
-  }
-  .request p {
-    margin: 6px 0 0;
-    font-size: 14px;
-    line-height: 1.45;
-    color: var(--cwa-text);
-  }
-  .request b {
-    margin-right: 6px;
-    padding: 1px 6px;
-    background: var(--cwa-warn-bg);
-    color: var(--cwa-warn);
-  }
-  .file-dialog {
-    width: min(760px, calc(100vw - 24px));
-    max-height: calc(100vh - 48px);
-    padding: 0;
-    border: 1px solid var(--cwa-line-strong);
-    background: var(--cwa-bg);
-    color: var(--cwa-text);
-  }
-  .file-dialog::backdrop {
-    background: rgb(0 0 0 / .7);
-  }
-  .file-dialog-in {
-    padding: 16px;
-  }
-  .file-pick {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-    margin-bottom: 12px;
-  }
-  .file-pick button {
-    min-height: 40px;
-    padding: 6px 12px;
-    border: 1px solid var(--cwa-line);
-    font: 14px var(--cwa-mono);
-    color: var(--cwa-muted);
-  }
-  .file-pick [aria-pressed=true] {
-    border-color: var(--cwa-teal);
-    color: var(--cwa-text);
-  }
-  .file-pick .close {
-    margin-left: auto;
-    font-family: var(--cwa-font);
-    color: var(--cwa-text);
-  }
-  .on-github {
-    display: inline-block;
-    margin-top: 10px;
-    font-size: 15px;
-    color: var(--cwa-teal);
+  .hour-after {
+    max-width: none;
+    margin: var(--s5) 0 0;
+    font-size: 16px;
+    color: var(--cwa-para);
   }
 
   /* A clip: plays once in view, then keeps its last frame. The round button is named after it */
@@ -1644,7 +1534,6 @@
   @media (prefers-reduced-motion: reduce) {
     .move :is(.lit, .ring),
     .step-pics > img,
-    .step-code .cb code > span,
     .inset,
     .step-pics .dim,
     .word path {
@@ -1759,43 +1648,48 @@
     .dev-top .act {
       align-self: stretch;
     }
-    /* The steps scroll sideways inside the gutter, fading at the edge */
-    .step-tabs-wrap {
-      margin: 0 calc(var(--side) * -1);
-      overflow-x: auto;
-      scrollbar-width: none;
-      mask-image: linear-gradient(to right, #000 calc(100% - 40px), transparent);
+    .dev-top .wrap {
+      padding-top: var(--s4);
+      padding-bottom: 96px;
     }
-    .step-tabs {
-      width: max-content;
-      padding: 0 var(--side);
-    }
-    .step-tabs button {
-      flex: none;
-      padding: 8px 12px;
-      font-size: 15px;
-      white-space: nowrap;
-    }
-    .step-caption {
-      font-size: 21px;
-    }
-    .step-pair {
+    .demo {
+      order: 3;
       grid-template-columns: minmax(0, 1fr);
-      gap: var(--s3);
+      gap: var(--s4);
+      margin-top: 56px;
     }
-    /* The request goes under the picture, where it has room */
-    .request {
-      position: static;
-      margin-top: 8px;
+    .demo-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .demo-bar p {
+      flex: 1;
+      margin: 0;
+      font-size: 16px;
+      color: var(--cwa-text);
+      text-align: center;
+    }
+    .demo-bar button {
+      width: 48px;
+      height: 48px;
+      border: 1px solid var(--cwa-line);
+      background: none;
+      font-size: 24px;
+      line-height: 1;
+      color: var(--cwa-text);
+    }
+    .demo-pic {
+      padding: 0;
+    }
+    .demo-detail {
+      padding-left: 0;
+    }
+    .demo-detail > p {
+      margin-top: 0;
     }
     .inset {
-      width: 55%;
-    }
-    .file-tabs li:not(.on) {
-      display: none;
-    }
-    .step-moves button {
-      flex: 1 1 auto;
+      width: 50%;
     }
     .top .clip {
       order: 1;

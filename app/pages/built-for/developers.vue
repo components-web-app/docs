@@ -37,21 +37,12 @@ const tile = (name: string) => `tile-${name.toLowerCase().replace('frankenphp', 
           </div>
           <NightLinks :links="page.hero.links" />
         </div>
-        <div class="hero-run">
-          <p class="hero-intro">
-            {{ page.hero.intro }}
-          </p>
-          <PromoSteps
-            :files="page.hero.files"
-            :steps="page.hero.steps"
-            :source="page.hero.source"
-            :setup="page.hero.setup"
-            :samples="samples ?? {}"
-          />
-          <p class="hero-after">
-            {{ page.hero.after }}
-          </p>
-        </div>
+        <PromoSteps
+          :files="page.hero.files"
+          :steps="page.hero.steps"
+          :source="page.hero.source"
+          :samples="samples ?? {}"
+        />
       </div>
     </section>
 
@@ -125,6 +116,9 @@ const tile = (name: string) => `tile-${name.toLowerCase().replace('frankenphp', 
             </div>
           </li>
         </ol>
+        <p class="hour-after">
+          {{ page.first.after }}
+        </p>
       </div>
     </section>
 

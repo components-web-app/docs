@@ -10,83 +10,42 @@ hero:
       to: /guides/your-first-component
     - label: Try to break it
       to: demo
-  intro: What you write → what your client gets.
-  # Real files from the themes repository at one commit. `tab` is false for a file that only opens from a note.
+  # Real files from the themes repository at one commit
   source: https://github.com/components-web-app/themes/blob/452ff40/
   files:
-    - id: config
-      tab: Title.vue
-      theme: cheese-shop
-      path: app/app/cwa/components/Title/Title.vue
-      sample: Title.cheese.vue
-    - id: admin
-      tab: admin/Title.vue
-      theme: base
-      path: app/app/cwa/components/Title/admin/Title.vue
-      sample: Title.admin.base.vue
-    - id: entity
-      tab: Title.php
-      theme: base
-      path: api/src/Entity/Title.php
-      sample: Title.base.php
-    - id: page
-      tab: HomePageTemplate.vue
-      theme: cheese-shop
-      path: app/app/cwa/pages/HomePageTemplate.vue
-      sample: HomePageTemplate.cheese.vue
-    - id: base-config
-      tab: false
-      theme: base
-      path: app/app/cwa/components/Title/Title.vue
-      sample: Title.base.vue
-  setup:
-    commands: [make:api-component Title --publishable, doctrine:migrations:diff, migrate]
-    text: The bundle scaffolds the entity class and Doctrine writes the migration; you add the fields and review it.
-  # A step stays until the visitor picks another. Its frames play once when it opens, each for `hold`
-  # milliseconds, lighting one line (`file` and its line number) beside a picture.
-  # `inset` is a smaller picture that comes in over it once it has settled. `mark` circles one thing in the
-  # picture (left, top, width and height in percent), with a word beside it on the `side` given.
+    - { id: config, theme: cheese-shop, path: app/app/cwa/components/Title/Title.vue, sample: Title.cheese.vue }
+    - { id: admin, theme: base, path: app/app/cwa/components/Title/admin/Title.vue, sample: Title.admin.base.vue }
+    - { id: entity, theme: base, path: api/src/Entity/Title.php, sample: Title.base.php }
+    - { id: page, theme: cheese-shop, path: app/app/cwa/pages/HomePageTemplate.vue, sample: HomePageTemplate.cheese.vue }
+  # Each step's frames play once when it opens, each for `hold` ms. `lines` are the first and last lines of
+  # the file shown beside it. `size` is the picture's own size. `mark` rings a part of the picture: its
+  # box is left, top, width and height in percent, and `side` is where the handwritten word goes.
   steps:
     - name: One line becomes a field
-      caption: One line becomes a field. Visitors see it once it’s published.
+      text: Your client types into it, and it saves as a draft. Visitors see the change once it’s published.
       frames:
-        - { file: admin, line: 12, hold: 1500, mark: { box: [3, 94, 23, 5], label: your field, side: top }, src: hero-field-select, alt: "The cheese shop’s sign, Cheese, cut to order, is selected, and its Title tab below it has Title and Intro fields." }
-        - { file: admin, line: 12, hold: 2000, mark: { box: [3, 94, 23, 5], label: your field, side: top }, src: hero-field-draft, alt: "Christmas cheese typed into the Title field. The sign says Christmas cheese, outlined in orange, and the status is Draft." }
+        - { file: admin, lines: [11, 15], hold: 1500, size: [1240, 776], src: hero-field-select, mark: { box: [3.4, 94, 24, 4.5], label: your field, side: bottom }, alt: "The cheese shop’s sign, Cheese, cut to order, is selected, and the Title tab below it has Title and Intro fields." }
+        - { file: admin, lines: [11, 15], hold: 2000, size: [1240, 776], src: hero-field-draft, mark: { box: [3.4, 94, 24, 4.5], label: your field, side: bottom }, alt: "Christmas cheese typed into the Title field. The sign says Christmas cheese, outlined in orange, and the status is Draft." }
         - file: entity
-          line: 21
+          lines: [19, 21]
           hold: 2500
+          size: [1240, 776]
           src: hero-field-draft
           alt: "Christmas cheese typed into the Title field. The sign says Christmas cheese, outlined in orange, and the status is Draft."
-          inset: { src: hero-field-live, alt: "The same page with edit mode off: the sign still says Cheese, cut to order.", label: Edit mode off }
+          inset: { src: hero-field-live, size: [1494, 776], alt: "The same page with edit mode off: the sign still says Cheese, cut to order.", label: Edit mode off }
     - name: Your component, in their menu
-      caption: Your component, in their menu.
+      text: Title appears in the Add dialog’s Text group, with its icon and description.
       frames:
-        - { file: config, line: 34, hold: 1200, mark: { box: [9, 42, 60, 13], label: yours, side: right }, src: hero-menu, alt: "The Add a component dialog’s Text group: Body Text, Quote and Title, with Title’s heading icon and its description." }
-        - { file: config, line: 36, hold: 1200, mark: { box: [9, 42, 60, 13], label: yours, side: right }, src: hero-menu, alt: "The Add a component dialog’s Text group: Body Text, Quote and Title, with Title’s heading icon and its description." }
-        - { file: config, line: 37, hold: 1600, mark: { box: [9, 42, 60, 13], label: yours, side: right }, src: hero-menu, alt: "The Add a component dialog’s Text group: Body Text, Quote and Title, with Title’s heading icon and its description." }
+        - { file: config, lines: [34, 37], hold: 0, size: [576, 432], src: hero-menu, mark: { box: [4, 64.5, 64, 10.5], label: yours, side: right }, alt: "The Add a component dialog’s Text group: Body Text, Quote and Title, with Title’s heading icon and its description." }
     - name: Only looks from your theme
-      caption: Only looks from your theme.
-      note: Centred and Underlined come from the base theme.
-      noteFile: base-config
+      text: Your client picks from the styles you list. Centred and Underlined come from the base theme.
       frames:
-        - { file: config, line: 40, hold: 3500, mark: { box: [6, 73, 28, 17], label: yours, side: right }, src: hero-styles, alt: "A Title’s Style menu, open: Default, Centred, Underlined, Cheese label and Price ticket." }
+        - { file: config, lines: [40, 43], hold: 0, size: [768, 466], src: hero-styles, mark: { box: [7, 72, 27.5, 16], label: yours, side: right }, alt: "A Title’s Style menu, open: Default, Centred, Underlined, Cheese label and Price ticket." }
     - name: The server says no too
-      caption: "Not just the screen: the server says no too."
+      text: The heading holds one component. The admin says the group is full, and the API refuses a second one with a 422.
       frames:
-        - file: page
-          line: 17
-          hold: 3500
-          src: hero-limit
-          mark: { box: [78, 31, 15, 7.5], label: your limit, side: bottom }
-          alt: "The admin’s placement menu on the home page’s heading says This group is full."
-          request:
-            line: POST /_api/_/component_positions
-            status: 422
-            message: "The component group `heading_/_api/_/pages/…` is full: it holds at most 1 component."
-            full: "The component group `heading_/_api/_/pages/c7c6249d-b692-42e8-ac34-96faa4f6d1b5` is full: it holds at most 1 component."
-  after: "Also in the CWA starter template: logins and roles, scheduling, cache cleared on publish, live updates."
-# `at` and `phone`: where each part is in the wide and the tall picture, in percent (left, top, width, height).
-# `view` lights it in the picture without the editor.
+        - { file: page, lines: [14, 17], hold: 0, size: [1010, 240], src: hero-limit, mark: { box: [71, 45.5, 14, 19.5], label: your limit, side: right, phoneSide: bottom }, alt: "Cloning a Title onto the home page’s heading: the placement menu says Nothing can be placed here, because This group is full." }
+
 files:
   title: See it on the page. Know which file it is.
   alt: The cheese shop’s page in edit mode. The sign, Christmas cheese, is selected, and the manager bar is open below it with Title and Intro fields.
@@ -147,7 +106,7 @@ first:
       src: dev-first-home
       alt: A new CWA site in edit mode. It says Welcome to CWA, with a blue plus button below.
     - title: Make your component
-      text: The first two commands create the files. Add your fields and template, then run the migrations.
+      text: The first two commands create the files, and the bundle scaffolds the entity class. Add your fields and template, then Doctrine writes the migration for you to review and run.
       alt: The terminal, running the two generators and the two migration commands
       terminal: |-
         <u>$</u> docker compose exec app pnpm exec cwa make:component
@@ -162,6 +121,7 @@ first:
       text: Add a Sign, type into it and publish. That’s your component, on a real page.
       src: dev-first-sign
       alt: 'The same site with the sign on the page: Christmas cheese, taste it before you buy it.'
+  after: 'Also in the CWA starter template: logins and roles, scheduling, cache cleared on publish, live updates.'
 limits:
   title: Give them the keys. Keep the design.
   description: One sign at the top of the shop, and it has to be a price ticket.

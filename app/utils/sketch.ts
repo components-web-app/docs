@@ -1,16 +1,16 @@
 /**
  * A ring drawn round something as if by hand with a pen: one loop that starts off to one side, sweeps
  * round and runs past its start, a little tilted and uneven, thin at both ends and fuller in the middle.
- * Everything is in a 160 × 100 box, the shape of the pictures it goes over.
+ * Everything is in a box 100 high and as wide as the picture it goes over: `aspect` is its width over
+ * its height. A ring's box is in percent of the picture.
  */
 type Box = [left: number, top: number, width: number, height: number]
 export type Side = 'top' | 'bottom' | 'right' | 'left'
 
-const W = 160 / 100
 const H = 1
 const STEPS = 64
 
-function centre([left, top, width, height]: Box) {
+function centre([left, top, width, height]: Box, W: number) {
   const cx = (left + width / 2) * W
   const cy = (top + height / 2) * H
   const rx = (width / 2) * W + 1.5
@@ -32,11 +32,11 @@ function centre([left, top, width, height]: Box) {
 const line = (points: [number, number][]) => `M${points.map(([x, y]) => `${x.toFixed(2)},${y.toFixed(2)}`).join(' L')}`
 
 /** The pen's path, for the mask that draws the ring in. */
-export const sketchPath = (box: Box) => line(centre(box))
+export const sketchPath = (box: Box, aspect: number) => line(centre(box, aspect))
 
 /** The ring itself, filled: thin where the pen lands and lifts, fuller as it sweeps round. */
-export function sketchShape(box: Box, weight = 2) {
-  const points = centre(box)
+export function sketchShape(box: Box, aspect: number, weight = 2) {
+  const points = centre(box, aspect)
   const left: [number, number][] = []
   const right: [number, number][] = []
   points.forEach(([x, y], i) => {
@@ -54,7 +54,7 @@ export function sketchShape(box: Box, weight = 2) {
 }
 
 /** The ring's middle, for the dimmed picture's clear hole. */
-export function sketchHole([left, top, width, height]: Box) {
+export function sketchHole([left, top, width, height]: Box, W: number) {
   return { cx: (left + width / 2) * W, cy: top + height / 2, rx: (width / 2) * W + 2, ry: height / 2 + 1.5 }
 }
 
