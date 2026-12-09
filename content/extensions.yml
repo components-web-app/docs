@@ -81,12 +81,12 @@ items:
       - Sales reports, with charts, comparisons with the period before and a CSV download
     providers: 'Payments go through the shop’s payment methods, which the admin sets up. An offline method, with your own instructions for paying, is built in, and each payment provider adds its own methods with its own extension. Opayo is added this way, by <a href="/extensions-and-themes/ecommerce-opayo">Opayo payments</a>.'
     shots:
-      - needed: The E-commerce admin’s Orders list, 1440 × 900
-        alt: The E-commerce area of the admin, on its Orders tab, listing orders with their status and total
-      - needed: The E-commerce admin’s Sales page, 1440 × 900
-        alt: The Sales page, with the period’s totals and their changes, the net revenue chart and sales by product
-      - needed: The E-commerce admin’s Products list, 1440 × 900
-        alt: The Products list in the E-commerce area, with each product and the price it starts from
+      - src: ecommerce-orders.webp
+        alt: The Orders tab of the E-commerce admin, with search and filters by state and date, and the newest orders, each with its date, customer, total and a Paid or Refunded state
+      - src: ecommerce-sales.webp
+        alt: "The Sales page for November: net revenue, orders, units sold, refunds and the average order, each with its change from October, and a chart of daily net revenue"
+      - src: ecommerce-products.webp
+        alt: The Products list in the E-commerce admin, with each product's title and the price it starts from
     install:
       command: npx -p create-cwa cwa add ecommerce
       steps:
