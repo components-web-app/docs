@@ -30,9 +30,11 @@ const SCROLL = 150
 const text = (sample?: CodeSample) => sample?.text.split('\n') ?? []
 const file = (name: string) => name.split('/').pop()
 
-// How many lines fit, measured on the screen rather than the window, so the window can fit its file
+// How many lines fit, measured on the screen rather than the window, so the window can fit its file.
+// A file too long for the screen has its lines drawn closer together, down to a point, so all of it shows.
 const pre = useTemplateRef<HTMLElement>('pre')
 const rows = ref(18)
+const lineHeight = ref(22)
 function measure() {
   const screen = pre.value?.closest<HTMLElement>('.ds-work')
   if (!pre.value || !screen) {
@@ -40,10 +42,13 @@ function measure() {
   }
   const style = getComputedStyle(pre.value)
   const padding = parseFloat(style.paddingTop) + parseFloat(style.paddingBottom)
-  const line = parseFloat(style.lineHeight)
   const bar = pre.value.closest('.ds-editor')?.querySelector<HTMLElement>('.ds-tabbar')?.offsetHeight ?? 0
-  rows.value = Math.max(3, Math.floor((screen.clientHeight - bar - padding) / line))
-  emit('fit', Math.ceil(bar + padding + Math.max(text(props.to).length, text(props.peek?.to).length) * line + 2))
+  const room = screen.clientHeight - (parseFloat(getComputedStyle(screen).getPropertyValue('--room')) || 0) - bar - 2 - padding
+  const count = Math.max(text(props.to).length, text(props.peek?.to).length)
+  const line = parseFloat(style.getPropertyValue('--line')) || 22
+  lineHeight.value = Math.min(line, Math.max(line - 7, Math.floor(room / count)))
+  rows.value = Math.max(3, Math.floor(room / lineHeight.value))
+  emit('fit', Math.ceil(bar + padding + count * lineHeight.value + 2))
 }
 let observer: ResizeObserver | undefined
 onMounted(() => {
@@ -109,7 +114,7 @@ function go(smooth: boolean) {
   if (!pre.value || !following.value) {
     return
   }
-  const height = parseFloat(getComputedStyle(pre.value).lineHeight)
+  const height = lineHeight.value
   pre.value.scrollTo({ top: peeking.value ? 0 : shift.value * height, behavior: smooth ? 'smooth' : 'instant' })
 }
 function readerScrolled() {
@@ -164,6 +169,7 @@ const lines = computed(() => {
       <pre
         ref="pre"
         class="ds-scroll"
+        :style="{ '--lh': `${lineHeight}px` }"
         tabindex="0"
         role="region"
         :aria-label="peeking ? peek!.path : path"

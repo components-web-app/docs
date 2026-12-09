@@ -442,7 +442,8 @@
     padding: 14px 0;
     background: none;
     font-size: 13px;
-    line-height: 22px;
+    --line: 22px;
+    line-height: var(--lh, var(--line));
   }
   .ds .ds-editor code {
     width: max-content;
@@ -451,7 +452,7 @@
   }
   .ds .ds-editor code > span {
     position: relative;
-    min-height: 22px;
+    min-height: var(--lh, var(--line));
     text-indent: 0;
     padding-left: calc(52px + var(--i) * 1ch);
     padding-right: 16px;
@@ -490,10 +491,17 @@
     box-shadow: 0 30px 80px -30px #000;
     transition: top .5s ease-in-out, height .5s ease-in-out;
   }
+  /* Room above the window for the switch, inside the screen so it's never cut off */
+  .ds-work {
+    --room: 0px;
+  }
+  .ds-work:has(> .ds-switch) {
+    --room: 46px;
+  }
   .ds-fit .ds-win {
-    top: calc((100% - min(100%, var(--fit))) / 2);
+    top: calc(var(--room) + (100% - var(--room) - min(100% - var(--room), var(--fit))) / 2);
     bottom: auto;
-    height: min(100%, var(--fit));
+    height: min(100% - var(--room), var(--fit));
   }
   .ds-face {
     position: absolute;
@@ -516,7 +524,7 @@
   }
   /* The API's answer, as a browser shows JSON */
   .ds-fit .ds-switch {
-    top: calc((100% - min(100%, var(--fit))) / 2 - 46px);
+    top: calc((100% - var(--room) - min(100% - var(--room), var(--fit))) / 2);
   }
   .ds-json {
     flex: 1;
@@ -959,9 +967,6 @@
   }
 
   @media (max-width: 700px) {
-    .ds-device {
-      padding: 10px 14px 24px;
-    }
     .ds {
       --ds-h: min(48svh, 400px);
       display: block;
@@ -1012,7 +1017,9 @@
     .ds-tree li, .ds-tree-row {
       height: 24px;
     }
-    .ds-split {
+    .ds-split,
+    .ds-split.ds-narrow,
+    .ds-split.ds-wide {
       grid-template-columns: minmax(0, 1fr);
     }
     .ds-side {
@@ -1020,10 +1027,9 @@
     }
     .ds .ds-editor pre {
       font-size: 12px;
-      line-height: 20px;
+      --line: 20px;
     }
     .ds .ds-editor code > span {
-      min-height: 20px;
       padding-left: calc(36px + var(--i) * 1ch);
     }
     .ds .ds-editor code > span::before {
@@ -1074,7 +1080,7 @@
   /* The code and its result: a switch above the screen picks which is big */
   .ds-switch {
     position: absolute;
-    top: -46px;
+    top: 0;
     transition: top .5s ease-in-out;
     right: 0;
     z-index: 3;
@@ -1123,10 +1129,7 @@
     }
   }
   @media (max-width: 700px) {
-    .ds-switch,
-    .ds-fit .ds-switch {
-      top: -42px;
-    }
+
   }
 }
 
