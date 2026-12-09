@@ -529,6 +529,16 @@
   .files > .on {
     visibility: visible;
   }
+  .says {
+    display: grid;
+  }
+  .says p {
+    grid-area: 1 / 1;
+    visibility: hidden;
+  }
+  .says p.on {
+    visibility: visible;
+  }
   :is(.files, .says, .pic) {
     min-width: 0;
   }
@@ -1636,16 +1646,6 @@
     }
     .says {
       padding: 20px var(--side) 24px;
-    }
-    .files {
-      display: block;
-    }
-    .files > div {
-      display: none;
-      visibility: visible;
-    }
-    .files > .on {
-      display: block;
     }
     .hit span {
       padding: 0 7px;

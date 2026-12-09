@@ -131,13 +131,18 @@ test('developers - picking a part of the page shows its file, and nothing below 
     await page.setViewportSize({ width, height: 900 })
     await page.goto('/built-for/developers')
     await page.waitForLoadState('networkidle')
-    const height = () => page.locator('#files').evaluate(section => section.getBoundingClientRect().height)
+    const height = () => page.locator('section.see').evaluate(section => section.getBoundingClientRect().height)
     const before = await height()
     for (const [name, path] of [['Layout', 'Shop.vue'], ['Data', 'Sign.php'], ['Manager bar', 'admin/Sign.vue']] as const) {
-      await page.locator('.choose').getByRole('button', { name }).click()
-      await expect(page.locator('.files > .on')).toContainText(path)
+      const tab = page.locator('section.see').getByRole('tab', { name })
+      await tab.click()
+      await expect(tab).toHaveAttribute('aria-selected', 'true')
+      await expect(page.locator('section.see [role=tabpanel].on')).toContainText(path)
       expect(await height()).toBe(before)
     }
+    // The arrow keys move between the tabs
+    await page.keyboard.press('ArrowRight')
+    await expect(page.locator('section.see').getByRole('tab', { name: 'Data' })).toHaveAttribute('aria-selected', 'true')
   }
 })
 

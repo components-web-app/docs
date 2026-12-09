@@ -114,11 +114,16 @@ onMounted(() => requestAnimationFrame(() => requestAnimationFrame(() => moving.v
         </button>
       </div>
     </figure>
-    <div
-      class="says"
-      aria-live="polite"
-    >
-      <p>{{ file?.text }}</p>
+    <!-- Every part's words share one place, so the tallest sets the height and nothing below moves -->
+    <div class="says">
+      <p
+        v-for="item in files"
+        :key="item.id"
+        :class="{ on: item.id === picked }"
+        :aria-hidden="item.id !== picked"
+      >
+        {{ item.text }}
+      </p>
     </div>
     <div class="files">
       <div
