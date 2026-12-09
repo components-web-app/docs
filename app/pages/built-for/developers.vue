@@ -68,7 +68,7 @@ const tile = (name: string) => `tile-${name.toLowerCase().replace('frankenphp', 
         </div>
         <ol class="steps">
           <li
-            v-for="(step, index) in page.first.steps"
+            v-for="(step, index) in (page.first.steps as { title: string, text: string, src: string, alt: string, terminal?: string }[])"
             :key="step.title"
             :class="{ fold: phone, open: open.includes(index) }"
           >

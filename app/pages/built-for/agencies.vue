@@ -173,7 +173,7 @@ const products = COMPARISON_CLOSEST.products.map(id => COMPARISON_PRODUCTS.find(
         <div class="act">
           <ol class="script">
             <li
-              v-for="(line, index) in page.closing.script"
+              v-for="(line, index) in (page.closing.script as string[])"
               :key="line"
             >
               <b class="num">{{ index + 1 }}</b>{{ line }}
