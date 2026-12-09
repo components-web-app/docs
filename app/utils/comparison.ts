@@ -305,6 +305,7 @@ export const COMPARISON_ROWS: ComparisonRow[] = [
   {
     id: 'phone',
     label: 'Editors can make changes from a phone',
+    short: 'Edit from a phone',
     cells: {
       cwa: c('yes', 'In edit mode on the page, laid out for a phone: a bottom bar, sheets and long press'),
       wordpress: c('yes', 'Official iOS and Android apps; some features on self-hosted sites need Jetpack'),
@@ -409,7 +410,7 @@ export const COMPARISON_ROWS: ComparisonRow[] = [
 /** Built for Agencies' table: CWA vs the two closest products */
 export const COMPARISON_CLOSEST = {
   products: ['cwa', 'apostrophe', 'emdash'],
-  rows: ['live-page', 'guardrails', 'realtime', 'ai', 'version-history', 'cache'].map(id => COMPARISON_ROWS.find(row => row.id === id)!)
+  rows: ['live-page', 'guardrails', 'realtime', 'phone', 'ai', 'version-history', 'cache'].map(id => COMPARISON_ROWS.find(row => row.id === id)!)
 }
 
 /** How each mark reads */
