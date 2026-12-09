@@ -2,6 +2,9 @@
 // The copy is in content/index.yml and the code in code-samples/. Phones get the .hero, then HomePhone.vue in place of the .steps.
 definePageMeta({ colorMode: 'dark', scrollToTop: true })
 const page = await useNightPage('/')
+// The client brief and its count come from the Features page's list
+const featuresPage = await useNightPage('/features')
+const brief = computed(() => clientBrief(featuresPage.value.areas))
 const { data: samples } = await useCodeSamples()
 const { baseURL } = useRuntimeConfig().app
 
@@ -178,7 +181,10 @@ useDottedLine(art, line => root.value && homeLine(root.value, line))
         </figure>
       </section>
 
-      <HomeFlood :flood="page.flood" />
+      <HomeFlood
+        :flood="page.flood"
+        :brief="brief"
+      />
       <HomeLive :live="page.live" />
 
       <section class="plain end">
@@ -197,6 +203,7 @@ useDottedLine(art, line => root.value && homeLine(root.value, line))
     <HomePhone
       :page="page"
       :samples="samples"
+      :brief="brief"
     />
   </div>
 </template>

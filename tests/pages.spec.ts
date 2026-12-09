@@ -48,16 +48,35 @@ test('home - a real site can be picked', async ({ page }) => {
   await expect(page.getByRole('link', { name: 'Visit SRNT-E' })).toBeVisible()
 })
 
-test('home - the feature words are measured properly with reduced motion', async ({ browser, baseURL }) => {
-  const places = []
-  for (const reducedMotion of ['reduce', 'no-preference'] as const) {
-    const page = await browser.newPage({ baseURL, reducedMotion })
-    await page.goto('/')
-    await page.waitForLoadState('networkidle')
-    places.push(await page.locator('.flood li').evaluateAll(words => words.map(word => (word as HTMLElement).style.getPropertyValue('--x'))))
-    await page.close()
-  }
-  expect(places[0]).toEqual(places[1])
+test('home - the client brief plays once, and comes from the Features page', async ({ browser, baseURL }) => {
+  // With less motion it's finished from the start
+  const calm = await browser.newPage({ baseURL, reducedMotion: 'reduce' })
+  await calm.goto('/')
+  await calm.waitForLoadState('networkidle')
+  const finished = calm.locator('.steps .flood')
+  await expect(finished.locator('.brief.ended')).toHaveCount(1)
+  await expect(finished.getByRole('button', { name: /client brief/ })).toHaveCount(0)
+  await calm.goto('/features')
+  const total = await calm.locator('.fl li').count()
+  await calm.close()
+
+  const page = await browser.newPage({ baseURL })
+  await page.goto('/')
+  await page.waitForLoadState('networkidle')
+  const flood = page.locator('.steps .flood')
+  await expect(flood.locator('h2')).toHaveText(`You make the components. ${total} things off your plate.`)
+  await expect(flood.locator('.brief.ended')).toHaveCount(0)
+  // Screen readers get every line as a plain list; the animation is hidden from them
+  const lines = await flood.locator('ul.sr-only li').count()
+  expect(lines).toBeGreaterThanOrEqual(20)
+  await expect(flood.locator('.brief-lines')).toHaveAttribute('aria-hidden', 'true')
+  await flood.scrollIntoViewIfNeeded()
+  const button = flood.getByRole('button', { name: 'Pause: the client brief' })
+  await expect(button).toBeVisible()
+  await expect(flood.locator('.brief.ended')).toHaveCount(1, { timeout: 15000 })
+  await expect(flood.locator('.count')).toHaveText(String(total))
+  await expect(flood.getByRole('button', { name: 'Replay: the client brief' })).toBeVisible()
+  await page.close()
 })
 
 test('home - the dotted line keeps clear of the words, buttons and code', async ({ page }) => {
@@ -101,7 +120,7 @@ test('home - phones get their own order, and one clip plays at a time', async ({
     'They can’t break your design.',
     'It’s a draft until the day they choose.',
     'One PHP class. One Vue file.',
-    'You make the components. We give you the rest...',
+    'You make the components. 75 things off your plate.',
     'All built with CWA. No two alike.',
     'Built for'
   ])
@@ -122,7 +141,8 @@ test('home - readable without JavaScript', async ({ browser, baseURL }) => {
   const page = await context.newPage()
   await page.goto('/')
   await expect(page.locator('.steps').getByText('class Sign extends AbstractComponent')).toBeVisible()
-  await expect(page.locator('.flood li').first()).toBeVisible()
+  await expect(page.locator('.steps .flood .brief.ended ol li').first()).toBeAttached()
+  await expect(page.locator('.steps .flood .brief-end a')).toBeVisible()
   await context.close()
 })
 

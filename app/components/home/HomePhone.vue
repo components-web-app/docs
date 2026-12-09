@@ -4,14 +4,13 @@ import type { CodeSample } from '#shared/code-samples'
 // The home page under the hero, on phones. Every part goes heading, one line, then something to look
 // at. `tall` clips are for phones held upright.
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
-const props = defineProps<{ page: any, samples: Record<string, CodeSample> }>()
+const props = defineProps<{ page: any, samples: Record<string, CodeSample>, brief: { total: number, lines: string[] } }>()
 const steps = computed(() => props.page.steps)
 const films = computed(() => [
   { ...steps.value.edit, clip: 'stype', tall: 'type' },
   { ...steps.value.design, clip: 'sstyle', tall: 'style' },
   { ...steps.value.phoneDraft, clip: 'end', tall: 'clock' }
 ])
-const features = computed(() => [...props.page.flood.big, ...props.page.flood.large].map((text: string) => text.replace('|', ' ')))
 </script>
 
 <template>
@@ -58,21 +57,10 @@ const features = computed(() => [...props.page.flood.big, ...props.page.flood.la
       </div>
     </section>
 
-    <section class="list">
-      <NightHtml
-        as="h2"
-        :html="page.flood.title"
-      />
-      <ul>
-        <li
-          v-for="feature in features"
-          :key="feature"
-        >
-          {{ feature }}
-        </li>
-      </ul>
-      <NightLinks :links="page.flood.links" />
-    </section>
+    <HomeFlood
+      :flood="page.flood"
+      :brief="brief"
+    />
 
     <section class="real">
       <div>

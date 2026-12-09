@@ -39,7 +39,18 @@ export default defineContentConfig({
         sections: z.array(z.any()).optional(),
         faq: z.record(z.string(), z.any()).optional(),
         closing: z.record(z.string(), z.any()).optional(),
-        areas: z.array(z.any()).optional(),
+        // content/features.yml: every feature, and the client brief on the home page
+        areas: z.array(z.object({
+          id: z.string(),
+          title: z.string(),
+          description: z.string().optional(),
+          items: z.array(z.object({
+            title: z.string(),
+            text: z.string(),
+            brief: z.string().optional(),
+            briefOrder: z.number().optional()
+          }))
+        })).optional(),
         missing: z.record(z.string(), z.any()).optional(),
         files: z.record(z.string(), z.any()).optional(),
         map: z.record(z.string(), z.any()).optional(),

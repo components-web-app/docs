@@ -46,54 +46,15 @@ steps:
     title: One PHP class. <em>One Vue file.</em>
     description: A few lines of code, a little bit of styling, and that’s all.
 flood:
-  title: You make the components. <em>We give you the rest...</em>
-  links:
-    - label: See all the features
-      to: /features
-  # Nearest the heading first, in four sizes, most important first. Any number works; a phone leaves out the last ones.
-  # A | starts a new line.
-  big:
-    - Edit on|the page
-    - Drafts and|scheduled publishing
-    - New pages|without a developer
-  large:
-    - Logins and user roles
-    - SEO, sorted
-    - Always on-brand styles
-    - Images resized for you
-    - Automatic redirects
-    - Edit once, update everywhere
-  medium:
-    - Seriously fast pages
-    - Collaborative editing
-    - Password resets
-    - Conflict warnings
-    - Fix a live typo, keep your draft
-    - Drag and drop
-    - Articles, events and products
-    - Backups before migrations
-    - REST API
-    - Maintenance mode
-  small:
-    - Scales with your traffic
-    - Light on servers
-    - Real-time update notifications
-    - Offline support
-    - Flexible CI pipelines
-    - Test sites for branches
-    - Reusable extensions
-    - Docker and Kubernetes
-    - Take pages offline
-    - Edit on your phone
-    - See everywhere it’s used
-    - Private pages
-    - Share images made for you
-    - Checks before you publish
-    - Rules editors can’t break
-    - PDFs and video
-    - AI crawler controls
-    - Live form validation
-    - Add your own admin pages
+  # {N} is the number of features in content/features.yml; the brief's lines are their `brief` lines
+  title: You make the components. <em>{N} things off your plate.</em>
+  brief: Cheese shop website · client brief
+  yours:
+    - Design the components
+    - Make it look like their brand
+  yoursLabel: Your part
+  end: '{N} things off your plate.'
+  more: See all the features
 # The sites themselves are realSites in app/utils/site.ts
 live:
   title: All built with CWA. <em>No two alike.</em>

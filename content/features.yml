@@ -35,6 +35,8 @@ groups:
     title: Run it
     description: On your own servers, with the hard parts set up.
     areas: [running, speed]
+# `brief` is the same thing in a client's words, for the home page's client brief. The brief plays
+# the items with `briefOrder` first, in that order, then the rest as they come here.
 areas:
   - id: editing
     title: Editing
@@ -42,68 +44,89 @@ areas:
     items:
       - title: Page editing
         text: "In-context editing: click something on the real page and change it there."
+        brief: We need to change the words on the page ourselves
+        briefOrder: 1
       - title: Text editor
         text: A rich text editor that works on the page. It comes with the starter themes, and developers choose its buttons.
       - title: New components
         text: Pick a component from a searchable list, with a description of each one.
       - title: Styles
         text: Choose from the looks your developer made, so the page always fits the design.
+        brief: Keep it on-brand, whoever edits it
       - title: Reordering
         text: Drag and drop, or use Move up and Move down. A drop can be undone.
       - title: Moving
         text: Take a component from one page and put it on another.
       - title: Shared content
         text: Show one component in several places, and edit it once. You can see everywhere it’s used.
+        brief: Change the opening hours once, everywhere
       - title: See who’s editing
         text: See who else is on the page and what they’re working on.
       - title: Collaborative editing
         text: Two people can type in the same text at once, with each other’s cursors showing.
+        brief: Two of us editing at once
       - title: Conflict warnings
         text: If someone else changes the same field, you choose whose version to keep.
+        brief: Don’t lose my changes when someone else edits too
       - title: Keyboard editing
         text: Tab to any component, then press Enter to select it.
       - title: Dashboard
         text: One place for pages, data, routes, layouts, users and settings. It works on a phone too.
+        brief: Update it from my phone
   - id: publishing
     title: Publishing
     description: Get it ready first, then choose when people see it.
     items:
       - title: Drafts
         text: Change part of a live page while visitors still see the published version.
+        brief: Get the new prices ready before anyone sees them
+        briefOrder: 2
       - title: Fix a live typo, keep your draft
         text: Turn on Edit published version to change the live words straight away. Your draft stays as it is.
+        brief: Fix a typo now without publishing my draft
       - title: Scheduling
         text: "Scheduled publishing: pick a date and time, and the change goes live by itself."
+        brief: Put the Christmas offer live at midnight
+        briefOrder: 3
       - title: Page launches
         text: Schedule a whole page, and the pages under it wait until it’s live.
       - title: Taking pages offline
         text: Hide a page without losing its address or its content.
+        brief: Hide the summer menu until next year
       - title: Publishing checks
         text: Let a draft be half finished, and ask for the missing parts before it’s published.
       - title: Live updates
         text: When something is published, pages people already have open offer the new version.
       - title: Maintenance mode
         text: Close the site to visitors with one switch, while admins carry on working.
+        brief: Close the site while we sort something out
   - id: pages
     title: Pages and SEO
     description: Make pages, and help people find them.
     items:
       - title: New pages
         text: Editors make pages from your page templates, without a developer.
+        brief: Add pages without calling the developer
+        briefOrder: 4
       - title: Articles, events and products
         text: Design the page once. Each new record gets its own page.
+        brief: Add a new cheese and it gets its own page
       - title: Nested pages
         text: Put pages inside pages, with addresses to match.
       - title: Friendly URLs
         text: CWA suggests an address from the page’s title, and editors can change it.
       - title: Redirects
         text: Change or move a page and its old address sends people to the new one. You can add your own too.
+        brief: Old links must still work after we rename pages
       - title: Page titles
         text: Set the SEO title and meta description of every page.
+        brief: Choose the title Google shows for each page
       - title: Sitemap
         text: An XML sitemap of every live page, kept up to date for you.
+        brief: A sitemap for Google
       - title: Share images
         text: An Open Graph image for every page, made from its title and description.
+        brief: A proper picture when someone shares a page
       - title: Canonical URLs
         text: Tell search engines which address is the real one.
       - title: Robots.txt
@@ -120,16 +143,19 @@ areas:
         text: Sign in, sign out and stay signed in, with the pages already made.
       - title: Password resets
         text: People ask for a link by email and choose a new password.
+        brief: People must be able to reset their password
       - title: Email verification
         text: Check that an address is real when someone joins or changes it.
       - title: User accounts
         text: Add people, change their role or switch off an account.
       - title: User roles
         text: Let someone edit content, manage users, or both.
+        brief: Staff can edit, but not manage users
       - title: My account
         text: People change their own email address and password.
       - title: Private pages
         text: Keep pages for signed-in people, or for one role.
+        brief: Some pages for signed-in members only
   - id: media
     title: Media and forms
     description: Pictures, files and messages.
@@ -138,6 +164,7 @@ areas:
         text: Choose a picture and see it on the page.
       - title: Image resizing
         text: Each picture is made in several sizes as WebP, so phones don’t load a huge one.
+        brief: Photos mustn’t slow the site down on phones
       - title: Big photos
         text: Large photos are made smaller in the browser before they’re sent.
       - title: Files and video
@@ -146,10 +173,12 @@ areas:
         text: Keep files on your server, in Google Cloud Storage or in S3.
       - title: Forms
         text: Developers build a form once, and editors place it on any page.
+        brief: A contact form we can put on any page
       - title: Form checks
         text: Mistakes show while people fill in the form, using the same rules as the server.
       - title: Lists and search
         text: Show a list of articles or products, with pages, sorting and a search box.
+        brief: A list of all our cheeses, with a search box
   - id: developers
     title: For developers
     description: It’s a Symfony app and a Nuxt app, and both are yours.
@@ -186,6 +215,7 @@ areas:
     items:
       - title: Seriously fast pages
         text: Pages are served from cache, and publishing clears only the pages that use what changed.
+        brief: It has to be fast
       - title: Scales with your traffic
         text: On Kubernetes, more copies of Nuxt start by themselves when it’s busy. The API does the same once you turn on scaled mode.
       - title: Light on servers

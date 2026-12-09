@@ -16,31 +16,6 @@
   .film video:not(.ready) {
     opacity: 0;
   }
-  /* until the words are placed, or without JavaScript */
-  .flood.flood:not(.laid) {
-    flex-direction: column;
-    height: auto;
-    gap: 2em;
-    padding: 4em 0;
-  }
-  .flood:not(.laid) ul {
-    position: static;
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: .5em 1.4em;
-    padding: 0 var(--side);
-  }
-  .flood:not(.laid) li {
-    position: static;
-    white-space: normal;
-    translate: none;
-    opacity: 1;
-  }
-  /* main.css gives everything a tiny transition for reduced motion, and the words are measured as they're resized */
-  .flood li {
-    transition: none;
-  }
   /* the real sites: a plain list of large names */
   .live ul {
     margin-top: .7em;
@@ -577,114 +552,178 @@
       margin-top: 2.5em;
     }
   }
+  /* The client brief: a card that works through the list once, see HomeFlood.vue */
   .flood.flood {
+    --row: 52px;
+    --warm: rgb(255 236 214 / .22);
     position: relative;
     display: flex;
+    flex-direction: column;
     align-items: center;
-    justify-content: center;
-    height: var(--h);
-    min-height: 600px;
-    padding: 0;
-    overflow-x: clip;
-  }
-  .flood.flood>div {
-    position: relative;
-    z-index: 1;
-    width: auto;
-    margin: 0;
-    padding: .5em .6em;
+    height: auto;
+    padding: 120px var(--side);
     text-align: center;
-    background: #050504;
-    box-shadow: 0 0 1em 1em #050504;
   }
-  .flood.flood h2 {
-    font-size: clamp(34px,min(5.5vw,10vh),150px);
+  .flood h2 {
+    font-size: clamp(34px, min(4.4vw, 9vh), 96px);
     font-weight: 800;
     line-height: 1.04;
   }
   .flood em {
     display: block;
   }
-  .flood .go {
-    justify-content: center;
-    margin-top: 1.3em;
+  .brief {
+    width: min(760px, 100%);
+    margin-top: 64px;
+    border: 1px solid var(--warm);
+    background: #0b0a09;
+    font-size: 18px;
+    line-height: 24px;
+    text-align: left;
   }
-  .flood .go a {
-    font-size: 1.22em;
-    font-weight: 700;
-    padding: .85em 1.8em;
+  .brief-head {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 18px 28px;
+    border-bottom: 1px solid var(--warm);
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 18px;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: var(--cwa-muted);
   }
-  .flood ul {
+  .brief-head .count {
+    font-variant-numeric: tabular-nums;
+    color: var(--cwa-text);
+  }
+  .brief-lines {
+    height: calc(var(--row) * 5);
+    overflow: hidden;
+  }
+  .brief.moving .brief-lines {
+    -webkit-mask: linear-gradient(transparent, #000 calc(var(--row) * 1.1));
+    mask: linear-gradient(transparent, #000 calc(var(--row) * 1.1));
+  }
+  .brief ol {
+    translate: 0 calc(var(--shift) * var(--row) * -1);
+    transition: translate .35s ease;
+  }
+  .brief :is(ol, .yours) li {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    height: var(--row);
+    padding: 0 28px;
+  }
+  .brief li i {
+    position: relative;
+    flex: none;
+    width: 18px;
+    height: 18px;
+    border: 1.5px solid rgb(255 236 214 / .4);
+  }
+  .brief ol li i {
+    opacity: 0;
+    transition: opacity .2s;
+  }
+  .brief ol li.on i {
+    opacity: 1;
+  }
+  .brief ol li.done i {
+    border-color: rgb(255 236 214 / .3);
+    background: rgb(255 236 214 / .12);
+  }
+  .brief ol li i::after {
+    content: "";
     position: absolute;
-    inset: 0;
+    left: 5px;
+    top: 1px;
+    width: 5px;
+    height: 10px;
+    border: solid var(--cwa-text);
+    border-width: 0 2px 2px 0;
+    rotate: 45deg;
+    opacity: 0;
+    transition: opacity .15s;
   }
-  .flood li {
-    position: absolute;
-    left: 0;
-    top: 0;
-    white-space: pre;
-    font-weight: 500;
-    line-height: 1.12;
-    text-align: center;
-    letter-spacing: -.01em;
-    color: #f4efe8;
-    opacity: var(--o);
-    translate: var(--x) var(--y);
-    rotate: var(--r);
+  .brief ol li.done i::after {
+    opacity: 1;
   }
-  .flood .t0 {
-    --o: .68;
+  /* Written in left to right, then struck through, on one line or two */
+  .brief ol span {
+    clip-path: inset(0 100% 0 0);
+    color: var(--cwa-text);
+    text-decoration: line-through 1.5px transparent;
+    transition: clip-path var(--w) linear, color .3s, text-decoration-color .25s;
+  }
+  .brief ol li.on span {
+    clip-path: inset(-4px -4px -4px 0);
+  }
+  .brief ol li.done span {
+    color: var(--cwa-muted);
+    text-decoration-color: currentColor;
+  }
+  .brief .yours {
+    border-top: 1px solid var(--warm);
+    opacity: 0;
+    translate: 0 8px;
+    transition: opacity .5s, translate .5s;
+  }
+  .brief .yours li {
+    color: var(--cwa-teal);
     font-weight: 600;
   }
-  .flood .t1 {
-    --o: .53;
+  .brief .yours i {
+    border-color: var(--cwa-teal);
   }
-  .flood .t2 {
-    --o: .41;
+  .brief .yours small {
+    margin-left: auto;
+    white-space: nowrap;
+    font-size: 14px;
+    font-weight: 500;
   }
-  .flood .t3 {
-    --o: .38;
+  .brief-end.brief-end {
+    max-width: none;
+    margin: 0;
+    padding: 16px 28px 20px;
+    border-top: 1px solid var(--warm);
+    font-size: 16px;
+    color: var(--cwa-muted);
+    opacity: 0;
+    transition: opacity .5s .3s;
   }
-  .flood .off {
-    clip-path: inset(50%);
-    animation: none!important;
+  .brief-end a {
+    color: var(--cwa-teal);
+    text-decoration: underline;
+    text-decoration-color: var(--cwa-teal-deep);
+    text-underline-offset: .25em;
   }
-  .flood>button {
-    position: absolute;
-    right: calc(var(--side) - 12px);
-    bottom: 0;
-    z-index: 1;
+  .brief-end a:hover {
+    color: var(--cwa-text);
+  }
+  .brief.ended :is(.yours, .brief-end) {
+    opacity: 1;
+    translate: none;
+  }
+  .brief.quick,
+  .brief.quick * {
+    transition: none !important;
+  }
+  .flood > button {
     display: flex;
     align-items: center;
     justify-content: center;
     width: 44px;
     height: 44px;
+    margin: 8px 0 0 min(716px, calc(100% - 44px));
+    align-self: center;
   }
-  .flood>button svg {
+  .flood > button svg {
     width: 20px;
     height: 20px;
     fill: currentColor;
-  }
-  .flood.wait li {
-    opacity: 0;
-  }
-  .flood.run li {
-    animation: pop .32s var(--d) both,dim .6s 3s ease-in-out forwards;
-  }
-  .flood.run .go a {
-    animation: pulse .7s 3s ease-in-out;
-  }
-  .flood.hold li,
-  .flood.hold .go a {
-    animation-play-state: paused;
-  }
-  @media(min-width:768px) and (max-aspect-ratio:1/1) {
-    .flood.flood {
-      height: min(90vh,122vw);
-    }
-    .flood.flood h2 {
-      font-size: 7.2vw;
-    }
   }
   /* Phones, upright or on their side: the hero, then HomePhone.vue */
   .phone {
@@ -802,19 +841,30 @@
       min-height: 38px;
       padding-left: 14px;
     }
-    .list {
-      text-align: center;
+    .flood.flood {
+      --row: 62px;
+      padding: 0 var(--side);
+      margin: 0 0 var(--space);
     }
-    .list em {
-      display: block;
+    .flood h2 {
+      margin: 0;
     }
-    .list ul {
-      margin: 24px var(--side) 28px;
-      font-size: 20px;
-      line-height: 28px;
+    .brief {
+      margin-top: 28px;
+      font-size: 16px;
+      line-height: 21px;
     }
-    .list li {
-      padding: 5px 0;
+    .brief-head,
+    .brief :is(ol, .yours) li,
+    .brief-end.brief-end {
+      padding-inline: 16px;
+    }
+    .brief :is(ol, .yours) li {
+      gap: 12px;
+    }
+    .brief-head {
+      font-size: 12px;
+      letter-spacing: .04em;
     }
     .phone .go {
       justify-content: center;
@@ -937,6 +987,3 @@
     }
   }
 }
-@keyframes dim{from{opacity:1}to{opacity:var(--o)}}
-@keyframes pulse{45%{scale:1.07}}
-@keyframes pop{0%{opacity:0;scale:.2;translate:var(--u) var(--v);animation-timing-function:cubic-bezier(.15,.7,.4,1)}12%{opacity:1}62%{scale:1.08;translate:var(--x) var(--y)}to{opacity:1;scale:1;translate:var(--x) var(--y)}}
