@@ -16,7 +16,7 @@ defineProps<{ shot?: { src?: string, alt?: string, needed?: string }, name: stri
       v-else
       class="ext-shot-none"
     >
-      <span>A screenshot of {{ name }} is on its way.</span>
+      <span>{{ shot?.alt ? `Screenshot to come: ${shot.alt}.` : `A screenshot of ${name} is on its way.` }}</span>
     </div>
   </figure>
 </template>

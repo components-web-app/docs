@@ -1,7 +1,8 @@
 # The themes and extensions on /extensions-and-themes, each with its own page at /extensions-and-themes/<slug>.
 # Only public ones, and only what their repository says: the README, theme.json or extension.json, and the docs.
 # `shots`: a picture from public/images/built-for (`src`, with `alt`), or `needed`, which shows a placeholder
-# saying which screenshot is still to come. `install.steps` may hold <code> and links.
+# saying which screenshot is still to come (with `alt`, what it will show). `install.steps` may hold <code> and links.
+# `status` and `version` mark an early release (the extensions are 0.1.0-alpha.1); the themes have no version of their own.
 items:
   - slug: base
     name: Base
@@ -68,14 +69,24 @@ items:
     name: E-commerce
     type: Extension
     text: 'A shop for digital goods: catalogue, basket, coupons, checkout, orders, downloads, receipts and sales reports.'
+    status: Early alpha
+    version: 0.1.0-alpha.1
     summary: A shop for digital goods, added to any CWA site as packages, so it updates like any other dependency.
     adds:
       - A catalogue, prices and coupons
       - A basket page and a one-page checkout
       - Payment through the shop’s payment methods, with an offline method built in
       - The customer’s account, with their orders, downloads and receipts
-      - Sales reports
-    shots: []
+      - An E-commerce area in the admin, with orders, refunds, coupons, payment methods and products
+      - Sales reports, with charts, comparisons with the period before and a CSV download
+    providers: 'Payments go through the shop’s payment methods, which the admin sets up. An offline method, with your own instructions for paying, is built in, and each payment provider adds its own methods with its own extension. Opayo is added this way, by <a href="/extensions-and-themes/ecommerce-opayo">Opayo payments</a>.'
+    shots:
+      - needed: The E-commerce admin’s Orders list, 1440 × 900
+        alt: The E-commerce area of the admin, on its Orders tab, listing orders with their status and total
+      - needed: The E-commerce admin’s Sales page, 1440 × 900
+        alt: The Sales page, with the period’s totals and their changes, the net revenue chart and sales by product
+      - needed: The E-commerce admin’s Products list, 1440 × 900
+        alt: The Products list in the E-commerce area, with each product and the price it starts from
     install:
       command: npx -p create-cwa cwa add ecommerce
       steps:
@@ -87,8 +98,10 @@ items:
   - slug: ecommerce-opayo
     name: Opayo payments
     type: Extension
-    text: Card payments with 3-D Secure, PayPal, Apple Pay and Google Pay, for the E-commerce extension.
-    summary: Opayo payments for the E-commerce extension’s checkout.
+    text: 'Adds Opayo to the E-commerce extension: cards with 3-D Secure, PayPal, Apple Pay and Google Pay.'
+    status: Early alpha
+    version: 0.1.0-alpha.1
+    summary: 'Adds Opayo to the E-commerce extension: cards with 3-D Secure, PayPal, Apple Pay and Google Pay, as payment methods in its checkout.'
     adds:
       - Opayo’s card form, with 3-D Secure
       - A PayPal button
@@ -98,7 +111,7 @@ items:
     install:
       command: npx -p create-cwa cwa add ecommerce-opayo
       steps:
-        - Add the E-commerce extension first. If it isn’t there yet, <code>cwa add</code> asks you to add it.
+        - Add the <a href="/extensions-and-themes/ecommerce">E-commerce</a> extension first. If it isn’t there yet, <code>cwa add</code> asks you to add it.
         - You need an Opayo account. It installs the extension’s Composer and npm packages, writes its settings to <code>api/config/</code> and adds its Nuxt module to <code>app/extensions.json</code>.
         - Commit it all with <code>cwa.ecommerce-opayo.lock.json</code>.
       docs: { label: Opayo payments’ README on GitHub, to: 'https://github.com/components-web-app/extensions/tree/main/ecommerce-opayo#readme' }

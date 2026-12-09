@@ -28,7 +28,10 @@ defineOgImage('Docs.satori', {
         class="xitem"
       >
         <header>
-          <span class="kind">{{ item.type }}</span>
+          <span class="kind">{{ item.type }}<template v-if="item.version"> · {{ item.version }}</template><ExtBadge
+            v-if="item.status"
+            :label="item.status"
+          /></span>
           <h1>{{ item.name }}</h1>
           <p>{{ item.summary }}</p>
         </header>
@@ -52,6 +55,19 @@ defineOgImage('Docs.satori', {
               {{ line }}
             </li>
           </ul>
+        </section>
+
+        <section
+          v-if="item.providers"
+          aria-labelledby="providers"
+        >
+          <h2 id="providers">
+            Payment providers
+          </h2>
+          <NightHtml
+            as="p"
+            :html="item.providers"
+          />
         </section>
 
         <section aria-labelledby="install">
@@ -93,6 +109,10 @@ defineOgImage('Docs.satori', {
   padding: var(--s5) 0 var(--s6);
 }
 .kind {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 12px;
   font-size: 16px;
   font-weight: 600;
   color: var(--cwa-muted);

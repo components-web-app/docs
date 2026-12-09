@@ -25,7 +25,7 @@ test('extensions and themes - the overview links each card to its page, and the 
     await expect(card.locator('a')).toHaveAttribute('href', `/extensions-and-themes/${item.slug}`)
   }
   await expect(page.locator('.xsteps .cb')).toHaveCount(3)
-  await expect(page.locator('.ext-side a[aria-current="page"]')).toHaveText('Extensions & Themes')
+  await expect(page.locator('.ext-side a[aria-current="page"]')).toHaveText('Overview')
 
   await page.getByRole('button', { name: 'Product' }).click()
   await expect(page.locator('.menu-panel').getByRole('link', { name: /Extensions & Themes/ })).toBeVisible()

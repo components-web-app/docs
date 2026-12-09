@@ -13,7 +13,10 @@ defineProps<{ item: ExtensionItem }>()
       :name="item.name"
     />
     <div class="ext-card-body">
-      <span class="ext-card-kind">{{ item.type }}</span>
+      <span class="ext-card-kind">{{ item.type }}<ExtBadge
+        v-if="item.status"
+        :label="item.status"
+      /></span>
       <h4>
         <NuxtLink :to="`${EXTENSIONS_PATH}/${item.slug}`">
           {{ item.name }}
@@ -43,6 +46,9 @@ defineProps<{ item: ExtensionItem }>()
   padding: 28px 32px 32px;
 }
 .ext-card-kind {
+  display: flex;
+  align-items: center;
+  gap: 10px;
   font-size: 14px;
   font-weight: 600;
   color: var(--cwa-muted);

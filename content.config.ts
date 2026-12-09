@@ -88,6 +88,9 @@ export default defineContentConfig({
           type: z.enum(['Theme', 'Extension']),
           text: z.string(),
           summary: z.string(),
+          status: z.string().optional(),
+          version: z.string().optional(),
+          providers: z.string().optional(),
           adds: z.array(z.string()),
           shots: z.array(z.object({
             src: z.string().optional(),

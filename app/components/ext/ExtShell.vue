@@ -34,16 +34,17 @@ watch(() => route.path, () => open.value = false)
         class="ext-side-list"
         :class="{ open }"
       >
-        <SiteNavLink
-          class="ext-top"
-          :link="{ label: 'Extensions & Themes', to: EXTENSIONS_PATH }"
-        />
-        <div
+        <b class="ext-label">Extensions &amp; Themes</b>
+        <ul>
+          <li>
+            <SiteNavLink :link="{ label: 'Overview', to: EXTENSIONS_PATH }" />
+          </li>
+        </ul>
+        <template
           v-for="group in groups"
           :key="group.title"
-          class="ext-group"
         >
-          <b>{{ group.title }}</b>
+          <b class="ext-group">{{ group.title }}</b>
           <ul>
             <li
               v-for="link in group.links"
@@ -52,11 +53,16 @@ watch(() => route.path, () => open.value = false)
               <SiteNavLink :link="link" />
             </li>
           </ul>
-        </div>
-        <SiteNavLink
-          class="ext-top ext-own"
-          :link="{ label: 'Build your own', to: '/extending-the-cwa' }"
-        />
+        </template>
+        <b class="ext-group">Make one</b>
+        <ul>
+          <li>
+            <SiteNavLink
+              class="ext-docs"
+              :link="{ label: 'Build your own', to: '/extending-the-cwa' }"
+            />
+          </li>
+        </ul>
       </div>
     </nav>
     <div class="ext-main">
@@ -74,9 +80,9 @@ watch(() => route.path, () => open.value = false)
 }
 .ext-side {
   position: sticky;
-  top: calc(var(--bar) + 40px);
+  top: var(--bar);
   align-self: start;
-  max-height: calc(100svh - var(--bar) - 80px);
+  max-height: calc(100svh - var(--bar));
   padding-top: var(--s5);
   overflow-y: auto;
   font-size: 15px;
@@ -87,45 +93,46 @@ watch(() => route.path, () => open.value = false)
 }
 .ext-side-list {
   display: grid;
-  gap: 20px;
 }
-.ext-side a {
-  display: block;
-  padding: 6px 12px;
+.ext-label {
+  margin-bottom: 12px;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 18px;
+  letter-spacing: .06em;
+  text-transform: uppercase;
   color: var(--cwa-muted);
-  text-decoration: none;
 }
-.ext-side a:hover {
-  color: var(--cwa-text);
+.ext-group {
+  margin: 20px 0 6px;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 18px;
+  color: var(--cwa-dim);
 }
-.ext-side .ext-top {
-  margin-left: -12px;
-  font-weight: 600;
-  color: var(--cwa-text);
-}
-.ext-side .ext-own::after {
-  content: " ›";
-}
-.ext-group b {
-  display: block;
-  padding: 6px 0;
-  font-weight: 600;
-  color: var(--cwa-text);
-}
-.ext-group ul {
+.ext-side ul {
   margin: 0;
   padding: 0;
   list-style: none;
   border-left: 1px solid var(--cwa-line-strong);
 }
-.ext-group li a {
+.ext-side a {
   position: relative;
+  display: block;
+  padding: 6px 12px;
+  color: var(--cwa-para);
+  text-decoration: none;
+  transition: background-color .12s, color .12s;
+}
+.ext-side a:hover {
+  background: var(--cwa-raised);
+  color: var(--cwa-text);
 }
 .ext-side a[aria-current="page"] {
   font-weight: 500;
   color: var(--cwa-teal);
 }
-.ext-group a[aria-current="page"]::before {
+.ext-side a[aria-current="page"]::before {
   content: "";
   position: absolute;
   top: 0;
@@ -133,6 +140,11 @@ watch(() => route.path, () => open.value = false)
   left: -1px;
   width: 2px;
   background: var(--cwa-teal);
+}
+/* It leaves this section for the docs */
+.ext-side .ext-docs::after {
+  content: " →";
+  color: var(--cwa-muted);
 }
 .ext-main {
   min-width: 0;
@@ -187,10 +199,6 @@ watch(() => route.path, () => open.value = false)
   }
   .ext-side-list.open {
     display: grid;
-  }
-  .ext-side .ext-top {
-    margin-left: 0;
-    padding-left: 0;
   }
 }
 </style>
