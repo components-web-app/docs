@@ -131,6 +131,10 @@ useDottedLine(root, art)
               alt="Nuxt"
             >
           </div>
+          <SiteNavLink
+            class="more"
+            :link="steps.component.more"
+          />
         </div>
         <figure class="sharp">
           <NightCode
@@ -195,6 +199,10 @@ useDottedLine(root, art)
             <b>Sign.vue</b>
             <code>ticket: { label: <i>'Price ticket'</i>, <span class="_">classes: <i>'price-ticket'</i> }</span></code>
           </div>
+          <SiteNavLink
+            class="more"
+            :link="steps.design.more"
+          />
         </div>
         <figure class="sharp">
           <HomeFilm
@@ -211,6 +219,10 @@ useDottedLine(root, art)
             :html="steps.draft.title"
           />
           <p>{{ steps.draft.description }}</p>
+          <SiteNavLink
+            class="more"
+            :link="steps.draft.more"
+          />
         </div>
         <figure class="sharp">
           <HomeFilm

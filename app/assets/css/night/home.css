@@ -469,6 +469,20 @@
   .cb.cb code>span {
     min-height: 1.6em;
   }
+  /* a quiet link to find out more */
+  .more {
+    display: inline-block;
+    margin-top: 1.1em;
+    padding: .25em 0;
+    font-size: max(16px, .82em);
+    color: #b3aca2;
+    text-decoration: underline;
+    text-decoration-color: #57504a;
+    text-underline-offset: .3em;
+  }
+  .more:hover {
+    color: #5eead4;
+  }
   .line {
     margin-top: 1.5em;
     max-width: 100%;
