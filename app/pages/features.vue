@@ -74,17 +74,15 @@ const area = (id: string) => page.value.areas.find((item: { id: string }) => ite
           class="sub"
         >
           <h3>{{ area(id).title }}</h3>
-          <PromoFold :label="`Show all ${area(id).items.length}`">
-            <ul class="fl">
-              <li
-                v-for="item in area(id).items"
-                :key="item.title"
-              >
-                <h4>{{ item.title }}</h4>
-                <p>{{ item.text }}</p>
-              </li>
-            </ul>
-          </PromoFold>
+          <ul class="fl">
+            <li
+              v-for="item in area(id).items"
+              :key="item.title"
+            >
+              <h4>{{ item.title }}</h4>
+              <p>{{ item.text }}</p>
+            </li>
+          </ul>
         </div>
       </div>
     </section>

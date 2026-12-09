@@ -1,21 +1,19 @@
 <script setup lang="ts">
-// Questions that open one at a time. `text` may hold links and <code>.
-defineProps<{ items: { title: string, text: string, links?: { label: string, to: string }[] }[] }>()
+// Questions and their answers, all open, in two columns. `text` may hold links and <code>.
+defineProps<{ items: { title: string, text: string }[] }>()
 </script>
 
 <template>
-  <div class="asks">
-    <details
+  <dl class="asks">
+    <div
       v-for="item in items"
       :key="item.title"
     >
-      <summary><h3>{{ item.title }}</h3></summary>
-      <div>
-        <NightHtml
-          as="p"
-          :html="item.text"
-        />
-      </div>
-    </details>
-  </div>
+      <dt>{{ item.title }}</dt>
+      <NightHtml
+        as="dd"
+        :html="item.text"
+      />
+    </div>
+  </dl>
 </template>

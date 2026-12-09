@@ -126,7 +126,6 @@ limits:
   title: Give them the keys. Keep the design.
   description: One sign at the top of the shop, and it has to be a price ticket.
   path: app/app/cwa/pages/HomePageTemplate.vue
-  fold: See the template’s code
   text: That’s all an editor can add here. Default is the plain version, with no style.
   alt: The Add a component window. It offers only Sign, and the Style menu has Default and Price ticket.
   api: The rules are checked by the API, not just the admin.
@@ -142,7 +141,6 @@ map:
     - title: An editor publishes
       text: The API clears the cached pages that used that content, and Mercure tells any open browsers.
   ill: Two figures marked API Platform and Nuxt, holding up a bridge where the CWA logo is being built
-  fold: 'Step by step: a request through the stack'
   note: 'This is how the template sets it up. Busy sites on Kubernetes can move the cache and Mercure out of the container.'
 running:
   title: Your servers. Your code.

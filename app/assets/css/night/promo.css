@@ -153,8 +153,7 @@
     content: "$ ";
     color: var(--cwa-dim);
   }
-  :is(.cmd, .cb) .cb-copy,
-  .whole {
+  :is(.cmd, .cb) .cb-copy {
     min-width: 72px;
     min-height: 44px;
     margin-left: auto;
@@ -164,22 +163,21 @@
     font: 600 14px/20px var(--cwa-font);
     color: var(--cwa-text);
   }
-  :is(.cmd, .cb) .cb-copy:hover,
-  .whole:hover {
+  :is(.cmd, .cb) .cb-copy:hover {
     border-color: var(--cwa-teal);
     background: var(--cwa-bg);
   }
 
   /* Links: one style, teal with a dark teal underline */
   :is(.small, .more-sites, .srcs) a,
-  p > a {
+  :is(p, dd) > a {
     color: var(--cwa-teal);
     text-decoration: underline;
     text-decoration-color: var(--cwa-teal-deep);
     text-underline-offset: .25em;
   }
   :is(.small, .more-sites, .srcs) a:hover,
-  p > a:hover {
+  :is(p, dd) > a:hover {
     color: var(--cwa-text);
   }
   .small {
@@ -644,20 +642,6 @@
     padding-right: 16px;
     padding-left: calc(20px + var(--i) * 1ch);
   }
-  .cb.cut pre {
-    max-height: 230px;
-    overflow: hidden;
-    -webkit-mask: linear-gradient(#000 70%, transparent);
-    mask: linear-gradient(#000 70%, transparent);
-  }
-  .whole {
-    display: block;
-    width: 100%;
-    min-height: 52px;
-    margin: 0;
-    font-size: 16px;
-    font-weight: 700;
-  }
   .bit {
     margin-top: var(--s4);
   }
@@ -737,52 +721,6 @@
     color: var(--cwa-dim);
     text-decoration: none;
   }
-  .fold h3 button {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 12px;
-    width: 100%;
-    min-height: 52px;
-    font: 700 19px/1.4 var(--cwa-font);
-    text-align: left;
-    color: var(--cwa-text);
-  }
-  .fold h3 button::after,
-  .pf::after {
-    content: "+";
-    font-size: 1.4em;
-    line-height: 1;
-    color: var(--cwa-teal);
-  }
-  .fold.open h3 button::after,
-  .pf[aria-expanded=true]::after {
-    content: "–";
-  }
-  .fold:not(.open) :is(.txt p, .see) {
-    display: none;
-  }
-
-  /* Long extras fold behind a button named after them, on phones */
-  .pf {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 12px;
-    width: 100%;
-    min-height: 52px;
-    margin-top: var(--s3);
-    padding: 10px 16px;
-    border: 1px solid var(--cwa-line-bold);
-    background: var(--cwa-bg);
-    font: 600 16px/1.4 var(--cwa-font);
-    text-align: left;
-    color: var(--cwa-text);
-  }
-  .pf + * {
-    margin-top: var(--s3);
-  }
-
   /* The keys: two rows, one big thing each */
   .keys .row {
     display: grid;
@@ -998,43 +936,26 @@
   .facts h3 {
     font-size: 1.2em;
   }
+  /* The questions, all open: the heading, then two columns of question and answer under it */
+  .pair:has(> .asks) {
+    display: block;
+  }
   .asks {
     display: grid;
-    gap: 2px;
-    margin-top: var(--s5);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--s5) clamp(40px, 5vw, 96px);
+    margin: var(--s5) 0 0;
   }
-  .asks summary {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 16px;
-    min-height: 56px;
-    padding: 10px 20px;
-    background: var(--cwa-raised);
-    list-style: none;
-    cursor: pointer;
+  .asks dt {
+    font-size: 19px;
+    font-weight: 700;
+    line-height: 1.4;
+    color: var(--cwa-text);
   }
-  .asks summary::-webkit-details-marker {
-    display: none;
-  }
-  .asks summary::after {
-    content: "+";
-    font-size: 1.5em;
-    line-height: 1;
-    color: var(--cwa-teal);
-  }
-  .asks [open] summary::after {
-    content: "–";
-  }
-  .asks summary:hover {
-    background: var(--cwa-control);
-  }
-  .asks h3 {
-    font-size: 1em;
-  }
-  .asks details > div {
-    padding: 20px 20px 8px;
-    background: var(--cwa-panel);
+  .asks dd {
+    max-width: 60ch;
+    margin: 12px 0 0;
+    color: var(--cwa-para);
   }
 
   /* A feature: the words beside a clip or an illustration */
@@ -1773,10 +1694,6 @@
     .steps .txt {
       padding: 0;
     }
-    .steps .fold .txt,
-    .fold .num {
-      align-self: center;
-    }
     .steps h3 {
       font-size: 21px;
     }
@@ -1885,10 +1802,9 @@
       gap: var(--s4);
     }
     .asks {
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--s4);
       margin-top: var(--s4);
-    }
-    .asks summary {
-      padding: 10px 16px;
     }
     .end .wrap {
       padding-block: 0;
@@ -1923,9 +1839,6 @@
     }
     .sub h3 {
       margin-bottom: var(--s2);
-    }
-    .sub .pf {
-      margin-top: 0;
     }
     .jump {
       display: grid;

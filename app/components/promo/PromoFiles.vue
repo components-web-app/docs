@@ -16,7 +16,6 @@ const PICTURES = [['base', 'edit'], ['lit v', 'view'], ['lit e', 'edit']] as con
 const phone = usePhone()
 const picked = ref('component')
 const moving = ref(false)
-const whole = ref<string[]>([])
 const tabs = useTemplateRef<HTMLButtonElement[]>('tabs')
 const file = computed(() => props.files.find(item => item.id === picked.value))
 const box = (item?: PageFile) => (phone.value ? item?.phone : item?.at) ?? [0, 0, 0, 0]
@@ -28,8 +27,6 @@ const lit = computed(() => {
   const [x = 0, y = 0, w = 0, h = 0] = box(file.value)
   return { clipPath: `inset(${y}% ${Math.max(0, 100 - x - w)}% ${Math.max(0, 100 - y - h)}% ${x}%)` }
 })
-// Long files on phones: the first lines, then the whole file on request
-const cut = (item: PageFile) => phone.value && !whole.value.includes(item.id) && (props.samples[item.sample]?.lines.length ?? 0) >= 16
 
 // Arrow keys, Home and End move between the tabs
 function key(event: KeyboardEvent, index: number) {
@@ -135,18 +132,9 @@ onMounted(() => requestAnimationFrame(() => requestAnimationFrame(() => moving.v
         :class="{ on: item.id === picked }"
       >
         <NightCode
-          :class="{ cut: cut(item) }"
           :sample="samples[item.sample]"
           :path="item.path"
         />
-        <button
-          v-if="cut(item)"
-          type="button"
-          class="whole"
-          @click="whole.push(item.id)"
-        >
-          See the whole file
-        </button>
       </div>
     </div>
   </div>

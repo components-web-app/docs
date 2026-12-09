@@ -13,10 +13,6 @@ defineOgImage('Docs.satori', {
   title: page.value.title,
   description: page.value.description
 })
-// On phones, each step of the first hour folds, and its title opens it
-const phone = usePhone()
-const open = ref<number[]>([])
-const flip = (index: number) => open.value = open.value.includes(index) ? open.value.filter(item => item !== index) : [...open.value, index]
 const tile = (name: string) => `tile-${name.toLowerCase().replace('frankenphp', 'franken-php')}.svg`
 </script>
 
@@ -75,23 +71,10 @@ const tile = (name: string) => `tile-${name.toLowerCase().replace('frankenphp', 
           <li
             v-for="(step, index) in (page.first.steps as { title: string, text: string, src: string, alt: string, terminal?: string }[])"
             :key="step.title"
-            :class="{ fold: phone, open: open.includes(index) }"
           >
             <b class="num">{{ index + 1 }}</b>
             <div class="txt">
-              <h3>
-                <button
-                  v-if="phone"
-                  type="button"
-                  :aria-expanded="open.includes(index)"
-                  @click="flip(index)"
-                >
-                  {{ step.title }}
-                </button>
-                <template v-else>
-                  {{ step.title }}
-                </template>
-              </h3>
+              <h3>{{ step.title }}</h3>
               <p>{{ step.text }}</p>
             </div>
             <div class="see">
@@ -141,12 +124,10 @@ const tile = (name: string) => `tile-${name.toLowerCase().replace('frankenphp', 
           />
         </div>
         <div class="rule">
-          <PromoFold :label="page.limits.fold">
-            <NightCode
-              :sample="samples['HomePageTemplate.vue']"
-              :path="page.limits.path"
-            />
-          </PromoFold>
+          <NightCode
+            :sample="samples['HomePageTemplate.vue']"
+            :path="page.limits.path"
+          />
           <p>{{ page.limits.text }}</p>
           <p>{{ page.limits.api }}</p>
         </div>
@@ -179,16 +160,14 @@ const tile = (name: string) => `tile-${name.toLowerCase().replace('frankenphp', 
         >
           <PromoMap />
         </figure>
-        <PromoFold :label="page.map.fold">
-          <ol class="flow">
-            <li
-              v-for="step in page.map.steps"
-              :key="step.title"
-            >
-              <b>{{ step.title }}</b>{{ step.text }}
-            </li>
-          </ol>
-        </PromoFold>
+        <ol class="flow">
+          <li
+            v-for="step in page.map.steps"
+            :key="step.title"
+          >
+            <b>{{ step.title }}</b>{{ step.text }}
+          </li>
+        </ol>
         <NightHtml
           as="p"
           class="note"
