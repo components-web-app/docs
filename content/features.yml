@@ -168,7 +168,7 @@ areas:
           label: Site Config & SEO
           to: /nuxt-module/configuration/site-config-and-seo
       - title: Server rendering
-        text: Search engines and visitors get a finished HTML page.
+        text: Search engines and visitors get a finished page.
         link:
           label: How It All Works
           to: /core-concepts/architecture
