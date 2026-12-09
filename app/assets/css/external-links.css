@@ -1,0 +1,21 @@
+/* Links to other websites (app/plugins/external-links.client.ts) */
+.new-tab-note {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+/* A small arrow out of a box, in the link's own colour, after a link in running text */
+.new-tab-arrow {
+  content: "";
+  display: inline-block;
+  width: .7em;
+  height: .7em;
+  margin-left: .2em;
+  vertical-align: .05em;
+  background: currentColor;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M11 3h6v6h-2V6.4l-6.3 6.3-1.4-1.4L13.6 5H11V3Zm-6 2h4v2H5v8h8v-4h2v6H3V5h2Z'/%3E%3C/svg%3E") center / contain no-repeat;
+  opacity: .75;
+}
