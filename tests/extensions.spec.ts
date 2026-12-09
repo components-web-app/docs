@@ -1,6 +1,11 @@
 import { test, expect } from '@playwright/test'
+import { parse } from 'yaml'
+import { readFileSync } from 'node:fs'
 
-test('extensions and themes - the list comes from content/extensions.yml, and the Product menu links the page', async ({ page }) => {
+// The list every page is made from
+const { items } = parse(readFileSync(new URL('../content/extensions.yml', import.meta.url), 'utf8')) as { items: { slug: string, name: string, install: { command: string } }[] }
+
+test('extensions and themes - the overview links each card to its page, and the Product menu links the overview', async ({ page }) => {
   const errors: string[] = []
   page.on('pageerror', err => errors.push(err.message))
   const response = await page.goto('/extensions-and-themes')
@@ -12,22 +17,45 @@ test('extensions and themes - the list comes from content/extensions.yml, and th
   const available = page.locator('#available')
   await expect(available.getByRole('heading', { level: 3, name: 'Themes' })).toBeVisible()
   await expect(available.getByRole('heading', { level: 3, name: 'Extensions' })).toBeVisible()
-  await expect(available.getByRole('heading', { level: 4, name: 'Base' })).toBeVisible()
-  await expect(available.getByRole('link', { name: 'E-commerce on GitHub' })).toHaveAttribute('href', /github\.com\/components-web-app\/extensions/)
-  // Every card says what it needs, and the command that adds it
-  const cards = available.locator('.xcards li')
-  expect(await cards.count()).toBeGreaterThan(0)
-  for (const card of await cards.all()) {
-    await expect(card.locator('dd')).not.toBeEmpty()
-    await expect(card.locator('.add code')).toContainText('npx -p create-cwa cwa add ')
+  // One card per item, each with one link, to its page
+  await expect(available.locator('.ext-card')).toHaveCount(items.length)
+  for (const item of items) {
+    const card = available.locator('.ext-card', { has: page.getByRole('heading', { level: 4, name: item.name, exact: true }) })
+    await expect(card.locator('a')).toHaveCount(1)
+    await expect(card.locator('a')).toHaveAttribute('href', `/extensions-and-themes/${item.slug}`)
   }
-  await expect(available.getByRole('button', { name: 'Copy the command that adds Opayo payments' })).toBeVisible()
-
-  // Three code samples, each with its lines
   await expect(page.locator('.xsteps .cb')).toHaveCount(3)
-  await expect(page.locator('.xsteps .cb code > span').first()).toBeVisible()
+  await expect(page.locator('.ext-side a[aria-current="page"]')).toHaveText('Extensions & Themes')
 
-  // The header's Product menu has the page
   await page.getByRole('button', { name: 'Product' }).click()
   await expect(page.locator('.menu-panel').getByRole('link', { name: /Extensions & Themes/ })).toBeVisible()
+})
+
+for (const item of items) {
+  test(`extensions and themes - ${item.slug} has its page, marked in the sidebar`, async ({ page }) => {
+    const errors: string[] = []
+    page.on('pageerror', err => errors.push(err.message))
+    const response = await page.goto(`/extensions-and-themes/${item.slug}`)
+    expect(response?.status()).toBe(200)
+    await page.waitForLoadState('networkidle')
+    expect(errors).toHaveLength(0)
+    await expect(page.locator('h1')).toHaveText(item.name)
+    for (const name of ['What it adds', 'Install', 'Source']) await expect(page.getByRole('heading', { level: 2, name })).toBeVisible()
+    await expect(page.locator('.cmd code')).toHaveText(item.install.command)
+    await expect(page.locator('.ext-side a[aria-current="page"]')).toHaveText(item.name)
+  })
+}
+
+test('extensions and themes - on a phone the sidebar is a Browse menu', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 })
+  await page.goto(`/extensions-and-themes/${items[0]!.slug}`)
+  await page.waitForLoadState('networkidle')
+  const browse = page.getByRole('button', { name: 'Browse' })
+  await expect(browse).toHaveAttribute('aria-expanded', 'false')
+  await expect(page.locator('#ext-side-list')).toBeHidden()
+  await browse.click()
+  await expect(browse).toHaveAttribute('aria-expanded', 'true')
+  await page.locator('#ext-side-list').getByRole('link', { name: items[1]!.name }).click()
+  await expect(page).toHaveURL(new RegExp(`/extensions-and-themes/${items[1]!.slug}$`))
+  await expect(browse).toHaveAttribute('aria-expanded', 'false')
 })

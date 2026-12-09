@@ -60,6 +60,7 @@ export default defineContentConfig({
         running: z.record(z.string(), z.any()).optional(),
         questions: z.record(z.string(), z.any()).optional(),
         steps: z.record(z.string(), z.any()).optional(),
+        story: z.record(z.string(), z.any()).optional(),
         flood: z.record(z.string(), z.any()).optional(),
         live: z.record(z.string(), z.any()).optional(),
         audience: z.record(z.string(), z.any()).optional(),
@@ -76,17 +77,28 @@ export default defineContentConfig({
         build: z.record(z.string(), z.any()).optional()
       })
     }),
-    // content/extensions.yml: the themes and extensions on /extensions-and-themes. Add one here.
+    // content/extensions.yml: the themes and extensions in /extensions-and-themes, one page each. Add one here.
     extensions: defineCollection({
       type: 'data',
       source: 'extensions.yml',
       schema: z.object({
         items: z.array(z.object({
+          slug: z.string().regex(/^[a-z][a-z0-9-]*$/),
           name: z.string(),
           type: z.enum(['Theme', 'Extension']),
           text: z.string(),
-          needs: z.string(),
-          command: z.string(),
+          summary: z.string(),
+          adds: z.array(z.string()),
+          shots: z.array(z.object({
+            src: z.string().optional(),
+            alt: z.string().optional(),
+            needed: z.string().optional()
+          })),
+          install: z.object({
+            command: z.string(),
+            steps: z.array(z.string()),
+            docs: z.object({ label: z.string(), to: z.string() })
+          }),
           repo: z.string().url()
         }))
       })

@@ -1,34 +1,105 @@
-# The themes and extensions listed on /extensions-and-themes. Only public, released ones: each links to its
-# own folder in the themes or extensions repository. `needs` is what a project must have first, and `command` adds it
-# (create-cwa's `cwa add`, run in the project's root with the stack running).
+# The themes and extensions on /extensions-and-themes, each with its own page at /extensions-and-themes/<slug>.
+# Only public ones, and only what their repository says: the README, theme.json or extension.json, and the docs.
+# `shots`: a picture from public/images/built-for (`src`, with `alt`), or `needed`, which shows a placeholder
+# saying which screenshot is still to come. `install.steps` may hold <code> and links.
 items:
-  - name: Base
-    command: npx -p create-cwa cwa add base
+  - slug: base
+    name: Base
     type: Theme
-    text: Every component, page template and example page, with a simple look. The other themes build on it.
-    needs: '@cwa/nuxt 2.0.0-alpha.45 or later'
+    text: Every component, page template and example page, with a simple look.
+    summary: Every component, page template, form and example page, with a simple look. The other themes build on it.
+    adds:
+      - 'Components: Card, Collection, Columns, Form, HtmlContent, Image, NavigationLink, Price, Question, Quote, Section, Title and Video'
+      - 'Page templates: Home, Primary, Sidebar, Article, Nested topic and Nested sub page, with the primary layout'
+      - The text editor, with co-editing, for the HtmlContent component
+      - Blog articles and nested pages as page data
+      - Example pages that fill in what your project doesn’t have yet
+    shots:
+      - needed: The Base theme’s home page, 1440 × 900
+    install:
+      command: npx -p create-cwa cwa add base
+      steps:
+        - In your project’s root, with the stack running (<code>sh bin/up</code>). It needs <code>@cwa/nuxt</code> 2.0.0-alpha.45 or later.
+        - It lists what it will add and asks first. Then it copies the theme’s Vue files to <code>app/themes/</code> and its PHP classes to <code>api/</code>, adds the npm packages it needs, and creates and runs a migration. It never replaces a file of yours.
+        - Commit what it added, with <code>cwa.lock.json</code>.
+      docs: { label: Installation › Add a theme, to: /getting-started/installation#add-a-theme }
     repo: https://github.com/components-web-app/themes/tree/main/base
-  - name: Playground
-    command: npx -p create-cwa cwa add playground
+  - slug: playground
+    name: Playground
     type: Theme
     text: The dark look of the CWA playground.
-    needs: '@cwa/nuxt 2.0.0-alpha.45 or later. The Base theme comes with it.'
+    summary: The dark look of the CWA playground, on top of the Base theme’s components and pages.
+    adds:
+      - Its own layout, page headings, footer text and logo
+      - Always dark, whatever the visitor’s colour mode
+      - Styles for the content, the blog and the contact form
+      - Everything in the Base theme, which comes with it
+    shots:
+      - needed: The Playground theme’s home page, 1440 × 900
+    install:
+      command: npx -p create-cwa cwa add playground
+      steps:
+        - In your project’s root, with the stack running (<code>sh bin/up</code>). It needs <code>@cwa/nuxt</code> 2.0.0-alpha.45 or later.
+        - It adds the Base theme too, because Playground builds on it. Then it copies the Vue files to <code>app/themes/</code> and the PHP classes to <code>api/</code>, and creates and runs a migration. It never replaces a file of yours.
+        - Commit what it added, with <code>cwa.lock.json</code>.
+      docs: { label: Installation › Add a theme, to: /getting-started/installation#add-a-theme }
     repo: https://github.com/components-web-app/themes/tree/main/playground
-  - name: Cheese shop
-    command: npx -p create-cwa cwa add cheese-shop
+  - slug: cheese-shop
+    name: Cheese shop
     type: Theme
     text: A small shop, with its own pages, pictures and order form.
-    needs: '@cwa/nuxt 2.0.0-alpha.45 or later. The Base theme comes with it.'
+    summary: A small cheese shop, with its own pages, pictures and order form, on top of the Base theme.
+    adds:
+      - Its own home page template, layout, Title look, footer text and logo
+      - The shop’s pages and cheese pictures, in place of the Base theme’s example pages
+      - An order form, and a banner look for images
+      - Everything in the Base theme, which comes with it
+    shots:
+      - needed: The Cheese shop theme’s home page, 1440 × 900
+    install:
+      command: npx -p create-cwa cwa add cheese-shop
+      steps:
+        - In your project’s root, with the stack running (<code>sh bin/up</code>). It needs <code>@cwa/nuxt</code> 2.0.0-alpha.45 or later.
+        - It adds the Base theme too, because the shop builds on it. The example pages only fill in what’s missing, so your home page stays. In a project with nothing in it yet, <code>--reset-database</code> empties the local database first, so you get the shop’s own home page.
+        - Commit what it added, with <code>cwa.lock.json</code>.
+      docs: { label: Installation › Add a theme, to: /getting-started/installation#add-a-theme }
     repo: https://github.com/components-web-app/themes/tree/main/cheese-shop
-  - name: E-commerce
-    command: npx -p create-cwa cwa add ecommerce
+  - slug: ecommerce
+    name: E-commerce
     type: Extension
     text: 'A shop for digital goods: catalogue, basket, coupons, checkout, orders, downloads, receipts and sales reports.'
-    needs: '@cwa/nuxt 2.0.0-alpha.45 and the API bundle 2.0.0-alpha.48 or later'
+    summary: A shop for digital goods, added to any CWA site as packages, so it updates like any other dependency.
+    adds:
+      - A catalogue, prices and coupons
+      - A basket page and a one-page checkout
+      - Payment through the shop’s payment methods, with an offline method built in
+      - The customer’s account, with their orders, downloads and receipts
+      - Sales reports
+    shots: []
+    install:
+      command: npx -p create-cwa cwa add ecommerce
+      steps:
+        - In your project’s root, with the stack running (<code>sh bin/up</code>). It needs <code>@cwa/nuxt</code> 2.0.0-alpha.45 and the API bundle 2.0.0-alpha.48 or later.
+        - It installs the extension’s Composer and npm packages, writes its settings to <code>api/config/</code>, adds its Nuxt module to <code>app/extensions.json</code> and creates the migration.
+        - Commit it all with <code>cwa.ecommerce.lock.json</code>. Updates come with <code>composer update</code> and <code>pnpm up</code>.
+      docs: { label: E-commerce’s README on GitHub, to: 'https://github.com/components-web-app/extensions/tree/main/ecommerce#readme' }
     repo: https://github.com/components-web-app/extensions/tree/main/ecommerce
-  - name: Opayo payments
-    command: npx -p create-cwa cwa add ecommerce-opayo
+  - slug: ecommerce-opayo
+    name: Opayo payments
     type: Extension
     text: Card payments with 3-D Secure, PayPal, Apple Pay and Google Pay, for the E-commerce extension.
-    needs: The E-commerce extension, added first, and an Opayo account
+    summary: Opayo payments for the E-commerce extension’s checkout.
+    adds:
+      - Opayo’s card form, with 3-D Secure
+      - A PayPal button
+      - Apple Pay and Google Pay
+      - Keys kept on the API, never in the site’s config
+    shots: []
+    install:
+      command: npx -p create-cwa cwa add ecommerce-opayo
+      steps:
+        - Add the E-commerce extension first. If it isn’t there yet, <code>cwa add</code> asks you to add it.
+        - You need an Opayo account. It installs the extension’s Composer and npm packages, writes its settings to <code>api/config/</code> and adds its Nuxt module to <code>app/extensions.json</code>.
+        - Commit it all with <code>cwa.ecommerce-opayo.lock.json</code>.
+      docs: { label: Opayo payments’ README on GitHub, to: 'https://github.com/components-web-app/extensions/tree/main/ecommerce-opayo#readme' }
     repo: https://github.com/components-web-app/extensions/tree/main/ecommerce-opayo

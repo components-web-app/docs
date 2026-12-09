@@ -103,7 +103,7 @@ export const START_PATH = '/getting-started'
 /** Pages with the site's dark look, whatever colour the visitor chose for the docs. */
 export function isNightPath(path: string) {
   const clean = path.replace(/\/+$/, '') || '/'
-  return clean === '/' || clean === '/features' || clean === '/compare' || clean === '/extensions-and-themes' || clean.startsWith('/built-for/')
+  return clean === '/' || clean === '/features' || clean === '/compare' || clean === '/extensions-and-themes' || clean.startsWith('/extensions-and-themes/') || clean.startsWith('/built-for/')
 }
 
 /** Docs pages have the docs menu: not the marketing pages, privacy or the quiz. */
