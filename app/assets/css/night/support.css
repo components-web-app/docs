@@ -1,0 +1,234 @@
+/* Support plans only: the plans' cards, the response times and what's covered */
+:where(.promo).support {
+  /* The plans: three cards, the usual choice with a teal edge */
+  .plan-list {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--s3);
+    align-items: stretch;
+  }
+  .plan-list > li {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    padding: var(--s4) 32px 32px;
+    border: 1px solid var(--cwa-line);
+    background: var(--cwa-panel);
+  }
+  .plan-list > li.usual {
+    border-color: var(--cwa-teal);
+    box-shadow: inset 0 3px 0 var(--cwa-teal);
+  }
+  .plan-flag {
+    position: absolute;
+    top: 0;
+    right: 24px;
+    padding: 4px 10px;
+    transform: translateY(-50%);
+    background: var(--cwa-teal);
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: .02em;
+    color: var(--cwa-on-teal);
+  }
+  .plan-list h3 {
+    font-size: 22px;
+  }
+  .plan-price {
+    margin-top: var(--s2);
+    color: var(--cwa-muted);
+  }
+  .plan-price b {
+    font-size: clamp(32px, 2.6vw, 44px);
+    font-weight: 700;
+    letter-spacing: -.02em;
+    color: var(--cwa-text);
+  }
+  .plan-price span {
+    font-size: 16px;
+    white-space: nowrap;
+  }
+  .plan-line {
+    margin-top: 8px;
+    font-size: 16px;
+  }
+  .plan-features {
+    display: grid;
+    gap: 10px;
+    margin: var(--s3) 0 var(--s4);
+    padding-top: var(--s3);
+    border-top: 1px solid var(--cwa-line);
+  }
+  .plan-features li {
+    position: relative;
+    padding-left: 22px;
+    font-size: 16px;
+    line-height: 1.5;
+    color: var(--cwa-para);
+  }
+  .plan-features li::before {
+    content: '';
+    position: absolute;
+    top: .55em;
+    left: 2px;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--cwa-teal);
+  }
+  .plan-list .go {
+    margin-top: auto;
+  }
+  .plan-list .go a {
+    flex: 1;
+    justify-content: center;
+  }
+
+  /* Response times: a table on wide screens, one block per plan on phones */
+  .rt {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+    font-size: 17px;
+    line-height: 1.45;
+  }
+  .rt :is(th, td) {
+    padding: 18px 20px;
+    border-bottom: 1px solid var(--cwa-line);
+    text-align: left;
+    vertical-align: top;
+    color: var(--cwa-para);
+  }
+  .rt :is(th, td):first-child {
+    padding-left: 0;
+  }
+  .rt thead th {
+    width: 22%;
+    font-weight: 700;
+    vertical-align: bottom;
+    color: var(--cwa-text);
+  }
+  .rt thead th:first-child {
+    width: 34%;
+  }
+  .rt tbody th {
+    font-weight: 400;
+  }
+  .rt tbody th b,
+  .rt-plan dt b {
+    display: block;
+    font-weight: 600;
+    color: var(--cwa-text);
+  }
+  .rt tbody th span,
+  .rt-plan dt span {
+    display: block;
+    font-size: 15px;
+    color: var(--cwa-muted);
+  }
+  .rt .usual {
+    background: var(--cwa-panel);
+    color: var(--cwa-text);
+  }
+  .rt thead .usual {
+    color: var(--cwa-teal);
+  }
+  .rt-plans {
+    display: none;
+  }
+  .rt-note {
+    max-width: 48em;
+  }
+
+  /* What's covered: two lists side by side */
+  .covered h2 {
+    margin-bottom: var(--s5);
+  }
+  .cover-pair {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--s4) clamp(40px, 5vw, 96px);
+  }
+  .cover h3 {
+    margin-bottom: var(--s3);
+    font-size: 20px;
+  }
+  .cover ul {
+    display: grid;
+    gap: var(--s2);
+  }
+  .cover li {
+    display: flex;
+    gap: 12px;
+    max-width: 30em;
+    color: var(--cwa-para);
+  }
+  .cover b {
+    color: var(--cwa-text);
+  }
+  .cover-mark {
+    flex: none;
+    width: 20px;
+    height: 20px;
+    margin-top: .25em;
+    color: var(--cwa-teal);
+  }
+  .cover.out .cover-mark {
+    color: var(--cwa-muted);
+  }
+  .cover .go {
+    margin-top: var(--s3);
+  }
+
+  @media (max-width: 1080px) {
+    .plan-list {
+      grid-template-columns: minmax(0, 1fr);
+      max-width: 560px;
+    }
+  }
+  @media (max-width: 700px) {
+    .rt {
+      display: none;
+    }
+    .rt-plans {
+      display: grid;
+      gap: var(--s3);
+    }
+    .rt-plan {
+      padding: 20px 22px;
+      border: 1px solid var(--cwa-line);
+    }
+    .rt-plan.usual {
+      border-color: var(--cwa-teal);
+      background: var(--cwa-panel);
+    }
+    .rt-plan h3 {
+      font-size: 19px;
+    }
+    .rt-plan.usual h3 {
+      color: var(--cwa-teal);
+    }
+    .rt-plan dl {
+      margin: 8px 0 0;
+    }
+    .rt-plan dl > div {
+      padding: 12px 0;
+      border-bottom: 1px solid var(--cwa-line);
+    }
+    .rt-plan dl > div:last-child {
+      padding-bottom: 0;
+      border-bottom: 0;
+    }
+    .rt-plan dd {
+      margin: 6px 0 0;
+      font-weight: 600;
+      color: var(--cwa-text);
+    }
+    .cover-pair {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .plan-list > li {
+      padding: 32px 22px 22px;
+    }
+  }
+}

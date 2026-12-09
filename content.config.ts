@@ -74,6 +74,10 @@ export default defineContentConfig({
         groups: z.array(z.any()).optional(),
         glance: z.record(z.string(), z.any()).optional(),
         approaches: z.record(z.string(), z.any()).optional(),
+        // content/support.yml
+        plans: z.record(z.string(), z.any()).optional(),
+        times: z.record(z.string(), z.any()).optional(),
+        covered: z.record(z.string(), z.any()).optional(),
         // content/extensions-and-themes.yml
         how: z.record(z.string(), z.any()).optional(),
         available: z.record(z.string(), z.any()).optional(),

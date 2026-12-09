@@ -1,0 +1,248 @@
+<script setup lang="ts">
+// The words are in content/support.yml. Signing up is by email: every button is a mailto.
+definePageMeta({ colorMode: 'dark' })
+const page = await useNightPage('/support')
+useSeoMeta({
+  title: page.value.title,
+  ogTitle: page.value.title,
+  description: page.value.description,
+  ogDescription: page.value.description
+})
+defineOgImage('Docs.satori', {
+  title: page.value.title,
+  description: page.value.description
+})
+</script>
+
+<template>
+  <div class="night-page promo support">
+    <section class="top dev-top">
+      <div class="wrap">
+        <div class="say">
+          <NightHtml
+            as="h1"
+            :html="page.hero.title"
+          />
+          <p>{{ page.hero.description }}</p>
+        </div>
+        <div class="act">
+          <NightLinks :links="page.hero.links" />
+        </div>
+      </div>
+    </section>
+
+    <section class="plans">
+      <div class="wrap">
+        <div class="head">
+          <NightHtml
+            as="h2"
+            :html="page.plans.title"
+          />
+          <p>{{ page.plans.description }}</p>
+        </div>
+        <ul class="plan-list">
+          <li
+            v-for="plan in page.plans.items"
+            :key="plan.name"
+            :class="{ usual: plan.usual }"
+          >
+            <p
+              v-if="plan.usual"
+              class="plan-flag"
+            >
+              {{ page.plans.usual }}
+            </p>
+            <h3>{{ plan.name }}</h3>
+            <p class="plan-price">
+              <span v-if="plan.from">{{ plan.from }} </span><b>{{ plan.price }}</b> <span>{{ plan.period }}</span>
+            </p>
+            <p class="plan-line">
+              {{ plan.line }}
+            </p>
+            <ul class="plan-features">
+              <li
+                v-for="feature in plan.features"
+                :key="feature"
+              >
+                {{ feature }}
+              </li>
+            </ul>
+            <NightLinks
+              :links="[{ label: page.plans.button, to: plan.to }]"
+              :solid="!!plan.usual"
+            />
+          </li>
+        </ul>
+        <p class="small">
+          {{ page.plans.vat }}
+        </p>
+      </div>
+    </section>
+
+    <section class="times">
+      <div class="wrap">
+        <div class="head">
+          <NightHtml
+            as="h2"
+            :html="page.times.title"
+          />
+          <p>{{ page.times.description }}</p>
+        </div>
+        <!-- Wide screens: priorities down, plans across -->
+        <table class="rt">
+          <caption class="vh">
+            {{ page.times.caption }}
+          </caption>
+          <thead>
+            <tr>
+              <th scope="col">
+                {{ page.times.priority }}
+              </th>
+              <th
+                v-for="(plan, index) in page.times.plans"
+                :key="plan"
+                scope="col"
+                :class="{ usual: index === 1 }"
+              >
+                {{ plan }}
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr
+              v-for="row in page.times.rows"
+              :key="row.name"
+            >
+              <th scope="row">
+                <b>{{ row.name }}</b>
+                <span>{{ row.what }}</span>
+              </th>
+              <td
+                v-for="(time, index) in row.times"
+                :key="index"
+                :class="{ usual: index === 1 }"
+              >
+                {{ time }}
+              </td>
+            </tr>
+          </tbody>
+        </table>
+        <!-- Phones: one block per plan, its priorities underneath -->
+        <div class="rt-plans">
+          <div
+            v-for="(plan, column) in page.times.plans"
+            :key="plan"
+            class="rt-plan"
+            :class="{ usual: column === 1 }"
+          >
+            <h3>{{ plan }}</h3>
+            <dl>
+              <div
+                v-for="row in page.times.rows"
+                :key="row.name"
+              >
+                <dt>
+                  <b>{{ row.name }}</b>
+                  <span>{{ row.what }}</span>
+                </dt>
+                <dd>{{ row.times[column] }}</dd>
+              </div>
+            </dl>
+          </div>
+        </div>
+        <p class="small rt-note">
+          {{ page.times.note }}
+        </p>
+      </div>
+    </section>
+
+    <section class="covered">
+      <div class="wrap">
+        <NightHtml
+          as="h2"
+          :html="page.covered.title"
+        />
+        <div class="cover-pair">
+          <div class="cover in">
+            <h3>{{ page.covered.in.title }}</h3>
+            <ul>
+              <li
+                v-for="line in page.covered.in.items"
+                :key="line"
+              >
+                <UIcon
+                  name="i-heroicons-check-20-solid"
+                  class="cover-mark"
+                />
+                <NightHtml :html="line" />
+              </li>
+            </ul>
+          </div>
+          <div class="cover out">
+            <h3>{{ page.covered.out.title }}</h3>
+            <ul>
+              <li
+                v-for="line in page.covered.out.items"
+                :key="line"
+              >
+                <UIcon
+                  name="i-heroicons-minus-20-solid"
+                  class="cover-mark"
+                />
+                <NightHtml :html="line" />
+              </li>
+            </ul>
+            <NightLinks
+              :links="page.covered.out.links"
+              :solid="false"
+            />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="asked">
+      <div class="wrap">
+        <NightHtml
+          as="h2"
+          :html="page.questions.title"
+        />
+        <ul class="cards">
+          <li
+            v-for="item in page.questions.items"
+            :key="item.title"
+          >
+            <UIcon
+              :name="item.icon"
+              class="card-icon"
+            />
+            <h3>{{ item.title }}</h3>
+            <NightHtml
+              as="p"
+              :html="item.text"
+            />
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="end">
+      <div class="wrap">
+        <div>
+          <NightHtml
+            as="h2"
+            :html="page.closing.title"
+          />
+          <p>{{ page.closing.text }}</p>
+        </div>
+        <div class="act">
+          <NightLinks :links="page.closing.links" />
+        </div>
+      </div>
+    </section>
+  </div>
+</template>
+
+<style src="~/assets/css/night/promo.css"></style>
+
+<style src="~/assets/css/night/support.css"></style>

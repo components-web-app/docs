@@ -51,6 +51,7 @@ export const headerMenus: HeaderMenu[] = [
         { label: 'Features', to: '/features', icon: 'i-heroicons-squares-2x2-20-solid', note: 'Editing, drafts, scheduling, SEO, logins and more' },
         { label: 'Compare', to: '/compare', icon: 'i-heroicons-scale-20-solid', note: 'CWA side by side with WordPress, Storyblok and others' },
         { label: 'Extensions & Themes', to: '/extensions-and-themes', icon: 'i-heroicons-puzzle-piece-20-solid', note: 'Add a feature or a new look to any CWA site' },
+        { label: 'Support plans', to: '/support', icon: 'i-heroicons-lifebuoy-20-solid', note: 'A guaranteed response from the people who build it' },
         { label: 'Try it live', to: 'demo', target: '_blank', icon: 'i-heroicons-cursor-arrow-rays-20-solid', note: 'Edit a CWA site yourself. No sign-up.' }
       ]
     }]
@@ -105,7 +106,7 @@ export const START_PATH = '/getting-started'
 /** Pages with the site's dark look, whatever colour the visitor chose for the docs. */
 export function isNightPath(path: string) {
   const clean = path.replace(/\/+$/, '') || '/'
-  return clean === '/' || clean === '/features' || clean === '/compare' || clean === '/extensions-and-themes' || clean.startsWith('/extensions-and-themes/') || clean.startsWith('/built-for/')
+  return clean === '/' || clean === '/features' || clean === '/compare' || clean === '/support' || clean === '/extensions-and-themes' || clean.startsWith('/extensions-and-themes/') || clean.startsWith('/built-for/')
 }
 
 /** Docs pages have the docs menu: not the marketing pages, privacy or the quiz. */
@@ -138,6 +139,7 @@ export const footerColumns: FooterColumn[] = [
     links: [
       { label: 'Features', to: '/features' },
       { label: 'Extensions & Themes', to: '/extensions-and-themes' },
+      { label: 'Support plans', to: '/support' },
       { label: 'Try it live', to: 'demo' },
       { label: 'Releases', to: '/getting-started/releases' }
     ]
