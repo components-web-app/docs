@@ -254,7 +254,7 @@ async function share() {
 </script>
 
 <template>
-  <UContainer class="max-w-3xl py-8 sm:py-12">
+  <UContainer class="*:max-w-3xl py-8 sm:py-12">
     <!-- Prerendered and first client render: nothing depends on the query yet -->
     <div
       v-if="!mounted || quiz.phase.value === 'loading'"

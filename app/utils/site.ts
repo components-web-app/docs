@@ -34,13 +34,13 @@ export const START_PATH = '/getting-started'
 /** Pages with the site's dark look, whatever colour the visitor chose for the docs. */
 export function isNightPath(path: string) {
   const clean = path.replace(/\/+$/, '') || '/'
-  return clean === '/' || clean === '/features' || clean.startsWith('/built-for/')
+  return clean === '/' || clean === '/features' || clean === '/compare' || clean.startsWith('/built-for/')
 }
 
-/** Docs pages have the docs menu: not the marketing pages, the comparison, privacy or the quiz. */
+/** Docs pages have the docs menu: not the marketing pages, privacy or the quiz. */
 export function isDocsPath(path: string) {
   const clean = path.replace(/\/+$/, '') || '/'
-  return !isNightPath(clean) && !['/compare', '/privacy'].includes(clean) && !/^\/quiz(\/|$)/.test(clean)
+  return !isNightPath(clean) && clean !== '/privacy' && !/^\/quiz(\/|$)/.test(clean)
 }
 
 /** `<siteUrl><path>` without a trailing slash (except the home page). Pass `useDocsChannel().siteUrl`, which includes the version's path. */

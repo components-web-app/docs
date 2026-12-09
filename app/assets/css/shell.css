@@ -8,24 +8,15 @@
   --shell-line: #e4e4e7;
   --shell-teal: #0f766e;
   --shell-on-teal: #fff;
-  /* The docs container's own gutter, so the logo lines up with the page */
-  --side: max(16px, (100vw - 90rem) / 2 + 2rem);
+  /* The gutter at each side of every page: header, content and footer */
+  --side: max(4.5vw, (100vw - 178vh) * .3);
 }
-@media (min-width: 640px) {
+@media (max-width: 900px) {
   :root {
-    --side: max(24px, (100vw - 90rem) / 2 + 2rem);
+    --side: max(20px, 5vw);
   }
 }
-.dark {
-  --shell-bg: #18181b;
-  --shell-panel: #18181b;
-  --shell-logo: #fff;
-  --shell-text: #f4f4f5;
-  --shell-muted: #a8a8b1;
-  --shell-line: #303035;
-  --shell-teal: #5eead4;
-  --shell-on-teal: #062b27;
-}
+.dark,
 html.night {
   --shell-bg: #080807;
   --shell-panel: #0c0c0b;
@@ -35,7 +26,8 @@ html.night {
   --shell-line: #2b2926;
   --shell-teal: #5eead4;
   --shell-on-teal: #062b27;
-  --side: max(4.5vw, (100vw - 178vh) * .3);
+}
+html.night {
   background: #050504;
   scroll-padding-top: 84px;
   color-scheme: dark;
@@ -44,11 +36,6 @@ html.night body {
   background: #050504;
   color: #efeae3;
   overflow-x: clip;
-}
-@media (max-width: 900px), (max-aspect-ratio: 6/5) {
-  html.night {
-    --side: max(22px, 7vw);
-  }
 }
 
 .skip-link {
@@ -86,8 +73,12 @@ html.night body {
   white-space: nowrap;
   transition: background-color .2s;
 }
-html.night .site-header:not(.scrolled) {
-  background: transparent;
+html:is(.dark, .night) .site-header:not(.scrolled),
+html:is(.dark, .night) .site-footer {
+  background: #050504;
+}
+.keep-space {
+  visibility: hidden;
 }
 .site-header .logo {
   flex: none;
@@ -103,9 +94,10 @@ html.night .site-header:not(.scrolled) {
   display: flex;
   align-items: center;
   gap: 30px;
+  margin-right: auto;
   font-weight: 500;
 }
-.site-header :is(nav a, nav button, .icons a, .icons button):hover,
+.site-header :is(nav a, nav button, .docs-menu, .icons a, .icons button):hover,
 .site-panel nav > a:hover,
 .site-panel .indent a:hover,
 .site-panel .more > *:hover,
@@ -164,9 +156,6 @@ html.night .site-header:not(.scrolled) {
   display: flex;
   gap: 10px;
 }
-.site-header .buttons {
-  margin-left: auto;
-}
 :is(.site-header, .site-panel) .buttons a {
   padding: 6px 15px;
   border: 1px solid color-mix(in srgb, var(--shell-text) 35%, transparent);
@@ -185,20 +174,17 @@ html.night .site-header:not(.scrolled) {
   gap: 2px;
   margin-right: -8px;
 }
-.site-header .icons > :where(a, button:not(.colour)) {
+.site-header :is(.docs-menu, .icons > :where(a, button)) {
   padding: 8px;
   color: var(--shell-muted);
   cursor: pointer;
 }
-.site-header .icons .iconify {
+.site-header :is(.docs-menu, .icons) .iconify {
   display: block;
   width: 20px;
   height: 20px;
 }
-.site-header .colour {
-  margin: 0 8px;
-}
-.site-header .icons .docs-menu {
+html .site-header .docs-menu {
   display: none;
 }
 
@@ -413,8 +399,7 @@ html.night .site-footer {
   .site-header nav {
     gap: 24px;
   }
-  .site-header :is(.buttons a + a, .colour, .icons .github),
-  .site-header:not(.docs) .icons .search {
+  .site-header :is(.buttons a + a, .icons .github) {
     display: none;
   }
   .site-header .icons {
@@ -423,7 +408,7 @@ html.night .site-footer {
 }
 /* Where the docs sidebar is hidden */
 @media (max-width: 1023px) {
-  .site-header .icons .docs-menu {
+  html .site-header .docs-menu {
     display: block;
   }
 }
@@ -431,8 +416,11 @@ html.night .site-footer {
   .site-header :is(nav, .buttons, .icons .ask, .version) {
     display: none;
   }
-  .site-header .icons {
-    margin-left: auto;
+  .site-header .logo {
+    margin-right: auto;
+  }
+  .site-header {
+    gap: 2px;
   }
 }
 @media (min-width: 1120px) {

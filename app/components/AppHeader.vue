@@ -2,9 +2,10 @@
 import type { ContentNavigationItem } from '@nuxt/content'
 
 /**
- * The header on every page. On the dark marketing pages it's always dark; elsewhere it follows
- * the colour mode. Below 1120px the links move into a small panel on the right. Docs pages
- * also keep search and the docs menu in the bar, where the sidebar is hidden.
+ * The header on every page, with everything in the same place on all of them (there's a test).
+ * On the dark marketing pages it's always dark; elsewhere it follows the colour mode. Below
+ * 1120px the links move into a small panel on the right. Docs pages also have the docs menu
+ * in the bar, where the sidebar is hidden.
  */
 const { data: navigation } = useNuxtData<ContentNavigationItem[]>('navigation')
 
@@ -14,8 +15,7 @@ const { open: chatOpen } = useDocsChat()
 const chatEnabled = useRuntimeConfig().public.chat?.enabled
 
 const isDocsPage = computed(() => isDocsPath(route.path))
-const isNight = computed(() => isNightPath(route.path))
-// The assistant isn't shown on the quiz
+// The assistant isn't shown on the quiz, but its place is kept so nothing moves
 const canAsk = computed(() => chatEnabled && !/^\/quiz(\/|$)/.test(route.path))
 
 const bar = ref<HTMLElement | null>(null)
@@ -139,7 +139,7 @@ function askAi() {
   <header
     ref="bar"
     class="site-header"
-    :class="{ scrolled, docs: isDocsPage }"
+    :class="{ scrolled }"
   >
     <NuxtLink
       to="/"
@@ -198,6 +198,20 @@ function askAi() {
       />
     </nav>
 
+    <!-- Left of everything else on the right, so nothing moves on pages without it -->
+    <button
+      v-if="isDocsPage"
+      type="button"
+      class="docs-menu"
+      aria-label="Docs menu"
+      title="Docs menu"
+      :aria-expanded="panel === 'docs'"
+      aria-controls="site-panel"
+      @click="openPanel('docs', $event)"
+    >
+      <UIcon name="i-heroicons-book-open" />
+    </button>
+
     <div class="buttons">
       <a
         class="main"
@@ -212,9 +226,10 @@ function askAi() {
 
     <div class="icons">
       <button
-        v-if="canAsk"
+        v-if="chatEnabled"
         type="button"
         class="ask"
+        :class="{ 'keep-space': !canAsk }"
         aria-label="Ask AI"
         title="Ask AI"
         aria-haspopup="dialog"
@@ -232,18 +247,6 @@ function askAi() {
       >
         <UIcon name="i-heroicons-magnifying-glass" />
       </button>
-      <button
-        v-if="isDocsPage"
-        type="button"
-        class="docs-menu"
-        aria-label="Docs menu"
-        title="Docs menu"
-        :aria-expanded="panel === 'docs'"
-        aria-controls="site-panel"
-        @click="openPanel('docs', $event)"
-      >
-        <UIcon name="i-heroicons-book-open" />
-      </button>
       <a
         class="github"
         href="https://github.com/components-web-app/components-web-app"
@@ -254,11 +257,6 @@ function askAi() {
       >
         <UIcon name="i-simple-icons-github" />
       </a>
-      <UColorModeSwitch
-        v-if="!isNight"
-        size="sm"
-        class="colour"
-      />
     </div>
   </header>
 
@@ -321,8 +319,9 @@ function askAi() {
       </div>
       <div class="more">
         <button
-          v-if="canAsk"
+          v-if="chatEnabled"
           type="button"
+          :class="{ 'keep-space': !canAsk }"
           @click="askAi"
         >
           <UIcon name="i-heroicons-sparkles" />Ask AI
@@ -352,10 +351,10 @@ function askAi() {
       />
     </nav>
     <div
-      v-if="!isNight"
+      v-if="shown === 'docs'"
       class="settings"
     >
-      <UColorModeSwitch size="sm" />
+      <DocsColour />
       <DocsVersionSwitcher />
     </div>
   </div>

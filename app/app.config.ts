@@ -26,6 +26,10 @@ export default defineAppConfig({
         leadingIcon: 'size-8 shrink-0'
       }
     },
+    // Every page starts at the header's gutter (assets/css/shell.css)
+    container: {
+      base: 'max-w-none px-(--side) sm:px-(--side) lg:px-(--side)'
+    },
     page: {
       slots: {
         root: 'lg:gap-8 lg:grid-cols-8',
@@ -43,7 +47,7 @@ export default defineAppConfig({
     contentToc: {
       slots: {
         // On a phone the contents bar stays right below the header as it slides (useSlidingHeader)
-        root: 'follow-header'
+        root: 'follow-header -mx-(--side) px-(--side) sm:-mx-(--side) sm:px-(--side) lg:mx-0 lg:px-0'
       }
     }
   },

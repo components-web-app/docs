@@ -99,10 +99,10 @@ const links = computed(() => [toc?.bottom?.edit && {
   target: '_blank'
 }, ...(toc?.bottom?.links || [])].filter(Boolean))
 
-// With a table of contents, it takes a fifth of the width and the page the rest, so wide tables have room.
+// The page is centred between the sidebar and the table of contents on a very wide screen.
 const pageUi = computed(() => page.value?.toc !== false
-  ? { root: 'lg:grid-cols-10', center: 'lg:col-span-8', right: 'lg:col-span-2' }
-  : undefined)
+  ? { root: 'lg:grid-cols-[minmax(0,1fr)_var(--docs-toc)] lg:gap-(--docs-gap)', center: 'lg:col-span-1 w-full max-w-5xl lg:mx-auto', right: 'lg:col-span-1' }
+  : { root: 'lg:grid-cols-1', center: 'lg:col-span-1 w-full max-w-5xl lg:mx-auto' })
 </script>
 
 <template>

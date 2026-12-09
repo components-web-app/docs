@@ -34,7 +34,9 @@ Examples of each approach: hosted visual CMSs such as Storyblok; headless CMSs s
 
 ::callout{icon="i-heroicons-information-circle"}
 **ApostropheCMS is the closest product to CWA, and doesn't fit one column.** It's also open source, self-hosted and edited on the live page. It runs on Node.js with MongoDB, PostgreSQL or SQLite, and pages use its own templates or Astro. Its free edition includes version history and content in several languages, which CWA doesn't have built in. CWA adds editing together in real time and cache purging out to the CDN.
+::
 
+::callout{icon="i-heroicons-information-circle"}
 **EmDash is the newest, and also free and open source.** Cloudflare's CMS runs inside an Astro site and reached 1.0 in September 2026. It starts with Node.js alone, where CWA needs Docker, and has version history and content in several languages built in. Its drafts and schedules are for a whole page or entry; CWA's can be for one component, and CWA's editors add, move and remove components on the page itself.
 ::
 

@@ -99,21 +99,22 @@ const QUESTION_TYPES = [
 </script>
 
 <template>
-  <UContainer class="max-w-5xl">
+  <UContainer class="*:max-w-[90rem]">
     <div class="pt-6">
       <UButton
         to="/getting-started"
         label="Back to docs"
         icon="i-heroicons-arrow-left"
         color="neutral"
-        variant="ghost"
+        variant="link"
         size="sm"
+        class="px-0"
       />
     </div>
     <UPageHero
       title="How well do you know CWA?"
       description="Up to ten short questions, drawn at random from a bank, so each quiz is different. Every answer explains itself and links to the docs. Expert questions come straight from the source code."
-      :ui="{ container: 'py-12 sm:py-16 lg:py-20' }"
+      :ui="{ container: 'px-0 sm:px-0 lg:px-0 py-12 sm:py-16 lg:py-20', wrapper: 'text-left', headline: 'justify-start', description: 'justify-start max-w-3xl' }"
     >
       <template #headline>
         <UBadge

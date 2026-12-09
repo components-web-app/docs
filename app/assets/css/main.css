@@ -65,7 +65,13 @@ td:last-child:not(:first-child) code:not(pre code) {
   overflow-wrap: anywhere;
 }
 
-/* Docs pages are wider than the rest of the site, so tables with several columns have room. */
-html.docs-wide {
-  --ui-container: 90rem;
+/*
+ * The docs' three columns. The sidebar and the contents start and end at the header's gutter, and
+ * take up any extra gutter in a short, wide window, so the reading column keeps its width.
+ */
+:root {
+  --docs-extra: max(0px, var(--side) - 4.5vw);
+  --docs-nav: clamp(12rem, 17.5vw - 1.3 * var(--docs-extra), 20rem);
+  --docs-toc: clamp(7.5rem, 12.4vw - .7 * var(--docs-extra), 14rem);
+  --docs-gap: clamp(1.5rem, 2.2vw, 2rem);
 }

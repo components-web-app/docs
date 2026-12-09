@@ -6,7 +6,7 @@ const products = COMPARISON_PRODUCTS.filter(product => product.sources.length)
 </script>
 
 <template>
-  <div class="not-prose mt-16 border-t border-default pt-6 text-xs/5 text-dimmed">
+  <div class="sources not-prose mt-16 border-t border-default pt-6">
     <p class="font-medium text-muted">
       Where the comparison comes from
     </p>

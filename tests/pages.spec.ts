@@ -7,6 +7,8 @@ const ROUTES = [
   { path: '/built-for/developers', name: 'developers' },
   { path: '/built-for/agencies', name: 'agencies' },
   { path: '/built-for/content-managers', name: 'content-managers' },
+  { path: '/compare', name: 'compare' },
+  { path: '/privacy', name: 'privacy' },
   { path: '/getting-started', name: 'getting-started' },
   { path: '/getting-started/installation', name: 'installation' },
   { path: '/guides/your-first-layout', name: 'your-first-layout' },
@@ -93,6 +95,30 @@ test('/vip goes to the home page, for now, and sets no cookies', async ({ page, 
   await expect(page).toHaveURL(/:\d+\/$/)
   expect(await context.cookies()).toEqual([])
 })
+
+// Going from any page to any other moves nothing in the header
+const PAGE_TYPES = ['/', '/features', '/built-for/developers', '/built-for/agencies', '/built-for/content-managers', '/compare', '/getting-started', '/quiz', '/privacy']
+for (const width of [1440, 390]) {
+  test(`nav - everything sits in the same place on every page at ${width}`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 })
+    const places: Record<string, unknown> = {}
+    for (const path of PAGE_TYPES) {
+      await page.goto(path)
+      await page.waitForLoadState('networkidle')
+      places[path] = await page.evaluate(() => {
+        const items = document.querySelectorAll('.site-header, .site-header :is(a, button):not(.docs-menu, #built-for-menu a), .site-burger')
+        return [...items].map((item) => {
+          const { x, y, width, height } = item.getBoundingClientRect()
+          const name = item.getAttribute('aria-label') ?? (item.tagName === 'HEADER' ? 'header' : item.textContent?.trim())
+          return `${name} ${[x, y, width, height].map(value => value.toFixed(1)).join(' ')}`
+        })
+      })
+      expect(places[path], path).toEqual(places['/'])
+      // Our own pages are linked without the domain
+      await expect(page.locator('a[href*="//cwa.rocks"]'), path).toHaveCount(0)
+    }
+  })
+}
 
 test('nav - header links are present', async ({ page }) => {
   await page.goto('/')

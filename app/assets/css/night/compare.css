@@ -1,0 +1,72 @@
+/* Compare. The tables and callouts are Nuxt UI's, so they get the night colours through its variables. */
+.compare-page {
+  --ui-bg: #050504;
+  --ui-bg-muted: #0f0e0d;
+  --ui-bg-elevated: #171614;
+  --ui-bg-accented: #2b2926;
+  --ui-border: #2b2926;
+  --ui-border-muted: #2b2926;
+  --ui-border-accented: #57504a;
+  --ui-text: #ece7df;
+  --ui-text-muted: #cfc8be;
+  --ui-text-toned: #ece7df;
+  --ui-text-dimmed: #a8a29a;
+  --ui-text-highlighted: #efeae3;
+  --ui-primary: #5eead4;
+  --ui-radius: 0rem;
+  padding: clamp(40px, 9vh, 110px) var(--side) clamp(64px, 10vh, 120px);
+
+  header p {
+    font-size: 1.1em;
+  }
+  h2 {
+    margin: clamp(72px, 12vh, 140px) 0 0;
+  }
+  h2 a {
+    color: inherit;
+  }
+  :is(p, li) {
+    font-size: inherit;
+    line-height: inherit;
+  }
+  table {
+    font-size: max(14px, .78em);
+    line-height: 1.5;
+  }
+  table p {
+    margin-top: .25em;
+    max-width: none;
+    color: #cfc8be;
+  }
+  :is(th, td) {
+    font-size: inherit;
+  }
+  [data-slot=base]:has(> p) {
+    font-size: .9em;
+  }
+  /* How to use the table */
+  .not-prose > p {
+    max-width: none;
+    font-size: max(14px, .78em);
+    color: #cfc8be;
+  }
+  /* The small print: where the table's cells come from */
+  .sources {
+    font-size: max(13px, .7em);
+    line-height: 1.6;
+    color: #a8a29a;
+  }
+  .sources p {
+    margin-top: .3em;
+    max-width: none;
+    color: inherit;
+  }
+  @media (max-width: 639px) {
+    .not-prose table {
+      font-size: 13px;
+    }
+    .not-prose :is(th, td) {
+      padding: 9px;
+    }
+  }
+}

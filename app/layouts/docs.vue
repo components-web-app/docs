@@ -20,9 +20,6 @@ onMounted(() => {
 const topNavKey = computed(() => (!mounted.value || isDesktop.value) ? 'open' : 'mobile')
 const topNavDefaultOpen = computed(() => (!mounted.value || isDesktop.value) ? undefined : false)
 
-// Docs pages use a wider container (see main.css).
-useHead({ htmlAttrs: { class: 'docs-wide' } })
-
 const ALWAYS_OPEN_ON_DESKTOP = ['/getting-started', '/guides', '/core-concepts']
 
 // The quiz is a page of its own, not a content file, so it's added at the top of the sidebar here.
@@ -42,9 +39,9 @@ const bottomNavigation = computed<ContentNavigationItem[]>(() =>
 
 <template>
   <UContainer>
-    <UPage>
+    <UPage :ui="{ root: 'lg:grid-cols-[var(--docs-nav)_minmax(0,1fr)] lg:gap-(--docs-gap)', left: 'lg:col-span-1', center: 'lg:col-span-1' }">
       <template #left>
-        <UPageAside>
+        <UPageAside :ui="{ root: 'lg:pe-3' }">
           <template #top>
             <UContentSearchButton
               size="md"
@@ -61,6 +58,11 @@ const bottomNavigation = computed<ContentNavigationItem[]>(() =>
             :navigation="bottomNavigation"
             :default-open="true"
           />
+          <template #bottom>
+            <div class="sticky -bottom-8 -mb-8 mt-6 border-t border-default bg-default py-4">
+              <DocsColour />
+            </div>
+          </template>
         </UPageAside>
       </template>
 
