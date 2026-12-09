@@ -3,25 +3,53 @@ import type { CodeSample } from '#shared/code-samples'
 
 /*
  * After the story, an overview: a small site, file by file. The files are tabs; each shows its code and,
- * beside it, the page it renders with the part that file makes marked. The page template and the
- * product page data show one template making a page for each product. Nothing plays by itself: it
- * starts on the layout.
+ * above it, the page it renders with the part that file makes marked. The page's links work: a product
+ * opens its page, made from the same template and that product's data, and the tree follows. Nothing
+ * plays by itself: it starts on the layout.
  */
 type ZoomFile = { id: string, path: string, sample: string, part: string, tag: string }
 type Product = { name: string, path: string, description: string, banner: string }
-const props = defineProps<{
+type Shop = { path: string, title: string, intro: string, sign: string, nav: string, back: string }
+const props = withDefaults(defineProps<{
   files: ZoomFile[]
   products: Product[]
   samples: Record<string, CodeSample>
-  labels: { files: string, code: string, preview: string, product: string }
-}>()
+  labels: { files: string, code: string, preview: string, product?: string }
+  shop?: Shop
+}>(), {
+  shop: () => ({
+    path: '/cheeses',
+    title: 'Our cheeses',
+    intro: 'Cut to order, from Georgia and beyond.',
+    sign: 'Cheese, cut to order',
+    nav: 'Cheeses',
+    back: '← Our cheeses'
+  })
+})
 
 const chosen = ref(props.files[0]?.id ?? '')
 const file = computed(() => props.files.find(item => item.id === chosen.value) ?? props.files[0]!)
-const onProduct = computed(() => ['template', 'data'].includes(file.value.part))
-const which = ref(0)
-const product = computed(() => props.products[which.value] ?? props.products[0]!)
-const address = computed(() => onProduct.value ? product.value.path : '/shop')
+const partOf = (id: string) => props.files.find(item => item.id === id)?.part
+const idOf = (part: string) => props.files.find(item => item.part === part)?.id
+// The page in the little browser: the shop's page, or a product's (its index)
+const view = ref<'shop' | number>('shop')
+const product = computed(() => typeof view.value === 'number' ? props.products[view.value] : undefined)
+const address = computed(() => product.value?.path ?? props.shop.path)
+
+// A file from the tree: the product page data opens the first product; every other file, the shop's page
+function pick(id: string) {
+  chosen.value = id
+  view.value = partOf(id) === 'data' ? 0 : 'shop'
+}
+// A link in the page: a product opens its page and its data's file; the shop's page goes back to its template
+function go(to: 'shop' | number) {
+  view.value = to
+  if (to !== 'shop') {
+    chosen.value = idOf('data') ?? chosen.value
+  } else if (file.value.part === 'data') {
+    chosen.value = idOf('template') ?? chosen.value
+  }
+}
 
 // The tree: folders as plain rows, files as tabs, in the order they're listed
 const ROOTS = ['app/app/cwa/', 'api/src/Entity/']
@@ -54,7 +82,7 @@ function key(event: KeyboardEvent) {
     return
   }
   event.preventDefault()
-  chosen.value = ids[(next + ids.length) % ids.length]!
+  pick(ids[(next + ids.length) % ids.length]!)
   nextTick(() => list.value?.querySelector<HTMLElement>('[aria-selected="true"]')?.focus())
 }
 
@@ -71,6 +99,11 @@ onMounted(() => {
   observer.observe(root.value!)
 })
 const on = (part: string) => file.value.part === part
+// The header's links: the shop's page and the first product, each marked on its own page
+const nav = computed(() => [
+  { label: props.shop.nav, to: 'shop' as const, path: props.shop.path },
+  ...props.products.slice(0, 1).map((item, index) => ({ label: item.name, to: index, path: item.path }))
+])
 </script>
 
 <template>
@@ -81,7 +114,10 @@ const on = (part: string) => file.value.part === part
   >
     <label class="dz-pick">
       <span>{{ labels.files }}</span>
-      <select v-model="chosen">
+      <select
+        :value="chosen"
+        @change="pick(($event.target as HTMLSelectElement).value)"
+      >
         <option
           v-for="item in files"
           :key="item.id"
@@ -112,7 +148,7 @@ const on = (part: string) => file.value.part === part
           :aria-selected="row.file.id === chosen"
           aria-controls="dz-panel"
           :tabindex="row.file.id === chosen ? 0 : -1"
-          @click="chosen = row.file.id"
+          @click="pick(row.file.id)"
         >
           <NightFileIcon :file="row.name" />
           <span>{{ row.name }}</span>
@@ -139,83 +175,111 @@ const on = (part: string) => file.value.part === part
       :aria-labelledby="`dz-tab-${file.id}`"
     >
       <figure class="dz-view">
-        <figcaption class="sr-only">
-          {{ labels.preview }}: {{ file.tag }}
+        <figcaption
+          class="sr-only"
+          aria-live="polite"
+        >
+          {{ labels.preview }}: localhost{{ address }}. {{ file.tag }}
         </figcaption>
-        <div class="dz-bar">
-          <i aria-hidden="true" /><i aria-hidden="true" /><i aria-hidden="true" />
-          <span aria-hidden="true">localhost{{ address }}</span>
-          <div
-            v-if="onProduct"
-            class="dz-products"
-            role="group"
-            :aria-label="labels.product"
-          >
-            <button
-              v-for="(item, index) in products"
-              :key="item.path"
-              type="button"
-              :aria-pressed="which === index"
-              @click="which = index"
-            >
-              {{ item.name }}
-            </button>
-          </div>
-        </div>
         <div
-          class="dz-browser"
+          class="dz-bar"
           aria-hidden="true"
         >
+          <i /><i /><i />
+          <span>localhost{{ address }}</span>
+        </div>
+        <div class="dz-browser">
           <div class="dz-site">
             <header :class="{ 'dz-mark': on('layout') }">
-              <b>Cheese &amp; Co</b><small>Shop · Cheeses</small>
+              <b>Cheese &amp; Co</b>
+              <nav
+                class="dz-nav"
+                :class="{ 'dz-mark': on('nav') }"
+                aria-label="Cheese & Co"
+              >
+                <button
+                  v-for="link in nav"
+                  :key="link.path"
+                  type="button"
+                  class="dz-link"
+                  :data-active="link.path === address || undefined"
+                  :aria-current="link.path === address ? 'page' : undefined"
+                  @click="go(link.to)"
+                >
+                  {{ link.label }}
+                </button>
+              </nav>
               <em
-                v-if="on('layout')"
+                v-if="on('layout') || on('nav')"
                 class="dz-tag"
+                aria-hidden="true"
               >{{ file.tag }}</em>
             </header>
-            <main
-              v-if="!onProduct"
-              class="dz-main"
-            >
-              <h4>Our cheeses</h4>
-              <div
-                class="dz-group"
-                :class="{ 'dz-mark': on('group') }"
-              >
-                <em
-                  v-if="on('group')"
-                  class="dz-tag"
-                >{{ file.tag }}</em>
-                <p
-                  class="dz-sign"
-                  :class="{ 'dz-mark': on('sign') || on('tab') }"
-                >
-                  <em
-                    v-if="on('sign')"
-                    class="dz-tag"
-                  >{{ file.tag }}</em>
-                  <span :class="{ 'dz-mark': on('text') }">Fresh brie today<em
-                    v-if="on('text')"
-                    class="dz-tag"
-                  >{{ file.tag }}</em></span>
-                </p>
-              </div>
-              <div
-                v-if="on('tab')"
-                class="dz-manager dz-mark"
-              >
-                <em class="dz-tag">{{ file.tag }}</em>
-                <span class="dz-tabs"><b>Text</b><span>Order</span><span>Publish</span></span>
-                <label>Text <span>Fresh brie today</span></label>
-              </div>
-            </main>
             <Transition
-              v-else
               name="dz-swap"
               mode="out-in"
             >
               <main
+                v-if="!product"
+                key="shop"
+                class="dz-main"
+                :class="{ 'dz-mark': on('template') }"
+              >
+                <em
+                  v-if="on('template')"
+                  class="dz-tag"
+                  aria-hidden="true"
+                >{{ file.tag }}</em>
+                <h4>{{ shop.title }}</h4>
+                <p class="dz-body">
+                  {{ shop.intro }}
+                </p>
+                <div class="dz-group">
+                  <p
+                    class="dz-sign"
+                    :class="{ 'dz-mark': on('sign') || on('tab') }"
+                  >
+                    <em
+                      v-if="on('sign')"
+                      class="dz-tag"
+                      aria-hidden="true"
+                    >{{ file.tag }}</em>
+                    <span :class="{ 'dz-mark': on('text') }">{{ shop.sign }}<em
+                      v-if="on('text')"
+                      class="dz-tag"
+                      aria-hidden="true"
+                    >{{ file.tag }}</em></span>
+                  </p>
+                </div>
+                <div
+                  v-if="on('tab')"
+                  class="dz-manager dz-mark"
+                  aria-hidden="true"
+                >
+                  <em class="dz-tag">{{ file.tag }}</em>
+                  <span class="dz-tabs"><b>Text</b><span>Order</span><span>Publish</span></span>
+                  <label>Text <span>{{ shop.sign }}</span></label>
+                </div>
+                <ul
+                  class="dz-links"
+                  :class="{ 'dz-mark': on('nav') }"
+                >
+                  <li
+                    v-for="(item, index) in products"
+                    :key="item.path"
+                  >
+                    <button
+                      type="button"
+                      class="dz-link"
+                      @click="go(index)"
+                    >
+                      {{ item.name }} <span aria-hidden="true">→</span>
+                    </button>
+                  </li>
+                </ul>
+              </main>
+              <main
+                v-else
                 :key="product.path"
                 class="dz-main"
                 :class="{ 'dz-mark': on('template') }"
@@ -223,11 +287,13 @@ const on = (part: string) => file.value.part === part
                 <em
                   v-if="on('template')"
                   class="dz-tag"
+                  aria-hidden="true"
                 >{{ file.tag }}</em>
                 <h4 :class="{ 'dz-mark': on('data') }">
                   {{ product.name }}<em
                     v-if="on('data')"
                     class="dz-tag"
+                    aria-hidden="true"
                   >{{ file.tag }}</em>
                 </h4>
                 <p
@@ -244,6 +310,17 @@ const on = (part: string) => file.value.part === part
                     {{ product.banner }}
                   </p>
                 </div>
+                <ul class="dz-links">
+                  <li>
+                    <button
+                      type="button"
+                      class="dz-link"
+                      @click="go('shop')"
+                    >
+                      {{ shop.back }}
+                    </button>
+                  </li>
+                </ul>
               </main>
             </Transition>
             <footer :class="{ 'dz-mark': on('layout') }">
@@ -263,6 +340,7 @@ const on = (part: string) => file.value.part === part
           :sample="samples[file.sample]"
           :path="file.path"
           short
+          fold
         />
       </Transition>
     </div>

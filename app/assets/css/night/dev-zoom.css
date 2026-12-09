@@ -122,28 +122,6 @@
     font: 12px/1.4 var(--cwa-font);
     color: #57534e;
   }
-  .dz-products {
-    display: inline-flex;
-    flex: none;
-    padding: 2px;
-    border-radius: 99px;
-    background: #d6d3d1;
-  }
-  .dz-products button {
-    padding: 3px 12px;
-    border-radius: 99px;
-    font: 600 12px/1.4 var(--cwa-font);
-    color: #44403c;
-    cursor: pointer;
-  }
-  .dz-products button[aria-pressed="true"] {
-    background: #1c1917;
-    color: #fafaf9;
-  }
-  .dz-products button:focus-visible {
-    outline: 2px solid #0f766e;
-    outline-offset: 1px;
-  }
   .dz-browser {
     background: #fff;
     color: #1c1917;
@@ -170,9 +148,50 @@
     width: auto;
   }
   .dz-code.cb code > span {
+    position: relative;
     min-height: 22px;
-    padding: 0 16px 0 calc(16px + var(--i) * 1ch + 2ch);
+    padding: 0 16px 0 calc(52px + var(--i) * 1ch + 2ch);
     text-indent: -2ch;
+  }
+  /* Numbered from data-n, so the numbers jump over the fold, as an editor's do */
+  .dz-code.cb code > span::before {
+    content: attr(data-n);
+    position: absolute;
+    left: 0;
+    width: 36px;
+    text-indent: 0;
+    text-align: right;
+    color: #5c6273;
+  }
+  /* The fold: a dim row saying what's folded; open, a small marker in the gutter */
+  .dz-code .cb-fold-button {
+    padding: 0 6px;
+    border-radius: 4px;
+    background: #27272a;
+    font: inherit;
+    text-indent: 0;
+    color: #8b93a6;
+    cursor: pointer;
+  }
+  .dz-code .cb-fold-button:hover {
+    color: var(--cwa-text);
+  }
+  .dz-code .cb-fold-button:focus-visible {
+    outline: 2px solid var(--cwa-teal);
+    outline-offset: 1px;
+  }
+  .dz-code .cb-fold-button span {
+    margin-right: .6ch;
+  }
+  .dz-code .cb-fold-button.cb-fold-open {
+    position: absolute;
+    left: 38px;
+    width: 12px;
+    padding: 0;
+    background: none;
+  }
+  .dz-code .cb-fold-button.cb-fold-open span {
+    margin: 0;
   }
   .dz-swap-enter-active,
   .dz-swap-leave-active {
@@ -213,9 +232,52 @@
     left: auto;
     right: 10px;
   }
-  .dz-site header small {
+  /* The header's links and the page's: real buttons, so the page can be browsed from the keyboard */
+  .dz-nav {
+    position: relative;
+    display: flex;
+    gap: 16px;
+  }
+  .dz-link {
+    padding: 2px 0;
+    border-bottom: 2px solid transparent;
+    font: inherit;
+    color: inherit;
+    cursor: pointer;
+  }
+  .dz-nav .dz-link {
     font-size: 12px;
     color: #d6d3d1;
+  }
+  .dz-nav .dz-link:hover,
+  .dz-nav .dz-link[data-active] {
+    color: #fafaf9;
+  }
+  .dz-nav .dz-link[data-active] {
+    border-bottom-color: var(--cwa-teal);
+  }
+  .dz-link:focus-visible {
+    outline: 2px solid var(--cwa-teal);
+    outline-offset: 2px;
+  }
+  .dz-links {
+    position: relative;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 20px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .dz-links .dz-link {
+    font-size: 15px;
+    font-weight: 600;
+    color: #0f766e;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .dz-links .dz-link:hover {
+    color: #134e4a;
   }
   .dz-site footer {
     position: relative;
@@ -335,6 +397,15 @@
       background: #1b1e26;
       font: 14px/1.4 var(--cwa-mono);
       color: #e4e4e7;
+    }
+    .dz-code.cb code > span {
+      padding-left: calc(36px + var(--i) * 1ch + 2ch);
+    }
+    .dz-code.cb code > span::before {
+      width: 24px;
+    }
+    .dz-code .cb-fold-button.cb-fold-open {
+      left: 26px;
     }
     .dz-panel {
       min-height: 0;

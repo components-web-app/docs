@@ -1,5 +1,13 @@
 <?php
 // Page data: one product. The product page template shows every product
+
+namespace App\Entity;
+
+use ApiPlatform\Metadata\ApiResource;
+use App\Entity\Component\Sign;
+use Doctrine\ORM\Mapping as ORM;
+use Silverback\ApiComponentsBundle\Entity\Core\AbstractPageData;
+
 #[ApiResource]
 #[ORM\Entity]
 class ProductData extends AbstractPageData
