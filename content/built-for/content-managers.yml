@@ -54,7 +54,6 @@ sections:
       - <b>Publishing is your call.</b> It can only publish if you allow it, and it never deletes anything.
       - <b>Every change is in the history.</b> See who changed what, and put back an earlier version.
       - <b>It can only change what you’re allowed to change.</b> And it can’t connect until you approve it.
-    small: It’s built in. Your developer switches it on.
     chat:
       ask: Add a sign saying we’re closed on Monday.
       reply: Done. The sign is on your home page as a draft. Have a look, then publish it when you’re happy.
