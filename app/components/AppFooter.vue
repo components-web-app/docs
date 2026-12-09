@@ -1,6 +1,6 @@
 <script setup lang="ts">
 // The footer on every page: a directory of the site, the docs and the project (footerColumns in
-// utils/site.ts), then the logo, one line about CWA, the copyright and the accounts we have.
+// utils/site.ts), then the logo, the copyright and the accounts we have.
 const { footer } = useAppConfig()
 </script>
 
@@ -45,9 +45,6 @@ const { footer } = useAppConfig()
             d="M411,232.558892 L311.990506,315.54434 L395.186608,414.582148 C395.083121,414.669432 394.979462,414.756587 394.875631,414.843614 C340.020479,460.820814 258.000365,453.391191 211.678578,398.249085 C165.356791,343.10698 172.27445,261.133586 227.129601,215.156386 C281.984753,169.179186 364.004868,176.608809 410.326654,231.750915 C410.552367,232.019606 410.776815,232.288934 411,232.558892 Z M731,444.98882 L606.047047,318.63887 L482,444.072786 L482,186 L731,186 L731,444.98882 Z M784,445 L935,186 L1087,445 L784,445 Z"
           /></svg>
         </NuxtLink>
-        <p class="about">
-          {{ footer.description }}
-        </p>
         <p class="owner">
           {{ footer.credits }}
           <a :href="footer.owner.to">{{ footer.owner.label }}</a>
@@ -67,7 +64,7 @@ const { footer } = useAppConfig()
 <style scoped>
 .site-footer {
   padding: 64px 0 28px;
-  border-top: 1px solid var(--shell-line);
+  border-top: 1px solid var(--cwa-section-rule);
   color: var(--shell-muted);
   font-size: 14px;
   line-height: 20px;
@@ -119,20 +116,21 @@ ul {
   display: block;
   fill: var(--shell-text);
 }
-.about {
-  flex: 1;
-  min-width: 16em;
-  max-width: 40em;
-  margin: 0;
-}
 .owner {
   margin: 0;
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--shell-muted);
   white-space: nowrap;
 }
 .owner a {
-  color: var(--shell-muted);
-  text-decoration: underline;
+  color: inherit;
+  text-decoration: none;
   text-underline-offset: .2em;
+}
+.owner a:hover,
+.owner a:focus-visible {
+  text-decoration: underline;
 }
 .social {
   display: flex;
@@ -157,9 +155,6 @@ ul {
     align-items: flex-start;
     flex-direction: column;
     margin-top: 40px;
-  }
-  .about {
-    min-width: 0;
   }
   .social {
     margin-left: -8px;

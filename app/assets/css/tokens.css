@@ -17,6 +17,8 @@
   --cwa-line: #e6e1da;
   --cwa-line-strong: #d4cdc4;
   --cwa-line-bold: #a39b91;
+  /* A soft warm rule between big sections, such as above the footer */
+  --cwa-section-rule: rgb(163 155 145 / .35);
   --cwa-teal: #0f766e;
   --cwa-teal-deep: #5fa9a1;
   --cwa-on-teal: #fff;
@@ -74,6 +76,7 @@ html.night {
   --cwa-line: #2b2926;
   --cwa-line-strong: #37332f;
   --cwa-line-bold: #57504a;
+  --cwa-section-rule: rgb(240 228 210 / .1);
   --cwa-teal: #5eead4;
   --cwa-teal-deep: #2b9d8f;
   --cwa-on-teal: #062b27;

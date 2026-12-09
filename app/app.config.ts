@@ -168,8 +168,6 @@ export default defineAppConfig({
       label: 'Silverback Web Apps',
       to: 'https://silverbackwebapps.com'
     },
-    // The line beside the logo at the foot of every page
-    description: 'The open source CMS for custom-built websites. Your clients edit the real page and create new ones, all with the design you built.',
     links: [{
       'icon': 'i-simple-icons-instagram',
       'to': 'https://www.instagram.com/cwa.rocks',

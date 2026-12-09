@@ -447,9 +447,6 @@ html.menu-open body {
 }
 
 /* The footer's own layout is in AppFooter.vue */
-html.night .site-footer {
-  border-top: 0;
-}
 
 @media (max-width: 1119px) {
   .site-burger {
