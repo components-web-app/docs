@@ -3,86 +3,70 @@ description: Change your website by clicking on it and typing.
 navigation: false
 hero:
   title: Click it. Type. <em>That’s the new website.</em>
-  description: You change your website by changing your website. No forms to hunt through, and no guessing how it’ll look.
+  description: You change your website by changing your website. No forms to hunt through, and no guessing how it’ll look. It works on your phone, too.
   links:
     - label: Try editing the cheese shop
       to: demo:cheese-shop
-  film: Two people edit a cheese shop’s page together, then change the headline’s style and publish it.
+  small: It’s a pretend cheese shop. You can’t upset anyone.
+  clip:
+    wide: phone-edit-desktop
+    tall: phone-edit-portrait
+    label: The cheese shop’s sign being changed and published on a phone
+    name: editing the sign on a phone
+# Each feature has a clip or an illustration (ill), and `flip` puts it first
 sections:
-  - type: pictures
-    title: Give it <em>a different look.</em>
-    body:
-      - Pick a style from the menu and see it on the page straight away. Every choice was designed for your site, so there isn’t a wrong one.
-    images:
-      - src: menu
-        width: 840
-        height: 500
-        alt: The Style menu, with Centred, Underlined, Cheese label and Price ticket
-      - src: ticket
-        width: 1200
-        height: 318
-        alt: The sign in the Price ticket style
-  - type: text
-    title: Need a new page? <em>Make one.</em>
-    body:
-      - "Give it a title and an address, then add what it needs: some words, a picture, a button. You choose from blocks made for your site, so it looks like it belongs."
-      - Moving a page later? Its old address sends people to the new one.
-  - type: pictures
+  - title: Give it a different look.
+    text: Pick a style from the menu and see it on the page straight away. Every choice was designed for your site, so there isn’t a wrong one.
+    clip:
+      wide: styles-desktop
+      tall: styles-portrait
+      label: The Style menu, with the sign changing as each style is picked
+      name: picking a style for the sign
+  - title: Need a new page? Make one.
+    text: 'A news story, or a page for the summer campaign. Give it a title, then add what it needs: some words, a picture, a button. You choose from blocks made for your site, so it looks like it belongs.'
+    small: Moving a page later? Its old address sends people to the new one.
     flip: true
-    title: Write it now. <em>Show it later.</em>
-    body:
-      - Your changes are saved as a draft while you work. Visitors keep seeing the old version until you press Publish.
-      - Or pick a day and time, and go home. It’ll publish itself.
-    images:
-      - src: date
-        width: 820
-        height: 124
-        alt: Schedule switched on, with Go live set to 12/12/2026 00:00
-    pair:
-      - src: old
-        width: 1200
-        height: 747
-        alt: The sign says Do you like cheese?
-        caption: Before midnight
-      - src: live
-        width: 1200
-        height: 747
-        alt: The sign says Christmas cheese
-        caption: After midnight
-  - type: text
-    title: Work on it <em>together.</em>
-    body:
-      - See who else is on the page and what they’re editing. Their changes appear as they save. If you both change the same thing, you’re asked which one to keep, so nobody’s work quietly disappears.
-  - type: split
-    columns:
-      - title: Things you <em>can’t break</em>
-        items:
-          - The design. Fonts, colours and spacing are looked after for you.
-          - The live words, while you’re working on a draft.
-          - The layout. Blocks only go where they’re meant to fit.
-      - title: Things that happen <em>straight away</em>
-        items:
-          - <b>Moving a block.</b> Visitors see the new order at once. If you drag it, you get a few seconds to undo.
-          - <b>Removing a live block.</b> It goes from the site right away. You’re asked first, so take a second to check.
-          - <b>Adding a block.</b> Its place is saved at once, but visitors won’t see the block until you publish it.
-        body:
-          - A few blocks may not have drafts. If you don’t see a Publish button, your changes are live as you make them. Not sure? Ask your developer.
-faq:
+    clip:
+      wide: new-page-desktop
+      tall: new-page-portrait
+      label: A Christmas hampers page being made, with a heading and a picture
+      name: making a new page
+  - title: Write it now. Show it later.
+    text: Your changes wait as a draft until you press Publish. Or pick a day and time, and go home. It’ll publish itself.
+    small: Spotted a typo on the live page while a draft waits? Fix it on the published version, and your draft keeps its own wording. [[historyAfterPublish]]
+    clip:
+      wide: schedule-desktop
+      tall: schedule-portrait
+      label: A go-live date being set, then the sign changing at midnight
+      name: scheduling the sign to go live
+  - title: Work on it together.
+    text: See who else is on the page and what they’re editing. If you both change the same thing, you’re asked which one to keep, so nobody’s work quietly disappears.
+    flip: true
+    ill:
+      src: ill-about-sync.svg
+      alt: Three people around a stopwatch, with arrows passing work between them
+costs:
+  title: Your words wait. Moving and removing don’t.
+  text: 'Text waits for Publish. Moving or removing a block shows straight away: you can undo a drag for a few seconds, and you’re asked before anything is removed.'
+  items:
+    - <b>The design.</b> Fonts, colours and spacing are looked after for you.
+    - <b>The live words.</b> They stay as they are while you work on a draft.
+    - <b>The layout.</b> Blocks only go where they’re meant to fit.
+questions:
   title: Questions
   items:
-    - question: Do I need to know any code?
-      answer: No. If you can click and type, you’re ready. Someone builds the site for you first.
-    - question: Can I do it on my phone?
-      answer: Yes. Editing works on a phone too, and the menus open from the bottom of the screen.
-    - question: What if I change my mind?
-      answer: Delete the draft and the live version stays as it was. Once you’ve published, there’s no list of old versions to go back to, so keep a copy of anything you might want again.
-    - question: Can I use the same thing on several pages?
-      answer: Yes. Put one block in as many places as you like. Change it once and it changes everywhere.
-    - question: Can I fix a typo without publishing my draft?
-      answer: Yes. Switch to the published version, fix it, then go back to your draft. The fix goes live as you type, and your draft keeps its own wording.
+    - title: Do I need to know any code?
+      text: No. If you can click and type, you’re ready. Someone builds the site for you first.
+    - title: What goes live straight away?
+      text: 'Moving a block: visitors see the new order at once, and after a drag you get a few seconds to undo. Removing a live block: it goes from the site right away, and you’re asked first. Adding a block: its place is saved at once, but visitors won’t see it until you publish it. If there’s a Publish button, it’s a draft until you press it. A few blocks may not have drafts; without a Publish button, your changes are live as you make them.'
+    - title: What if I change my mind?
+      text: Delete the draft and the live version stays as it was. [[historyAfterPublish]] Your developer can keep backups.
+    - title: Can I use the same thing on several pages?
+      text: Yes. Put one block in as many places as you like. Change it once and it changes everywhere.
 closing:
   title: Go on, <em>change something.</em>
-  description: It’s a pretend cheese shop. You can’t upset anyone.
+  text: It’s a pretend cheese shop. You can’t upset anyone.
   links:
     - label: Try editing the cheese shop
       to: demo:cheese-shop
+  small: Like it? Send <a href="/built-for/developers">Built for Developers</a> to whoever builds your website.
