@@ -198,14 +198,15 @@ test('home - readable without JavaScript', async ({ browser, baseURL }) => {
 })
 
 /*
- * Scrolls the developers story to a point in step `index`: `at` 0 is where its text pins beside (on
- * phones, under) the screen, and 1 where the two leave together. A step's code types as it scrolls.
+ * Scrolls the developers story to a point in step `index`: `at` 0 is where its text has come up beside
+ * the pinned screen (on phones, under it), and 1 where it's about to leave. The text scrolls with the
+ * page; a step's script plays by itself once the step comes in.
  */
-const reachStep = (page: Page, index: number, at = 0.5) => page.locator(`[data-step="${index}"] .ds-body`).evaluate((body, at) => {
-  const text = body.querySelector<HTMLElement>('.ds-text')!
-  const pin = parseFloat(getComputedStyle(text).top)
-  const box = body.getBoundingClientRect()
-  scrollTo(0, scrollY + box.top - pin + at * (box.height - text.offsetHeight))
+const reachStep = (page: Page, index: number, at = 0.5) => page.locator(`[data-step="${index}"] .ds-text`).evaluate((text, at) => {
+  const height = text.offsetHeight
+  const card = parseFloat(getComputedStyle(document.querySelector('.ds-slot')!).paddingTop) + document.querySelector<HTMLElement>('.ds-stage')!.offsetHeight + 12
+  const [from, to] = innerWidth <= 700 ? [(card + innerHeight) / 2, card + height / 2 + 10] : [innerHeight * 0.62, innerHeight * 0.38]
+  scrollTo(0, scrollY + text.getBoundingClientRect().top + height / 2 - (from + at * (to - from)))
 }, at)
 
 test('developers - the screen follows the story as it scrolls past', async ({ page }) => {
@@ -224,33 +225,44 @@ test('developers - the screen follows the story as it scrolls past', async ({ pa
     const top = await page.locator('.ds-screen').evaluate(screen => screen.getBoundingClientRect().top)
     expect(top).toBeGreaterThanOrEqual(0)
     expect(top).toBeLessThan(height / 2)
-    // Scrolling on, the client publishes, then the visitor's window gets the notice and updates
-    await reachStep(page, 7, 0.75)
-    await expect(page.locator('.ds-at-visitor')).toBeAttached()
-    await expect(page.locator('.ds-notice')).toContainText('The content on this page is outdated')
-    await reachStep(page, 7, 1)
-    await expect(page.locator('.ds-device').nth(1).locator('.ds-sign')).toHaveText('Fresh brie today')
+    // The client publishes, then the visitor's window gets the notice and updates, without scrolling
+    await expect(page.locator('.ds-at-visitor')).toBeAttached({ timeout: 10000 })
+    await expect(page.locator('.ds-device').nth(1).locator('.ds-sign')).toHaveText('Fresh brie today', { timeout: 10000 })
     await expect(page.locator('.ds-device').nth(1).locator('.ds-sign')).toHaveClass(/ds-chalk/)
     // Every line written by then: the count says 0
     await expect(page.locator('.ds-count .ds-tally')).toHaveText('0 lines of code to write.')
   }
 })
 
-test('developers - a step’s code is typed as it scrolls, and is complete before it leaves', async ({ page }) => {
+test('developers - a step’s code types by itself once the step comes in, and runs back above it', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 })
   await page.goto('/built-for/developers')
   await page.waitForLoadState('networkidle')
   const editor = page.locator('.ds-editor')
-  // Just before the step pins, as its screen comes up, nothing is typed yet
-  await reachStep(page, 3, -0.35)
+  // Just before the step comes in, its screen is up and nothing is typed yet
+  await reachStep(page, 3, -1.5)
   await expect(page.locator('.ds')).toHaveAttribute('data-screen', 'php')
   await expect(editor).not.toContainText('#[ORM\\Column')
-  await reachStep(page, 3, 0.95)
+  // In view, it types without any more scrolling
+  await reachStep(page, 3, 0)
   await expect(editor).toContainText('#[ORM\\Column')
-  await expect(page.locator('.ds-under')).toContainText('/_api/component/signs')
-  // Scrolling back takes the typing back
-  await reachStep(page, 3, -0.35)
+  // Then the migration runs in its terminal, at its own pace
+  await expect(page.locator('.ds-under')).toContainText('/_api/component/signs', { timeout: 15000 })
+  // Scrolling back above the step takes the typing back
+  await reachStep(page, 3, -1.5)
   await expect(editor).not.toContainText('#[ORM\\Column')
+})
+
+test('developers - scrolling on finishes the step before at once', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 })
+  await page.goto('/built-for/developers')
+  await page.waitForLoadState('networkidle')
+  for (const index of [0, 1, 2, 3, 4, 5, 6]) {
+    await reachStep(page, index, 0)
+  }
+  await reachStep(page, 7)
+  // Every step before is written at once, so the count gets to 0
+  await expect(page.locator('.ds-count .ds-tally')).toHaveText('0 lines of code to write.')
 })
 
 test('developers - each terminal ends with its last line in view', async ({ browser, baseURL }) => {

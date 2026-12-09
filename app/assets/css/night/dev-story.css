@@ -20,8 +20,8 @@
     --ds-row: calc(34px + var(--ds-row-gap));
     /* Where the screen's top pins: the middle of the window under the bar, a little low */
     --ds-pin: calc(var(--bar) + (100svh - var(--bar) - var(--ds-h)) / 2 + 20px);
-    /* Clear space between a leaving screen and the one coming back */
-    --ds-margin: max(48px, 6svh);
+    /* How far a step's text travels past the pinned screen; the script reads it */
+    --ds-travel: 30svh;
     position: relative;
   }
   .ds-rail {
@@ -30,6 +30,18 @@
     left: calc((100% - var(--ds-gap)) / 3 + var(--ds-gap));
     right: 0;
     pointer-events: none;
+    /* Hidden until the script has placed it, so nothing sits on the steps on load */
+    visibility: hidden;
+    opacity: 0;
+    transition: opacity .3s ease-out, visibility 0s .3s;
+  }
+  .ds-ready .ds-rail {
+    visibility: visible;
+    opacity: 1;
+    transition: opacity .3s ease-out;
+  }
+  .ds:not(.ds-ready) .ds-beat p {
+    visibility: hidden;
   }
   .ds-slot {
     position: sticky;
@@ -57,29 +69,35 @@
     box-shadow: none;
   }
 
-  /* The steps */
+  /*
+   * The steps scroll with the page. Each has half a window, so the next one comes up as the last
+   * goes; the script pins the screen while they pass it.
+   */
+  .ds-body {
+    display: flex;
+    align-items: center;
+    min-height: 50svh;
+  }
   .ds-text {
-    position: sticky;
-    top: var(--ds-pin);
     display: flex;
     flex-direction: column;
     justify-content: center;
     box-sizing: border-box;
     width: calc((100% - var(--ds-gap)) / 3);
-    height: var(--ds-h);
-  }
-  .ds-scrub {
-    height: calc(var(--run) * 100svh);
   }
   /*
-   * A line across the page between chapters: a window's height and a margin each side, so the screen
-   * has left before the line and comes back after it (the script drifts and fades the line)
+   * A line across the page between chapters: as tall as it takes for the screen to scroll away and
+   * the next one to come up, never both at once (the script drifts and fades the line)
    */
   .ds-beat {
     display: flex;
     align-items: center;
     box-sizing: border-box;
-    height: calc(100svh + 2 * var(--ds-margin));
+    height: calc(50svh + var(--ds-h) + var(--ds-row) + var(--ds-travel) + 40px);
+  }
+  /* After the last step nothing comes back: its line only needs room to be read */
+  .ds-steps > li:last-child .ds-beat {
+    height: 70svh;
   }
   .ds-steps .ds-beat p {
     max-width: 22em;
@@ -1109,17 +1127,18 @@
     .ds-steps {
       padding: var(--ds-card) 0 0;
     }
-    .ds-scrub {
-      height: calc(var(--run) * 80svh);
+    /* A card comes up under the screen and fades as it goes under it (the script fades it) */
+    .ds-body {
+      display: block;
+      min-height: 40svh;
     }
-    /* Each gap also has room at its end for the screen, above the next card */
     .ds-beat {
-      height: calc(100svh + 2 * var(--ds-margin) + var(--ds-card));
-      padding-bottom: var(--ds-card);
+      height: calc(100svh + var(--ds-slot));
     }
-    /* A card pins under the screen, and fades as it goes under it (the script fades it) */
+    .ds-steps > li:last-child .ds-beat {
+      height: 60svh;
+    }
     .ds-text {
-      top: var(--ds-card);
       width: auto;
       height: auto;
       padding: 20px;
