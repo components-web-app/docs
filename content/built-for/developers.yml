@@ -103,7 +103,7 @@ zoom:
 # What's in the box (DevStack.vue): the parts, and what each says when it's pointed at
 stack:
   title: What’s in <em>the box.</em>
-  description: HTTPS, a cache, live updates, PHP, an API and a front end, all set up and wired together. You write the teal parts and choose where the database and files live.
+  description: The latest PHP, Symfony, Nuxt and PostgreSQL, tuned for speed and wired together. PHP stays loaded in memory, pages are cached and cleared only where content changed, and edits reach visitors live.
   labels:
     included: Included and set up
     yours: Your code
