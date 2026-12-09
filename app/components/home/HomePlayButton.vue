@@ -6,10 +6,14 @@ const ICONS = {
   replay: 'M10 4V1L5 5l5 4V6a5 5 0 1 1-5 5H3a7 7 0 1 0 7-7z'
 }
 const label = computed(() => ({ play: 'Play', pause: 'Pause', replay: 'Replay' })[props.state])
+// There's nothing to play without JavaScript
+const ready = ref(false)
+onMounted(() => ready.value = true)
 </script>
 
 <template>
   <button
+    v-if="ready"
     type="button"
     :aria-label="label"
   >

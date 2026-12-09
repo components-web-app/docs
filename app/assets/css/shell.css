@@ -392,6 +392,8 @@ html.night .site-footer {
 @media (max-width: 400px) {
   .site-footer .owner {
     font-size: 13px;
+    white-space: normal;
+    text-align: center;
   }
 }
 @media (max-width: 1119px) {

@@ -50,7 +50,7 @@ test('home - readable without JavaScript', async ({ browser, baseURL }) => {
   const page = await context.newPage()
   await page.goto('/')
   await expect(page.getByText('class Sign extends AbstractComponent')).toBeVisible()
-  await expect(page.locator('.stage li').first()).toBeVisible()
+  await expect(page.locator('.flood li').first()).toBeVisible()
   await context.close()
 })
 

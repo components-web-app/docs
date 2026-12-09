@@ -35,7 +35,7 @@ export function useDottedLine(page: Ref<HTMLElement | null>, art: Ref<SVGSVGElem
     const list = [...page.value.querySelectorAll('.hero, .steps > section')]
       .filter(step => !(phone && step.matches('.two')) && step.getClientRects().length)
     const is = (index: number, selector: string) => !!list[index]?.matches(selector)
-    const words = list.map(step => box(step.matches('.flood, .made') ? step.querySelector('h2') : step.firstElementChild))
+    const words = list.map(step => box(step.matches('.flood') ? step : step.matches('.made') ? step.querySelector('h2') : step.firstElementChild))
     // On narrow windows a step's clip and words are stacked, so the line starts under the whole step
     const stacked = (index: number) => narrow && index > 0 && !is(index, '.plain')
     const ends = list.map((step, i) => {

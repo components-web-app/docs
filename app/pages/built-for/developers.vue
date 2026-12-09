@@ -79,7 +79,7 @@ const { baseURL } = useRuntimeConfig().app
       v-for="(view, index) in page.views"
       :key="view.title"
       class="view"
-      :class="{ flip: index % 2 }"
+      :class="{ flip: Number(index) % 2 }"
     >
       <div>
         <NightHtml

@@ -16,13 +16,11 @@ function open(event: MouseEvent) {
   event.preventDefault()
   router.push(link.pathname.replace(baseURL, '/') + link.search + link.hash)
 }
+
+// Drawn by hand: Vue leaves v-html on a <component :is> out of the server's HTML
+const Html = () => h(props.as, { innerHTML: out.value, onClick: open })
 </script>
 
 <template>
-  <!-- eslint-disable vue/no-v-html, vue/no-v-text-v-html-on-component -->
-  <component
-    :is="as"
-    @click="open"
-    v-html="out"
-  />
+  <Html />
 </template>

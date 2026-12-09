@@ -46,34 +46,53 @@ flood:
   links:
     - label: See all the features
       to: /features
-  alt: The dark room with nobody in it. The monitor still shows the Christmas cheese sign.
-  # Five to read first, then the rest. Phones show the first ten of the rest. A | starts a new line.
+  # Nearest the heading first: the big ones, then three sizes. Any number works; a phone leaves out the last ones.
+  # A | starts a new line.
   big:
     - Edit on|the page
+    - Drafts and|scheduled publishing
     - Type together,|live
-    - Drafts,|block by block
-    - Schedule a|block or a page
-    - Updates without|a refresh
-  rest:
-    - See who’s editing
-    - Styles you designed
-    - Drag to reorder
-    - Edit on your phone
-    - New pages without a developer
-    - An instant API
-    - Fix a live typo, keep your draft
-    - Move a page, keep its links
-    - Share a block across pages
+    - Logins and|user roles
+    - SEO, sorted
+  large:
+    - Automatic redirects
+    - Edit once, update everywhere
+    - Drag and drop
+    - Private pages
     - Images resized for you
-    - See everywhere it’s used
-    - Limits the API enforces
-    - Page templates
-    - Add your own admin pages
-    - Pages served from cache
-    - Only changed pages cleared
     - Share images made for you
-    - One server does the lot
-    - Deploy pipelines included
+    - Password resets
+    - Maintenance mode
+  medium:
+    - Always on-brand styles
+    - New pages without a developer
+    - Live cursors
+    - Conflict warnings
+    - See everywhere it’s used
+    - Edit on your phone
+    - Fix a live typo, keep your draft
+    - PDFs and video
+    - Page launches
+    - Publishing checks
+    - Take pages offline
+    - Update notices
+    - Articles, events and products
+    - AI crawler controls
+  small:
+    - REST API
+    - OpenAPI docs
+    - Live form validation
+    - Limits the API enforces
+    - Add your own admin pages
+    - Reusable extensions
+    - Flexible CI pipelines
+    - Review apps
+    - Backups before migrations
+    - Only changed pages cleared
+    - Cached pages
+    - Offline support
+    - Docker and Kubernetes
+    - Built-in load tests
 # The sites themselves are realSites in app/utils/site.ts
 live:
   title: All built with CWA. <em>No two alike.</em>
