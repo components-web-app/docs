@@ -8,7 +8,6 @@ import type { ContentNavigationItem } from '@nuxt/content'
  */
 const { data: navigation } = useNuxtData<ContentNavigationItem[]>('navigation')
 
-const { header } = useAppConfig()
 const route = useRoute()
 const { open: searchOpen } = useContentSearch()
 const { open: chatOpen } = useDocsChat()
@@ -147,13 +146,17 @@ function askAi() {
       class="logo"
       aria-label="CWA home"
     >
-      <UColorModeImage
-        :light="header.logo.light"
-        :dark="header.logo.dark"
-        alt=""
+      <!-- In the page, so it's the right colour without JavaScript -->
+      <svg
+        viewBox="0 0 906 260"
         width="84"
         height="24"
-      />
+        aria-hidden="true"
+      ><path
+        transform="translate(-181 -185)"
+        fill-rule="evenodd"
+        d="M411,232.558892 L311.990506,315.54434 L395.186608,414.582148 C395.083121,414.669432 394.979462,414.756587 394.875631,414.843614 C340.020479,460.820814 258.000365,453.391191 211.678578,398.249085 C165.356791,343.10698 172.27445,261.133586 227.129601,215.156386 C281.984753,169.179186 364.004868,176.608809 410.326654,231.750915 C410.552367,232.019606 410.776815,232.288934 411,232.558892 Z M731,444.98882 L606.047047,318.63887 L482,444.072786 L482,186 L731,186 L731,444.98882 Z M784,445 L935,186 L1087,445 L784,445 Z"
+      /></svg>
     </NuxtLink>
     <!-- Documentation versions (shared/docs-versions.ts); hidden while only one is live -->
     <DocsVersionSwitcher class="version" />

@@ -50,13 +50,6 @@ export default defineAppConfig({
   seo: {
     siteName: 'CWA (Components Web App)'
   },
-  header: {
-    logo: {
-      alt: 'CWA Logo',
-      light: '/logo-light.svg',
-      dark: '/logo-dark.svg'
-    }
-  },
   footer: {
     credits: 'Copyright © 2026',
     owner: {

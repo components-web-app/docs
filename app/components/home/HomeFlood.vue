@@ -7,6 +7,7 @@ const props = defineProps<{ flood: any }>()
 
 const SECONDS = 3.7
 const SLOW = 5
+const MIN_FONT = 12
 const BIG_TURNS = [-2, 1.5, -1]
 const TURNS = [-2, 1.5, 0, 2, -1.5, 0, 1]
 // Where the first words go, in degrees round the heading
@@ -68,6 +69,7 @@ async function lay() {
   const edge = few ? 10 : Math.max(18, W * 0.018)
   const pad = few ? 4 : W * 0.008
   const scales = few ? [1, 0.85, 0.78, 0.73] : [1, 0.74, 0.54, 0.44]
+  const fontOf = (tier: number, size: number) => Math.max(MIN_FONT, size * scales[tier]!)
 
   // Kept clear: the heading and its button, and the play button
   const top = section.value.getBoundingClientRect().top
@@ -91,12 +93,12 @@ async function lay() {
     return [(w * Math.cos(r) + h * Math.sin(r)) / 200, (h * Math.cos(r) + w * Math.sin(r)) / 200] as const
   })
 
-  function place(count: number, size: number) {
+  /** A place for every word, or nothing. With `skip`, words there's no room for are left out, but never the big ones. */
+  function place(size: number, skip: boolean) {
     const boxes = [...keep]
-    const spots: Spot[] = []
-    for (let i = 0; i < count; i++) {
-      const { tier } = items[i]!
-      const font = size * scales[tier]!
+    const spots: (Spot | undefined)[] = []
+    for (const [i, { tier }] of items.entries()) {
+      const font = fontOf(tier, size)
       const a = sizes[i]![0] * font
       const b = sizes[i]![1] * font
       // The smallest ones may run off the sides
@@ -123,39 +125,41 @@ async function lay() {
           }
         }
       }
-      if (!spot) {
+      if (spot) {
+        boxes.push([spot[0] - a, spot[1] - b, spot[0] + a, spot[1] + b])
+      } else if (!skip || !tier) {
         return
       }
-      boxes.push([spot[0] - a, spot[1] - b, spot[0] + a, spot[1] + b])
       spots.push(spot)
     }
     return spots
   }
 
-  // As large as they all fit. A phone leaves out the last ones until the rest do.
+  // As large as they all fit. A small window leaves some out instead of shrinking them too far.
   const heading = parseFloat(getComputedStyle(middle.value.querySelector('h2') ?? middle.value).fontSize)
-  const smallest = heading * (few ? 0.45 : 0.1)
-  for (let count = items.length; count >= WIDE.length; count -= few ? 1 : items.length) {
-    for (let size = heading * 0.49; size > smallest; size *= 0.96) {
-      const spots = place(count, size)
-      if (!spots) {
-        continue
-      }
-      items.forEach(({ element, tier, turn }, i) => {
-        const [x, y] = spots[i] ?? [X, Y]
-        element.classList.toggle('off', i >= count)
-        element.style.fontSize = `${size * scales[tier]!}px`
-        const w = element.offsetWidth / 2
-        const h = element.offsetHeight / 2
-        // --x and --y are its place, --u and --v where it flies from: the edge of the heading
-        const [x0, y0] = keep[0]!
-        const near = Math.min(1, (X - x0) / Math.abs(x - X || 1), (Y - y0) / Math.abs(y - Y || 1))
-        const at = { '--x': x - w, '--y': y - h, '--u': X - w + (x - X) * near, '--v': Y - h + (y - Y) * near }
-        Object.entries(at).forEach(([name, value]) => element.style.setProperty(name, `${value}px`))
-        element.style.setProperty('--r', `${turn}deg`)
-      })
-      return
-    }
+  const smallest = heading * (few ? 0.45 : 0.35)
+  let size = heading * 0.49
+  let spots = place(size, false)
+  while (!spots && size * 0.96 > smallest) {
+    size *= 0.96
+    spots = place(size, false)
+  }
+  spots ??= place(size, true)
+  if (spots) {
+    const [x0, y0] = keep[0]!
+    items.forEach(({ element, tier, turn }, i) => {
+      const [x, y] = spots[i] ?? [X, Y]
+      element.classList.toggle('off', !spots[i])
+      element.style.fontSize = `${fontOf(tier, size)}px`
+      const w = element.offsetWidth / 2
+      const h = element.offsetHeight / 2
+      // --x and --y are its place, --u and --v where it flies from: the edge of the heading
+      const near = Math.min(1, (X - x0) / Math.abs(x - X || 1), (Y - y0) / Math.abs(y - Y || 1))
+      const at = { '--x': x - w, '--y': y - h, '--u': X - w + (x - X) * near, '--v': Y - h + (y - Y) * near }
+      Object.entries(at).forEach(([name, value]) => element.style.setProperty(name, `${value}px`))
+      element.style.setProperty('--r', `${turn}deg`)
+    })
+    return
   }
   // No room at all: back to the plain list
   items.forEach(({ element }) => element.style.removeProperty('font-size'))

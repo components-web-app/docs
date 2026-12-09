@@ -2,6 +2,7 @@
 :root {
   --shell-bg: #fff;
   --shell-panel: #fff;
+  --shell-logo: #000;
   --shell-text: #27272a;
   --shell-muted: #5f5f68;
   --shell-line: #e4e4e7;
@@ -18,6 +19,7 @@
 .dark {
   --shell-bg: #18181b;
   --shell-panel: #18181b;
+  --shell-logo: #fff;
   --shell-text: #f4f4f5;
   --shell-muted: #a8a8b1;
   --shell-line: #303035;
@@ -27,9 +29,12 @@
 html.night {
   --shell-bg: #080807;
   --shell-panel: #0c0c0b;
+  --shell-logo: #fff;
   --shell-text: #efeae3;
   --shell-muted: #a8a29a;
   --shell-line: #2b2926;
+  --shell-teal: #5eead4;
+  --shell-on-teal: #062b27;
   --side: max(4.5vw, (100vw - 178vh) * .3);
   background: #050504;
   scroll-padding-top: 84px;
@@ -88,7 +93,9 @@ html.night .site-header:not(.scrolled) {
   flex: none;
   margin-right: 16px;
 }
-.site-header .logo img {
+.site-header .logo svg {
+  display: block;
+  fill: var(--shell-logo);
   width: 84px;
   height: 24px;
 }
