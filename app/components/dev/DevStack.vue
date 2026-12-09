@@ -195,6 +195,7 @@ const litParts = computed(() => {
 const part = computed(() => active.value ? props.parts[active.value] : undefined)
 
 const card = ref<HTMLElement>()
+const PHONE = '(max-width: 700px)'
 const descId = useId()
 function onPointer(id: Id, enter: boolean, event: PointerEvent) {
   if (event.pointerType === 'touch') return
@@ -209,8 +210,19 @@ function onBlur(id: Id) {
 }
 async function toggle(id: Id, event: Event) {
   selected.value = selected.value === id ? null : id
-  // Below the wide layout's room for words, they slide up from the bottom of the screen: keep the
-  // tapped part in view above them
+  // Phones: the words come in under the diagram; bring them into view, keeping the tapped part on screen
+  if (selected.value && card.value && matchMedia(PHONE).matches) {
+    await nextTick()
+    const tapped = (event.currentTarget as Element).getBoundingClientRect()
+    const bottom = card.value.getBoundingClientRect().bottom
+    const by = Math.min(bottom - innerHeight + 16, tapped.top - 12)
+    if (by > 0) {
+      window.scrollBy({ top: by, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' })
+    }
+    return
+  }
+  // Between phones and the wide layout's room for words, they slide up from the bottom of the screen:
+  // keep the tapped part in view above them
   if (selected.value && card.value && matchMedia('(max-width: 1080px)').matches) {
     await nextTick()
     const r = (event.currentTarget as Element).getBoundingClientRect()
@@ -221,6 +233,37 @@ async function toggle(id: Id, event: Event) {
     }
   }
 }
+
+/*
+ * Wide screens: the words sit in the diagram's free lower right, as wide as the room to the window's
+ * edge allows, so they stay short. If they'd still run off the bottom of the screen they move up,
+ * but never over the part they describe.
+ */
+const lift = ref(0)
+const reach = ref<number>()
+async function placeCard() {
+  lift.value = 0
+  if (!part.value || !card.value || matchMedia('(max-width: 1080px)').matches) {
+    reach.value = undefined
+    return
+  }
+  const canvas = card.value.parentElement!.getBoundingClientRect()
+  const left = canvas.left + canvas.width * 616 / 992
+  reach.value = Math.max(canvas.width * 376 / 992, Math.min(560, innerWidth - left - 24))
+  await nextTick()
+  const box = card.value.getBoundingClientRect()
+  const over = box.bottom - (innerHeight - 16)
+  if (over <= 0) {
+    return
+  }
+  const node = card.value.parentElement!.querySelector(`svg.wide [data-node="${active.value}"]`)?.getBoundingClientRect()
+  const covers = node && node.right > box.left && node.left < box.right
+  const floor = covers ? box.top - (node.bottom + 12) : box.top - canvas.top
+  lift.value = Math.max(0, Math.min(over, floor))
+}
+watch(active, () => nextTick(placeCard))
+const cardStyle = computed(() => reach.value ? { width: `${reach.value}px`, translate: `0 ${-lift.value}px` } : undefined)
+
 function onKey(id: Id, event: KeyboardEvent) {
   if (event.key === 'Enter' || event.key === ' ') {
     event.preventDefault()
@@ -428,13 +471,16 @@ const DESKTOP = 'M2.25 5.25a3 3 0 0 1 3-3h13.5a3 3 0 0 1 3 3V15a3 3 0 0 1-3 3h-3
         </template>
       </svg>
 
-      <!-- A part's words: in the diagram's free corner on wide screens, from the bottom of the screen below that.
+      <!-- A part's words: in the diagram's free corner on wide screens, from the bottom of the screen on tablets,
+           and under the diagram on phones.
            Screen readers get the same words through each part's aria-describedby. -->
       <div
         ref="card"
         class="dev-stack-card"
         :class="{ shown: !!part, choice: active === 'media' || active === 'postgres' }"
+        :style="cardStyle"
         aria-hidden="true"
+        @click.stop
       >
         <template v-if="part">
           <div class="kicker">

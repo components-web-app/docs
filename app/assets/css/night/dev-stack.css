@@ -105,7 +105,11 @@
   opacity: 1;
 }
 
-/* Lines: static, with solid heads in the line's own colour */
+/* Lines: static, with solid heads in the line's own colour. Clicks go through them to the part below
+ * (inside Caddy's frame, that's Caddy) */
+.dev-stack .lane {
+  pointer-events: none;
+}
 .dev-stack .lane .base {
   fill: none;
   stroke: var(--cwa-dim);
@@ -289,6 +293,24 @@
   }
   .dev-stack-legend {
     padding-left: 0;
+  }
+  /* The words come in under the diagram, so they cover none of it */
+  .dev-stack-card {
+    position: static;
+    display: none;
+    max-height: none;
+    margin-top: var(--s3);
+    padding: 16px 18px 18px;
+    border: 1px solid var(--cwa-line-bold);
+    border-left: 2px solid var(--cwa-text);
+    background: var(--cwa-panel);
+    box-shadow: none;
+  }
+  .dev-stack-card.shown {
+    display: block;
+  }
+  .dev-stack-card.choice {
+    border-left-color: var(--dev-stack-choice);
   }
   .dev-stack-card h3 {
     font-size: 19px;
