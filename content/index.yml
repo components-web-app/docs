@@ -46,53 +46,49 @@ flood:
   links:
     - label: See all the features
       to: /features
-  # Nearest the heading first: the big ones, then three sizes. Any number works; a phone leaves out the last ones.
+  # Nearest the heading first, in four sizes, most important first. Any number works; a phone leaves out the last ones.
   # A | starts a new line.
   big:
     - Edit on|the page
     - Drafts and|scheduled publishing
-    - Type together,|live
-    - Logins and|user roles
-    - SEO, sorted
+    - New pages|without a developer
   large:
+    - Logins and user roles
+    - SEO, sorted
+    - Always on-brand styles
+    - Images resized for you
     - Automatic redirects
     - Edit once, update everywhere
-    - Drag and drop
-    - Private pages
-    - Images resized for you
-    - Share images made for you
-    - Password resets
-    - Maintenance mode
   medium:
-    - Always on-brand styles
-    - New pages without a developer
-    - Live cursors
-    - Conflict warnings
-    - See everywhere it’s used
-    - Edit on your phone
-    - Fix a live typo, keep your draft
-    - PDFs and video
-    - Page launches
-    - Publishing checks
-    - Take pages offline
-    - Update notices
-    - Articles, events and products
-    - AI crawler controls
-  small:
-    - REST API
-    - OpenAPI docs
-    - Live form validation
-    - Limits the API enforces
-    - Add your own admin pages
-    - Reusable extensions
-    - Flexible CI pipelines
-    - Review apps
-    - Backups before migrations
-    - Only changed pages cleared
+    - Collaborative editing
     - Cached pages
+    - Password resets
+    - Conflict warnings
+    - Fix a live typo, keep your draft
+    - Drag and drop
+    - Articles, events and products
+    - Backups before migrations
+    - Smart cache clearing
+    - REST API
+    - Maintenance mode
+  small:
+    - Real-time update notifications
     - Offline support
+    - Flexible CI pipelines
+    - Test sites for branches
+    - Reusable extensions
     - Docker and Kubernetes
-    - Built-in load tests
+    - Take pages offline
+    - Edit on your phone
+    - See everywhere it’s used
+    - Private pages
+    - Share images made for you
+    - Checks before you publish
+    - Rules editors can’t break
+    - PDFs and video
+    - AI crawler controls
+    - Live form validation
+    - Add your own admin pages
 # The sites themselves are realSites in app/utils/site.ts
 live:
   title: All built with CWA. <em>No two alike.</em>

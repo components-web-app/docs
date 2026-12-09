@@ -35,6 +35,7 @@
     position: static;
     white-space: normal;
     translate: none;
+    opacity: 1;
   }
   /* the real sites: a plain list of large names */
   .live ul {
@@ -637,6 +638,9 @@
     h1 {
       font-size: clamp(33px,9.4vw,60px);
     }
+    h2 {
+      font-size: clamp(29px,8.2vw,54px);
+    }
     & {
       font-size: clamp(17px,4.6vw,26px);
     }
@@ -858,10 +862,12 @@
     padding: .5em .6em;
     text-align: center;
     background: #050504;
-    box-shadow: 0 0 .8em .4em #050504;
+    box-shadow: 0 0 1em 1em #050504;
   }
-  .flood h2 {
-    font-size: clamp(30px,min(4.6vw,8.4vh),118px);
+  .flood.flood h2 {
+    font-size: clamp(34px,min(5.5vw,10vh),150px);
+    font-weight: 800;
+    line-height: 1.04;
   }
   .flood em {
     display: block;
@@ -871,8 +877,9 @@
     margin-top: 1.3em;
   }
   .flood .go a {
-    font-size: 1em;
-    padding: .8em 1.7em;
+    font-size: 1.22em;
+    font-weight: 700;
+    padding: .85em 1.8em;
   }
   .flood ul {
     position: absolute;
@@ -883,32 +890,27 @@
     left: 0;
     top: 0;
     white-space: pre;
-    font-weight: 700;
-    line-height: 1.1;
+    font-weight: 500;
+    line-height: 1.12;
     text-align: center;
-    letter-spacing: -.015em;
+    letter-spacing: -.01em;
     color: #f4efe8;
+    opacity: var(--o);
     translate: var(--x) var(--y);
     rotate: var(--r);
   }
-  .flood .t1 {
-    color: #cdc7be;
-  }
-  .flood .t2 {
-    color: #a09a92;
-  }
-  .flood .t3 {
-    color: #7f7972;
+  .flood .t0 {
+    --o: .68;
     font-weight: 600;
   }
-  .flood .t {
-    color: #5eead4;
+  .flood .t1 {
+    --o: .53;
   }
-  .flood .t2.t {
-    color: #3fa798;
+  .flood .t2 {
+    --o: .41;
   }
-  .flood .t3.t {
-    color: #34857a;
+  .flood .t3 {
+    --o: .31;
   }
   .flood .off {
     clip-path: inset(50%);
@@ -934,17 +936,21 @@
     opacity: 0;
   }
   .flood.run li {
-    animation: pop .32s var(--d) both;
+    animation: pop .32s var(--d) both,dim .6s 3s ease-in-out forwards;
   }
-  .flood.hold li {
+  .flood.run .go a {
+    animation: pulse .7s 3s ease-in-out;
+  }
+  .flood.hold li,
+  .flood.hold .go a {
     animation-play-state: paused;
   }
   @media(min-width:768px) and (max-aspect-ratio:1/1) {
     .flood.flood {
       height: min(90vh,122vw);
     }
-    .flood h2 {
-      font-size: 6.2vw;
+    .flood.flood h2 {
+      font-size: 7.2vw;
     }
   }
   @media(max-width:767px) {
@@ -955,8 +961,8 @@
     .flood.flood>div {
       padding: .4em 0;
     }
-    .flood h2 {
-      font-size: clamp(26px,8vw,50px);
+    .flood.flood h2 {
+      font-size: clamp(28px,8.7vw,60px);
     }
     .flood .go {
       margin: 1em var(--side) 0;
@@ -974,4 +980,6 @@
     }
   }
 }
+@keyframes dim{from{opacity:1}to{opacity:var(--o)}}
+@keyframes pulse{45%{scale:1.07}}
 @keyframes pop{0%{opacity:0;scale:.2;translate:var(--u) var(--v);animation-timing-function:cubic-bezier(.15,.7,.4,1)}12%{opacity:1}62%{scale:1.08;translate:var(--x) var(--y)}to{opacity:1;scale:1;translate:var(--x) var(--y)}}

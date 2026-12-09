@@ -44,12 +44,12 @@ areas:
         link:
           label: The Admin Panel › Shared Components
           to: /core-concepts/admin-panel#shared-components
-      - title: Editing together
+      - title: See who’s editing
         text: See who else is on the page and what they’re working on.
         link:
           label: Real-Time Updates in Components › Co-Editing in the Admin
           to: /nuxt-module/component-helpers/real-time-updates#co-editing-in-the-admin
-      - title: Typing together
+      - title: Collaborative editing
         text: Two people can type in the same text at once, with each other’s cursors showing.
         link:
           label: Rich-Text Editor › Typing at the Same Time
@@ -324,25 +324,39 @@ areas:
         link:
           label: Debugging & Errors
           to: /api/debugging
+  - id: speed
+    title: Speed
+    description: Quick for visitors, even on a busy day.
+    items:
+      - title: Seriously fast pages
+        text: Pages are served from cache, and publishing clears only the pages that use what changed.
+        link:
+          label: Caching
+          to: /core-concepts/caching
+      - title: Scales with your traffic
+        text: On Kubernetes, more copies of Nuxt start by themselves when it’s busy. The API does the same once you turn on scaled mode.
+        link:
+          label: Kubernetes & Helm › Autoscaling
+          to: /deployment/kubernetes#autoscaling
+      - title: Light on servers
+        text: A page served from cache doesn’t touch PHP, Nuxt or the database.
+        link:
+          label: Page Caching
+          to: /nuxt-module/page-caching
+      - title: Cloudflare
+        text: Keep pages in Cloudflare’s cache too, and publishing clears them there as well.
+        link:
+          label: Cloudflare
+          to: /deployment/cloudflare
+      - title: High availability
+        text: Run several copies of the API, so losing one doesn’t take the site down.
+        link:
+          label: Scaled Mode
+          to: /deployment/scaled-mode
   - id: running
     title: Running it
     description: On your own servers, with the hard parts set up.
     items:
-      - title: Page caching
-        text: Visitors get a saved copy of each page, so it’s fast and your server does less.
-        link:
-          label: Page Caching
-          to: /nuxt-module/page-caching
-      - title: Cache clearing
-        text: Publish a change and only the pages that use it are cleared.
-        link:
-          label: HTTP Caching › Cache Tags and Purging
-          to: /api/http-caching#cache-tags-and-purging
-      - title: Cloudflare
-        text: The same clearing can reach Cloudflare’s cache.
-        link:
-          label: Cloudflare
-          to: /deployment/cloudflare
       - title: Docker
         text: The whole site runs on your laptop with one command.
         link:
@@ -359,7 +373,7 @@ areas:
           label: CI/CD
           to: /deployment/ci-cd
       - title: Kubernetes
-        text: A Helm chart you own, with a front end that scales itself.
+        text: A Helm chart you own, ready for your cluster.
         link:
           label: Kubernetes & Helm
           to: /deployment/kubernetes
@@ -368,11 +382,6 @@ areas:
         link:
           label: Deploy to One Server
           to: /deployment/one-server
-      - title: High availability
-        text: Run several copies of the API, so losing one doesn’t take the site down.
-        link:
-          label: Scaled Mode
-          to: /deployment/scaled-mode
       - title: Safe database changes
         text: See the SQL first, take a backup, and migrate before the new version starts.
         link:

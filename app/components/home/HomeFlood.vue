@@ -1,35 +1,30 @@
 <script setup lang="ts">
-// What CWA includes, landing all round the heading: five to read, then the rest in three sizes. The
-// words are in content/index.yml. Each takes the nearest free place to the heading in its own
+// What CWA includes, landing all round the heading in four sizes, then dimming. The words are in
+// content/index.yml. Each takes the nearest free place to the heading in its own
 // direction, so a window size always gets the same picture. Without JavaScript they're a plain list.
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 const props = defineProps<{ flood: any }>()
 
-const SECONDS = 3
-const BIG_TURNS = [-3, 2, 2, -2, 0]
+const SECONDS = 3.7
+const SLOW = 5
+const BIG_TURNS = [-2, 1.5, -1]
 const TURNS = [-2, 1.5, 0, 2, -1.5, 0, 1]
-// Where each big word goes, in degrees round the heading
-const WIDE = [-128, -48, 132, 48, 180]
-const TALL = [-120, -55, 125, 50, -90]
+// Where the first words go, in degrees round the heading
+const WIDE = [-118, -58, 95, 35, -155, 145, -20, -90, 160]
+const TALL = [-110, -70, 90, 65, -125, 130, 50, -50, 110]
 function pickFrom<T>(list: T[], index: number) {
   return list[index % list.length] as T
 }
 
-const bigCount = computed<number>(() => props.flood.big.length)
+// The first words land one by one, the rest in a rush
 const words = computed(() => {
   const all = ['big', 'large', 'medium', 'small'].flatMap((size, tier) =>
     (props.flood[size] as string[]).map(text => ({ text: text.replace('|', '\n'), tier })))
-  const big = bigCount.value
-  return all.map((word, i) => {
-    const teal = i === 2 || (i > big && i % 6 === 1)
-    const delay = i < big ? i * 0.28 : 1.36 + 1.28 * Math.pow((i - big) / Math.max(1, all.length - big - 1), 0.7)
-    return {
-      ...word,
-      look: `t${word.tier}${teal ? ' t' : ''}`,
-      delay: `${delay.toFixed(2)}s`,
-      turn: word.tier ? pickFrom(TURNS, i) : pickFrom(BIG_TURNS, i)
-    }
-  })
+  return all.map((word, i) => ({
+    ...word,
+    delay: `${(i < SLOW ? i * 0.28 : 1.36 + 1.28 * Math.pow((i - SLOW) / Math.max(1, all.length - SLOW - 1), 0.7)).toFixed(2)}s`,
+    turn: word.tier ? pickFrom(TURNS, i) : pickFrom(BIG_TURNS, i)
+  }))
 })
 
 const section = useTemplateRef('section')
@@ -72,12 +67,12 @@ async function lay() {
   const Y = H / 2
   const edge = few ? 10 : Math.max(18, W * 0.018)
   const pad = few ? 4 : W * 0.008
-  const scales = few ? [1, 0.66, 0.59, 0.54] : tall ? [1, 0.56, 0.43, 0.34] : [1, 0.56, 0.42, 0.33]
+  const scales = few ? [1, 0.85, 0.78, 0.73] : [1, 0.74, 0.54, 0.44]
 
   // Kept clear: the heading and its button, and the play button
   const top = section.value.getBoundingClientRect().top
   const centre = middle.value.getBoundingClientRect()
-  const margin = parseFloat(getComputedStyle(middle.value).fontSize) * (few ? 0.5 : 0.85)
+  const margin = parseFloat(getComputedStyle(middle.value).fontSize) * (few ? 1.1 : 2.2)
   const keep: Box[] = [
     [X - centre.width / 2 - margin, centre.top - top - margin, X + centre.width / 2 + margin, centre.bottom - top + margin],
     [W - 70, H - 52, W, H]
@@ -107,7 +102,7 @@ async function lay() {
       // The smallest ones may run off the sides
       const x0 = tier === 3 ? a * 0.3 : edge + a
       const y0 = b + 2
-      const way = i < bigCount.value ? pickFrom(tall ? TALL : WIDE, i) * Math.PI / 180 : i * 2.39996
+      const way = i < WIDE.length ? pickFrom(tall ? TALL : WIDE, i) * Math.PI / 180 : i * 2.39996
       const gap = font * (tier ? 0.3 : 0.22) + pad * 0.4
       let best = 1e9
       let spot: Spot | undefined
@@ -117,7 +112,7 @@ async function lay() {
           const y = y0 + (H - 2 * y0) * v / 44
           const dx = (x - X) / X
           const dy = (y - Y) / Y
-          const far = (tier === 3 ? Math.abs(1.2 - Math.hypot(dx, dy)) : Math.hypot(dx, dy)) + (1 - Math.cos(Math.atan2(dy, dx) - way)) * (tier ? 0.22 : 0.6)
+          const far = (tier === 3 ? Math.abs(1.2 - Math.hypot(dx, dy)) : Math.hypot(dx, dy)) + (1 - Math.cos(Math.atan2(dy, dx) - way)) * (i < WIDE.length ? 0.5 : 0.22)
           if (far >= best) {
             continue
           }
@@ -139,10 +134,9 @@ async function lay() {
 
   // As large as they all fit. A phone leaves out the last ones until the rest do.
   const heading = parseFloat(getComputedStyle(middle.value.querySelector('h2') ?? middle.value).fontSize)
-  const largest = heading * (few ? 0.8 : 0.76)
-  const smallest = few ? Math.min(20.5, largest * 0.9) : 16
-  for (let count = items.length; count >= bigCount.value + 4; count -= few ? 1 : items.length) {
-    for (let size = largest; size > smallest; size *= 0.96) {
+  const smallest = heading * (few ? 0.45 : 0.1)
+  for (let count = items.length; count >= WIDE.length; count -= few ? 1 : items.length) {
+    for (let size = heading * 0.49; size > smallest; size *= 0.96) {
       const spots = place(count, size)
       if (!spots) {
         continue
@@ -153,8 +147,10 @@ async function lay() {
         element.style.fontSize = `${size * scales[tier]!}px`
         const w = element.offsetWidth / 2
         const h = element.offsetHeight / 2
-        // --x and --y are its place, --u and --v where it flies from
-        const at = { '--x': x - w, '--y': y - h, '--u': X - w + (x - X) * 0.2, '--v': Y - h + (y - Y) * 0.2 }
+        // --x and --y are its place, --u and --v where it flies from: the edge of the heading
+        const [x0, y0] = keep[0]!
+        const near = Math.min(1, (X - x0) / Math.abs(x - X || 1), (Y - y0) / Math.abs(y - Y || 1))
+        const at = { '--x': x - w, '--y': y - h, '--u': X - w + (x - X) * near, '--v': Y - h + (y - Y) * near }
         Object.entries(at).forEach(([name, value]) => element.style.setProperty(name, `${value}px`))
         element.style.setProperty('--r', `${turn}deg`)
       })
@@ -230,7 +226,7 @@ onBeforeUnmount(() => {
       <li
         v-for="word in words"
         :key="word.text"
-        :class="word.look"
+        :class="`t${word.tier}`"
         :style="{ '--d': word.delay }"
       >
         {{ word.text }}
