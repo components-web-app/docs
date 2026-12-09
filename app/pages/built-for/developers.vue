@@ -33,104 +33,16 @@ const tile = (name: string) => `tile-${name.toLowerCase().replace('frankenphp', 
           </div>
           <NightLinks :links="page.hero.links" />
         </div>
-        <PromoSteps
-          :files="page.hero.files"
-          :steps="page.hero.steps"
-          :source="page.hero.source"
+      </div>
+    </section>
+
+    <section class="story">
+      <div class="wrap">
+        <DevStory
+          :steps="page.story.steps"
           :samples="samples ?? {}"
+          :labels="{ visitor: page.story.visitor, screen: page.story.screen, back: page.story.back, front: page.story.front }"
         />
-      </div>
-    </section>
-
-    <section class="see">
-      <div class="wrap">
-        <div class="head">
-          <NightHtml
-            as="h2"
-            :html="page.files.title"
-          />
-        </div>
-        <PromoFiles
-          :files="page.files.items"
-          :samples="samples"
-          :alt="page.files.alt"
-        />
-      </div>
-    </section>
-
-    <section class="hour">
-      <div class="wrap">
-        <div class="head">
-          <NightHtml
-            as="h2"
-            :html="page.first.title"
-          />
-          <p>{{ page.first.description }}</p>
-        </div>
-        <ol class="steps">
-          <li
-            v-for="(step, index) in (page.first.steps as { title: string, text: string, src: string, alt: string, terminal?: string }[])"
-            :key="step.title"
-          >
-            <b class="num">{{ index + 1 }}</b>
-            <div class="txt">
-              <h3>{{ step.title }}</h3>
-              <p>{{ step.text }}</p>
-            </div>
-            <div class="see">
-              <div
-                v-if="step.terminal"
-                class="term"
-                role="img"
-                :aria-label="step.alt"
-              >
-                <NightHtml
-                  as="pre"
-                  :html="step.terminal"
-                />
-              </div>
-              <PromoImg
-                v-else
-                :src="step.src"
-                :alt="step.alt"
-                :width="1920"
-                :height="800"
-              />
-            </div>
-          </li>
-        </ol>
-        <p class="hour-after">
-          {{ page.first.after }}
-        </p>
-      </div>
-    </section>
-
-    <section class="keys">
-      <div class="wrap">
-        <div class="row">
-          <div class="head">
-            <NightHtml
-              as="h2"
-              :html="page.limits.title"
-            />
-            <p>{{ page.limits.description }}</p>
-          </div>
-          <PromoImg
-            class="dialog"
-            src="dev-dialog"
-            :alt="page.limits.alt"
-            :width="1440"
-            :height="768"
-          />
-        </div>
-        <div class="rule">
-          <NightCode
-            :sample="samples['HomePageTemplate.vue']"
-            :path="page.limits.path"
-          />
-          <p>{{ page.limits.text }}</p>
-          <p>{{ page.limits.api }}</p>
-        </div>
       </div>
     </section>
 
@@ -246,3 +158,5 @@ const tile = (name: string) => `tile-${name.toLowerCase().replace('frankenphp', 
 <style src="~/assets/css/night/code.css"></style>
 
 <style src="~/assets/css/night/promo.css"></style>
+
+<style src="~/assets/css/night/dev-story.css"></style>

@@ -253,7 +253,7 @@ export default defineNuxtConfig({
     // Icons rendered only in the browser (the version switcher's menu, the header's menus once
     // a page has changed) must be in the client bundle: the prerendered site has no icon API
     clientBundle: {
-      icons: ['heroicons:check-20-solid', 'heroicons:academic-cap-20-solid', 'heroicons:briefcase-20-solid', 'heroicons:cloud-arrow-up-20-solid', 'heroicons:code-bracket-20-solid', 'heroicons:cursor-arrow-rays-20-solid', 'heroicons:light-bulb-20-solid', 'heroicons:map-20-solid', 'heroicons:pencil-square-20-solid', 'heroicons:puzzle-piece-20-solid', 'heroicons:rocket-launch-20-solid', 'heroicons:scale-20-solid', 'heroicons:server-stack-20-solid', 'heroicons:squares-2x2-20-solid', 'heroicons:tag-20-solid']
+      icons: ['heroicons:check-20-solid', 'heroicons:folder-20-solid', 'heroicons:document-20-solid', 'heroicons:academic-cap-20-solid', 'heroicons:briefcase-20-solid', 'heroicons:cloud-arrow-up-20-solid', 'heroicons:code-bracket-20-solid', 'heroicons:cursor-arrow-rays-20-solid', 'heroicons:light-bulb-20-solid', 'heroicons:map-20-solid', 'heroicons:pencil-square-20-solid', 'heroicons:puzzle-piece-20-solid', 'heroicons:rocket-launch-20-solid', 'heroicons:scale-20-solid', 'heroicons:server-stack-20-solid', 'heroicons:squares-2x2-20-solid', 'heroicons:tag-20-solid']
     },
     customCollections: [
       {

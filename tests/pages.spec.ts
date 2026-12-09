@@ -197,61 +197,61 @@ test('home - readable without JavaScript', async ({ browser, baseURL }) => {
   await context.close()
 })
 
-test('developers - the hero stays on a step until one is picked', async ({ page }) => {
-  await page.setViewportSize({ width: 1440, height: 900 })
-  await page.goto('/built-for/developers')
-  await page.waitForLoadState('networkidle')
-  const steps = page.locator('.demo-steps > li > button')
-  await expect(steps.first()).toHaveAttribute('aria-expanded', 'true')
-  // Its frames play through once, then nothing changes
-  await page.waitForTimeout(7000)
-  await expect(steps.first()).toHaveAttribute('aria-expanded', 'true')
-  await expect(page.locator('.step-code figcaption')).toContainText('base theme · api/src/Entity/Title.php')
-  await page.locator('.demo-next').click()
-  await expect(steps.nth(1)).toHaveAttribute('aria-expanded', 'true')
-  await expect(page.locator('.demo-detail > p')).toHaveText('Title appears in the Add dialog’s Text group, with its icon and description.')
-  // The arrow keys, Home and End move along the list
-  await steps.nth(1).press('ArrowDown')
-  await expect(steps.nth(2)).toHaveAttribute('aria-expanded', 'true')
-  await steps.nth(2).press('End')
-  await expect(steps.nth(3)).toHaveAttribute('aria-expanded', 'true')
-  await expect(page.locator('.step-code code')).toContainText(':max-components="1"')
-  await expect(page.locator('.step-code a')).toHaveAttribute('href', 'https://github.com/components-web-app/themes/blob/452ff40/cheese-shop/app/app/cwa/pages/HomePageTemplate.vue')
-  await steps.nth(3).press('Home')
-  await expect(steps.first()).toHaveAttribute('aria-expanded', 'true')
-})
-
-test('developers - on phones the hero steps through with previous and next', async ({ page }) => {
-  await page.setViewportSize({ width: 390, height: 844 })
-  await page.goto('/built-for/developers')
-  await page.waitForLoadState('networkidle')
-  const bar = page.locator('.demo-bar p')
-  await expect(bar).toHaveText('1 of 4 · One line becomes a field')
-  await page.getByRole('button', { name: 'Next step' }).click()
-  await expect(bar).toHaveText('2 of 4 · Your component, in their menu')
-  await page.getByRole('button', { name: 'Previous step' }).click()
-  await page.getByRole('button', { name: 'Previous step' }).click()
-  await expect(bar).toHaveText('4 of 4 · The server says no too')
-})
-
-test('developers - picking a part of the page shows its file, and nothing below moves', async ({ page }) => {
-  for (const width of [1440, 390]) {
-    await page.setViewportSize({ width, height: 900 })
+test('developers - the screen follows the story as it scrolls past', async ({ page }) => {
+  for (const [width, height] of [[1440, 900], [390, 844]]) {
+    await page.setViewportSize({ width, height })
     await page.goto('/built-for/developers')
     await page.waitForLoadState('networkidle')
-    const height = () => page.locator('section.see').evaluate(section => section.getBoundingClientRect().height)
-    const before = await height()
-    for (const [name, path] of [['Layout', 'Shop.vue'], ['Data', 'Sign.php'], ['Manager bar', 'admin/Sign.vue']] as const) {
-      const tab = page.locator('section.see').getByRole('tab', { name })
-      await tab.click()
-      await expect(tab).toHaveAttribute('aria-selected', 'true')
-      await expect(page.locator('section.see [role=tabpanel].on')).toContainText(path)
-      expect(await height()).toBe(before)
+    const story = page.locator('.ds')
+    const reach = (index: number) => page.locator(`[data-step="${index}"]`).evaluate((step) => {
+      const box = step.getBoundingClientRect()
+      scrollTo(0, scrollY + box.top - innerHeight * (innerWidth < 701 ? 0.68 : 0.5) + (innerWidth < 701 ? 0 : box.height / 2))
+    })
+    // The terminal types, then the folders, the generator, the two files and the admin
+    for (const [index, screen] of [[0, 'term'], [1, 'tree'], [3, 'gen'], [5, 'vue'], [6, 'add'], [8, 'publish']] as const) {
+      await reach(index)
+      await expect(story).toHaveAttribute('data-screen', screen)
     }
-    // The arrow keys move between the tabs
-    await page.keyboard.press('ArrowRight')
-    await expect(page.locator('section.see').getByRole('tab', { name: 'Data' })).toHaveAttribute('aria-selected', 'true')
+    // The screen stays in view while the steps pass it
+    const top = await page.locator('.ds-screen').evaluate(screen => screen.getBoundingClientRect().top)
+    expect(top).toBeGreaterThanOrEqual(0)
+    expect(top).toBeLessThan(height / 2)
+    await expect(page.locator('.ds-inset')).toContainText('Christmas cheese', { timeout: 8000 })
   }
+})
+
+test('developers - each terminal ends with its last line in view', async ({ browser, baseURL }) => {
+  for (const [width, height] of [[1440, 900], [1280, 720], [390, 844]]) {
+    // Reduced motion shows each step finished
+    const context = await browser.newContext({ reducedMotion: 'reduce', viewport: { width, height } })
+    const page = await context.newPage()
+    await page.goto(`${baseURL}/built-for/developers`)
+    await page.waitForLoadState('networkidle')
+    for (const index of [0, 3]) {
+      await page.locator(`[data-step="${index}"]`).evaluate((step) => {
+        const box = step.getBoundingClientRect()
+        scrollTo(0, scrollY + box.top - innerHeight * (innerWidth < 701 ? 0.68 : 0.5) + (innerWidth < 701 ? 0 : box.height / 2))
+      })
+      await expect(page.locator('.ds')).toHaveAttribute('data-screen', index ? 'gen' : 'term')
+      await expect.poll(() => page.locator('.ds-term-body').evaluate((body) => {
+        const last = body.querySelector('.ds-line:last-child')!.getBoundingClientRect()
+        const room = body.getBoundingClientRect()
+        return last.top >= room.top && last.bottom <= room.bottom + 1
+      }), `${width}×${height}, step ${index + 1}`).toBe(true)
+    }
+    await context.close()
+  }
+})
+
+test('developers - with reduced motion each step is shown finished', async ({ browser, baseURL }) => {
+  const context = await browser.newContext({ reducedMotion: 'reduce', viewport: { width: 1440, height: 900 } })
+  const page = await context.newPage()
+  await page.goto(`${baseURL}/built-for/developers`)
+  await page.waitForLoadState('networkidle')
+  await expect(page.locator('.ds-term-body')).toContainText('Admin:     admin / admin')
+  await page.locator('[data-step="5"]').evaluate(step => scrollTo(0, scrollY + step.getBoundingClientRect().top - innerHeight / 2 + step.clientHeight / 2))
+  await expect(page.locator('.ds-editor')).toContainText('useCwaResourceModel')
+  await context.close()
 })
 
 for (const [from, to] of [['/about', '/built-for/developers'], ['/built-for-business', '/built-for/agencies'], ['/why-cwa', '/compare']] as const) {

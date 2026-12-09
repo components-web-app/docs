@@ -3,132 +3,40 @@ description: You make the components in PHP and Vue. Editors put them on the pag
 navigation: false
 hero:
   title: Your code becomes <em>their editor.</em>
-  description: Write a component in PHP and Vue. Your client gets a menu, a form and a draft from it, with only the options you allowed.
+  description: You write components in PHP and Vue. Your client gets a page they can edit, with only the choices you gave them.
   command: pnpm create cwa my-project
   links:
-    - label: Build your first component
-      to: /guides/your-first-component
-    - label: Try to break it
+    - label: Install CWA
+      to: /getting-started/installation
+    - label: Try it live
       to: demo
-  # Real files from the themes repository at one commit
-  source: https://github.com/components-web-app/themes/blob/452ff40/
-  files:
-    - { id: config, theme: cheese-shop, path: app/app/cwa/components/Title/Title.vue, sample: Title.cheese.vue }
-    - { id: admin, theme: base, path: app/app/cwa/components/Title/admin/Title.vue, sample: Title.admin.base.vue }
-    - { id: entity, theme: base, path: api/src/Entity/Title.php, sample: Title.base.php }
-    - { id: page, theme: cheese-shop, path: app/app/cwa/pages/HomePageTemplate.vue, sample: HomePageTemplate.cheese.vue }
-  # Each step's frames play once when it opens, each for `hold` ms. `lines` are the first and last lines of
-  # the file shown beside it. `size` is the picture's own size. `mark` rings a part of the picture: its
-  # box is left, top, width and height in percent, and `side` is where the handwritten word goes.
+
+# The story beside the screen (DevStory.vue). The screen's terminals and files are in app/utils/dev-story.ts and code-samples/DevSign.*
+story:
+  screen: What the screen shows
+  visitor: What visitors see
+  back: Back-end
+  front: Front-end
   steps:
-    - name: One line becomes a field
-      text: Your client types into it, and it saves as a draft. Visitors see the change once it’s published.
-      frames:
-        - { file: admin, lines: [11, 15], hold: 1500, size: [1240, 776], src: hero-field-select, mark: { box: [3.4, 94, 24, 4.5], label: your field, side: bottom }, alt: "The cheese shop’s sign, Cheese, cut to order, is selected, and the Title tab below it has Title and Intro fields." }
-        - { file: admin, lines: [11, 15], hold: 2000, size: [1240, 776], src: hero-field-draft, mark: { box: [3.4, 94, 24, 4.5], label: your field, side: bottom }, alt: "Christmas cheese typed into the Title field. The sign says Christmas cheese, outlined in orange, and the status is Draft." }
-        - file: entity
-          lines: [19, 21]
-          hold: 2500
-          size: [1240, 776]
-          src: hero-field-draft
-          alt: "Christmas cheese typed into the Title field. The sign says Christmas cheese, outlined in orange, and the status is Draft."
-          inset: { src: hero-field-live, size: [1494, 776], alt: "The same page with edit mode off: the sign still says Cheese, cut to order.", label: Edit mode off }
-    - name: Your component, in their menu
-      text: Title appears in the Add dialog’s Text group, with its icon and description.
-      frames:
-        - { file: config, lines: [34, 37], hold: 0, size: [576, 432], src: hero-menu, mark: { box: [4, 64.5, 64, 10.5], label: yours, side: right }, alt: "The Add a component dialog’s Text group: Body Text, Quote and Title, with Title’s heading icon and its description." }
-    - name: Only looks from your theme
-      text: Your client picks from the styles you list. Centred and Underlined come from the base theme.
-      frames:
-        - { file: config, lines: [40, 43], hold: 0, size: [768, 466], src: hero-styles, mark: { box: [7, 72, 27.5, 16], label: yours, side: right }, alt: "A Title’s Style menu, open: Default, Centred, Underlined, Cheese label and Price ticket." }
-    - name: The server says no too
-      text: The heading holds one component. The admin says the group is full, and the API refuses a second one with a 422.
-      frames:
-        - { file: page, lines: [14, 17], hold: 0, size: [1010, 240], src: hero-limit, mark: { box: [71, 45.5, 14, 19.5], label: your limit, side: right, phoneSide: bottom }, alt: "Cloning a Title onto the home page’s heading: the placement menu says Nothing can be placed here, because This group is full." }
+    - title: One command, a running site
+      text: <code>pnpm create cwa</code> asks five questions. Then <code>bin/up</code> starts the stack in Docker, loads a home page and prints your login.
+    - title: Two folders you already know
+      text: <code>api/</code> is a Symfony app with API Platform. <code>app/</code> is a Nuxt app. These will look familiar if you know Symfony and Nuxt.
+    - title: CWA lives in a few folders
+      text: Your components’ entities go in <code>api/src/Entity</code>. Their Vue files go in <code>app/app/cwa/components</code>, beside your layouts and page templates. The rest is plain Symfony and Nuxt.
+    - title: Generate a component
+      text: The generator asks what kind of component you want, writes <code>Sign.vue</code> and prints the command that makes <code>Sign.php</code>. Both files are new.
+    - title: Give it a field
+      text: The entity is a Doctrine class. One column for the sign’s text is all this one needs.
+    - title: Show it in Vue
+      text: <code>defineCwaConfig</code> names it for the Add dialog and lists its styles. <code>useCwaComponent</code> loads its data, and the template makes the text typeable in edit mode.
+    - title: Your page decides what goes where
+      text: This page template only allows a Sign, so the Add dialog opens straight on it. Your client picks a style and adds it.
+    - title: Another style is one more line
+      text: Add a line to <code>styles</code> and it’s in the Style menu. Your client picks it, and the sign changes.
+    - title: Draft first, then publish
+      text: Once a sign is live, your client’s edits wait as a draft with an orange outline. Visitors see the published sign until your client presses Publish now.
 
-files:
-  title: See it on the page. Know which file it is.
-  alt: The cheese shop’s page in edit mode. The sign, Christmas cheese, is selected, and the manager bar is open below it with Title and Intro fields.
-  items:
-    - id: layout
-      label: Layout
-      text: The part that stays put from page to page. Your page goes in the slot.
-      sample: Shop.vue
-      path: app/app/cwa/layouts/Shop.vue
-      view: true
-      at: [0, 10.606, 100, 20.455]
-      phone: [0, 10, 100, 19.286]
-    - id: page
-      label: Page
-      text: What goes where. This page has room for one sign.
-      sample: ShopWindow.vue
-      path: app/app/cwa/pages/ShopWindow.vue
-      view: true
-      at: [0, 31.061, 100, 53.788]
-      phone: [0, 29.286, 100, 54.714]
-    - id: component
-      label: Component
-      text: 'The sign itself. The template is all yours: CWA puts no extra elements around it for visitors. Tailwind is set up, or use any CSS you like.'
-      sample: Sign.vue
-      path: app/app/cwa/components/Sign/Sign.vue
-      at: [16.979, 34.545, 66.042, 26.515]
-      phone: [1.795, 33.286, 96.41, 25.714]
-    - id: bar
-      label: Manager bar
-      text: Your own tab in the bar. It’s optional here, because editors can type on the sign itself.
-      sample: Sign.admin.vue
-      path: app/app/cwa/components/Sign/admin/Sign.vue
-      at: [0, 84.848, 100, 15.152]
-      phone: [0, 84, 100, 16]
-    - id: data
-      label: Data
-      text: The words. Two properties, saved in the database and served by the API.
-      sample: Sign.php
-      path: api/src/Entity/Component/Sign.php
-      at: [21.25, 38.788, 57.5, 17.576]
-      phone: [24.103, 36.857, 51.795, 17.429]
-first:
-  title: From an empty folder to your own component.
-  description: You need Docker with about 4 GiB of memory, Node 22.13 or later, and pnpm 12.
-  steps:
-    - title: Run the create command
-      text: Answer its questions and say yes to starting Docker. It builds everything, then prints your login.
-      alt: The terminal, with the addresses of the site, the sign-in page and the emails, and the login admin, admin
-      terminal: |-
-        <b>Ready</b>
-
-          Site:      https://localhost
-          Sign in:   https://localhost/login
-          Admin:     admin / admin
-          Emails:    http://localhost:8025
-    - title: Sign in and click Edit
-      text: Your browser will warn you about the local certificate. Carry on past it, and there’s your new site, ready to fill.
-      src: dev-first-home
-      alt: A new CWA site in edit mode. It says Welcome to CWA, with a blue plus button below.
-    - title: Make your component
-      text: The first two commands create the files, and the bundle scaffolds the entity class. Add your fields and template, then Doctrine writes the migration for you to review and run.
-      alt: The terminal, running the two generators and the two migration commands
-      terminal: |-
-        <u>$</u> docker compose exec app pnpm exec cwa make:component
-        <b>✓</b> Created app/cwa/components/Sign/Sign.vue
-
-        <u>$</u> docker compose exec php bin/console \
-            make:api-component Sign --publishable
-        <u>$</u> docker compose exec php bin/console doctrine:migrations:diff
-        <u>$</u> docker compose exec php bin/console doctrine:migrations:migrate
-        <b>[OK]</b> Successfully migrated
-    - title: Put it on the page
-      text: Add a Sign, type into it and publish. That’s your component, on a real page.
-      src: dev-first-sign
-      alt: 'The same site with the sign on the page: Christmas cheese, taste it before you buy it.'
-  after: 'Also in the CWA starter template: logins and roles, scheduling, cache cleared on publish, live updates.'
-limits:
-  title: Give them the keys. Keep the design.
-  description: One sign at the top of the shop, and it has to be a price ticket.
-  path: app/app/cwa/pages/HomePageTemplate.vue
-  text: That’s all an editor can add here. Default is the plain version, with no style.
-  alt: The Add a component window. It offers only Sign, and the Style menu has Default and Price ticket.
-  api: The rules are checked by the API, not just the admin.
 map:
   title: Underneath, it’s Symfony and Nuxt.
   description: Built on API Platform and Nuxt. One container does the lot. Caddy handles HTTPS, with the cache, live updates and PHP built into it. Nuxt runs beside it. The teal parts are yours.
