@@ -207,7 +207,7 @@ const tile = (name: string) => `tile-${name.toLowerCase().replace('frankenphp', 
               v-for="item in page.running.items"
               :key="item.title"
             >
-              <h3>{{ item.title }} <small>{{ item.label }}</small></h3>
+              <h3>{{ item.title }} <small v-if="item.label">{{ item.label }}</small></h3>
               <p>{{ item.text }}</p>
             </div>
           </div>

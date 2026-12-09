@@ -5,7 +5,7 @@ description: What cwa.rocks collects when you visit, who it is shared with, and 
 
 This page covers the cwa.rocks website, its documentation and the demo sites at trycwa.com. It doesn't cover the CWA software you install: a site you build with CWA has its own privacy policy, and what it collects is up to you.
 
-The site is run by **Silverback Internet Services Limited**. Contact us about anything on this page at [hello@cwa.rocks](mailto:hello@cwa.rocks).
+The site is run by **Silverback Web Apps**. Contact us about anything on this page at [hello@cwa.rocks](mailto:hello@cwa.rocks).
 
 ## What we collect
 

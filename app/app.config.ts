@@ -165,7 +165,7 @@ export default defineAppConfig({
   footer: {
     credits: 'Copyright © 2026',
     owner: {
-      label: 'Silverback Internet Services Limited',
+      label: 'Silverback Web Apps',
       to: 'https://silverbackwebapps.com'
     },
     // Shown after the main navigation in the footer

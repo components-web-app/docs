@@ -509,7 +509,7 @@ html.night .site-footer {
   }
 }
 /*
- * The docs bar (trial, header option B): the same logo, height, colours and type, built for
+ * The docs bar, on the docs and the quiz: the same logo, height, colours and type, built for
  * reading. Search is wide and first, the docs' sections are the links, and the site's own pages
  * sit in the small cwa.rocks menu.
  */
@@ -643,33 +643,6 @@ html.night .site-footer {
   }
 }
 
-/* The trial's switch between the two headers */
-.bar-trial {
-  position: fixed;
-  z-index: 45;
-  left: 50%;
-  bottom: 12px;
-  display: flex;
-  transform: translateX(-50%);
-  border: 1px solid var(--shell-line);
-  background: var(--shell-panel);
-  font-size: 12px;
-  line-height: 16px;
-}
-.bar-trial button {
-  padding: 6px 10px;
-  color: var(--shell-muted);
-  cursor: pointer;
-}
-.bar-trial [aria-pressed=true] {
-  background: var(--shell-teal);
-  color: var(--shell-on-teal);
-  font-weight: 600;
-}
-.bar-trial button:focus-visible {
-  outline: 2px solid var(--shell-text);
-  outline-offset: 2px;
-}
 @media print {
   .site-header,
   .site-burger,

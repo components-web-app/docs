@@ -147,7 +147,6 @@ running:
   tools: [Caddy, FrankenPHP, Souin, Mercure, Flysystem, Helm, GitLab]
   items:
     - title: On one server
-      label: Preview
       text: Docker Compose, with scripts to deploy, back up and restore. They haven’t run a production site yet, so try it on something small first.
     - title: On Kubernetes
       label: Supported

@@ -203,28 +203,34 @@ test('/vip goes to the home page, for now, and sets no cookies', async ({ page, 
   expect(await context.cookies()).toEqual([])
 })
 
-// Going from any page to any other moves nothing in the header
-const PAGE_TYPES = ['/', '/features', '/built-for/developers', '/built-for/agencies', '/built-for/content-managers', '/compare', '/getting-started', '/quiz', '/privacy']
-for (const width of [1440, 390]) {
-  test(`nav - everything sits in the same place on every page at ${width}`, async ({ page }) => {
-    await page.setViewportSize({ width, height: 900 })
-    const places: Record<string, unknown> = {}
-    for (const path of PAGE_TYPES) {
-      await page.goto(path)
-      await page.waitForLoadState('networkidle')
-      places[path] = await page.evaluate(() => {
-        const items = document.querySelectorAll('.site-header, .site-header :is(a, button):not(.docs-menu, .menu-panel a), .site-burger')
-        return [...items].map((item) => {
-          const { x, y, width, height } = item.getBoundingClientRect()
-          const name = item.getAttribute('aria-label') ?? (item.tagName === 'HEADER' ? 'header' : item.textContent?.trim())
-          return `${name} ${[x, y, width, height].map(value => value.toFixed(1)).join(' ')}`
+// Going from any page to any other of the same kind moves nothing in the header. The docs and
+// the quiz have the docs bar; the rest have the site's bar.
+const PAGE_TYPES = {
+  site: ['/', '/features', '/built-for/developers', '/built-for/agencies', '/built-for/content-managers', '/compare', '/privacy'],
+  docs: ['/getting-started', '/guides', '/api', '/quiz']
+}
+for (const [kind, paths] of Object.entries(PAGE_TYPES)) {
+  for (const width of [1440, 390]) {
+    test(`nav - everything sits in the same place on every ${kind} page at ${width}`, async ({ page }) => {
+      await page.setViewportSize({ width, height: 900 })
+      const places: Record<string, unknown> = {}
+      for (const path of paths) {
+        await page.goto(path)
+        await page.waitForLoadState('networkidle')
+        places[path] = await page.evaluate(() => {
+          const items = document.querySelectorAll('.site-header, .site-header :is(a, button):not(.docs-menu, .menu-panel a, .sections a), .site-burger')
+          return [...items].map((item) => {
+            const { x, y, width, height } = item.getBoundingClientRect()
+            const name = item.getAttribute('aria-label') ?? (item.tagName === 'HEADER' ? 'header' : item.textContent?.trim())
+            return `${name} ${[x, y, width, height].map(value => value.toFixed(1)).join(' ')}`
+          })
         })
-      })
-      expect(places[path], path).toEqual(places['/'])
-      // Our own pages are linked without the domain
-      await expect(page.locator('a[href*="//cwa.rocks"]'), path).toHaveCount(0)
-    }
-  })
+        expect(places[path], path).toEqual(places[paths[0]!])
+        // Our own pages are linked without the domain
+        await expect(page.locator('a[href*="//cwa.rocks"]'), path).toHaveCount(0)
+      }
+    })
+  }
 }
 
 test('nav - the header menus open, close and move with the keyboard', async ({ page }) => {

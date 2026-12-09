@@ -207,7 +207,7 @@ areas:
       - title: Kubernetes
         text: A Helm chart you own, ready for your cluster.
       - title: One server
-        text: Run it with Docker Compose on one server. This is a preview for now.
+        text: Run it with Docker Compose on one server.
       - title: Safe database changes
         text: See the SQL first, take a backup, and migrate before the new version starts.
       - title: Rate limits

@@ -17,31 +17,8 @@ const chatEnabled = useRuntimeConfig().public.chat?.enabled
 const isDocsPage = computed(() => isDocsPath(route.path))
 const isQuiz = computed(() => /^\/quiz(\/|$)/.test(route.path))
 
-/*
- * Trial: two headers for the docs, to choose between. `?bar=docs` shows the docs bar (search,
- * the docs' sections, the site's pages in one small menu), `?bar=site` the site's bar. The
- * choice is kept in this browser, and the switch at the bottom left changes it.
- */
-const BAR_KEY = 'cwa-header-trial'
-const barChoice = useState<'site' | 'docs'>('header-trial', () => route.query.bar === 'docs' ? 'docs' : 'site')
-onMounted(() => {
-  const asked = route.query.bar
-  try {
-    if (asked === 'docs' || asked === 'site') localStorage.setItem(BAR_KEY, asked)
-    else if (localStorage.getItem(BAR_KEY) === 'docs') barChoice.value = 'docs'
-  } catch {
-    // storage unavailable: the query decides
-  }
-})
-function chooseBar(choice: 'site' | 'docs') {
-  barChoice.value = choice
-  try {
-    localStorage.setItem(BAR_KEY, choice)
-  } catch {
-    // storage unavailable
-  }
-}
-const docsBar = computed(() => barChoice.value === 'docs' && (isDocsPage.value || isQuiz.value))
+// The docs and the quiz have the docs bar: search, the docs' sections, the site's pages in one small menu
+const docsBar = computed(() => isDocsPage.value || isQuiz.value)
 
 /** The docs' main sections, for the docs bar */
 const docsSections = [
@@ -343,9 +320,6 @@ function askAi() {
           target="_blank"
           rel="noopener"
         >Try it live</a>
-        <NuxtLink :to="START_PATH">
-          Get started
-        </NuxtLink>
       </div>
 
       <div class="icons">
@@ -396,28 +370,6 @@ function askAi() {
   >
     <i /><i /><i />
   </button>
-
-  <div
-    v-if="isDocsPage || isQuiz"
-    class="bar-trial"
-    role="group"
-    aria-label="Header to try"
-  >
-    <button
-      type="button"
-      :aria-pressed="barChoice === 'site'"
-      @click="chooseBar('site')"
-    >
-      A: site bar
-    </button>
-    <button
-      type="button"
-      :aria-pressed="barChoice === 'docs'"
-      @click="chooseBar('docs')"
-    >
-      B: docs bar
-    </button>
-  </div>
 
   <div
     class="site-shade"
@@ -471,9 +423,6 @@ function askAi() {
           target="_blank"
           rel="noopener"
         >Try it live</a>
-        <NuxtLink :to="START_PATH">
-          Get started
-        </NuxtLink>
       </div>
       <div class="more">
         <button
