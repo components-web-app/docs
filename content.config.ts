@@ -59,6 +59,7 @@ export default defineContentConfig({
         limits: z.record(z.string(), z.any()).optional(),
         running: z.record(z.string(), z.any()).optional(),
         questions: z.record(z.string(), z.any()).optional(),
+        extend: z.record(z.string(), z.any()).optional(),
         steps: z.record(z.string(), z.any()).optional(),
         story: z.record(z.string(), z.any()).optional(),
         flood: z.record(z.string(), z.any()).optional(),

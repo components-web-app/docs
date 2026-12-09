@@ -55,35 +55,34 @@ map:
   ill: Two figures marked API Platform and Nuxt, holding up a bridge where the CWA logo is being built
   note: 'This is how the template sets it up. Busy sites on Kubernetes can move the cache and Mercure out of the container.'
 running:
-  title: Your servers. Your code.
+  title: Kubernetes <em>made easy.</em>
+  text: A Helm chart, with GitLab or GitHub pipelines that build, test and deploy. You bring the cluster. Nuxt scales by itself, and the API scales too once you turn on scaled mode.
+  single: Starting smaller? Run it on one server with Docker Compose, with scripts to deploy, back up and restore.
   tools: [Caddy, FrankenPHP, Souin, Mercure, Flysystem, Helm, GitLab]
-  items:
-    - title: On one server
-      text: Docker Compose, with scripts to deploy, back up and restore. They haven’t run a production site yet, so try it on something small first.
-    - title: On Kubernetes
-      label: Supported
-      text: A Helm chart, with GitLab or GitHub pipelines that build, test and deploy. You bring the cluster. Nuxt scales by itself. The API runs as one pod until you turn on scaled mode.
 questions:
-  title: The hard questions
+  title: Good <em>questions.</em>
   items:
-    - title: Why not something else?
-      text: Choose CWA if your team likes Symfony and Nuxt, or if editors need to work on a page together, or draft and schedule one component at a time.
-    - title: What if the project stops?
-      text: 'Your site keeps running, on your servers, with your content in your database. It’s all ordinary Symfony and Nuxt, and it’s all public and MIT licensed. Any developer who knows PHP and Nuxt can pick it up. Have a look at the code and see: the <a href="https://github.com/components-web-app/api-components-bundle">API bundle</a>, the <a href="https://github.com/components-web-app/cwa-nuxt-module">Nuxt module</a> and the <a href="https://github.com/components-web-app/components-web-app">template</a>.'
-    - title: How do I report a security problem?
-      text: Privately, as each repository’s SECURITY.md explains. There’s no warranty or promised response time.
-    - title: Can I move content in?
-      text: Yes, with code. Write a PHP scaffold that creates the pages, components, files and redirects, or send it all to the REST API. Loading with <code>--append</code> adds to a site without emptying it.
     - title: How do I test it?
-      text: PHPUnit for the API and Playwright for the browser. The pipeline runs unit and functional tests. Turn on the browser tests and every deploy waits while they open your pages, sign in and reset a password. Tests for your own components are yours to write.
+      icon: i-heroicons-beaker
+      text: PHPUnit for the API and Playwright for the browser. The pipeline runs unit and functional tests. Turn on the browser tests and every deploy waits while they open your pages, sign in and reset a password.
     - title: Is it fast?
-      text: Pages are rendered on the server and cached, and a cached page never reaches PHP. Publishing clears only what changed. We won’t quote a score, because it would be for our site, not yours. Your project comes with a Lighthouse job and a k6 load test, so you can measure it.
-    - title: Does it work with AI assistants?
-      text: It’s ordinary PHP, Vue and CSS in predictable places, so an assistant can follow it. Point yours at <a href="/llms-full.txt">llms-full.txt</a>, which is all of these docs as plain text. The create command takes an option for every question, so it can run without prompts.
-    - title: Already on Symfony?
-      text: You can add CWA to your own app. You’ll need recent versions of PHP, Symfony and API Platform, and you set up the users, security and Mercure by hand.
+      icon: i-heroicons-bolt
+      text: Pages are rendered on the server and cached, and a cached page never reaches PHP. Publishing clears only what changed. Your project comes with a Lighthouse job and a k6 load test, so you can measure your own site.
+    - title: Free and open-source
+      icon: i-heroicons-lock-open
+      text: 'The API bundle, the Nuxt module and the template are public on GitHub, under the <a href="https://github.com/components-web-app/components-web-app/blob/main/LICENSE">MIT licence</a>. Your site runs on your servers, with your content in your database.'
+    - title: Can AI build this for me?
+      icon: i-heroicons-sparkles
+      text: 'It can help. CWA is ordinary PHP, Vue and CSS in predictable places, so an assistant can follow it. Point yours at <a href="/llms.txt">llms.txt</a>, or <a href="/llms-full.txt">llms-full.txt</a> for all of these docs as plain text. The create command takes an option for every question, so it runs without prompts.'
+extend:
+  title: Extend <em>it.</em>
+  text: Extensions add a feature to any CWA site, such as a shop. Themes bring the components, page templates and look, and your project changes any file it wants.
+  links:
+    - label: Extensions & Themes
+      to: /extensions-and-themes
 closing:
   title: Start with <em>one component.</em>
+  text: One command gives you a running site, with a home page and your login.
   links:
     - label: Build your first component
       to: /guides/your-first-component

@@ -1,0 +1,93 @@
+/* The Developers page below the story: running it, the questions, extending it */
+:where(.promo) {
+  /* Kubernetes: the words on the left, the stack's logos on the right */
+  .ops .wrap {
+    display: grid;
+    grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+    align-items: center;
+    gap: var(--s5) clamp(40px, 5vw, 96px);
+  }
+  .ops-say p {
+    max-width: 56ch;
+    margin-top: var(--s3);
+    color: var(--cwa-para);
+  }
+  .ops-say .ops-one {
+    margin-top: var(--s2);
+    padding-top: var(--s2);
+    border-top: 1px solid var(--cwa-line);
+    color: var(--cwa-muted);
+  }
+  .ops .tiles {
+    justify-content: end;
+    margin-top: 0;
+  }
+
+  /* Four questions, each a card with its icon */
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--s3);
+    margin-top: var(--s5);
+    padding: 0;
+    list-style: none;
+  }
+  .cards li {
+    padding: var(--s4);
+    border: 1px solid var(--cwa-line);
+    background: var(--cwa-panel);
+  }
+  .card-icon {
+    display: block;
+    width: 28px;
+    height: 28px;
+    color: var(--cwa-teal);
+  }
+  .cards h3 {
+    margin-top: var(--s3);
+    font-size: 1.2em;
+  }
+  .cards p {
+    max-width: 60ch;
+    margin-top: 12px;
+    color: var(--cwa-para);
+  }
+  .cards a {
+    color: var(--cwa-teal);
+    text-decoration: underline;
+    text-decoration-color: var(--cwa-link-line);
+    text-underline-offset: .2em;
+  }
+  .cards a:hover {
+    text-decoration-color: currentColor;
+  }
+
+  /* Extending it: the heading beside its words and the way in */
+  .extend .wrap {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    align-items: center;
+    gap: var(--s4) clamp(40px, 5vw, 96px);
+  }
+  .extend p {
+    max-width: 56ch;
+    color: var(--cwa-para);
+  }
+  .extend .go {
+    margin-top: var(--s3);
+  }
+
+  @media (max-width: 900px) {
+    .ops .wrap,
+    .extend .wrap,
+    .cards {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .ops .tiles {
+      justify-content: start;
+    }
+    .cards li {
+      padding: var(--s3);
+    }
+  }
+}

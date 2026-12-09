@@ -960,12 +960,7 @@
     font-size: 14px;
     color: var(--cwa-muted);
   }
-  .hosts {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: var(--s4) clamp(32px, 4vw, 64px);
-  }
-  :is(.hosts, .facts) p {
+  .facts p {
     margin-top: 10px;
   }
   .facts {
@@ -1551,9 +1546,6 @@
       height: 72px;
       font-size: 40px;
     }
-    .hosts {
-      grid-template-columns: 1fr;
-    }
     .pair {
       grid-template-columns: minmax(0, 3fr) minmax(0, 8fr);
     }
@@ -1836,7 +1828,6 @@
       gap: 16px 12px;
       margin-bottom: var(--s4);
     }
-    .hosts,
     .facts {
       gap: var(--s4);
     }

@@ -101,48 +101,72 @@ const tile = (name: string) => `tile-${name.toLowerCase().replace('frankenphp', 
       </div>
     </section>
 
-    <section class="ref">
+    <section class="ops">
       <div class="wrap">
-        <div class="pair">
-          <div>
-            <NightHtml
-              as="h2"
-              :html="page.running.title"
-            />
-            <ul
-              class="tiles"
-              aria-label="What the template runs on"
-            >
-              <li
-                v-for="name in page.running.tools"
-                :key="name"
-              >
-                <PromoImg
-                  :src="tile(name)"
-                  alt=""
-                  :width="40"
-                  :height="40"
-                />
-                <span>{{ name }}</span>
-              </li>
-            </ul>
-          </div>
-          <div class="hosts">
-            <div
-              v-for="item in page.running.items"
-              :key="item.title"
-            >
-              <h3>{{ item.title }} <small v-if="item.label">{{ item.label }}</small></h3>
-              <p>{{ item.text }}</p>
-            </div>
-          </div>
-        </div>
-        <div class="pair">
+        <div class="ops-say">
           <NightHtml
             as="h2"
-            :html="page.questions.title"
+            :html="page.running.title"
           />
-          <PromoAsks :items="page.questions.items" />
+          <p>{{ page.running.text }}</p>
+          <p class="ops-one">
+            {{ page.running.single }}
+          </p>
+        </div>
+        <ul
+          class="tiles"
+          aria-label="What the template runs on"
+        >
+          <li
+            v-for="name in page.running.tools"
+            :key="name"
+          >
+            <PromoImg
+              :src="tile(name)"
+              alt=""
+              :width="40"
+              :height="40"
+            />
+            <span>{{ name }}</span>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="asked">
+      <div class="wrap">
+        <NightHtml
+          as="h2"
+          :html="page.questions.title"
+        />
+        <ul class="cards">
+          <li
+            v-for="item in page.questions.items"
+            :key="item.title"
+          >
+            <UIcon
+              :name="item.icon"
+              class="card-icon"
+            />
+            <h3>{{ item.title }}</h3>
+            <NightHtml
+              as="p"
+              :html="item.text"
+            />
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="extend">
+      <div class="wrap">
+        <NightHtml
+          as="h2"
+          :html="page.extend.title"
+        />
+        <div>
+          <p>{{ page.extend.text }}</p>
+          <NightLinks :links="page.extend.links" />
         </div>
       </div>
     </section>
@@ -156,6 +180,7 @@ const tile = (name: string) => `tile-${name.toLowerCase().replace('frankenphp', 
             as="h2"
             :html="page.closing.title"
           />
+          <p>{{ page.closing.text }}</p>
         </div>
         <div class="act">
           <div class="cmd">
@@ -173,3 +198,5 @@ const tile = (name: string) => `tile-${name.toLowerCase().replace('frankenphp', 
 <style src="~/assets/css/night/promo.css"></style>
 
 <style src="~/assets/css/night/dev-story.css"></style>
+
+<style src="~/assets/css/night/dev-page.css"></style>
