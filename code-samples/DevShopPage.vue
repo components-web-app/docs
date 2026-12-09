@@ -1,3 +1,4 @@
+<!-- A page template: decides which components a page allows -->
 <script setup lang="ts">
 import type { IriProp } from '#cwa/composables/cwa-resource'
 

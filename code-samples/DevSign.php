@@ -1,4 +1,5 @@
 <?php
+// The Sign's data: one text column, saved by the API
 
 namespace App\Entity\Component;
 
