@@ -246,15 +246,19 @@
     font: 14px/1 var(--cwa-mono);
     color: #e4e4e7;
   }
+  /* A row is clipped by its own box, so while it opens or closes its text keeps its height */
   .ds-tree li {
+    height: 30px;
+    overflow: hidden;
+    border-radius: 6px;
+    transition: color .4s, background .4s, opacity .4s;
+  }
+  .ds-tree-row {
     display: flex;
     align-items: center;
     gap: 6px;
     height: 30px;
-    overflow: hidden;
     padding: 0 10px 0 calc(6px + var(--d) * 18px);
-    border-radius: 6px;
-    transition: color .4s, background .4s, opacity .4s;
   }
   .ds-chevron {
     flex: none;
@@ -268,14 +272,14 @@
     visibility: hidden;
   }
   /* A folder opening: its rows ease in one after another, and the rows below ease down */
-  .ds-row-enter-active {
+  .ds-tree li.ds-row-enter-active {
     transition: height .25s ease-out var(--delay), opacity .25s ease-out var(--delay), translate .25s ease-out var(--delay);
   }
-  .ds-row-leave-active {
-    transition: height .25s ease-out, opacity .2s ease-out;
+  .ds-tree li.ds-row-leave-active {
+    transition: height .25s ease-in-out var(--delay), opacity .1s ease-out var(--delay), translate .25s ease-out var(--delay);
   }
-  .ds-row-enter-from,
-  .ds-row-leave-to {
+  .ds-tree li.ds-row-enter-from,
+  .ds-tree li.ds-row-leave-to {
     height: 0;
     opacity: 0;
     translate: -8px 0;
@@ -323,6 +327,12 @@
     background: none;
     outline: 1px dashed color-mix(in srgb, var(--cwa-teal) 55%, transparent);
     outline-offset: -1px;
+    animation: ds-ghost .4s ease-out calc(var(--delay, 0ms) + 250ms) both;
+  }
+  @keyframes ds-ghost {
+    from {
+      outline-color: transparent;
+    }
   }
   .ds-tree li.ds-new {
     animation: ds-in .4s ease-out both;
@@ -945,7 +955,7 @@
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .ds-pointer, .ds-editor code, .ds-tree li, .ds-dialog, .ds-dialog-panel, .ds-sign.ds-fresh, .ds-track, .ds-code, .ds-device, .ds-row-enter-active, .ds-row-leave-active, .ds-chevron {
+    .ds-pointer, .ds-editor code, .ds-tree li, .ds-dialog, .ds-dialog-panel, .ds-sign.ds-fresh, .ds-track, .ds-code, .ds-device, .ds-tree li.ds-row-enter-active, .ds-tree li.ds-row-leave-active, .ds-chevron {
       transition: none;
       animation: none;
     }
@@ -1011,8 +1021,8 @@
     .ds-tree {
       font-size: 12px;
     }
-    .ds-tree li {
-      min-height: 24px;
+    .ds-tree li, .ds-tree-row {
+      height: 24px;
     }
     .ds-split {
       grid-template-columns: minmax(0, 1fr);

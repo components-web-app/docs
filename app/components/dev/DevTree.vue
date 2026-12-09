@@ -37,9 +37,19 @@ const delays = computed(() => {
   }
   return delay
 })
+// Rows that go leave the other way: the last first
+const leaving = new Map<string, number>()
 watch(shown, (now, then) => {
   before.value = new Set(then?.map(({ key }) => key))
+  const kept = new Set(now.map(({ key }) => key))
+  const gone = (then ?? []).filter(({ key }) => !kept.has(key)).reverse()
+  leaving.clear()
+  gone.forEach(({ key }, index) => leaving.set(key, index * 30))
 }, { immediate: true, flush: 'pre' })
+function leave(element: Element) {
+  const html = element as HTMLElement
+  html.style.setProperty('--delay', `${leaving.get(html.dataset.key!) ?? 0}ms`)
+}
 </script>
 
 <template>
@@ -60,30 +70,34 @@ watch(shown, (now, then) => {
       tag="ul"
       name="ds-row"
       class="ds-tree"
+      @before-leave="leave"
     >
       <li
         v-for="{ row, key, open } in shown"
         :key="key"
+        :data-key="key"
         :class="{ 'ds-lit': isLit(row), 'ds-dim': row.dim, 'ds-ghost': row.ghost, 'ds-new': !!row.at }"
         :style="{ '--d': row.depth, '--delay': `${delays.get(key) ?? 0}ms` }"
       >
-        <svg
-          class="ds-chevron"
-          :class="{ 'ds-open': open, 'ds-none': !row.name.endsWith('/') }"
-          viewBox="0 0 10 10"
-          width="10"
-          height="10"
-        ><path
-          d="M3.5 2 6.5 5 3.5 8"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="1.5"
-        /></svg>
-        <UIcon
-          :name="row.name.endsWith('/') ? 'i-heroicons-folder-20-solid' : 'i-heroicons-document-20-solid'"
-          class="ds-tree-icon"
-        />
-        <span>{{ row.name }}</span>
+        <div class="ds-tree-row">
+          <svg
+            class="ds-chevron"
+            :class="{ 'ds-open': open, 'ds-none': !row.name.endsWith('/') }"
+            viewBox="0 0 10 10"
+            width="10"
+            height="10"
+          ><path
+            d="M3.5 2 6.5 5 3.5 8"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.5"
+          /></svg>
+          <UIcon
+            :name="row.name.endsWith('/') ? 'i-heroicons-folder-20-solid' : 'i-heroicons-document-20-solid'"
+            class="ds-tree-icon"
+          />
+          <span>{{ row.name }}</span>
+        </div>
       </li>
     </TransitionGroup>
   </div>
