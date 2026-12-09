@@ -10,13 +10,12 @@ hero:
     - label: Get started
       to: /getting-started
   film: Two people edit a cheese shop’s page together, then change the headline’s style and publish it.
-# phoneTitle, phoneText and phoneFilm replace the others on phones, where some steps are joined.
+# Phones show edit, design, phoneDraft and phoneCode.
 # The films are described for people who can't see them.
 steps:
   data:
     title: Set up the <em>data class.</em>
     description: 'Two fields: a title and a line under it. Symfony generates the migration, and API Platform gives you the API.'
-    phoneTitle: One PHP class. <em>One Vue file.</em>
   component:
     title: Add the <em><span class="_">front-end</span> component.</em>
     description: Your template file, and the styles your client can pick. A few lines of code, a little bit of styling, and that’s all.
@@ -31,7 +30,6 @@ steps:
     title: Your client <em>edits the content.</em>
     description: They click it and type, on the real page. You didn’t bolt on a CMS.
     film: The sign is clicked and its words change to Christmas cheese.
-    phoneFilm: The sign’s words change to Christmas cheese. Price ticket is picked from the Style menu and the sign turns yellow.
   design:
     title: They can’t break <em>your design.</em>
     description: They pick from the styles you made. No fonts or colour pickers.
@@ -49,7 +47,13 @@ steps:
   midnight:
     title: You can leave the desk. <em>It goes live automatically.</em>
     film: The developer leaves and the lamp goes off. In the dark, the phone reaches 00:00 and the sign on the page changes by itself.
-    phoneFilm: 12/12/2026 00:00 is typed as the go-live date and Schedule is clicked. In the dark room the phone reaches 00:00 and the sign on the page changes by itself.
+  phoneDraft:
+    title: <em>It’s a draft</em> until the day they choose.
+    description: Set a date and time, and it goes live automatically.
+    film: In a dark room, a phone reaches 00:00 and the sign on the page changes by itself.
+  phoneCode:
+    title: One PHP class. <em>One Vue file.</em>
+    description: A few lines of code, a little bit of styling, and that’s all.
 flood:
   title: You make the components. <em>We give you the rest...</em>
   links:
@@ -109,16 +113,11 @@ audience:
   items:
     - label: Developers
       to: /built-for/developers
-      action:
-        label: Build your first component
-        to: /guides/your-first-component
     - label: Agencies
       to: /built-for/agencies
-      action:
-        label: See a demo site you can show clients
-        to: demo:cheese-shop
     - label: Content managers
       to: /built-for/content-managers
-      action:
-        label: Try editing the cheese shop
-        to: demo:cheese-shop
+  links:
+    - label: Try it live
+      to: demo
+  note: No sign-up.

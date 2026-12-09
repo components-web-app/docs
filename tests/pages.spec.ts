@@ -91,11 +91,37 @@ test('home - the dotted line keeps clear of the words, buttons and code', async 
   await expect(page.locator('.line-art > *')).toHaveCount(0)
 })
 
+test('home - phones get their own order, and one clip plays at a time', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 })
+  await page.goto('/')
+  await page.waitForLoadState('networkidle')
+  const headings = await page.locator('.phone h2').allInnerTexts()
+  expect(headings.map(heading => heading.replace(/\s+/g, ' '))).toEqual([
+    'Your client edits the content.',
+    'They can’t break your design.',
+    'It’s a draft until the day they choose.',
+    'One PHP class. One Vue file.',
+    'You make the components. We give you the rest...',
+    'All built with CWA. No two alike.',
+    'Built for'
+  ])
+  await expect(page.locator('.steps')).toBeHidden()
+  for (const link of await page.locator('.phone .who a').all()) {
+    expect((await link.boundingBox())!.height).toBeGreaterThanOrEqual(64)
+  }
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(390)
+  for (const y of [0, 900, 1500, 2300]) {
+    await page.evaluate(top => scrollTo(0, top), y)
+    await page.waitForTimeout(800)
+    expect(await page.locator('video').evaluateAll(videos => videos.filter(video => !(video as HTMLVideoElement).paused).length)).toBeLessThanOrEqual(1)
+  }
+})
+
 test('home - readable without JavaScript', async ({ browser, baseURL }) => {
   const context = await browser.newContext({ javaScriptEnabled: false, baseURL })
   const page = await context.newPage()
   await page.goto('/')
-  await expect(page.getByText('class Sign extends AbstractComponent')).toBeVisible()
+  await expect(page.locator('.steps').getByText('class Sign extends AbstractComponent')).toBeVisible()
   await expect(page.locator('.flood li').first()).toBeVisible()
   await context.close()
 })

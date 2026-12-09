@@ -24,7 +24,7 @@ onMounted(() => {
   if (!figure.value) {
     return
   }
-  playing.value = !prefersStill() && !matchMedia(PHONE).matches
+  playing.value = !prefersStill()
   let met = false
   seen = new IntersectionObserver((entries) => {
     const ratio = entries.at(-1)?.intersectionRatio ?? 0

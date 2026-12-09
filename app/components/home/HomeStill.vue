@@ -9,9 +9,9 @@ const url = (name: string) => withBase(`/clips/${name}${props.showEnd ? '-end' :
 const last = (name: string) => withBase(`/clips/${name}-end.webp`, baseURL)
 const CALM = '(prefers-reduced-motion: reduce)'
 const sources = computed(() => {
-  const shapes: [media: string, name: string][] = [[NARROW, `${props.name}-phone`]]
+  const shapes: [media: string, name: string][] = [[SMALL, `${props.name}-phone`]]
   if (props.tall) {
-    shapes.unshift([PHONE, `${props.tall}-tall`])
+    shapes.unshift([TALL, `${props.tall}-tall`])
   }
   return [
     ...props.end ? shapes.map(([media, name]) => ({ media: media.split(', ').map(part => `${CALM} and ${part}`).join(', '), srcset: last(name) })) : [],

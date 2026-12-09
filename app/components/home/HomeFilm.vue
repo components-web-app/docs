@@ -1,13 +1,14 @@
 <script setup lang="ts">
 import { withBase } from 'ufo'
+import type { Clip } from '~/utils/clips'
 
 /**
  * A clip that loads when it gets near, plays once when most of it is in view, then keeps its last
  * frame. Its still picture is in the HTML, so there's something to see without JavaScript. Only the
- * shape the window needs is downloaded: `<clip>-page`, `<clip>-phone`, or `<tall>-tall` on phones.
+ * shape the window needs is downloaded: `<clip>-page`, `<clip>-phone`, or `<tall>-tall` on phones held upright.
  * `quiet` is for the ones HomeCode.vue plays over the code: there's nothing to announce.
  */
-const props = defineProps<{ clip: string, tall?: string, label?: string, tallLabel?: string, quiet?: boolean }>()
+const props = defineProps<{ clip: string, tall?: string, label?: string, quiet?: boolean }>()
 const emit = defineEmits<{ playing: [], ending: [], ended: [] }>()
 
 const film = useTemplateRef('film')
@@ -16,8 +17,6 @@ const { baseURL } = useRuntimeConfig().app
 const ready = ref(false)
 const state = ref<'play' | 'pause' | 'replay'>('play')
 const done = ref(false)
-const phone = ref(false)
-const text = computed(() => phone.value && props.tallLabel ? props.tallLabel : props.label)
 // The visitor paused it, so it doesn't start by itself again
 let held = false
 let still = false
@@ -25,10 +24,10 @@ let timer: ReturnType<typeof setTimeout> | undefined
 const clean: (() => void)[] = []
 
 const file = () => {
-  if (props.tall && matchMedia(PHONE).matches) {
+  if (props.tall && matchMedia(TALL).matches) {
     return `${props.tall}-tall`
   }
-  return `${props.clip}-${matchMedia(`${NARROW}, ${PHONE}`).matches ? 'phone' : 'page'}`
+  return `${props.clip}-${matchMedia(SMALL).matches ? 'phone' : 'page'}`
 }
 
 function load() {
@@ -56,6 +55,7 @@ function toggle() {
   if (held) {
     video.value?.pause()
   } else {
+    onlyClip(seat)
     play()
   }
 }
@@ -75,7 +75,6 @@ function end() {
 
 // Turned or resized into the other layout: take the other shape of the clip
 function turn() {
-  phone.value = matchMedia(PHONE).matches
   const element = video.value
   if (!element?.getAttribute('src')) {
     return
@@ -90,22 +89,32 @@ function turn() {
   }
 }
 
+// Played by the page once it has been nearest the middle for a moment
+const seat: Clip = {
+  get element() {
+    return film.value as Element
+  },
+  play() {
+    if (!done.value && !held && video.value?.paused) {
+      timer ??= setTimeout(() => {
+        timer = undefined
+        play()
+      }, 200)
+    }
+  },
+  pause() {
+    clearTimeout(timer)
+    timer = undefined
+    video.value?.pause()
+  }
+}
+
 function watchFilm() {
   if (!film.value || still) {
     return
   }
   clean.push(onceNear(film.value, load))
-  const seen = new IntersectionObserver((entries) => {
-    clearTimeout(timer)
-    const ratio = entries.at(-1)?.intersectionRatio ?? 0
-    if (ratio >= 0.6 && !done.value && !held) {
-      timer = setTimeout(play, 200)
-    } else if (ratio < 0.15) {
-      video.value?.pause()
-    }
-  }, { threshold: [0, 0.15, 0.6] })
-  seen.observe(film.value)
-  clean.push(() => seen.disconnect())
+  clean.push(takeTurns(seat))
 }
 
 onMounted(() => {
@@ -113,8 +122,7 @@ onMounted(() => {
   if (still) {
     done.value = true
   }
-  phone.value = matchMedia(PHONE).matches
-  for (const query of [NARROW, PHONE].map(media => matchMedia(media))) {
+  for (const query of [SMALL, TALL].map(media => matchMedia(media))) {
     query.addEventListener('change', turn)
     clean.push(() => query.removeEventListener('change', turn))
   }
@@ -136,9 +144,8 @@ defineExpose({
   // Back to the start, without playing by itself again
   stop: () => {
     held = true
-    clearTimeout(timer)
     if (video.value && !video.value.ended) {
-      video.value.pause()
+      seat.pause()
       if (video.value.currentTime) {
         video.value.currentTime = 0
       }
@@ -152,7 +159,7 @@ defineExpose({
     ref="film"
     class="film"
     :role="quiet ? undefined : 'img'"
-    :aria-label="text"
+    :aria-label="label"
     :aria-hidden="quiet || undefined"
   >
     <HomeStill

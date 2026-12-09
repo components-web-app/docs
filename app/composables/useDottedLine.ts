@@ -25,7 +25,7 @@ export function useDottedLine(art: Ref<SVGSVGElement | null>, plan: (line: LineP
     art.value.replaceChildren()
     parts = []
     // Where a step's words and clip are stacked, spacing alone separates the steps
-    if (matchMedia(NARROW).matches) {
+    if (matchMedia(SMALL).matches) {
       return
     }
     const origin = around.getBoundingClientRect()

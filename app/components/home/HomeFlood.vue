@@ -53,6 +53,10 @@ function twoLines(text: string) {
 }
 
 async function lay() {
+  // Phones show a list instead
+  if (!section.value?.clientWidth) {
+    return
+  }
   if (!laid.value) {
     laid.value = true
     await nextTick()

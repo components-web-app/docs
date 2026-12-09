@@ -1,15 +1,21 @@
 <script setup lang="ts">
 import { withBase } from 'ufo'
+import type { Clip } from '~/utils/clips'
 
-// The clip at the top of the page: it plays by itself, over and over, with a pause button and a slider.
+// The clip at the top of the page: it plays by itself while it's in view, over and over, with a pause
+// button and a slider.
 defineProps<{ label: string }>()
 const video = useTemplateRef('video')
+const film = useTemplateRef('film')
 const { baseURL } = useRuntimeConfig().app
 const ready = ref(false)
 const state = ref<'play' | 'pause'>('play')
 const position = ref(0)
 let held = false
+// Paused by the visitor, so it doesn't start by itself
+let stopped = false
 let frame = 0
+let leave: (() => void) | undefined
 let query: MediaQueryList | undefined
 
 function load() {
@@ -23,8 +29,21 @@ function play() {
   load()
   video.value?.play().catch(() => {})
 }
+const clip: Clip = {
+  get element() {
+    return film.value as Element
+  },
+  play() {
+    if (!stopped && !held && video.value?.paused) {
+      play()
+    }
+  },
+  pause: () => video.value?.pause()
+}
 function toggle() {
-  if (video.value?.paused) {
+  stopped = !video.value?.paused
+  if (!stopped) {
+    onlyClip(clip)
     play()
   } else {
     video.value?.pause()
@@ -80,13 +99,13 @@ function turn() {
 }
 
 onMounted(() => {
-  query = matchMedia(`${NARROW}, ${PHONE}`)
+  query = matchMedia(SMALL)
   query.addEventListener('change', turn)
-  if (!prefersStill()) {
-    play()
-  }
+  stopped = prefersStill()
+  leave = takeTurns(clip)
 })
 onBeforeUnmount(() => {
+  leave?.()
   query?.removeEventListener('change', turn)
   cancelAnimationFrame(frame)
 })
@@ -96,6 +115,7 @@ onBeforeUnmount(() => {
   <div class="clip">
     <div class="scr">
       <div
+        ref="film"
         class="film"
         role="img"
         :aria-label="label"

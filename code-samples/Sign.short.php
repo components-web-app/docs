@@ -1,3 +1,9 @@
 #[Silverback\Publishable]
 #[ApiResource(mercure: true)]
-public ?string $title = null;
+#[ORM\Entity]
+class Sign extends AbstractComponent
+{
+    …
+    public ?string $title = null;
+    …
+}
