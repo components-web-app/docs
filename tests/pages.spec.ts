@@ -78,7 +78,13 @@ test('home - the client brief plays once, and comes from the Features page', asy
   const list = flood.getByRole('region', { name: /client brief/ })
   await expect(list).toHaveAttribute('tabindex', '0')
   expect(await list.evaluate(element => element.scrollHeight > element.clientHeight && element.scrollTop > 0)).toBe(true)
-  await expect(flood.locator('.yours li').last()).toBeInViewport()
+  // The developer's two lines came in last, unticked, and are in view in the list
+  await expect(flood.locator('.brief-lines li').last()).toHaveClass(/yours/)
+  await expect(flood.locator('.brief-lines li.yours.done')).toHaveCount(0)
+  expect(await list.evaluate((element) => {
+    const last = element.querySelector('li:last-child')!.getBoundingClientRect()
+    return last.bottom <= element.getBoundingClientRect().bottom + 1
+  })).toBe(true)
   await expect(flood.getByRole('link', { name: 'See all the features' })).toBeVisible()
   await page.close()
 })

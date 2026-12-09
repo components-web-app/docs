@@ -602,9 +602,6 @@
     height: calc(var(--row) * 7);
     overflow: hidden;
   }
-  .brief.ended .brief-lines {
-    height: calc(var(--row) * 5);
-  }
   .brief.moving:not(.ended) .brief-lines {
     -webkit-mask: linear-gradient(transparent, #000 calc(var(--row) * 1.1));
     mask: linear-gradient(transparent, #000 calc(var(--row) * 1.1));
@@ -628,7 +625,7 @@
     outline: 2px solid var(--cwa-text);
     outline-offset: -2px;
   }
-  .brief :is(ol, .yours) li {
+  .brief ol li {
     display: flex;
     align-items: center;
     gap: 16px;
@@ -685,40 +682,49 @@
     color: var(--cwa-dim);
     font-size: .8em;
   }
-  .brief .yours {
-    height: 0;
-    overflow: hidden;
-    border-top: 1px solid var(--warm);
-    opacity: 0;
-    translate: 0 8px;
-    transition: opacity .5s, translate .5s;
-  }
-  .brief .yours li {
+  /* The developer's part: teal, never ticked, with a line drawn across above it at the end */
+  .brief ol li.yours {
+    position: relative;
     color: var(--cwa-teal);
     font-weight: 600;
   }
-  .brief .yours i {
+  .brief ol li.yours span {
+    color: inherit;
+  }
+  .brief ol li.yours i {
     border-color: var(--cwa-teal);
   }
-  .brief .yours small {
+  .brief ol li.yours b {
     margin-left: auto;
     white-space: nowrap;
     font-size: 14px;
     font-weight: 500;
   }
-  .brief.ended .yours {
-    height: auto;
-    opacity: 1;
-    translate: none;
+  .brief ol li.yours:not(.yours + .yours)::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: var(--warm);
+    scale: 0 1;
+    transform-origin: left;
+    transition: scale .35s ease-out .3s;
+  }
+  .brief.split ol li.yours:not(.yours + .yours)::before {
+    scale: 1;
   }
   .brief.quick,
   .brief.quick * {
     transition: none !important;
   }
-  .brief-after {
+  /* The button in the middle, pause and replay at the right */
+  .brief-after.brief-after {
+    position: relative;
     display: flex;
     align-items: center;
-    justify-content: space-between;
+    justify-content: center;
     gap: 16px;
     width: min(760px, 100%);
     margin-top: 28px;
@@ -727,6 +733,8 @@
     margin: 0;
   }
   .brief-after > button {
+    position: absolute;
+    right: 0;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -863,16 +871,20 @@
     .flood h2 {
       margin: 0;
     }
+    .brief-after.brief-after {
+      align-self: stretch;
+      width: auto;
+    }
     .brief {
       margin-top: 28px;
       font-size: 16px;
       line-height: 21px;
     }
     .brief-head,
-    .brief :is(ol, .yours) li {
+    .brief ol li {
       padding-inline: 16px;
     }
-    .brief :is(ol, .yours) li {
+    .brief ol li {
       gap: 12px;
     }
     .brief-head {
