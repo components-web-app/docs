@@ -3,6 +3,9 @@
 definePageMeta({ colorMode: 'dark' })
 const page = await useNightPage('/built-for/agencies')
 const { data: samples } = await useCodeSamples()
+// What's in the box: the Developers page's diagram and words, so the two pages always match
+const developers = await useNightPage('/built-for/developers')
+const stack = computed(() => developers.value.stack)
 useSeoMeta({
   title: page.value.title,
   ogTitle: page.value.title,
@@ -141,6 +144,51 @@ onMounted(edges)
       </div>
     </section>
 
+    <section class="box">
+      <div class="wrap">
+        <div class="head">
+          <NightHtml
+            as="h2"
+            :html="stack.title"
+          />
+          <p>{{ stack.description }}</p>
+        </div>
+        <figure class="box-figure">
+          <DevStack
+            :parts="stack.parts"
+            :labels="stack.labels"
+          />
+          <figcaption class="sr-only">
+            <ul>
+              <li
+                v-for="line in stack.summary"
+                :key="line"
+              >
+                {{ line }}
+              </li>
+            </ul>
+          </figcaption>
+        </figure>
+        <div class="perf">
+          <UIcon
+            name="i-heroicons-bolt"
+            class="perf-icon"
+          />
+          <div>
+            <p class="perf-text">
+              {{ page.performance.text }}
+            </p>
+            <p class="perf-note">
+              {{ page.performance.note }}
+            </p>
+            <p class="perf-spec">
+              {{ page.performance.spec }}
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <section class="asked">
       <div class="wrap">
         <NightHtml
@@ -243,5 +291,7 @@ onMounted(edges)
 <style src="~/assets/css/night/code.css"></style>
 
 <style src="~/assets/css/night/promo.css"></style>
+
+<style src="~/assets/css/night/dev-stack.css"></style>
 
 <style src="~/assets/css/night/agencies.css"></style>

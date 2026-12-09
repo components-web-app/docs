@@ -129,6 +129,49 @@
     color: var(--cwa-muted);
   }
 
+  /* Five questions: the last one across both columns */
+  .cards li:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+  .cards li:last-child:nth-child(odd) p {
+    max-width: 52em;
+  }
+
+  /* What's in the box: the Developers page's diagram, then how fast it is and on what */
+  .perf {
+    display: flex;
+    gap: var(--s2);
+    max-width: 992px;
+    margin: var(--s5) auto 0;
+    padding: var(--s3) 28px;
+    border: 1px solid var(--cwa-line);
+    background: var(--cwa-panel);
+  }
+  .perf-icon {
+    flex: none;
+    width: 22px;
+    height: 22px;
+    margin-top: 4px;
+    color: var(--cwa-teal);
+  }
+  .perf p {
+    max-width: none;
+  }
+  .perf-text {
+    font-size: 1.05em;
+    color: var(--cwa-text);
+  }
+  .perf-note {
+    margin-top: 8px;
+    font-size: 14px;
+    color: var(--cwa-muted);
+  }
+  .perf-spec {
+    margin-top: var(--s2);
+    font-size: 16px;
+    color: var(--cwa-para);
+  }
+
   /* The comparison: CWA's column on a panel, its marks coloured like the others' */
   .cmp :is(thead th, td):nth-child(2) {
     padding-left: 16px;
@@ -173,6 +216,9 @@
     }
     .cmp-more {
       margin-bottom: var(--s3);
+    }
+    .perf {
+      padding: 20px 22px;
     }
     .soon {
       aspect-ratio: auto;

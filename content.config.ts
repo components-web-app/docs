@@ -70,6 +70,7 @@ export default defineContentConfig({
         sites: z.record(z.string(), z.any()).optional(),
         costs: z.record(z.string(), z.any()).optional(),
         fit: z.record(z.string(), z.any()).optional(),
+        performance: z.record(z.string(), z.any()).optional(),
         groups: z.array(z.any()).optional(),
         glance: z.record(z.string(), z.any()).optional(),
         product: z.record(z.string(), z.any()).optional(),

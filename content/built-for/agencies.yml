@@ -75,6 +75,11 @@ costs:
     - <b>Your servers.</b> Host it where you or your client choose.
     - <b>No lock-in.</b> The content is in your own database and the code is in your own repository.
   note: You pay for hosting, and for the time to build, upgrade and look after the site.
+# What's in the box: the diagram and its words come from content/built-for/developers.yml (stack), so the two pages match
+performance:
+  text: Around 3,500 cached requests a second, 35 ms for the slowest 5%. Measured across nine live CWA sites on Cloudflare’s free plan, each on one PHP container using under one CPU core.
+  note: 'October 2026: 50 visitors at once, each loading a page and its data.'
+  spec: 'Runs on a small server: 2 CPUs and 4 GB of memory to start, 4 CPUs and 8 GB with room to grow.'
 questions:
   title: For whoever <em>signs it off.</em>
   items:
@@ -90,6 +95,9 @@ questions:
     - title: What guarantees are there?
       icon: i-heroicons-scale
       text: It’s open source, so the code comes as it is, with no warranty or promised response time.
+    - title: What if the CWA project stops?
+      icon: i-heroicons-arrow-path
+      text: Your sites keep running. CWA is free and open source under the MIT licence, and each site is ordinary Symfony and Nuxt code in your own repository. Any Symfony or Nuxt developer can pick it up and keep it going. Nothing switches off.
 # The table's rows and marks are in utils/comparison.ts
 fit:
   title: How it compares.
