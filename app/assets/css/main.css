@@ -1,6 +1,8 @@
 @import "tailwindcss";
 @import "@nuxt/ui";
+@import "./tokens.css";
 @import "./shell.css";
+@import "./docs.css";
 
 @source "../../../content/**/*.yml";
 

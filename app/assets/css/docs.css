@@ -1,0 +1,120 @@
+/*
+ * The docs, quiz and search in the site's look (assets/css/tokens.css): Nuxt UI's colours come
+ * from the shared tokens, corners are square, and the reading text is the site's type scale.
+ */
+:root,
+.light,
+.dark {
+  --ui-bg: var(--cwa-bg);
+  --ui-bg-muted: var(--cwa-panel);
+  --ui-bg-elevated: var(--cwa-raised);
+  --ui-bg-accented: var(--cwa-line-strong);
+  --ui-text: var(--cwa-para);
+  --ui-text-toned: var(--cwa-para);
+  --ui-text-highlighted: var(--cwa-text);
+  --ui-text-muted: var(--cwa-muted);
+  --ui-text-dimmed: var(--cwa-dim);
+  --ui-border: var(--cwa-line);
+  --ui-border-muted: var(--cwa-line);
+  --ui-border-accented: var(--cwa-line-strong);
+  --ui-primary: var(--cwa-teal);
+  --ui-radius: 0;
+}
+
+/* The reading column: the site's body size, with text kept to about 70 characters a line */
+.docs-prose {
+  font-size: var(--cwa-body);
+  line-height: var(--cwa-leading);
+  color: var(--cwa-para);
+}
+
+/* Code scrolls sideways inside its block instead of wrapping or widening the page */
+.docs-prose pre {
+  scrollbar-width: thin;
+  scrollbar-color: var(--cwa-line-bold) transparent;
+}
+.docs-prose pre code {
+  overflow-wrap: normal;
+}
+
+/* Inline code: the panel colour, a hairline, no rounding */
+.docs-prose :not(pre) > code {
+  border-color: var(--cwa-line-strong);
+  background: var(--cwa-inline-code);
+  color: var(--cwa-text);
+}
+
+/* Tables: one hairline grid, the header a shade up */
+.docs-prose table {
+  font-size: var(--cwa-small);
+}
+
+/* Image and video placeholders: a dashed outline, so they read as a gap to fill, not a note */
+.docs-prose div:has(> .iconify:is(.i-heroicons\:photo, .i-heroicons\:video-camera)):not(:has(table, pre)) {
+  border: 1px dashed var(--cwa-line-bold);
+  background: transparent;
+  color: var(--cwa-muted) !important;
+  font-size: 14px;
+}
+
+/* Square everything Nuxt UI rounds, except what's round on purpose */
+.docs-prose :is(img, video, iframe) {
+  border-radius: 0;
+}
+
+/* Keyboard focus is a solid ring, as on the marketing pages */
+:is(.docs-prose, .docs-aside, .docs-toc) :is(a, button, summary, [tabindex]):focus-visible {
+  outline: 2px solid var(--cwa-focus);
+  outline-offset: 2px;
+}
+
+/* The page's place in the docs, above its title */
+.docs-crumbs ol {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 .55em;
+}
+.docs-crumbs li + li::before {
+  content: '/';
+  margin-right: .55em;
+  color: var(--cwa-line-bold);
+}
+.docs-crumbs a {
+  color: var(--cwa-muted);
+}
+.docs-crumbs a:hover {
+  color: var(--cwa-teal);
+}
+
+/* The sidebar: the search field and the colour switch in the site's square style */
+.docs-aside [data-slot=base]:is(button) {
+  border-radius: 0;
+}
+
+/* Trial: with the docs bar, its search replaces the sidebar's */
+.with-docs-bar .docs-aside [data-slot=top] {
+  display: none;
+}
+
+/* Pictures take the whole column, not just the text's width */
+.docs-prose p:has(> :is(img, video, iframe)) {
+  max-width: none;
+}
+
+/* A release's notes are a smaller page inside the page: their headings step down */
+.release-body {
+  font-size: var(--cwa-small);
+}
+.release-body :is(h1, h2) {
+  margin: 1.6em 0 .5em;
+  font-size: 20px;
+  line-height: 1.3;
+}
+.release-body :is(h1, h2):first-child {
+  margin-top: 0;
+}
+.release-body :is(h3, h4) {
+  margin: 1.4em 0 .4em;
+  font-size: 17px;
+  line-height: 1.35;
+}

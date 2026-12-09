@@ -40,6 +40,9 @@ defineOgImage('Docs.satori', {
 
 const headline = computed(() => findPageHeadline(navigation?.value, page.value?.path))
 
+// The parent pages, shown above the title. Folders with no page of their own (`page: false`) have no link.
+const breadcrumb = computed(() => findPageBreadcrumb(navigation?.value, page.value?.path))
+
 // Breadcrumb structured data: the parent pages, then this page. Folders with no page
 // of their own (`page: false`) are left out, because their URL doesn't exist.
 useHead({
@@ -101,8 +104,8 @@ const links = computed(() => [toc?.bottom?.edit && {
 
 // The page is centred between the sidebar and the table of contents on a very wide screen.
 const pageUi = computed(() => page.value?.toc !== false
-  ? { root: 'lg:grid-cols-[minmax(0,1fr)_var(--docs-toc)] lg:gap-(--docs-gap)', center: 'lg:col-span-1 w-full max-w-5xl lg:mx-auto', right: 'lg:col-span-1' }
-  : { root: 'lg:grid-cols-1', center: 'lg:col-span-1 w-full max-w-5xl lg:mx-auto' })
+  ? { root: 'lg:grid-cols-[minmax(0,1fr)_var(--docs-toc)] lg:gap-(--docs-gap)', center: 'lg:col-span-1 w-full max-w-[50rem] lg:mx-auto', right: 'lg:col-span-1 docs-toc' }
+  : { root: 'lg:grid-cols-1', center: 'lg:col-span-1 w-full max-w-[50rem] lg:mx-auto' })
 </script>
 
 <template>
@@ -115,14 +118,14 @@ const pageUi = computed(() => page.value?.toc !== false
       color="warning"
       variant="subtle"
       close
-      class="mt-6"
-      :ui="{ root: 'py-2 px-3', title: 'text-sm font-normal', icon: 'size-4' }"
+      class="mt-6 docs-notice"
+      :ui="{ root: 'py-2.5 px-4 border-0 border-s-2 border-(--cwa-warn) bg-(--cwa-warn-bg)', title: 'text-sm/6 font-normal text-(--cwa-para)', icon: 'size-4 mt-1 text-(--cwa-warn)', close: 'text-(--cwa-muted)' }"
       @update:open="dismissAlphaNotice"
     >
       <template #title>
         CWA 2 is a prerelease (2.0.0-alpha), heading for a beta. It runs production sites; configuration can still change between releases, always with upgrade notes. <NuxtLink
           to="/getting-started/releases#versions-and-support"
-          class="underline"
+          class="underline underline-offset-[.22em] text-(--cwa-teal) decoration-(--cwa-link-line)"
         >View versions and support</NuxtLink>
       </template>
     </UAlert>
@@ -141,12 +144,35 @@ const pageUi = computed(() => page.value?.toc !== false
             :variant="page.badge.variant || 'solid'"
             size="sm"
           />
-          <span v-if="headline">{{ headline }}</span>
+          <nav
+            v-if="breadcrumb.length"
+            aria-label="Breadcrumb"
+            class="docs-crumbs"
+          >
+            <ol>
+              <li
+                v-for="item in breadcrumb"
+                :key="item.path"
+              >
+                <span v-if="item.page === false">{{ item.title }}</span>
+                <ULink
+                  v-else
+                  :to="item.path"
+                >
+                  {{ item.title }}
+                </ULink>
+              </li>
+            </ol>
+          </nav>
+          <span v-else-if="headline">{{ headline }}</span>
         </div>
       </template>
     </UPageHeader>
 
-    <UPageBody prose>
+    <UPageBody
+      prose
+      class="docs-prose"
+    >
       <ContentRenderer
         v-if="page.body"
         :value="page"
@@ -175,7 +201,6 @@ const pageUi = computed(() => page.value?.toc !== false
           >
             <USeparator
               v-if="page.body?.toc?.links?.length"
-              type="dashed"
             />
 
             <UPageLinks

@@ -78,7 +78,7 @@ function formatDate(iso: string) {
     <article
       v-for="release in visible"
       :key="`${release.part}-${release.tag}`"
-      class="rounded-lg border border-default p-4 sm:p-6"
+      class="border border-(--cwa-line-strong) p-4 sm:p-6"
     >
       <header class="mb-3 flex flex-wrap items-center gap-x-3 gap-y-1">
         <UBadge
@@ -99,7 +99,7 @@ function formatDate(iso: string) {
           class="text-sm text-muted"
         >{{ formatDate(release.publishedAt) }}</time>
       </header>
-      <div class="prose prose-sm prose-primary dark:prose-invert max-w-none break-words">
+      <div class="release-body prose prose-sm prose-primary dark:prose-invert max-w-none break-words">
         <Markdown
           v-if="release.body"
           :value="release.body"

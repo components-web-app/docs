@@ -1,0 +1,72 @@
+/*
+ * The site's colours and type, in one place for every page: the header and footer, the docs and the
+ * marketing pages. Dark is the home page's look; light is the same warm neutrals for the docs'
+ * light mode. Change a value here, not in a page's own file.
+ */
+:root,
+.light {
+  --cwa-bg: #fff;
+  --cwa-panel: #f7f5f2;
+  --cwa-raised: #efebe6;
+  --cwa-text: #1d1b18;
+  --cwa-para: #2b2824;
+  --cwa-muted: #5b554e;
+  --cwa-dim: #6a635c;
+  --cwa-line: #e6e1da;
+  --cwa-line-strong: #d4cdc4;
+  --cwa-line-bold: #a39b91;
+  --cwa-teal: #0f766e;
+  --cwa-teal-deep: #5fa9a1;
+  --cwa-on-teal: #fff;
+  --cwa-link-line: rgb(15 118 110 / .4);
+  --cwa-warn: #b45309;
+  --cwa-warn-bg: #fdf6ec;
+  --cwa-good: #0f766e;
+  --cwa-bad: #b91c1c;
+  --cwa-code-bg: #f7f5f2;
+  --cwa-code-cap: #efebe6;
+  --cwa-code-line: #e0dad2;
+  --cwa-inline-code: #f1ede8;
+  --cwa-focus: #1d1b18;
+
+  --cwa-font: 'DM Sans', ui-sans-serif, system-ui, sans-serif;
+  --cwa-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace;
+
+  /* The reading scale: the docs' body text and its headings */
+  --cwa-body: 17px;
+  --cwa-leading: 1.7;
+  --cwa-measure: 36em;
+  --cwa-small: 15px;
+  --cwa-tiny: 13px;
+  --cwa-h1: clamp(32px, 2.4vw + 12px, 44px);
+  --cwa-h2: clamp(25px, 1vw + 16px, 30px);
+  --cwa-h3: 21px;
+  --cwa-h4: 18px;
+}
+
+.dark,
+html.night {
+  --cwa-bg: #050504;
+  --cwa-panel: #0c0c0b;
+  --cwa-raised: #151412;
+  --cwa-text: #efeae3;
+  --cwa-para: #ece7df;
+  --cwa-muted: #b3aca2;
+  --cwa-dim: #a8a29a;
+  --cwa-line: #2b2926;
+  --cwa-line-strong: #37332f;
+  --cwa-line-bold: #57504a;
+  --cwa-teal: #5eead4;
+  --cwa-teal-deep: #2b9d8f;
+  --cwa-on-teal: #062b27;
+  --cwa-link-line: rgb(94 234 212 / .4);
+  --cwa-warn: #f5b454;
+  --cwa-warn-bg: #17120a;
+  --cwa-good: #5eead4;
+  --cwa-bad: #f87171;
+  --cwa-code-bg: #1b1a18;
+  --cwa-code-cap: #121110;
+  --cwa-code-line: #312e2a;
+  --cwa-inline-code: #1d1b19;
+  --cwa-focus: #fff;
+}

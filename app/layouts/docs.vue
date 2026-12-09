@@ -41,25 +41,35 @@ const bottomNavigation = computed<ContentNavigationItem[]>(() =>
   <UContainer>
     <UPage :ui="{ root: 'lg:grid-cols-[var(--docs-nav)_minmax(0,1fr)] lg:gap-(--docs-gap)', left: 'lg:col-span-1', center: 'lg:col-span-1' }">
       <template #left>
-        <UPageAside :ui="{ root: 'lg:pe-3' }">
+        <UPageAside
+          class="docs-aside"
+          :ui="{ root: 'lg:pe-3' }"
+        >
           <template #top>
             <UContentSearchButton
-              size="md"
+              size="lg"
               :collapsed="false"
+              variant="outline"
+              color="neutral"
+              :ui="{ base: 'ring-(--cwa-line-strong) hover:ring-(--cwa-line-bold) text-(--cwa-muted) bg-(--cwa-bg)' }"
             />
           </template>
           <UContentNavigation
             :key="topNavKey"
+            variant="link"
+            highlight
             :navigation="topNavigation"
             :default-open="topNavDefaultOpen"
           />
           <!-- defaultOpen: true uses isRouteInTree to open only the path to the current page -->
           <UContentNavigation
+            variant="link"
+            highlight
             :navigation="bottomNavigation"
             :default-open="true"
           />
           <template #bottom>
-            <div class="sticky -bottom-8 -mb-8 mt-6 border-t border-default bg-default py-4">
+            <div class="sticky -bottom-8 -mb-8 mt-6 border-t border-(--cwa-line) bg-(--cwa-bg) py-4">
               <DocsColour />
             </div>
           </template>
