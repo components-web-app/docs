@@ -22,7 +22,7 @@ const full = ref(false)
 
 const root = useTemplateRef<HTMLElement>('root')
 const art = useTemplateRef<SVGSVGElement>('art')
-useDottedLine(root, art)
+useDottedLine(art, line => root.value && homeLine(root.value, line))
 </script>
 
 <template>

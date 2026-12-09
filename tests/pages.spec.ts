@@ -100,11 +100,19 @@ test('home - readable without JavaScript', async ({ browser, baseURL }) => {
   await context.close()
 })
 
-test('developers - picking a feature lights its lines', async ({ page }) => {
-  await page.goto('/built-for/developers')
-  await page.waitForLoadState('networkidle')
-  await page.locator('.btns').getByRole('button', { name: 'Fields' }).click()
-  await expect(page.locator('.cb.on .lit').first()).toBeVisible()
+test('developers - picking a part of the page shows its file, and nothing below moves', async ({ page }) => {
+  for (const width of [1440, 390]) {
+    await page.setViewportSize({ width, height: 900 })
+    await page.goto('/built-for/developers')
+    await page.waitForLoadState('networkidle')
+    const height = () => page.locator('#files').evaluate(section => section.getBoundingClientRect().height)
+    const before = await height()
+    for (const [name, path] of [['Layout', 'Shop.vue'], ['Data', 'Sign.php'], ['Manager bar', 'admin/Sign.vue']] as const) {
+      await page.locator('.choose').getByRole('button', { name }).click()
+      await expect(page.locator('.files > .on')).toContainText(path)
+      expect(await height()).toBe(before)
+    }
+  }
 })
 
 for (const [from, to] of [['/about', '/built-for/developers'], ['/built-for-business', '/built-for/agencies'], ['/why-cwa', '/compare']] as const) {

@@ -1,21 +1,13 @@
 <script setup lang="ts">
 import type { CodeSample } from '#shared/code-samples'
 
-// A code block drawn line by line, so `lit` lines (numbered from 1) can stand out. Copy always
-// gives the whole file. `short` is for a few lines of one, with nothing to copy.
-const props = defineProps<{ sample?: CodeSample, path: string, lit?: number[], short?: boolean }>()
-const pre = useTemplateRef('pre')
+// A code block drawn line by line. `short` is for a few lines of a file, with nothing to copy.
+const props = defineProps<{ sample?: CodeSample, path: string, short?: boolean }>()
 const parts = computed(() => props.path.split(/(?<=\/)/))
-const isLit = (line: number) => !!props.lit?.includes(line)
-
-defineExpose({ pre })
 </script>
 
 <template>
-  <div
-    class="cb"
-    :class="{ picked: lit?.length }"
-  >
+  <div class="cb">
     <div class="cap">
       <NightFileIcon :file="path" />
       <span class="cb-path"><template
@@ -28,13 +20,11 @@ defineExpose({ pre })
       />
     </div>
     <pre
-      ref="pre"
       :tabindex="short ? undefined : 0"
       :aria-label="path"
     ><code><span
       v-for="(line, index) in sample?.lines"
       :key="index"
-      :class="{ lit: isLit(index + 1), gap: isLit(index + 1) && index + 1 !== lit?.[0] && !isLit(index) }"
       :style="{ '--i': line.indent }"
     ><template
       v-for="(part, n) in line.parts"

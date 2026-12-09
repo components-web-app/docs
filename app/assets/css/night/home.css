@@ -277,30 +277,6 @@
     right: auto;
     left: 24px;
   }
-  .line-art {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    overflow: visible;
-    pointer-events: none;
-    z-index: 1;
-  }
-  .line-art circle,
-  .line-art path {
-    fill: #5eead4;
-    opacity: 0;
-    transition: opacity .25s;
-  }
-  .line-art path {
-    fill: none;
-    stroke: #5eead4;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-  }
-  .line-art .on {
-    opacity: .9;
-  }
   .logos {
     display: flex;
     align-items: center;
@@ -966,8 +942,7 @@
   }
   @media(prefers-reduced-motion:reduce) {
     .live *,
-    .swap *,
-    .line-art * {
+    .swap * {
       transition: none;
     }
   }

@@ -1,6 +1,5 @@
 <script setup lang="ts">
-// The copy is in content/built-for/developers.yml and the code in code-samples/. Each feature's
-// `lines` are line numbers in those files.
+// The copy is in content/built-for/developers.yml and the code in code-samples/.
 definePageMeta({ colorMode: 'dark' })
 const page = await useNightPage('/built-for/developers')
 const { data: samples } = await useCodeSamples()
@@ -14,15 +13,30 @@ defineOgImage('Docs.satori', {
   title: page.value.title,
   description: page.value.description
 })
-// Where each idea is in the picture, in percent: left, top, width, height
-const outlines = [[0, 0, 100, 6.67], [0, 6.67, 100, 93.33], [20.3, 9.2, 59.4, 11.7], [5.6, 48.9, 88.8, 23.4], [6.9, 49.6, 27.5, 22], [5.9, 78.7, 29.4, 20.3]]
-const place = ([left, top, width, height]: number[]) => ({ left: `${left}%`, top: `${top}%`, width: `${width}%`, height: `${height}%` })
 const logos = [['symfony', 'Symfony'], ['api-platform', 'API Platform'], ['nuxt', 'Nuxt']]
 const { baseURL } = useRuntimeConfig().app
+
+// One dotted line, from the top into the first section
+const root = useTemplateRef<HTMLElement>('root')
+const art = useTemplateRef<SVGSVGElement>('art')
+useDottedLine(art, ({ W, em, box, dot }) => {
+  const heading = box(root.value?.querySelector('#files h2'))
+  const x0 = W * 0.56
+  const y0 = box(root.value?.querySelector('.top')).b + em * 1.2
+  const x1 = heading.l + em * 3
+  const y1 = heading.t - em * 1.7
+  const m = (y0 + y1) / 2
+  const q = Math.min((y1 - y0) * 0.3, em * 3.4)
+  const xm = (x0 + x1) / 2
+  dot(`M${x0} ${y0}C${x0 + em} ${m - q * 0.2} ${x0 - em} ${m + q * 0.35} ${x0 - em * 6} ${m + q * 0.35}S${xm + q * 0.4} ${m + q * 0.9} ${xm - q * 0.75} ${m + q * 0.15}S${xm - q * 0.1} ${m - q * 1.05} ${xm + q * 0.5} ${m - q * 0.35}S${xm - q * 0.7} ${m + q * 0.75} ${xm - q * 2.2} ${m + q * 0.2}S${x1 - em * 0.6} ${m - q * 0.5} ${x1} ${y1}`)
+})
 </script>
 
 <template>
-  <div class="night-page dev-page">
+  <div
+    ref="root"
+    class="night-page dev-page"
+  >
     <section class="top">
       <NightHtml
         as="h1"
@@ -43,143 +57,63 @@ const { baseURL } = useRuntimeConfig().app
       </div>
     </section>
 
-    <section>
+    <section id="files">
       <div class="lead">
         <NightHtml
           as="h2"
-          :html="page.example.title"
+          :html="page.files.title"
         />
-        <p>{{ page.example.description }}</p>
       </div>
-      <NightFocus
-        :features="page.example.features"
-        :files="page.example.files"
+      <NightFiles
+        :files="page.files.items"
         :samples="samples"
-      />
-      <div class="then">
-        <div>
-          <h3>{{ page.example.then.title }}</h3>
-          <NightHtml
-            as="p"
-            :html="page.example.then.text"
-          />
-        </div>
-        <NightCode
-          :sample="samples['migrate.sh']"
-          path="Terminal"
-        />
-      </div>
-      <NightLinks
-        kind="read"
-        :links="page.example.links"
-      />
-    </section>
-
-    <section
-      v-for="(view, index) in page.views"
-      :key="view.title"
-      class="view"
-      :class="{ flip: Number(index) % 2 }"
-    >
-      <div>
-        <NightHtml
-          as="h2"
-          :html="view.title"
-        />
-        <p
-          v-for="text in view.body"
-          :key="text"
-        >
-          {{ text }}
-        </p>
+        :alt="page.files.alt"
+      >
         <NightLinks
           kind="read"
-          :links="view.links"
+          :links="page.files.links"
         />
-      </div>
-      <NightImage
-        v-bind="view.picture"
-        :width="1920"
-        :height="1280"
-        phone
-      />
+      </NightFiles>
     </section>
 
     <section>
       <div class="lead">
         <NightHtml
           as="h2"
-          :html="page.map.title"
+          :html="page.first.title"
         />
-        <p>{{ page.map.description }}</p>
+        <p>{{ page.first.description }}</p>
       </div>
-      <figure
-        class="map"
-        role="img"
-        :aria-label="page.map.alt"
-      >
-        <NightMap />
-      </figure>
-      <ol class="flow">
+      <ol class="hour">
         <li
-          v-for="step in page.map.steps"
+          v-for="step in page.first.steps"
           :key="step.title"
         >
-          <b>{{ step.title }}</b>{{ step.text }}
+          <div
+            v-if="step.terminal"
+            class="term"
+            role="img"
+            :aria-label="step.alt"
+          >
+            <NightHtml
+              as="pre"
+              :html="step.terminal"
+            />
+          </div>
+          <NightImage
+            v-else
+            :src="step.src"
+            :alt="step.alt"
+            :width="1920"
+            :height="800"
+          />
+          <h3>{{ step.title }}</h3>
+          <p>{{ step.text }}</p>
         </li>
       </ol>
-      <NightHtml
-        as="p"
-        class="busy"
-        :html="page.map.note"
-      />
       <NightLinks
         kind="read"
-        :links="page.map.links"
-      />
-    </section>
-
-    <section class="ideas">
-      <div class="lead">
-        <NightHtml
-          as="h2"
-          :html="page.ideas.title"
-        />
-        <p>{{ page.ideas.description }}</p>
-      </div>
-      <div class="two">
-        <figure class="shop">
-          <NightImage
-            src="dev-ideas"
-            :width="1280"
-            :height="1800"
-            :alt="page.ideas.alt"
-          />
-          <i
-            v-for="(outline, index) in outlines"
-            :key="index"
-            :class="`g${index + 1}`"
-            :style="place(outline)"
-            aria-hidden="true"
-          ><b>{{ index + 1 }}</b></i>
-        </figure>
-        <ol>
-          <li
-            v-for="(item, index) in page.ideas.items"
-            :key="item.title"
-            :class="`g${Number(index) + 1}`"
-          >
-            <b aria-hidden="true">{{ Number(index) + 1 }}</b>
-            <div>
-              <h3>{{ item.title }}</h3>
-              <p>{{ item.text }}</p>
-            </div>
-          </li>
-        </ol>
-      </div>
-      <NightLinks
-        kind="read"
-        :links="page.ideas.links"
+        :links="page.first.links"
       />
     </section>
 
@@ -228,27 +162,39 @@ const { baseURL } = useRuntimeConfig().app
       />
     </section>
 
-    <section class="lists">
-      <div
-        v-for="column in page.lists.columns"
-        :key="column.title"
-      >
+    <section>
+      <div class="lead">
         <NightHtml
           as="h2"
-          :html="column.title"
+          :html="page.map.title"
         />
-        <ul>
-          <li
-            v-for="item in column.items"
-            :key="item"
-          >
-            {{ item }}
-          </li>
-        </ul>
+        <p>{{ page.map.description }}</p>
       </div>
+      <figure
+        class="map"
+        role="img"
+        :aria-label="page.map.alt"
+      >
+        <NightMap />
+      </figure>
+      <ol class="flow">
+        <li
+          v-for="step in page.map.steps"
+          :key="step.title"
+        >
+          <b>{{ step.title }}</b>{{ step.text }}
+        </li>
+      </ol>
+      <NightHtml
+        v-for="note in page.map.notes"
+        :key="note"
+        as="p"
+        class="busy"
+        :html="note"
+      />
       <NightLinks
         kind="read"
-        :links="page.lists.links"
+        :links="page.map.links"
       />
     </section>
 
@@ -316,6 +262,14 @@ const { baseURL } = useRuntimeConfig().app
       </div>
       <NightLinks :links="page.closing.links" />
     </section>
+
+    <NightCommunity />
+
+    <svg
+      ref="art"
+      class="line-art"
+      aria-hidden="true"
+    />
   </div>
 </template>
 

@@ -12,9 +12,7 @@
 </div></template>
 
 <script setup lang="ts">
-import { toRef } from 'vue'
 import type { IriProp } from '#cwa/composables/cwa-resource'
-import { defineCwaConfig, useCwaComponent, useCwaResourceModel } from '#imports'
 
 defineCwaConfig({ styles: {
   label: { label: 'Cheese label', classes: 'cheese-label' },
@@ -23,7 +21,8 @@ defineCwaConfig({ styles: {
 
 const props = defineProps<IriProp>()
 const { resource, exposeMeta, $cwa } = useCwaComponent(props)
-const title = useCwaResourceModel<string>(toRef(props, 'iri'), 'title')
-const intro = useCwaResourceModel<string>(toRef(props, 'iri'), 'intro')
+const iri = toRef(props, 'iri')
+const title = useCwaResourceModel<string>(iri, 'title')
+const intro = useCwaResourceModel<string>(iri, 'intro')
 defineExpose(exposeMeta)
 </script>
