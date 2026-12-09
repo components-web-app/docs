@@ -24,7 +24,7 @@ questions:
         The Vue file defines how a layout looks, but it doesn't create the layout in the API. Pages are
         assigned to a saved layout, and the layout's component groups need it as their owner.
     sources:
-      - { kind: docs, page: /guides/your-first-layout, anchor: create-the-layout-in-the-api, sectionHash: 'sha256:67fc9bb5b7d40394', title: 'Your First Layout › Create the Layout in the API' }
+      - { kind: docs, page: /guides/your-first-layout, anchor: create-the-layout-in-the-api, sectionHash: 'sha256:ffe77a857bd6a51c', title: 'Your First Layout › Create the Layout in the API' }
     author: llm-draft
 
   - id: core.guides.layout-then-page-template
@@ -132,7 +132,7 @@ questions:
       optionNotes:
         d: Tabs are found from the `admin/` folder. `defineCwaConfig` doesn't list them.
     sources:
-      - { kind: docs, page: /guides/your-first-component, anchor: the-vue-file, sectionHash: 'sha256:cb8c948a9760339d', title: 'Your First Component › The Vue file' }
+      - { kind: docs, page: /guides/your-first-component, anchor: the-vue-file, sectionHash: 'sha256:2193df9d18ebfd28', title: 'Your First Component › The Vue file' }
     author: llm-draft
 
   - id: nuxt.layout.no-config
@@ -360,7 +360,7 @@ questions:
         Fixtures give you a consistent, repeatable starting state, which helps when you switch feature branches
         or set up a new environment.
     sources:
-      - { kind: docs, page: /guides/your-first-layout, anchor: via-fixtures, sectionHash: 'sha256:55e036fee4a219a8', title: 'Your First Layout › Via fixtures' }
+      - { kind: docs, page: /guides/your-first-layout, anchor: via-fixtures, sectionHash: 'sha256:addc381965f5dafb', title: 'Your First Layout › Via fixtures' }
     author: llm-draft
 
   - id: core.guides.append-existing-group
@@ -385,7 +385,7 @@ questions:
         The module creates a page's groups the first time a signed-in admin opens it, and `--append` never adds
         to a group that already exists. Add the quote in the admin, or reload from empty without `--append`.
     sources:
-      - { kind: docs, page: /guides/your-first-component, anchor: via-fixtures, sectionHash: 'sha256:8ca1245ddc22e4b3', title: 'Your First Component › Via fixtures' }
+      - { kind: docs, page: /guides/your-first-component, anchor: via-fixtures, sectionHash: 'sha256:2771d99d3894fbc1', title: 'Your First Component › Via fixtures' }
     author: llm-draft
 
   - id: nuxt.cli.where-to-run
@@ -408,7 +408,7 @@ questions:
         Use `docker compose exec app pnpm exec cwa make:component`. The command comes with `@cwa/nuxt`, which the
         `app` container has installed, and it writes the Vue file into the Nuxt project.
     sources:
-      - { kind: docs, page: /guides/your-first-component, anchor: the-vue-file, sectionHash: 'sha256:cb8c948a9760339d', title: 'Your First Component › The Vue file' }
+      - { kind: docs, page: /guides/your-first-component, anchor: the-vue-file, sectionHash: 'sha256:2193df9d18ebfd28', title: 'Your First Component › The Vue file' }
     author: llm-draft
 
   - id: nuxt.cli.api-command
@@ -524,7 +524,7 @@ questions:
     author: llm-draft
 
   - id: core.guides.fixture-add-to-group
-    version: 1
+    version: 2
     status: live
     level: beginner
     area: core-concepts
@@ -535,7 +535,7 @@ questions:
     code:
       lang: php
       text: |-
-        public function build(CwaFixtureBuilder $cwa, ScaffoldState $state): void
+        public function build(CwaFixtureBuilder $cwa): void
         {
             $cwa->layout('landing', 'Landing');
 
@@ -554,7 +554,7 @@ questions:
         `->group('main')->add($quote)` adds the Quote to the page's `main` group. The name matches the
         `reference` of the `<CwaComponentGroup>` in `TwoColumnPageTemplate.vue`.
     sources:
-      - { kind: docs, page: /guides/your-first-component, anchor: via-fixtures, sectionHash: 'sha256:8ca1245ddc22e4b3', title: 'Your First Component › Via fixtures', block: 0, blockHash: 'sha256:825d8146891df7f1' }
+      - { kind: docs, page: /guides/your-first-component, anchor: via-fixtures, sectionHash: 'sha256:2771d99d3894fbc1', title: 'Your First Component › Via fixtures', block: 0, blockHash: 'sha256:8b1f6953b6063cdf' }
     author: llm-draft
 
   - id: nuxt.component.ui-file-location
@@ -661,7 +661,7 @@ questions:
       explanation: >-
         `allowMultiple: true` lets editors combine styles. Without it, they pick one.
     sources:
-      - { kind: docs, page: /guides/alternative-ui-variants, anchor: real-example-htmlcontent, sectionHash: 'sha256:b6a12a909c9a8325', title: 'Alternative UI Variants › Real Example: HtmlContent', block: 0, blockHash: 'sha256:56b2644367b09efd' }
+      - { kind: docs, page: /guides/alternative-ui-variants, anchor: real-example-htmlcontent, sectionHash: 'sha256:5090bd52f3a1cfe9', title: 'Alternative UI Variants › Real Example: HtmlContent', block: 0, blockHash: 'sha256:56b2644367b09efd' }
       - { kind: docs, page: /guides/alternative-ui-variants, anchor: how-it-works, sectionHash: 'sha256:2aca32ac7880fabd', title: 'Alternative UI Variants › How it works' }
     author: llm-draft
 
@@ -688,7 +688,7 @@ questions:
         A template page (a page that many articles share) holds the structure. Each article is saved as page
         data that names the template page, and each has its own route.
     sources:
-      - { kind: docs, page: /guides/your-first-dynamic-page, anchor: create-in-the-api, sectionHash: 'sha256:1d696102e1038f44', title: 'Your First Dynamic Page › Create in the API' }
+      - { kind: docs, page: /guides/your-first-dynamic-page, anchor: create-in-the-api, sectionHash: 'sha256:f7d405da86bf11d7', title: 'Your First Dynamic Page › Create in the API' }
     author: llm-draft
 
   - id: core.dynamic.position-shows
@@ -716,7 +716,7 @@ questions:
         It's a dynamic component position. Instead of holding one component, it shows whatever component the
         current article holds in its `quote` property.
     sources:
-      - { kind: docs, page: /guides/your-first-dynamic-page, anchor: create-in-the-api, sectionHash: 'sha256:1d696102e1038f44', title: 'Your First Dynamic Page › Create in the API' }
+      - { kind: docs, page: /guides/your-first-dynamic-page, anchor: create-in-the-api, sectionHash: 'sha256:f7d405da86bf11d7', title: 'Your First Dynamic Page › Create in the API' }
     author: llm-draft
 
   - id: core.dynamic.new-file
@@ -795,7 +795,7 @@ questions:
     author: llm-draft
 
   - id: core.dynamic.page-data-fixture
-    version: 2
+    version: 3
     status: live
     level: beginner
     area: core-concepts
@@ -806,7 +806,7 @@ questions:
     code:
       lang: php
       text: |-
-        public function build(CwaFixtureBuilder $cwa, ScaffoldState $state): void
+        public function build(CwaFixtureBuilder $cwa): void
         {
             // ... the landing layout and page from the earlier guides
 
@@ -830,7 +830,7 @@ questions:
         `pageData()` saves the article's page data with its route, and `template:` takes the template page's
         reference, `news-template`.
     sources:
-      - { kind: docs, page: /guides/your-first-dynamic-page, anchor: via-fixtures, sectionHash: 'sha256:15ec0a7f9e44973c', title: 'Your First Dynamic Page › Via fixtures', block: 0, blockHash: 'sha256:63ed8fac2fd9414d' }
+      - { kind: docs, page: /guides/your-first-dynamic-page, anchor: via-fixtures, sectionHash: 'sha256:6c7aad9ee6f100da', title: 'Your First Dynamic Page › Via fixtures', block: 0, blockHash: 'sha256:bdbfd847d7a6b5d0' }
     author: llm-draft
 
   - id: deploy.install.not-automatic

@@ -114,7 +114,7 @@ questions:
       - kind: docs
         page: /guides/your-first-component
         anchor: the-vue-file
-        sectionHash: sha256:cb8c948a9760339d
+        sectionHash: sha256:2193df9d18ebfd28
         title: Your First Component › The Vue file
         block: 1
         blockHash: sha256:4c90d3669fe2bd37
@@ -389,7 +389,7 @@ questions:
       name: pick-the-line
       ref: page-data-position
   - id: gen.target.page-data-position.2
-    version: 4
+    version: 5
     status: live
     level: intermediate
     area: api
@@ -410,7 +410,7 @@ questions:
 
         // ...
 
-        public function build(CwaFixtureBuilder $cwa, ScaffoldState $state): void
+        public function build(CwaFixtureBuilder $cwa): void
         {
             // ... the landing layout and page from the earlier guides
 
@@ -442,10 +442,10 @@ questions:
       - kind: docs
         page: /guides/your-first-dynamic-page
         anchor: via-fixtures
-        sectionHash: sha256:15ec0a7f9e44973c
+        sectionHash: sha256:6c7aad9ee6f100da
         title: Your First Dynamic Page › Via fixtures
         block: 0
-        blockHash: sha256:63ed8fac2fd9414d
+        blockHash: sha256:bdbfd847d7a6b5d0
     generator:
       name: pick-the-line
       ref: page-data-position
@@ -547,7 +547,7 @@ questions:
       name: pick-the-line
       ref: template-page-flag
   - id: gen.target.template-page-flag.2
-    version: 5
+    version: 6
     status: live
     level: intermediate
     area: api
@@ -568,7 +568,7 @@ questions:
 
         // ...
 
-        public function build(CwaFixtureBuilder $cwa, ScaffoldState $state): void
+        public function build(CwaFixtureBuilder $cwa): void
         {
             // ... the landing layout and page from the earlier guides
 
@@ -600,10 +600,10 @@ questions:
       - kind: docs
         page: /guides/your-first-dynamic-page
         anchor: via-fixtures
-        sectionHash: sha256:15ec0a7f9e44973c
+        sectionHash: sha256:6c7aad9ee6f100da
         title: Your First Dynamic Page › Via fixtures
         block: 0
-        blockHash: sha256:63ed8fac2fd9414d
+        blockHash: sha256:bdbfd847d7a6b5d0
     generator:
       name: pick-the-line
       ref: template-page-flag
@@ -1190,8 +1190,8 @@ questions:
     generator:
       name: pick-the-line
       ref: allowed-components
-  - id: gen.target.allowed-components.2
-    version: 4
+  - id: gen.target.allowed-components.4
+    version: 1
     status: live
     level: beginner
     area: nuxt-module
@@ -1206,37 +1206,14 @@ questions:
     code:
       lang: vue
       text: |-
-        <template>
-          <div class="min-h-screen flex flex-col">
-            <header class="bg-stone-900 px-6 py-12 text-center text-white">
-              <CwaComponentGroup
-                reference="banner"
-                :location="$cwa.resources.layoutIri.value"
-                :allowed-components="[CwaComponentNames.Title]"
-              />
-            </header>
-
-            <main class="grow">
-              <slot />
-            </main>
-
-            <footer class="px-6 py-4 text-sm text-stone-500">
-              &copy; {{ new Date().getFullYear() }}
-            </footer>
-          </div>
-        </template>
-
-        <script setup lang="ts">
-        defineCwaConfig({
-          name: 'Landing Layout',
-          styles: {
-            muted: { label: 'Muted Background', classes: 'bg-stone-100' },
-          },
-        })
-        </script>
+        <CwaComponentGroup
+          reference="banner"
+          :location="$cwa.resources.layoutIri.value"
+          :allowed-components="[CwaComponentNames.Quote]"
+        />
     answer:
       lines:
-        - 7
+        - 4
       explanation: The `allowed-components` prop restricts the component types an editor can add to the group, by
         component name.
     sources:
@@ -1246,12 +1223,12 @@ questions:
         sectionHash: sha256:6647244bdf3a1e6d
         title: <CwaComponentGroup /> › Allowed Components
       - kind: docs
-        page: /guides/your-first-layout
-        anchor: the-file
-        sectionHash: sha256:b8d5c358e00320b0
-        title: Your First Layout › The File
+        page: /guides/your-first-component
+        anchor: limit-the-banner
+        sectionHash: sha256:4f491237ef1b03af
+        title: Your First Component › Limit the Banner
         block: 0
-        blockHash: sha256:c0afc0d0d892216a
+        blockHash: sha256:3e2e7a482290b111
     generator:
       name: pick-the-line
       ref: allowed-components
@@ -1442,6 +1419,73 @@ questions:
     generator:
       name: pick-the-line
       ref: fixture-redirect
+  - id: gen.target.allowed-components.2
+    version: 4
+    status: retired
+    level: beginner
+    area: nuxt-module
+    tags:
+      - components
+    family: target:allowed-components
+    prompt: An editor opens the add dialog of this component group (a named list of components, such as `main`),
+      and some component types aren't offered. Which line causes that?
+    why: When an editor asks why a component type is missing from one component group, check this prop before the
+      component's registration.
+    sources:
+      - kind: docs
+        page: /nuxt-module/cwa-components/cwa-component-group
+        anchor: allowed-components
+        sectionHash: sha256:6647244bdf3a1e6d
+        title: <CwaComponentGroup /> › Allowed Components
+      - kind: docs
+        page: /guides/your-first-layout
+        anchor: the-file
+        sectionHash: sha256:b8d5c358e00320b0
+        title: Your First Layout › The File
+        block: 0
+        blockHash: sha256:c0afc0d0d892216a
+    generator:
+      name: pick-the-line
+      ref: allowed-components
+    type: pick-the-line
+    code:
+      lang: vue
+      text: |-
+        <template>
+          <div class="min-h-screen flex flex-col">
+            <header class="bg-stone-900 px-6 py-12 text-center text-white">
+              <CwaComponentGroup
+                reference="banner"
+                :location="$cwa.resources.layoutIri.value"
+                :allowed-components="[CwaComponentNames.Title]"
+              />
+            </header>
+
+            <main class="grow">
+              <slot />
+            </main>
+
+            <footer class="px-6 py-4 text-sm text-stone-500">
+              &copy; {{ new Date().getFullYear() }}
+            </footer>
+          </div>
+        </template>
+
+        <script setup lang="ts">
+        defineCwaConfig({
+          name: 'Landing Layout',
+          styles: {
+            muted: { label: 'Muted Background', classes: 'bg-stone-100' },
+          },
+        })
+        </script>
+    answer:
+      lines:
+        - 7
+      explanation: The `allowed-components` prop restricts the component types an editor can add to the group, by
+        component name.
+    retired:
+      reason: "stale-source: the source block is gone or no longer matches the catalogue entry"
   - id: gen.target.define-expose.3
     version: 2
     status: retired
