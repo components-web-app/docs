@@ -438,31 +438,8 @@
   .more:hover {
     color: #5eead4;
   }
-  .line {
-    margin-top: 1.5em;
-    max-width: 100%;
-    font: clamp(13px,min(.92vw,1.7vh),21px)/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
-  }
-  .line b {
-    display: block;
-    font-weight: 400;
-    color: #a1a1aa;
-    margin-bottom: .4em;
-  }
   ._ {
     white-space: nowrap;
-  }
-  .line code {
-    display: block;
-    padding: .6em .9em;
-    font: inherit;
-    background: #27272a;
-    box-shadow: inset 3px 0 #5eead4;
-    color: #e1e4e8;
-  }
-  .line i {
-    font-style: normal;
-    color: #9ecbff;
   }
   /* a clip, then the code in the same frame */
   .swap {
@@ -577,9 +554,6 @@
       bottom: -46px!important;
     }
     .cb.cb pre {
-      font-size: clamp(12.5px,1.75vw,22px);
-    }
-    .line {
       font-size: clamp(12.5px,1.75vw,22px);
     }
     .logos img {
