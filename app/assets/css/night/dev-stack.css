@@ -5,15 +5,17 @@
   --dev-stack-choice: #d9c6a3;
   --dev-stack-choice-edge: #b8a27c;
 }
+.dev-stack-canvas {
+  position: relative;
+  max-width: 992px;
+  margin: 0 auto;
+}
 .dev-stack-canvas svg {
   display: block;
   width: 100%;
   height: auto;
   margin: 0 auto;
   overflow: visible;
-}
-.dev-stack-canvas .wide {
-  max-width: 992px;
 }
 .dev-stack-canvas .tall {
   display: none;
@@ -34,7 +36,12 @@
 .dev-stack .node {
   cursor: pointer;
   outline: none;
-  transition: opacity .15s;
+  transform-box: fill-box;
+  transition: opacity .15s, transform .15s;
+}
+/* The only cue that a part can be pointed at: it lifts a little */
+.dev-stack .node:not(.node-frame):hover {
+  transform: translateY(-2px);
 }
 .dev-stack .node .box {
   fill: var(--cwa-raised);
@@ -141,51 +148,63 @@
   fill: var(--cwa-text);
 }
 
-/* One fixed place for the words, tall enough for the longest (Souin's) so nothing jumps */
-.dev-stack-panel {
-  min-height: 200px;
-  margin-top: var(--s4);
-  padding-top: 22px;
-  border-top: 1px solid var(--cwa-section-rule);
+/* A part's words. Wide screens: over the diagram's lower right, which no line crosses (DevStack.vue),
+ * so nothing moves when they appear. Nothing is shown until a part is pointed at, focused or tapped. */
+.dev-stack-card {
+  position: absolute;
+  top: calc(480 / 704 * 100%);
+  left: calc(616 / 992 * 100%);
+  z-index: 1;
+  width: calc(376 / 992 * 100%);
+  padding: 16px 18px 18px;
+  border: 1px solid var(--cwa-line-bold);
+  border-left: 2px solid var(--cwa-text);
+  background: var(--cwa-panel);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity .15s, visibility 0s .15s;
 }
-.dev-stack-panel .kicker {
-  margin-bottom: 6px;
-  font-size: 13px;
+.dev-stack-card.shown {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity .15s;
+}
+.dev-stack-card.choice {
+  border-left-color: var(--dev-stack-choice);
+}
+.dev-stack-card .kicker {
+  margin-bottom: 4px;
+  font-size: 12px;
   letter-spacing: .08em;
   text-transform: uppercase;
   color: var(--cwa-dim);
 }
-.dev-stack-panel h3 {
+.dev-stack-card h3 {
   margin: 0 0 6px;
-  font-size: 21px;
+  font-size: 18px;
   font-weight: 600;
   color: var(--cwa-text);
 }
-.dev-stack-panel p {
-  max-width: 60em;
+.dev-stack-card p {
   margin: 0;
-  font-size: 17px;
-  line-height: 1.6;
+  font-size: 15px;
+  line-height: 1.5;
   color: var(--cwa-muted);
 }
-.dev-stack-panel p.setup {
-  margin-top: 10px;
-  padding-left: 12px;
-  border-left: 2px solid var(--cwa-line-bold);
-  font-size: 15px;
+.dev-stack-card p.setup {
+  margin-top: 8px;
+  font-size: 14px;
   color: var(--cwa-para);
-}
-.dev-stack-panel p.setup.choice {
-  border-left-color: var(--dev-stack-choice);
 }
 
 .dev-stack-legend {
   display: flex;
   flex-wrap: wrap;
-  justify-content: center;
   align-items: center;
   gap: 14px 28px;
   margin-top: var(--s3);
+  padding-left: calc(48 / 992 * 100%);
   font-size: 14px;
   color: var(--cwa-muted);
 }
@@ -213,12 +232,41 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .dev-stack :is(.node, .node .box, .node .device, .lane, .lane .base, .lane .head) {
+  .dev-stack :is(.node, .node .box, .node .device, .lane, .lane .base, .lane .head, .dev-stack-card) {
     transition: none;
+  }
+  .dev-stack .node:not(.node-frame):hover {
+    transform: none;
   }
 }
 
-/* Phones: the same layout turned on its side, and the words stick to the bottom of the screen */
+/* Narrower screens: the words come up from the bottom of the screen, over the page */
+@media (max-width: 1080px) {
+  .dev-stack-card {
+    position: fixed;
+    top: auto;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 30;
+    width: auto;
+    max-height: 46vh;
+    overflow-y: auto;
+    padding: 16px var(--side) 20px;
+    border: 0;
+    border-top: 1px solid var(--cwa-line-bold);
+    background: var(--cwa-bg);
+    box-shadow: 0 -24px 24px -12px var(--cwa-bg);
+  }
+  .dev-stack-card.shown {
+    pointer-events: auto;
+  }
+  .dev-stack-card p {
+    max-width: 60em;
+  }
+}
+
+/* Phones: the same layout turned on its side */
 @media (max-width: 700px) {
   .dev-stack-canvas .wide {
     display: none;
@@ -239,25 +287,13 @@
   .dev-stack .tall .node .store-t {
     font-size: 14px;
   }
-  .dev-stack-panel {
-    position: sticky;
-    bottom: 0;
-    z-index: 2;
-    max-height: 46vh;
-    min-height: 0;
-    margin: var(--s3) calc(-1 * var(--side)) 0;
-    padding: 16px var(--side) 20px;
-    overflow-y: auto;
-    background: var(--cwa-bg);
-    box-shadow: 0 -24px 24px -12px var(--cwa-bg);
-  }
   .dev-stack-legend {
-    justify-content: start;
+    padding-left: 0;
   }
-  .dev-stack-panel h3 {
+  .dev-stack-card h3 {
     font-size: 19px;
   }
-  .dev-stack-panel p {
+  .dev-stack-card p {
     font-size: 16px;
   }
 }

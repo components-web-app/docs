@@ -5,7 +5,7 @@
 interface Part { title: string, sub: string, where: string, text: string, setup?: string, code?: string }
 const props = defineProps<{
   parts: Record<string, Part>
-  labels: { prompt: string, kicker: string, included: string, yours: string, choice: string }
+  labels: { included: string, yours: string, choice: string }
 }>()
 
 type Pt = [number, number]
@@ -44,7 +44,8 @@ const linesOf = (id: Id) => Object.keys(EDGES).filter(e => id === 'caddy'
   : EDGES[e]!.from === id || EDGES[e]!.to === id)
 
 // Wide: one scale of 32 and 64. Tiles 232 x 120, 64 apart; Caddy's frame 32 out from its tiles
-// on every side. Columns read left to right: the browser, Caddy, CWA, your choice.
+// on every side. Columns read left to right: the browser, Caddy, CWA, your choice. The lower right
+// (x 616-992, y 480-704) is kept free of lines: a part's words appear there.
 const T = { w: 232, h: 120 }
 const S = { w: 112, h: 64 }
 // Tall: Caddy's three tiles in a row, 28 apart with 20 inside the frame, then CWA, then your choice
@@ -84,7 +85,7 @@ const LAYOUTS: Layout[] = [
       fy: [[496, 404], [560, 404]],
       yd: [[792, 404], [856, 404]],
       yv: [[792, 372], [824, 372], [824, 220], [856, 220]],
-      ym: [[676, 464], [676, 588], [496, 588]]
+      ym: [[592, 464], [592, 588], [496, 588]]
     }
   },
   {
@@ -193,7 +194,8 @@ const litParts = computed(() => {
 })
 const part = computed(() => active.value ? props.parts[active.value] : undefined)
 
-const panel = ref<HTMLElement>()
+const card = ref<HTMLElement>()
+const descId = useId()
 function onPointer(id: Id, enter: boolean, event: PointerEvent) {
   if (event.pointerType === 'touch') return
   if (enter) hover.value = id
@@ -205,12 +207,14 @@ function onFocus(id: Id, event: FocusEvent) {
 function onBlur(id: Id) {
   if (focus.value === id) focus.value = null
 }
-function toggle(id: Id, event: Event) {
+async function toggle(id: Id, event: Event) {
   selected.value = selected.value === id ? null : id
-  // On a phone the panel sticks to the bottom: keep the tapped part in view above it
-  if (selected.value && panel.value && matchMedia('(max-width: 700px)').matches) {
+  // Below the wide layout's room for words, they slide up from the bottom of the screen: keep the
+  // tapped part in view above them
+  if (selected.value && card.value && matchMedia('(max-width: 1080px)').matches) {
+    await nextTick()
     const r = (event.currentTarget as Element).getBoundingClientRect()
-    const top = panel.value.getBoundingClientRect().top
+    const top = card.value.getBoundingClientRect().top
     if (r.bottom > top - 12) {
       const smooth = !matchMedia('(prefers-reduced-motion: reduce)').matches
       window.scrollBy({ top: r.bottom - top + 24, behavior: smooth ? 'smooth' : 'auto' })
@@ -304,6 +308,7 @@ const DESKTOP = 'M2.25 5.25a3 3 0 0 1 3-3h13.5a3 3 0 0 1 3 3V15a3 3 0 0 1-3 3h-3
             role="button"
             :aria-pressed="selected === id"
             :aria-label="label(id)"
+            :aria-describedby="`${descId}-${id}`"
             @pointerenter="onPointer(id, true, $event)"
             @pointerleave="onPointer(id, false, $event)"
             @focus="onFocus(id, $event)"
@@ -422,42 +427,48 @@ const DESKTOP = 'M2.25 5.25a3 3 0 0 1 3-3h13.5a3 3 0 0 1 3 3V15a3 3 0 0 1-3 3h-3
           </g>
         </template>
       </svg>
+
+      <!-- A part's words: in the diagram's free corner on wide screens, from the bottom of the screen below that.
+           Screen readers get the same words through each part's aria-describedby. -->
+      <div
+        ref="card"
+        class="dev-stack-card"
+        :class="{ shown: !!part, choice: active === 'media' || active === 'postgres' }"
+        aria-hidden="true"
+      >
+        <template v-if="part">
+          <div class="kicker">
+            {{ part.where }}
+          </div>
+          <h3>{{ part.title }}</h3>
+          <p>{{ part.text }}</p>
+          <p
+            v-if="part.setup"
+            class="setup"
+          >
+            {{ part.setup }}
+          </p>
+        </template>
+      </div>
+
+      <div
+        class="dev-stack-legend"
+        aria-hidden="true"
+      >
+        <span><i class="swatch incl" />{{ labels.included }}</span>
+        <span><i class="swatch yours" />{{ labels.yours }}</span>
+        <span><i class="swatch choice" />{{ labels.choice }}</span>
+      </div>
     </div>
 
-    <div
-      class="dev-stack-legend"
-      aria-hidden="true"
-    >
-      <span><i class="swatch incl" />{{ labels.included }}</span>
-      <span><i class="swatch yours" />{{ labels.yours }}</span>
-      <span><i class="swatch choice" />{{ labels.choice }}</span>
-    </div>
-
-    <div
-      ref="panel"
-      class="dev-stack-panel"
-      aria-live="polite"
-    >
-      <template v-if="part">
-        <div class="kicker">
-          {{ part.where }}
-        </div>
-        <h3>{{ part.title }}</h3>
-        <p>{{ part.text }}</p>
-        <p
-          v-if="part.setup"
-          class="setup"
-          :class="{ choice: active === 'media' || active === 'postgres' }"
-        >
-          {{ part.setup }}
-        </p>
-      </template>
-      <template v-else>
-        <div class="kicker">
-          {{ labels.kicker }}
-        </div>
-        <p>{{ labels.prompt }}</p>
-      </template>
+    <div class="sr-only">
+      <p
+        v-for="id in ORDER"
+        :id="`${descId}-${id}`"
+        :key="id"
+      >
+        {{ parts[id]!.where }}. {{ parts[id]!.text }}{{ parts[id]!.setup ? ` ${parts[id]!.setup}` : '' }}
+      </p>
     </div>
   </div>
 </template>

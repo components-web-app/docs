@@ -102,8 +102,6 @@ stack:
   title: What’s in <em>the box.</em>
   description: HTTPS, a cache, live updates, PHP, an API and a front end, all set up and wired together. You write the teal parts and choose where the database and files live.
   labels:
-    kicker: How it fits together
-    prompt: Point at a part, tab to it or tap it to see what it does and where its requests go.
     included: Included and set up
     yours: Your code
     choice: Your choice
