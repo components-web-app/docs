@@ -1,0 +1,289 @@
+<script setup lang="ts">
+import type { CodeSample } from '#shared/code-samples'
+
+/*
+ * The hero's picture: Sign.vue on the left, Cheese & Co on the right. A pointer clicks the sign, the text
+ * is retyped and the template line that binds it lights up, then Publish now. It loops while it's in
+ * view, and stops while the pointer or focus is on it. With less motion asked for it's the last frame.
+ * It stands in for a recording: give `video` and the browser half plays that instead.
+ */
+const props = withDefaults(defineProps<{
+  sample?: CodeSample
+  path?: string
+  video?: { src: string, poster?: string }
+  copy?: { description: string, site: string, address: string, title: string, before: string, after: string, publish: string, published: string, pause: string, play: string }
+}>(), {
+  path: 'app/app/cwa/components/Sign/Sign.vue',
+  copy: () => ({
+    description: 'An editor clicks the sign on Cheese & Co’s cheeses page, types “Fresh suluguni today” and publishes it. Beside the page, the line of Sign.vue that binds the sign’s text lights up.',
+    site: 'Cheese & Co',
+    address: 'localhost/cheeses',
+    title: 'Our cheeses',
+    before: 'Cheese, cut to order',
+    after: 'Fresh suluguni today',
+    publish: 'Publish now',
+    published: 'Published',
+    pause: 'Pause the animation',
+    play: 'Play the animation'
+  })
+})
+
+// The loop, in milliseconds
+const LOOP = 9400
+const AT = { move: 700, click: 1400, select: 1700, type: 2300, key: 55, toPublish: 3800, publish: 4700, done: 7200, reset: 8900 }
+const LAST = 5400
+const t = ref(0)
+const typed = computed(() => Math.max(0, Math.min(props.copy.after.length, Math.floor((t.value - AT.type) / AT.key))))
+const scene = computed(() => {
+  const now = t.value
+  const editing = now >= AT.click && now < AT.done
+  const typing = now >= AT.type && typed.value < props.copy.after.length
+  return {
+    editing,
+    selected: now >= AT.select && now < AT.type,
+    text: now < AT.type ? props.copy.before : props.copy.after.slice(0, typed.value),
+    typing,
+    status: !editing ? undefined : now >= AT.type && now < AT.publish ? 'Draft' : 'Live',
+    published: now >= AT.publish && now < AT.done,
+    clicking: (now >= AT.click - 150 && now < AT.click + 100) || (now >= AT.publish - 150 && now < AT.publish + 100),
+    cursor: now < AT.move ? 'rest' : now < AT.toPublish ? 'sign' : now < AT.done ? 'publish' : 'rest',
+    // The line that binds the text, while it's typed; the line visitors see it through, once it's live
+    lit: now >= AT.type && now < AT.done ? 'model' : now >= AT.done && now < AT.reset ? 'out' : undefined,
+    fading: now >= AT.reset
+  }
+})
+
+// The code: the namespace and imports folded, as the story's editor shows them
+const fold = computed(() => codeFold(props.sample?.text))
+const source = computed(() => props.sample?.text.split('\n') ?? [])
+const find = (needle: string) => source.value.findIndex(line => line.includes(needle))
+const marks = computed(() => ({ model: find(':model="text"'), out: find('{{ resource?.data?.text }}'), from: find('<LazyCwaUiInlineEdit'), to: find('{{ resource?.data?.text }}') }))
+const rows = computed(() => (props.sample?.lines ?? []).flatMap((line, index) => {
+  const at = fold.value
+  if (at && index > at.start && index <= at.end) {
+    return []
+  }
+  const folded = !!at && index === at.start
+  const lit = scene.value.lit && marks.value[scene.value.lit] === index
+  // On phones only the template's few lines show, as a strip
+  const near = index >= marks.value.from && index <= marks.value.to
+  return [{ line, n: index + 1, folded, lit, near }]
+}))
+
+// The pointer goes to the sign, then to Publish now, measured on the screen
+const stage = useTemplateRef<HTMLElement>('stage')
+const sign = useTemplateRef<HTMLElement>('sign')
+const button = useTemplateRef<HTMLElement>('button')
+const points = ref<Record<'rest' | 'sign' | 'publish', { x: number, y: number }>>()
+function measure() {
+  const box = stage.value?.getBoundingClientRect()
+  const signBox = sign.value?.getBoundingClientRect()
+  if (!box || !signBox) {
+    return
+  }
+  const press = button.value?.getBoundingClientRect()
+  points.value = {
+    rest: { x: box.width - 40, y: box.height - 30 },
+    sign: { x: signBox.left - box.left + Math.min(signBox.width * 0.55, 220), y: signBox.top - box.top + signBox.height / 2 },
+    // Publish now, in the manager at the foot of the window, once it's there
+    publish: press ? { x: press.left - box.left + press.width / 2, y: press.top - box.top + press.height / 2 } : points.value?.publish ?? { x: box.width - 60, y: box.height - 20 }
+  }
+}
+
+// Plays while in view, and not while the pointer or focus is on it; the button pauses or plays it for good
+const root = useTemplateRef<HTMLElement>('root')
+const visible = ref(false)
+const over = ref(false)
+const chosen = ref<'auto' | 'paused' | 'playing'>('auto')
+const paused = computed(() => chosen.value === 'paused' || (chosen.value === 'auto' && over.value))
+const still = ref(false)
+const playing = computed(() => visible.value && !paused.value && !still.value)
+// Measured again as the pointer sets off, as the page shifts when the admin's bar opens
+watch(() => scene.value.cursor, () => nextTick(measure))
+let frame = 0
+let last = 0
+function tick(now: number) {
+  if (last) {
+    t.value = (t.value + Math.min(now - last, 100)) % LOOP
+  }
+  last = now
+  frame = requestAnimationFrame(tick)
+}
+watch(playing, (on) => {
+  cancelAnimationFrame(frame)
+  last = 0
+  if (on) {
+    frame = requestAnimationFrame(tick)
+  }
+})
+let observer: IntersectionObserver | undefined
+let resize: ResizeObserver | undefined
+onMounted(() => {
+  const motion = matchMedia('(prefers-reduced-motion: reduce)')
+  const settle = () => {
+    still.value = motion.matches
+    if (still.value) {
+      t.value = LAST
+    }
+  }
+  settle()
+  motion.addEventListener('change', settle)
+  observer = new IntersectionObserver(([entry]) => {
+    visible.value = !!entry?.isIntersecting
+  }, { threshold: 0.25 })
+  observer.observe(root.value!)
+  resize = new ResizeObserver(measure)
+  resize.observe(stage.value!)
+  measure()
+})
+onBeforeUnmount(() => {
+  cancelAnimationFrame(frame)
+  observer?.disconnect()
+  resize?.disconnect()
+})
+const pointer = computed(() => points.value?.[scene.value.cursor])
+</script>
+
+<template>
+  <figure
+    ref="root"
+    class="dh"
+    :class="{ 'dh-still': still }"
+    @pointerenter="over = true"
+    @pointerleave="over = false"
+    @focusin="over = !($event.target as HTMLElement).closest('.dh-pause')"
+    @focusout="over = false"
+  >
+    <figcaption class="sr-only">
+      {{ copy.description }}
+    </figcaption>
+
+    <div
+      ref="stage"
+      class="dh-shot"
+      aria-hidden="true"
+    >
+      <video
+        v-if="video"
+        class="dh-video"
+        :src="video.src"
+        :poster="video.poster"
+        autoplay
+        muted
+        loop
+        playsinline
+      />
+      <div
+        v-else
+        class="dh-window"
+        :class="{ 'dh-fading': scene.fading }"
+      >
+        <div class="dh-browser">
+          <i /><i /><i />
+          <span class="dh-url">{{ copy.address }}</span>
+        </div>
+        <div
+          v-if="scene.editing"
+          class="dh-bar"
+        >
+          <b class="dh-done">Done</b>
+        </div>
+        <div class="dh-site">
+          <div class="dh-site-head">
+            <span>{{ copy.site }}</span><small>Cheeses</small>
+          </div>
+          <div class="dh-page">
+            <h4>{{ copy.title }}</h4>
+            <p
+              ref="sign"
+              class="dh-sign"
+              :class="{ 'dh-is-live': scene.status === 'Live', 'dh-is-draft': scene.status === 'Draft' }"
+            >
+              <span :class="{ 'dh-sel': scene.selected }">{{ scene.text }}</span><b
+                v-if="scene.typing"
+                class="dh-caret"
+              />
+            </p>
+          </div>
+          <Transition name="dh-pop">
+            <div
+              v-if="scene.published"
+              class="dh-toast"
+            >
+              <span>✓</span> {{ copy.published }}
+            </div>
+          </Transition>
+        </div>
+        <div
+          v-if="scene.editing"
+          class="dh-manager"
+        >
+          <span class="dh-tab">Text</span><span class="dh-tab dh-on">Publish</span>
+          <em
+            class="dh-status"
+            :class="`dh-${scene.status}`"
+          >{{ scene.status }}</em>
+          <b
+            ref="button"
+            class="dh-btn"
+            :class="{ 'dh-off': scene.status !== 'Draft' }"
+          >{{ copy.publish }}</b>
+        </div>
+      </div>
+      <svg
+        v-if="!video && pointer"
+        class="dh-pointer"
+        :class="{ 'dh-clicking': scene.clicking }"
+        :style="{ translate: `${pointer.x}px ${pointer.y}px` }"
+        viewBox="0 0 16 22"
+        width="16"
+        height="22"
+      ><path
+        d="M1 1v17l4.5-4.2 3 6.7 2.8-1.2-3-6.6H14z"
+        fill="#fff"
+        stroke="#111"
+        stroke-width="1.3"
+        stroke-linejoin="round"
+      /></svg>
+    </div>
+
+    <div
+      class="dh-editor cb"
+      aria-hidden="true"
+    >
+      <div class="dh-tabbar">
+        <span class="dh-file">
+          <NightFileIcon :file="path" />
+          {{ path.split('/').pop() }}
+        </span>
+        <small>{{ path }}</small>
+      </div>
+      <pre><code><span
+        v-for="row in rows"
+        :key="row.n"
+        :data-n="row.n"
+        :class="{ 'dh-lit': row.lit, 'dh-near': row.near, 'dh-folded': row.folded }"
+        :style="{ '--i': row.folded ? 0 : row.line.indent }"
+      ><span
+        v-if="row.folded"
+        class="dh-fold"
+      >› {{ fold!.label }}</span><template
+        v-for="(part, n) in row.folded ? [] : row.line.parts"
+        :key="n"
+      ><i
+        v-if="part[1] !== undefined"
+        :class="`c${part[1]}`"
+      >{{ part[0] }}</i><template v-else>{{ part[0] }}</template></template></span></code></pre>
+    </div>
+
+    <button
+      v-if="!still"
+      type="button"
+      class="dh-pause"
+      :aria-label="paused ? copy.play : copy.pause"
+      @click="chosen = paused ? 'playing' : 'paused'"
+    >
+      <UIcon :name="paused ? 'i-heroicons-play-20-solid' : 'i-heroicons-pause-20-solid'" />
+    </button>
+  </figure>
+</template>
