@@ -223,7 +223,7 @@
     margin-top: 12px;
   }
 
-  /* Developers' hero: the Sign's code beside the page it's on */
+  /* Developers' hero: a few lines of a real file beside what they make, a step at a time */
   .dev-top .wrap {
     grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
     grid-template-rows: auto auto;
@@ -239,135 +239,323 @@
     align-self: end;
     margin: 0;
   }
-  .live {
-    position: relative;
+  .hero-run {
     grid-column: 1 / 3;
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    gap: var(--s3);
   }
-  .side {
-    margin-bottom: 10px;
-    font-size: 14px;
+  .hero-intro {
+    margin: 0 0 var(--s2);
+    font-size: 17px;
     font-weight: 700;
-    letter-spacing: .04em;
-    text-transform: uppercase;
     color: var(--cwa-muted);
   }
-  .small-seg button {
-    flex: 0 0 auto;
-    min-height: 44px;
-    padding: 6px 18px;
+  .hero-after {
+    max-width: none;
+    margin: var(--s3) 0 0;
+    padding-top: var(--s2);
+    border-top: 1px solid var(--cwa-line);
+    font-size: 16px;
+    color: var(--cwa-para);
+  }
+  .step-tabs button {
+    flex: 1 1 auto;
+    white-space: nowrap;
     font-size: 15px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
   }
-  .live .cb {
-    height: clamp(260px, 38vh, 380px);
-    overflow: auto;
+  .step-tabs .num {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: var(--cwa-control);
+    font-size: 14px;
+    color: var(--cwa-text);
   }
-  .live .cb pre {
-    overflow: visible;
+  .step-tabs [aria-selected=true] .num {
+    background: var(--cwa-teal);
+    color: var(--cwa-on-teal);
   }
-  .live .cb code > span {
+  .step-caption {
+    max-width: none;
+    margin: var(--s3) 0 var(--s2);
+    font-size: clamp(22px, 2vw, 30px);
+    font-weight: 700;
+    line-height: 1.25;
+    color: var(--cwa-text);
+  }
+  .step-pair {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: var(--s4);
+    align-items: start;
+  }
+  .file-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .file-tabs li {
+    padding: 8px 14px;
+    border: 1px solid var(--cwa-line);
+    border-bottom: 0;
+    font: 14px/1.3 var(--cwa-mono);
+    color: var(--cwa-dim);
+  }
+  .file-tabs li + li {
+    margin-left: -1px;
+  }
+  .file-tabs .on {
+    background: var(--cwa-panel);
+    color: var(--cwa-text);
+  }
+  /* Long lines wrap, hanging, so the block never scrolls */
+  .step-code .cb pre {
+    overflow: hidden;
+    font-size: 16px;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+  .step-code .cb code {
+    width: auto;
+  }
+  .step-code .cb code > span {
+    padding-right: 16px;
+    padding-left: calc(21px + var(--i) * 1ch + 2ch);
+    text-indent: -2ch;
+    opacity: .5;
     transition: opacity .3s, background-color .3s;
   }
-  .live .cb.picked code > span {
-    opacity: .55;
-  }
-  .live .cb.picked code > .shown {
+  .step-code .cb code > .shown {
     opacity: 1;
     background: var(--cwa-control);
     border-left-color: var(--cwa-teal);
   }
-  .chip {
-    margin-left: 12px;
-    padding: 1px 8px;
-    border: 1px solid var(--cwa-teal);
-    font: 700 12px/18px var(--cwa-font);
-    color: var(--cwa-teal);
-    white-space: nowrap;
-  }
-  .shop {
-    height: calc(clamp(260px, 38vh, 380px) + 44px);
-    overflow: hidden;
-    background: #2f4a3a;
-    color: #fbf7ee;
-  }
-  .shop-bar {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    padding: 12px 16px 10px;
-    background: #f4efe4;
-    color: #2b2620;
-  }
-  .shop-bar b {
-    font: 700 22px/1.2 Georgia, 'Times New Roman', serif;
-  }
-  .shop-bar span {
-    font-size: 12px;
-    color: #6b6256;
-  }
-  .shop-body {
-    display: grid;
-    place-items: center;
-    height: calc(100% - 66px);
-    padding: 20px;
-  }
-  .sign {
-    max-width: 92%;
-    padding: 18px 28px;
-    text-align: center;
-    outline: 3px solid transparent;
-    outline-offset: 6px;
-    transition: outline-color .3s, background-color .4s, color .4s, transform .4s, border-radius .4s;
-  }
-  .sign h3 {
-    min-height: 1.2em;
-    font: 700 clamp(24px, 2.4vw, 40px)/1.15 Georgia, 'Times New Roman', serif;
-    color: inherit;
-    outline: 3px solid transparent;
-    outline-offset: 4px;
-    transition: outline-color .3s;
-  }
-  .sign p {
-    margin: 8px auto 0;
-    font-size: 14px;
-    color: inherit;
-  }
-  .sign .out,
-  .sign.out {
-    outline-color: var(--cwa-teal);
-  }
-  .sign .typing::after {
-    content: "";
+  :is(.whole, .note) {
     display: inline-block;
-    width: 2px;
-    height: .9em;
-    margin-left: 3px;
-    background: currentColor;
-    vertical-align: -.05em;
+    min-height: 44px;
+    margin-top: 4px;
+    padding: 0;
+    border: 0;
+    background: none;
+    font-size: 15px;
+    color: var(--cwa-teal);
+    text-align: left;
+    text-decoration: underline;
+    text-underline-offset: 3px;
   }
-  .s-ticket {
-    background: #f0c75e;
-    color: #2b2620;
-    transform: rotate(-1.5deg);
-    box-shadow: 0 6px 18px rgb(0 0 0 / .35);
-  }
-  .s-label {
-    border-radius: 999px;
-    background: #fbf7ee;
-    color: #2f4a3a;
-    box-shadow: inset 0 0 0 3px #2f4a3a, 0 0 0 4px #fbf7ee;
-  }
-  .step-say {
-    min-height: 3.2em;
-    margin-top: 12px;
-    font-size: 16px;
+  .note {
     color: var(--cwa-muted);
   }
-  .live .pp {
+  .setup {
+    margin: var(--s2) 0 0;
+    font-size: 14px;
+    line-height: 1.6;
+    color: var(--cwa-dim);
+  }
+  .setup code {
+    font: 13px var(--cwa-mono);
+  }
+  .setup .say {
+    display: block;
+  }
+  .step-moves {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: var(--s2);
+  }
+  .step-moves button {
+    min-height: 48px;
+    padding: 10px 20px;
+    border: 1px solid var(--cwa-line-strong);
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--cwa-text);
+  }
+  .step-moves .next {
+    border-color: var(--cwa-teal);
+    background: var(--cwa-teal);
+    color: var(--cwa-on-teal);
+  }
+  .step-moves .next:hover {
+    background: var(--cwa-teal-hover);
+  }
+  /* The picture, and over it a layer that may run past its edges */
+  .step-pic {
+    position: relative;
+    margin: 0;
+  }
+  .step-pics {
+    position: relative;
+    display: grid;
+    aspect-ratio: 8 / 5;
+    overflow: hidden;
+    background: var(--cwa-panel);
+  }
+  .step-pics > img {
+    grid-area: 1 / 1;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0;
+    transition: opacity .5s;
+  }
+  .step-pics > img.on {
+    opacity: 1;
+  }
+  .step-pics .dim {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    fill: rgb(0 0 0 / .3);
+    animation: step-fade .4s both;
+  }
+  /* Over the picture, its shape, so a ring and its word stay on the same spot at any width */
+  .step-over {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    aspect-ratio: 8 / 5;
+    pointer-events: none;
+  }
+  .sketch {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    pointer-events: none;
+  }
+  .sketch .ink {
+    fill: var(--cwa-teal);
+    opacity: .85;
+  }
+  .sketch .pen {
+    fill: none;
+    stroke: white;
+    stroke-width: 8;
+    stroke-linecap: round;
+    stroke-dasharray: 1.02px 1.02px;
+  }
+  .word {
+    position: absolute;
+    z-index: 2;
+    overflow: visible;
+    pointer-events: none;
+  }
+  .word path {
+    fill: none;
+    stroke: var(--cwa-teal);
+    stroke-width: 1.1;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-dasharray: 1.02px 1.02px;
+    opacity: .9;
+    animation: step-write .16s ease-out both;
+  }
+
+
+  /* Comes in once the picture under it has settled */
+  .inset {
+    position: absolute;
     right: 12px;
-    bottom: calc(3.2em + 28px);
+    bottom: 12px;
+    width: 42%;
+    border: 2px solid var(--cwa-text);
+    background: var(--cwa-bg);
+    box-shadow: 0 8px 24px rgb(0 0 0 / .5);
+    animation: step-inset .4s .6s both;
+  }
+  .inset img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  .inset-label {
+    display: block;
+    padding: 2px 8px;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--cwa-text);
+  }
+
+  .request {
+    position: absolute;
+    right: 12px;
+    bottom: 12px;
+    left: 30%;
+    padding: 12px 14px;
+    border: 1px solid var(--cwa-line-strong);
+    background: var(--cwa-raised);
+    box-shadow: 0 8px 24px rgb(0 0 0 / .5);
+  }
+  .req-line {
+    font: 13px var(--cwa-mono);
+    color: var(--cwa-muted);
+  }
+  .request p {
+    margin: 6px 0 0;
+    font-size: 14px;
+    line-height: 1.45;
+    color: var(--cwa-text);
+  }
+  .request b {
+    margin-right: 6px;
+    padding: 1px 6px;
+    background: var(--cwa-warn-bg);
+    color: var(--cwa-warn);
+  }
+  .file-dialog {
+    width: min(760px, calc(100vw - 24px));
+    max-height: calc(100vh - 48px);
+    padding: 0;
+    border: 1px solid var(--cwa-line-strong);
+    background: var(--cwa-bg);
+    color: var(--cwa-text);
+  }
+  .file-dialog::backdrop {
+    background: rgb(0 0 0 / .7);
+  }
+  .file-dialog-in {
+    padding: 16px;
+  }
+  .file-pick {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 12px;
+  }
+  .file-pick button {
+    min-height: 40px;
+    padding: 6px 12px;
+    border: 1px solid var(--cwa-line);
+    font: 14px var(--cwa-mono);
+    color: var(--cwa-muted);
+  }
+  .file-pick [aria-pressed=true] {
+    border-color: var(--cwa-teal);
+    color: var(--cwa-text);
+  }
+  .file-pick .close {
+    margin-left: auto;
+    font-family: var(--cwa-font);
+    color: var(--cwa-text);
+  }
+  .on-github {
+    display: inline-block;
+    margin-top: 10px;
+    font-size: 15px;
+    color: var(--cwa-teal);
   }
 
   /* A clip: plays once in view, then keeps its last frame. The round button is named after it */
@@ -1455,9 +1643,12 @@
 
   @media (prefers-reduced-motion: reduce) {
     .move :is(.lit, .ring),
-    .sign,
-    .sign h3,
-    .live .cb code > span {
+    .step-pics > img,
+    .step-code .cb code > span,
+    .inset,
+    .step-pics .dim,
+    .word path {
+      animation: none;
       transition: none;
     }
   }
@@ -1568,32 +1759,43 @@
     .dev-top .act {
       align-self: stretch;
     }
-    .dev-top .live {
-      order: 1;
-      grid-template-columns: minmax(0, 1fr);
-      gap: var(--s2);
+    /* The steps scroll sideways inside the gutter, fading at the edge */
+    .step-tabs-wrap {
+      margin: 0 calc(var(--side) * -1);
+      overflow-x: auto;
+      scrollbar-width: none;
+      mask-image: linear-gradient(to right, #000 calc(100% - 40px), transparent);
     }
-    .live .cb {
-      height: 230px;
+    .step-tabs {
+      width: max-content;
+      padding: 0 var(--side);
     }
-    .shop {
-      height: 210px;
-    }
-    .shop-bar b {
-      font-size: 18px;
-    }
-    .sign h3 {
-      font-size: 24px;
-    }
-    .step-say {
-      min-height: 0;
-      margin-top: 8px;
+    .step-tabs button {
+      flex: none;
+      padding: 8px 12px;
       font-size: 15px;
+      white-space: nowrap;
     }
-    .live .pp {
-      top: 0;
-      bottom: auto;
-      right: 0;
+    .step-caption {
+      font-size: 21px;
+    }
+    .step-pair {
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--s3);
+    }
+    /* The request goes under the picture, where it has room */
+    .request {
+      position: static;
+      margin-top: 8px;
+    }
+    .inset {
+      width: 55%;
+    }
+    .file-tabs li:not(.on) {
+      display: none;
+    }
+    .step-moves button {
+      flex: 1 1 auto;
     }
     .top .clip {
       order: 1;
@@ -1919,4 +2121,16 @@
       color: var(--cwa-teal);
     }
   }
+}
+
+/* Keyframes can't sit inside the nested block above */
+@keyframes step-write {
+  from { stroke-dashoffset: 1.02px; }
+  to { stroke-dashoffset: 0px; }
+}
+@keyframes step-fade {
+  from { opacity: 0; }
+}
+@keyframes step-inset {
+  from { opacity: 0; transform: translateY(8px); }
 }

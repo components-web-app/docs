@@ -2,14 +2,89 @@ title: Built for Developers
 description: You make the components in PHP and Vue. Editors put them on the page, type into them and publish.
 navigation: false
 hero:
-  title: Write the component. <em>It’s editable on the live page.</em>
-  description: A PHP class for its data and a Vue file for how it looks. Editors change it on the page, in the styles you allow.
+  title: Your code becomes <em>their editor.</em>
+  description: Write a component in PHP and Vue. Your client gets a menu, a form and a draft from it, with only the options you allowed.
   command: pnpm create cwa my-project
   links:
     - label: Build your first component
       to: /guides/your-first-component
-    - label: Try it live
+    - label: Try to break it
       to: demo
+  intro: What you write → what your client gets.
+  # Real files from the themes repository at one commit. `tab` is false for a file that only opens from a note.
+  source: https://github.com/components-web-app/themes/blob/452ff40/
+  files:
+    - id: config
+      tab: Title.vue
+      theme: cheese-shop
+      path: app/app/cwa/components/Title/Title.vue
+      sample: Title.cheese.vue
+    - id: admin
+      tab: admin/Title.vue
+      theme: base
+      path: app/app/cwa/components/Title/admin/Title.vue
+      sample: Title.admin.base.vue
+    - id: entity
+      tab: Title.php
+      theme: base
+      path: api/src/Entity/Title.php
+      sample: Title.base.php
+    - id: page
+      tab: HomePageTemplate.vue
+      theme: cheese-shop
+      path: app/app/cwa/pages/HomePageTemplate.vue
+      sample: HomePageTemplate.cheese.vue
+    - id: base-config
+      tab: false
+      theme: base
+      path: app/app/cwa/components/Title/Title.vue
+      sample: Title.base.vue
+  setup:
+    commands: [make:api-component Title --publishable, doctrine:migrations:diff, migrate]
+    text: The bundle scaffolds the entity class and Doctrine writes the migration; you add the fields and review it.
+  # A step stays until the visitor picks another. Its frames play once when it opens, each for `hold`
+  # milliseconds, lighting one line (`file` and its line number) beside a picture.
+  # `inset` is a smaller picture that comes in over it once it has settled. `mark` circles one thing in the
+  # picture (left, top, width and height in percent), with a word beside it on the `side` given.
+  steps:
+    - name: One line becomes a field
+      caption: One line becomes a field. Visitors see it once it’s published.
+      frames:
+        - { file: admin, line: 12, hold: 1500, mark: { box: [3, 94, 23, 5], label: your field, side: top }, src: hero-field-select, alt: "The cheese shop’s sign, Cheese, cut to order, is selected, and its Title tab below it has Title and Intro fields." }
+        - { file: admin, line: 12, hold: 2000, mark: { box: [3, 94, 23, 5], label: your field, side: top }, src: hero-field-draft, alt: "Christmas cheese typed into the Title field. The sign says Christmas cheese, outlined in orange, and the status is Draft." }
+        - file: entity
+          line: 21
+          hold: 2500
+          src: hero-field-draft
+          alt: "Christmas cheese typed into the Title field. The sign says Christmas cheese, outlined in orange, and the status is Draft."
+          inset: { src: hero-field-live, alt: "The same page with edit mode off: the sign still says Cheese, cut to order.", label: Edit mode off }
+    - name: Your component, in their menu
+      caption: Your component, in their menu.
+      frames:
+        - { file: config, line: 34, hold: 1200, mark: { box: [9, 42, 60, 13], label: yours, side: right }, src: hero-menu, alt: "The Add a component dialog’s Text group: Body Text, Quote and Title, with Title’s heading icon and its description." }
+        - { file: config, line: 36, hold: 1200, mark: { box: [9, 42, 60, 13], label: yours, side: right }, src: hero-menu, alt: "The Add a component dialog’s Text group: Body Text, Quote and Title, with Title’s heading icon and its description." }
+        - { file: config, line: 37, hold: 1600, mark: { box: [9, 42, 60, 13], label: yours, side: right }, src: hero-menu, alt: "The Add a component dialog’s Text group: Body Text, Quote and Title, with Title’s heading icon and its description." }
+    - name: Only looks from your theme
+      caption: Only looks from your theme.
+      note: Centred and Underlined come from the base theme.
+      noteFile: base-config
+      frames:
+        - { file: config, line: 40, hold: 3500, mark: { box: [6, 73, 28, 17], label: yours, side: right }, src: hero-styles, alt: "A Title’s Style menu, open: Default, Centred, Underlined, Cheese label and Price ticket." }
+    - name: The server says no too
+      caption: "Not just the screen: the server says no too."
+      frames:
+        - file: page
+          line: 17
+          hold: 3500
+          src: hero-limit
+          mark: { box: [78, 31, 15, 7.5], label: your limit, side: bottom }
+          alt: "The admin’s placement menu on the home page’s heading says This group is full."
+          request:
+            line: POST /_api/_/component_positions
+            status: 422
+            message: "The component group `heading_/_api/_/pages/…` is full: it holds at most 1 component."
+            full: "The component group `heading_/_api/_/pages/c7c6249d-b692-42e8-ac34-96faa4f6d1b5` is full: it holds at most 1 component."
+  after: "Also in the CWA starter template: logins and roles, scheduling, cache cleared on publish, live updates."
 # `at` and `phone`: where each part is in the wide and the tall picture, in percent (left, top, width, height).
 # `view` lights it in the picture without the editor.
 files:

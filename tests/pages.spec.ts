@@ -126,6 +126,32 @@ test('home - readable without JavaScript', async ({ browser, baseURL }) => {
   await context.close()
 })
 
+test('developers - the hero stays on a step until one is picked', async ({ page }) => {
+  for (const width of [1440, 390]) {
+    await page.setViewportSize({ width, height: 900 })
+    await page.goto('/built-for/developers')
+    await page.waitForLoadState('networkidle')
+    const tabs = page.locator('.step-tabs').getByRole('tab')
+    const caption = page.locator('.step-caption')
+    await expect(tabs.first()).toHaveAttribute('aria-selected', 'true')
+    // Its frames play through once, then nothing changes
+    await page.waitForTimeout(7000)
+    await expect(tabs.first()).toHaveAttribute('aria-selected', 'true')
+    await expect(page.locator('.step-code .cb-path')).toContainText('base theme · api/src/Entity/Title.php')
+    await page.locator('.step-moves .next').click()
+    await expect(tabs.nth(1)).toHaveAttribute('aria-selected', 'true')
+    await expect(caption).toHaveText('Your component, in their menu.')
+    // The arrow keys, Home and End move between the steps
+    await tabs.nth(1).press('ArrowRight')
+    await expect(tabs.nth(2)).toHaveAttribute('aria-selected', 'true')
+    await tabs.nth(2).press('End')
+    await expect(tabs.nth(3)).toHaveAttribute('aria-selected', 'true')
+    await expect(page.locator('.step-code .shown')).toHaveText(':max-components="1"')
+    await tabs.nth(3).press('Home')
+    await expect(tabs.first()).toHaveAttribute('aria-selected', 'true')
+  }
+})
+
 test('developers - picking a part of the page shows its file, and nothing below moves', async ({ page }) => {
   for (const width of [1440, 390]) {
     await page.setViewportSize({ width, height: 900 })
