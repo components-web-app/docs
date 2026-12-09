@@ -52,8 +52,7 @@ export default defineContentConfig({
         steps: z.record(z.string(), z.any()).optional(),
         flood: z.record(z.string(), z.any()).optional(),
         live: z.record(z.string(), z.any()).optional(),
-        audience: z.record(z.string(), z.any()).optional(),
-        contributors: z.record(z.string(), z.any()).optional()
+        audience: z.record(z.string(), z.any()).optional()
       })
     })
   }

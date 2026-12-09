@@ -1,6 +1,5 @@
 <script setup lang="ts">
-// The copy is in content/index.yml and the code in code-samples/. PORTING.md says which mock-up
-// this came from. Classes: `dk` is hidden on phones, `ph` is only for them.
+// The copy is in content/index.yml and the code in code-samples/. Classes: `dk` is hidden on phones, `ph` is only for them.
 definePageMeta({ colorMode: 'dark', scrollToTop: true })
 const page = await useNightPage('/')
 const { data: samples } = await useCodeSamples()

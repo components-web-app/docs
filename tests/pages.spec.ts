@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test'
+import { vipRoute } from '../shared/vip.ts'
 
 const ROUTES = [
   { path: '/', name: 'home' },
@@ -45,6 +46,18 @@ test('home - a real site can be picked', async ({ page }) => {
   await expect(page.getByRole('link', { name: 'Visit SRNT-E' })).toBeVisible()
 })
 
+test('home - the feature words are measured properly with reduced motion', async ({ browser, baseURL }) => {
+  const places = []
+  for (const reducedMotion of ['reduce', 'no-preference'] as const) {
+    const page = await browser.newPage({ baseURL, reducedMotion })
+    await page.goto('/')
+    await page.waitForLoadState('networkidle')
+    places.push(await page.locator('.flood li').evaluateAll(words => words.map(word => (word as HTMLElement).style.getPropertyValue('--x'))))
+    await page.close()
+  }
+  expect(places[0]).toEqual(places[1])
+})
+
 test('home - readable without JavaScript', async ({ browser, baseURL }) => {
   const context = await browser.newContext({ javaScriptEnabled: false, baseURL })
   const page = await context.newPage()
@@ -67,6 +80,19 @@ for (const [from, to] of [['/about', '/built-for/developers'], ['/built-for-busi
     await expect(page).toHaveURL(new RegExp(`${to}$`))
   })
 }
+
+test('/vip goes to the home page, for now, and sets no cookies', async ({ page, context }) => {
+  expect(vipRoute).toMatchObject({ status: 302, headers: { Location: '/' } })
+  for (const path of ['/vip', '/vip/', '/VIP', '/Vip', '/vip/card', '/api/vip']) {
+    expect(path).toMatch(new RegExp(vipRoute.src))
+  }
+  for (const path of ['/vips', '/guides/vip', '/']) {
+    expect(path).not.toMatch(new RegExp(vipRoute.src))
+  }
+  await page.goto('/vip?from=card')
+  await expect(page).toHaveURL(/:\d+\/$/)
+  expect(await context.cookies()).toEqual([])
+})
 
 test('nav - header links are present', async ({ page }) => {
   await page.goto('/')

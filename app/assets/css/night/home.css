@@ -1,4 +1,4 @@
-/* The home page, from the mock-up: see PORTING.md. HomeFilm.vue and the rest draw it. */
+/* The home page. HomeFilm.vue and the rest draw it. */
 .home-page {
   /* a clip: its still picture, with the video on top once it has loaded */
   .film {
@@ -36,6 +36,18 @@
     white-space: normal;
     translate: none;
     opacity: 1;
+  }
+  /* main.css gives everything a tiny transition for reduced motion, and the words are measured as they're resized */
+  .flood li {
+    transition: none;
+  }
+  /* a phone on its side */
+  @media (max-height: 500px) {
+    .flood.flood .go a {
+      flex: none;
+      padding: .75em 1.5em;
+      font-size: 18px;
+    }
   }
   /* the real sites: a plain list of large names */
   .live ul {
