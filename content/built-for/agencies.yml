@@ -106,7 +106,7 @@ fit:
     - label: Compare in full
       to: /compare
 closing:
-  title: Show a client <em>tomorrow.</em>
+  title: Show a client <em>today.</em>
   text: You’re signed in already, it’s private to your browser, and it’s deleted after 15 minutes without use.
   script:
     - Open the demo.
