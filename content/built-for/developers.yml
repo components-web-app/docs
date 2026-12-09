@@ -62,10 +62,10 @@ running:
 questions:
   title: Good <em>questions.</em>
   items:
-    - title: How do I test it?
+    - title: Is testing built in?
       icon: i-heroicons-beaker
-      text: PHPUnit for the API and Playwright for the browser. The pipeline runs unit and functional tests. Turn on the browser tests and every deploy waits while they open your pages, sign in and reset a password.
-    - title: Is it fast?
+      text: Yes. PHPUnit for the API and Playwright for the browser. The pipeline runs unit and functional tests. Turn on the browser tests and every deploy waits while they open your pages, sign in and reset a password.
+    - title: Why is it so fast?
       icon: i-heroicons-bolt
       text: Pages are rendered on the server and cached, and a cached page never reaches PHP. Publishing clears only what changed. Your project comes with a Lighthouse job and a k6 load test, so you can measure your own site.
     - title: Free and open-source
@@ -80,6 +80,12 @@ extend:
   links:
     - label: Extensions & Themes
       to: /extensions-and-themes
+  # Shown as small cards beside the words, from content/extensions.yml
+  picks: [cheese-shop, ecommerce]
+  build:
+    title: Build your own
+    text: An extension for a feature you want on more than one site, or a theme for a design.
+    to: /extending-the-cwa
 closing:
   title: Start with <em>one component.</em>
   text: One command gives you a running site, with a home page and your login.

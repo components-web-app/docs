@@ -286,7 +286,7 @@ for (const [from, to] of [['/about', '/built-for/developers'], ['/built-for-busi
   })
 }
 
-test('/vip goes to the home page, for now, and sets no cookies', async ({ page, context }) => {
+test('/vip goes to the home page, without its query, and sets no cookies', async ({ page, context }) => {
   expect(vipRoute).toMatchObject({ status: 302, headers: { Location: '/' } })
   for (const path of ['/vip', '/vip/', '/VIP', '/Vip', '/vip/card', '/api/vip']) {
     expect(path).toMatch(new RegExp(vipRoute.src))

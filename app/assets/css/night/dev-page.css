@@ -23,33 +23,40 @@
     margin-top: 0;
   }
 
-  /* Four questions, each a card with its icon */
+  /* Four questions: the heading on the left, as in the Kubernetes section, and the cards beside it */
+  .asked .wrap {
+    display: grid;
+    grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+    align-items: start;
+    gap: var(--s5) clamp(40px, 5vw, 96px);
+  }
   .cards {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: var(--s3);
-    margin-top: var(--s5);
+    gap: var(--s2);
     padding: 0;
     list-style: none;
   }
   .cards li {
-    padding: var(--s4);
+    padding: var(--s3) 28px 28px;
     border: 1px solid var(--cwa-line);
     background: var(--cwa-panel);
   }
   .card-icon {
     display: block;
-    width: 28px;
-    height: 28px;
+    width: 22px;
+    height: 22px;
     color: var(--cwa-teal);
   }
   .cards h3 {
-    margin-top: var(--s3);
-    font-size: 1.2em;
+    margin-top: 14px;
+    font-size: 18px;
+    line-height: 1.35;
   }
   .cards p {
-    max-width: 60ch;
-    margin-top: 12px;
+    margin-top: 8px;
+    font-size: 16px;
+    line-height: 1.6;
     color: var(--cwa-para);
   }
   .cards a {
@@ -62,23 +69,98 @@
     text-decoration-color: currentColor;
   }
 
-  /* Extending it: the heading beside its words and the way in */
+  /* Extending it: the words and the way in on the left, as in the Kubernetes section; what there is on the right */
   .extend .wrap {
     display: grid;
-    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
     align-items: center;
-    gap: var(--s4) clamp(40px, 5vw, 96px);
+    gap: var(--s5) clamp(40px, 5vw, 96px);
   }
-  .extend p {
+  .extend-say p {
     max-width: 56ch;
+    margin-top: var(--s3);
     color: var(--cwa-para);
   }
-  .extend .go {
-    margin-top: var(--s3);
+  .extend-say .go {
+    margin-top: var(--s4);
+  }
+  .minis {
+    display: grid;
+    gap: 12px;
+    padding: 0;
+    list-style: none;
+  }
+  .minis li {
+    position: relative;
+    display: grid;
+    grid-template-columns: 96px minmax(0, 1fr);
+    align-items: center;
+    gap: 20px;
+    padding: 14px 20px 14px 14px;
+    border: 1px solid var(--cwa-line);
+    background: var(--cwa-panel);
+    transition: border-color .15s;
+  }
+  .minis li:hover {
+    border-color: var(--cwa-line-bold);
+  }
+  .minis li:has(a:focus-visible) {
+    outline: 3px solid var(--cwa-focus);
+    outline-offset: 3px;
+  }
+  .mini-pic {
+    width: 96px;
+    height: 60px;
+    border: 1px solid var(--cwa-line-strong);
+    object-fit: cover;
+    object-position: top left;
+  }
+  .mini-icon {
+    display: grid;
+    place-items: center;
+    background: var(--cwa-raised);
+    font-size: 26px;
+    color: var(--cwa-teal);
+  }
+  .mini-kind {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--cwa-muted);
+  }
+  .mini-name {
+    display: block;
+    margin-top: 2px;
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 1.35;
+    color: var(--cwa-text);
+    text-decoration: none;
+  }
+  /* The name's link covers its card */
+  .mini-name::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+  }
+  .mini-name:focus-visible {
+    outline: none;
+  }
+  .minis li:hover .mini-name {
+    color: var(--cwa-teal);
+  }
+  .minis p {
+    margin-top: 4px;
+    font-size: 15px;
+    line-height: 1.5;
+    color: var(--cwa-para);
   }
 
   @media (max-width: 900px) {
     .ops .wrap,
+    .asked .wrap,
     .extend .wrap,
     .cards {
       grid-template-columns: minmax(0, 1fr);
@@ -87,7 +169,15 @@
       justify-content: start;
     }
     .cards li {
-      padding: var(--s3);
+      padding: 20px 22px 22px;
+    }
+    .minis li {
+      grid-template-columns: 72px minmax(0, 1fr);
+      gap: 14px;
+    }
+    .mini-pic {
+      width: 72px;
+      height: 45px;
     }
   }
 }

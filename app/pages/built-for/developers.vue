@@ -3,6 +3,9 @@
 definePageMeta({ colorMode: 'dark' })
 const page = await useNightPage('/built-for/developers')
 const { data: samples } = await useCodeSamples()
+const { data: extensions } = await useExtensions()
+// The themes and extensions shown small beside Extend it
+const picks = computed(() => (page.value.extend.picks as string[]).map(slug => extensions.value.find(item => item.slug === slug)).filter(item => !!item))
 useSeoMeta({
   title: page.value.title,
   ogTitle: page.value.title,
@@ -160,14 +163,59 @@ const tile = (name: string) => `tile-${name.toLowerCase().replace('frankenphp', 
 
     <section class="extend">
       <div class="wrap">
-        <NightHtml
-          as="h2"
-          :html="page.extend.title"
-        />
-        <div>
+        <div class="extend-say">
+          <NightHtml
+            as="h2"
+            :html="page.extend.title"
+          />
           <p>{{ page.extend.text }}</p>
           <NightLinks :links="page.extend.links" />
         </div>
+        <ul class="minis">
+          <li
+            v-for="item in picks"
+            :key="item.slug"
+          >
+            <PromoImg
+              v-if="item.shots[0]?.src"
+              class="mini-pic"
+              :src="item.shots[0].src"
+              alt=""
+              :width="1440"
+              :height="900"
+            />
+            <span
+              v-else
+              class="mini-pic mini-icon"
+            ><UIcon name="i-heroicons-swatch" /></span>
+            <div>
+              <span class="mini-kind">{{ item.type }}<ExtBadge
+                v-if="item.status"
+                :label="item.status"
+              /></span>
+              <NuxtLink
+                class="mini-name"
+                :to="`${EXTENSIONS_PATH}/${item.slug}`"
+              >
+                {{ item.name }}
+              </NuxtLink>
+              <p>{{ item.text }}</p>
+            </div>
+          </li>
+          <li>
+            <span class="mini-pic mini-icon"><UIcon name="i-heroicons-wrench-screwdriver" /></span>
+            <div>
+              <span class="mini-kind">Docs</span>
+              <NuxtLink
+                class="mini-name"
+                :to="page.extend.build.to"
+              >
+                {{ page.extend.build.title }}
+              </NuxtLink>
+              <p>{{ page.extend.build.text }}</p>
+            </div>
+          </li>
+        </ul>
       </div>
     </section>
 

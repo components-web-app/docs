@@ -39,8 +39,6 @@ function vercelRedirects(rules: RouteRulesMap) {
 
 const routeRules = withVersionPrefix({
   '/api/search.json': { prerender: true },
-  // On printed cards: see shared/vip.ts, which Vercel uses
-  '/vip': { redirect: { to: '/', statusCode: 302 } },
   // About and Built for Business became the Built for pages
   '/about': { redirect: { to: '/built-for/developers', statusCode: 301 } },
   '/built-for-business': { redirect: { to: '/built-for/agencies', statusCode: 301 } },
