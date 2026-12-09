@@ -42,6 +42,8 @@ export const COMPARISON_PRODUCTS: ComparisonProduct[] = [
       { label: 'Synced patterns', url: 'https://wordpress.org/documentation/article/reusable-blocks/' },
       { label: 'Post status', url: 'https://wordpress.org/documentation/article/post-status/' },
       { label: 'Curating the editor', url: 'https://developer.wordpress.org/block-editor/how-to-guides/curating-the-editor-experience/' },
+      { label: 'theme.json settings', url: 'https://developer.wordpress.org/block-editor/how-to-guides/themes/global-settings-and-styles/' },
+      { label: 'Elementor Role Manager', url: 'https://elementor.com/help/role-manager/' },
       { label: 'Caching', url: 'https://developer.wordpress.org/advanced-administration/performance/cache/' },
       { label: 'Licence', url: 'https://wordpress.org/about/license/' },
       { label: 'Elementor pricing', url: 'https://elementor.com/pricing/' }
@@ -70,6 +72,7 @@ export const COMPARISON_PRODUCTS: ComparisonProduct[] = [
       { label: 'Content Operations Agent', url: 'https://www.contentful.com/help/ai-automations/content-operations-agent/' },
       { label: 'Supported browsers', url: 'https://www.contentful.com/help/getting-started/contentful-web-app-overview/' },
       { label: 'Live preview', url: 'https://www.contentful.com/developers/docs/tutorials/preview/live-preview/' },
+      { label: 'Studio built-in styles', url: 'https://www.contentful.com/developers/docs/experiences/built-in-styles/' },
       { label: 'Webhooks', url: 'https://www.contentful.com/help/faq/webhooks/' },
       { label: 'Pricing', url: 'https://www.contentful.com/pricing/' }
     ]
@@ -83,6 +86,7 @@ export const COMPARISON_PRODUCTS: ComparisonProduct[] = [
       { label: 'Content Agent', url: 'https://www.sanity.io/docs/content-agent/introduction' },
       { label: 'Studio on narrow screens', url: 'https://www.sanity.io/docs/changelog/studio-NS4zMC4w' },
       { label: 'Visual editing overlays', url: 'https://www.sanity.io/docs/visual-editing/visual-editing-overlays' },
+      { label: 'Array type', url: 'https://www.sanity.io/docs/studio/array-type' },
       { label: 'Caching in Next.js', url: 'https://www.sanity.io/docs/nextjs/caching-and-revalidation-in-nextjs' },
       { label: 'Repository and licence', url: 'https://github.com/sanity-io/sanity' },
       { label: 'Pricing', url: 'https://www.sanity.io/pricing' }
@@ -96,6 +100,7 @@ export const COMPARISON_PRODUCTS: ComparisonProduct[] = [
       { label: 'MCP plugin', url: 'https://payloadcms.com/docs/plugins/mcp' },
       { label: 'MCP plugin source', url: 'https://github.com/payloadcms/payload/tree/main/packages/plugin-mcp/src' },
       { label: 'Admin panel', url: 'https://payloadcms.com/docs/admin/overview' },
+      { label: 'Blocks field', url: 'https://payloadcms.com/docs/fields/blocks' },
       { label: 'Live preview', url: 'https://payloadcms.com/docs/live-preview/overview' },
       { label: 'Drafts and scheduling', url: 'https://payloadcms.com/docs/versions/drafts' },
       { label: 'Locked documents', url: 'https://payloadcms.com/docs/admin/locked-documents' },
@@ -114,6 +119,9 @@ export const COMPARISON_PRODUCTS: ComparisonProduct[] = [
       { label: 'Astro integration', url: 'https://github.com/apostrophecms/apostrophe/tree/main/packages/apostrophe-astro' },
       { label: 'Areas and widgets', url: 'https://apostrophecms.com/docs/guide/areas-and-widgets.html' },
       { label: 'Widget styles', url: 'https://apostrophecms.com/docs/guide/widget-styles.html' },
+      { label: 'Global styles', url: 'https://apostrophecms.com/docs/guide/global-styles.html' },
+      { label: 'Layout widget', url: 'https://apostrophecms.com/docs/guide/core-widgets.html' },
+      { label: 'Design tools', url: 'https://apostrophecms.com/product/design-tools' },
       { label: 'Caching', url: 'https://apostrophecms.com/docs/guide/caching.html' },
       { label: 'Scheduled publishing', url: 'https://apostrophecms.com/extensions/scheduled-publishing' },
       { label: 'Relationships', url: 'https://apostrophecms.com/docs/guide/relationships.html' },
@@ -162,6 +170,7 @@ export const COMPARISON_PRODUCTS: ComparisonProduct[] = [
       { label: 'Purge', url: 'https://www.drupal.org/project/purge' },
       { label: 'Scheduler', url: 'https://www.drupal.org/project/scheduler' },
       { label: 'Canvas', url: 'https://www.drupal.org/project/canvas' },
+      { label: 'Canvas Content Editor', url: 'https://www.drupal.org/project/canvas_content_editor' },
       { label: 'Licence', url: 'https://www.drupal.org/about/licensing' }
     ]
   },
@@ -174,7 +183,8 @@ export const COMPARISON_PRODUCTS: ComparisonProduct[] = [
       { label: 'AI tools', url: 'https://developers.webflow.com/data/docs/ai-tools' },
       { label: 'System requirements', url: 'https://help.webflow.com/hc/en-us/articles/33961260162323-Intro-to-Webflow' },
       { label: 'Pricing and features', url: 'https://webflow.com/pricing' },
-      { label: 'Code components', url: 'https://developers.webflow.com/code-components/introduction' }
+      { label: 'Code components', url: 'https://developers.webflow.com/code-components/introduction' },
+      { label: 'Marketer role', url: 'https://university.webflow.com/resources/guides/quick-guide-marketer-role' }
     ]
   },
   {
@@ -186,7 +196,8 @@ export const COMPARISON_PRODUCTS: ComparisonProduct[] = [
       { label: 'Editing in the Wix app', url: 'https://support.wix.com/en/article/wix-app-request-editing-your-site-using-the-wix-app' },
       { label: 'Plans', url: 'https://www.wix.com/studio/plans' },
       { label: 'Editing permissions', url: 'https://support.wix.com/en/article/studio-editor-editing-permissions-per-page' },
-      { label: 'Collaborating on a site', url: 'https://support.wix.com/en/article/studio-editor-collaborating-on-a-site' }
+      { label: 'Collaborating on a site', url: 'https://support.wix.com/en/article/studio-editor-collaborating-on-a-site' },
+      { label: 'How clients edit their site', url: 'https://support.wix.com/en/article/studio-editor-understanding-how-clients-edit-their-site' }
     ]
   }
 ]
@@ -214,20 +225,20 @@ export const COMPARISON_ROWS: ComparisonRow[] = [
   },
   {
     id: 'guardrails',
-    short: 'Editors use only the blocks and styles you allow',
-    label: 'Developers decide which blocks and styles editors can use',
+    short: 'The design stays as you built it',
+    label: 'Editors can\'t change the design: only the blocks and styles a developer made',
     cells: {
-      cwa: c('yes', 'Allowed components per component group, and preset styles'),
-      wordpress: c('yes', 'Allowed blocks, block locking and theme.json presets'),
-      storyblok: c('yes', 'Allow or deny blocks per field'),
-      contentful: c('yes', 'Validations on which content types a field accepts'),
-      sanity: c('yes', 'Allowed types in each schema field'),
-      payload: c('yes', 'Allowed blocks per field'),
-      apostrophe: c('yes', 'Allowed widgets per area, and style options developers define'),
-      emdash: c('yes', 'Allowed block types per field; developers define each block\'s options'),
-      drupal: c('partly', 'Layout Builder restrictions come from a contributed module'),
-      webflow: c('yes', 'Designer-approved blocks and a content-only editing role'),
-      wix: c('partly', 'Roles and per-page permissions; elements can\'t be locked')
+      cwa: c('yes', 'Only the components allowed in each component group, and the styles a developer made; no colour, font or spacing controls'),
+      wordpress: c('partly', 'Editors get colour, font size and spacing pickers, Global Styles and Elementor\'s design panels; theme.json, allowed blocks and locking can close most of it'),
+      storyblok: c('yes', 'Blocks and fields a developer defines, allowed or denied per field'),
+      contentful: c('yes', 'Fields a developer defines; in Studio (Premium), only the style controls a developer lists, plus margin unless turned off'),
+      sanity: c('yes', 'Fields and types a developer defines, allowed per field'),
+      payload: c('yes', 'Blocks and fields a developer defines, allowed per field'),
+      apostrophe: c('partly', 'Sold on editors\' design tools: site-wide styles, colour pickers and spacing per widget, a column layout they resize; each is off until a developer adds it'),
+      emdash: c('yes', 'Blocks a developer defines; their components set all the styling'),
+      drupal: c('partly', 'Canvas editors fill the props a component defines, but limiting which components they use is a contributed module, in alpha'),
+      webflow: c('yes', 'Content editor and Marketer roles can\'t change styles, classes or structure; designers can'),
+      wix: c('partly', 'Content mode keeps the design safe, but clients can open the full editor; their role decides what they can do there')
     }
   },
   {
