@@ -12,7 +12,7 @@ hero:
       to: /getting-started
 plans:
   title: Three plans, <em>one team.</em>
-  description: Every plan is with the people who write CWA. To sign up, email us and we’ll set it up with you.
+  description: 'You’re paying for a promise: when something goes wrong, the people who write CWA drop what they’re doing and start on it within your plan’s time. To sign up, email us and we’ll set it up with you.'
   usual: The usual choice
   vat: Prices are in pounds sterling, plus VAT where applicable. Developer time beyond a plan’s hours is £85 an hour.
   items:
@@ -21,6 +21,7 @@ plans:
       period: a month
       line: For a studio with a few CWA sites.
       features:
+        - Critical issues picked up within 4 business hours
         - UK business hours
         - Email support
         - Early security notices
@@ -31,8 +32,9 @@ plans:
       line: For an agency that builds on CWA every week.
       usual: true
       features:
+        - Critical issues picked up within 2 business hours
         - Everything in Studio
-        - 4 hours of developer time a month, worth £340
+        - 4 hours of developer time a month
         - Help with upgrades
         - A named engineer
       to: mailto:hello@cwa.rocks?subject=Agency%20support%20plan
@@ -42,10 +44,10 @@ plans:
       period: a month, billed yearly
       line: For sites that can’t wait until the morning.
       features:
+        - Critical issues picked up within an hour, any time, 24/7
         - Everything in Agency
-        - Critical issues any time, 24/7
         - Everything else in UK business hours
-        - 8 hours of developer time a month, worth £680
+        - 8 hours of developer time a month
         - A procurement pack, with security and accessibility
         - Onboarding training for your team
         - A review every quarter
