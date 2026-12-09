@@ -104,6 +104,16 @@ const groups = computed(() => (['Theme', 'Extension'] as Kind[]).map(type => ({
                 <dt>Needs</dt>
                 <dd>{{ item.needs }}</dd>
               </dl>
+              <div class="add">
+                <!-- Each word whole, so a line never breaks at a hyphen -->
+                <code><template
+                  v-for="(word, n) in item.command.split(' ')"
+                  :key="n"
+                >{{ n ? ' ' : '' }}<span>{{ word }}</span></template></code><NightCopy
+                  :text="item.command"
+                  :aria-label="`Copy the command that adds ${item.name}`"
+                />
+              </div>
               <a :href="item.repo">{{ item.name }} on GitHub</a>
             </li>
           </ul>
@@ -231,7 +241,7 @@ const groups = computed(() => (['Theme', 'Extension'] as Kind[]).map(type => ({
   margin-top: 8px;
 }
 .xcards dl {
-  margin: 24px 0 0;
+  margin: 24px 0;
   font-size: 15px;
 }
 .xcards dt {
@@ -250,9 +260,43 @@ const groups = computed(() => (['Theme', 'Extension'] as Kind[]).map(type => ({
   text-decoration-color: var(--cwa-teal-deep);
   text-underline-offset: .25em;
 }
-.xcards a {
+.xcards .add {
+  display: flex;
+  align-items: center;
+  gap: 8px;
   margin-top: auto;
-  padding: 24px 0 4px;
+  padding: 6px 6px 6px 12px;
+  background: var(--cwa-raised);
+}
+.xcards .add code {
+  flex: 1;
+  min-width: 0;
+  font: 13px/1.5 var(--cwa-mono);
+  color: var(--cwa-para);
+}
+.xcards .add code span {
+  white-space: nowrap;
+}
+.xcards .add :deep(.cb-copy) {
+  flex: none;
+  min-width: 44px;
+  min-height: 32px;
+  padding: 0 10px;
+  border: 1px solid var(--cwa-line-strong);
+  background: none;
+  font: 600 13px/18px var(--cwa-font);
+  color: var(--cwa-muted);
+}
+.xcards .add :deep(.cb-copy):hover {
+  border-color: var(--cwa-line-bold);
+  color: var(--cwa-text);
+}
+.xcards .add :deep(.cb-copy):focus-visible {
+  outline: 3px solid var(--cwa-focus);
+  outline-offset: 2px;
+}
+.xcards a {
+  padding: 16px 0 4px;
   font-size: 15px;
   font-weight: 600;
 }

@@ -86,6 +86,7 @@ export default defineContentConfig({
           type: z.enum(['Theme', 'Extension']),
           text: z.string(),
           needs: z.string(),
+          command: z.string(),
           repo: z.string().url()
         }))
       })

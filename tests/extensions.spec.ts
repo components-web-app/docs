@@ -14,10 +14,14 @@ test('extensions and themes - the list comes from content/extensions.yml, and th
   await expect(available.getByRole('heading', { level: 3, name: 'Extensions' })).toBeVisible()
   await expect(available.getByRole('heading', { level: 4, name: 'Base' })).toBeVisible()
   await expect(available.getByRole('link', { name: 'E-commerce on GitHub' })).toHaveAttribute('href', /github\.com\/components-web-app\/extensions/)
-  // Every card says what it needs
+  // Every card says what it needs, and the command that adds it
   const cards = available.locator('.xcards li')
   expect(await cards.count()).toBeGreaterThan(0)
-  for (const card of await cards.all()) await expect(card.locator('dd')).not.toBeEmpty()
+  for (const card of await cards.all()) {
+    await expect(card.locator('dd')).not.toBeEmpty()
+    await expect(card.locator('.add code')).toContainText('npx -p create-cwa cwa add ')
+  }
+  await expect(available.getByRole('button', { name: 'Copy the command that adds Opayo payments' })).toBeVisible()
 
   // Three code samples, each with its lines
   await expect(page.locator('.xsteps .cb')).toHaveCount(3)

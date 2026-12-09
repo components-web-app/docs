@@ -32,7 +32,7 @@ how:
       path: app/nuxt.config.ts
 available:
   title: Available <em>today.</em>
-  description: All public and MIT licensed. Each one is in the themes or extensions repository on GitHub.
+  description: All public and MIT licensed. A project has one theme and any number of extensions, each added with one command in the project’s root.
 build:
   title: Build <em>your own.</em>
   description: Make an extension for a feature you want on more than one site, and a theme for a design.
