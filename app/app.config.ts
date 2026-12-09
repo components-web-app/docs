@@ -168,29 +168,13 @@ export default defineAppConfig({
       label: 'Silverback Web Apps',
       to: 'https://silverbackwebapps.com'
     },
-    // Shown after the main navigation in the footer
-    extraLinks: [{
-      label: 'Privacy',
-      to: '/privacy'
-    }, {
-      label: 'MIT licence',
-      to: 'https://github.com/components-web-app/api-components-bundle/blob/main/LICENSE',
-      target: '_blank'
-    }, {
-      label: 'GitHub',
-      to: 'https://github.com/components-web-app',
-      target: '_blank'
-    }],
+    // The line beside the logo at the foot of every page
+    description: 'The open source CMS for custom-built websites. Your clients edit the real page and create new ones, all with the design you built.',
     links: [{
       'icon': 'i-simple-icons-instagram',
       'to': 'https://www.instagram.com/cwa.rocks',
       'target': '_blank',
       'aria-label': 'CWA on Instagram'
-    }, {
-      'icon': 'i-simple-icons-x',
-      'to': 'https://x.com/cwa_rocks',
-      'target': '_blank',
-      'aria-label': 'CWA on X'
     }, {
       'icon': 'i-simple-icons-github',
       'to': 'https://github.com/components-web-app/components-web-app',

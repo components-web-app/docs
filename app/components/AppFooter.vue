@@ -1,45 +1,168 @@
 <script setup lang="ts">
+// The footer on every page: a directory of the site, the docs and the project (footerColumns in
+// utils/site.ts), then the logo, one line about CWA, the copyright and the accounts we have.
 const { footer } = useAppConfig()
 </script>
 
 <template>
   <footer class="site-footer">
     <div class="inner">
-      <span class="owner">
-        {{ footer.credits }}
-        <a
-          :href="footer.owner.to"
-          target="_blank"
-          rel="noopener"
-        >{{ footer.owner.label }}</a>
-      </span>
-
-      <nav aria-label="Footer">
-        <span
-          role="group"
-          aria-labelledby="footer-built-for"
+      <nav
+        class="cols"
+        aria-label="Footer"
+      >
+        <div
+          v-for="column in footerColumns"
+          :key="column.heading"
+          class="col"
         >
-          <b id="footer-built-for">Built for</b>
-          <SiteNavLink
-            v-for="link in builtForLinks"
-            :key="link.to"
-            :link="link"
-          />
-        </span>
-        <SiteNavLink
-          v-for="link in [...siteLinks, ...footer.extraLinks]"
-          :key="link.to"
-          :link="link"
-        />
+          <h2>{{ column.heading }}</h2>
+          <ul>
+            <li
+              v-for="link in column.links"
+              :key="link.to"
+            >
+              <SiteFooterLink :link="link" />
+            </li>
+          </ul>
+        </div>
       </nav>
 
-      <div class="social">
-        <UButton
-          v-for="link of footer.links"
-          :key="link.to"
-          v-bind="{ color: 'neutral', variant: 'ghost', ...link }"
-        />
+      <div class="base">
+        <NuxtLink
+          to="/"
+          class="logo"
+          aria-label="CWA home"
+        >
+          <svg
+            viewBox="0 0 906 260"
+            width="70"
+            height="20"
+            aria-hidden="true"
+          ><path
+            transform="translate(-181 -185)"
+            fill-rule="evenodd"
+            d="M411,232.558892 L311.990506,315.54434 L395.186608,414.582148 C395.083121,414.669432 394.979462,414.756587 394.875631,414.843614 C340.020479,460.820814 258.000365,453.391191 211.678578,398.249085 C165.356791,343.10698 172.27445,261.133586 227.129601,215.156386 C281.984753,169.179186 364.004868,176.608809 410.326654,231.750915 C410.552367,232.019606 410.776815,232.288934 411,232.558892 Z M731,444.98882 L606.047047,318.63887 L482,444.072786 L482,186 L731,186 L731,444.98882 Z M784,445 L935,186 L1087,445 L784,445 Z"
+          /></svg>
+        </NuxtLink>
+        <p class="about">
+          {{ footer.description }}
+        </p>
+        <p class="owner">
+          {{ footer.credits }}
+          <a :href="footer.owner.to">{{ footer.owner.label }}</a>
+        </p>
+        <div class="social">
+          <UButton
+            v-for="link of footer.links"
+            :key="link.to"
+            v-bind="{ color: 'neutral', variant: 'ghost', ...link }"
+          />
+        </div>
       </div>
     </div>
   </footer>
 </template>
+
+<style scoped>
+.site-footer {
+  padding: 64px 0 28px;
+  border-top: 1px solid var(--shell-line);
+  color: var(--shell-muted);
+  font-size: 14px;
+  line-height: 20px;
+}
+.inner {
+  padding: 0 var(--side);
+}
+.cols {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 40px 32px;
+}
+h2 {
+  margin: 0 0 14px;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 18px;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: var(--shell-text);
+}
+ul {
+  display: grid;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.col a {
+  display: inline-block;
+  padding: 5px 0;
+  color: var(--shell-muted);
+  text-decoration: none;
+}
+.base {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 28px;
+  margin-top: 56px;
+  padding-top: 24px;
+  border-top: 1px solid var(--shell-line);
+}
+.logo {
+  display: block;
+  padding: 6px 0;
+}
+.logo svg {
+  display: block;
+  fill: var(--shell-text);
+}
+.about {
+  flex: 1;
+  min-width: 16em;
+  max-width: 40em;
+  margin: 0;
+}
+.owner {
+  margin: 0;
+  white-space: nowrap;
+}
+.owner a {
+  color: var(--shell-muted);
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+.social {
+  display: flex;
+  gap: 2px;
+  margin-left: auto;
+}
+
+@media (max-width: 1119px) {
+  .cols {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 520px) {
+  .site-footer {
+    padding-top: 48px;
+  }
+  .cols {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 32px;
+  }
+  .base {
+    align-items: flex-start;
+    flex-direction: column;
+    margin-top: 40px;
+  }
+  .about {
+    min-width: 0;
+  }
+  .social {
+    margin-left: -8px;
+  }
+}
+</style>

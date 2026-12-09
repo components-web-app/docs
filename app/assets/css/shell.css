@@ -446,64 +446,11 @@ html.menu-open body {
   font-size: 15px;
 }
 
-.site-footer {
-  padding: 26px 0;
-  border-top: 1px solid var(--shell-line);
-  color: var(--shell-muted);
-  font-size: 14px;
-  line-height: 20px;
-}
+/* The footer's own layout is in AppFooter.vue */
 html.night .site-footer {
   border-top: 0;
 }
-.site-footer .inner {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px 28px;
-  padding: 0 var(--side);
-}
-.site-footer .owner {
-  white-space: nowrap;
-}
-.site-footer nav,
-.site-footer nav span {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: center;
-  gap: 4px 22px;
-}
-.site-footer nav span {
-  gap: 4px 14px;
-}
-.site-footer b {
-  font-weight: 400;
-}
-.site-footer nav a {
-  padding: 6px 0;
-  white-space: nowrap;
-}
-.site-footer nav span a {
-  color: var(--shell-text);
-}
-.site-footer .social {
-  display: flex;
-  gap: 2px;
-}
 
-@media (max-width: 1439px) {
-  .site-footer .inner {
-    flex-direction: column-reverse;
-  }
-}
-@media (max-width: 400px) {
-  .site-footer .owner {
-    font-size: 13px;
-    white-space: normal;
-    text-align: center;
-  }
-}
 @media (max-width: 1119px) {
   .site-burger {
     display: block;

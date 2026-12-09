@@ -1,3 +1,5 @@
+import { COMPARISON_PRODUCTS } from './comparison'
+
 export type SiteLink = {
   label: string
   to: string
@@ -125,4 +127,66 @@ export const realSites = [
   { id: 'smokinginengland', name: 'Smoking in England', url: 'https://smokinginengland.info' },
   { id: 'srnte', name: 'SRNT-E', url: 'https://srnt-e.org' },
   { id: 'cymrukitchens', name: 'Cymru Kitchens', url: 'https://cymrukitchens.com' }
+]
+
+/** The footer's link directory: one column per heading. Only pages and files that exist. */
+export type FooterColumn = { heading: string, links: SiteLink[] }
+const GITHUB = 'https://github.com/components-web-app'
+export const footerColumns: FooterColumn[] = [
+  {
+    heading: 'Product',
+    links: [
+      { label: 'Features', to: '/features' },
+      { label: 'Extensions & Themes', to: '/extensions-and-themes' },
+      { label: 'Try it live', to: 'demo' },
+      { label: 'Releases', to: '/getting-started/releases' }
+    ]
+  },
+  { heading: 'Built for', links: builtForLinks.map(({ label, to }) => ({ label, to })) },
+  {
+    heading: 'Compare',
+    links: [
+      { label: 'Compare', to: '/compare' },
+      ...COMPARISON_PRODUCTS.filter(product => product.id !== 'cwa')
+        .map(product => ({ label: `CWA beside ${product.name}`, to: `/compare#with-${product.id}` }))
+    ]
+  },
+  {
+    heading: 'Docs',
+    links: [
+      { label: 'Getting started', to: '/getting-started' },
+      { label: 'Installation', to: '/getting-started/installation' },
+      { label: 'Guides', to: '/guides' },
+      { label: 'Core concepts', to: '/core-concepts' },
+      { label: 'API', to: '/api' },
+      { label: 'Nuxt module', to: '/nuxt-module' },
+      { label: 'Extending the CWA', to: '/extending-the-cwa' },
+      { label: 'Deployment', to: '/deployment' },
+      { label: 'Quiz', to: '/quiz' },
+      { label: 'llms.txt', to: '/llms.txt' },
+      { label: 'llms-full.txt', to: '/llms-full.txt' }
+    ]
+  },
+  {
+    heading: 'Project',
+    links: [
+      { label: 'CWA on GitHub', to: GITHUB },
+      { label: 'The template on GitHub', to: `${GITHUB}/components-web-app` },
+      { label: 'The API bundle on GitHub', to: `${GITHUB}/api-components-bundle` },
+      { label: 'The Nuxt module on GitHub', to: `${GITHUB}/cwa-nuxt-module` },
+      { label: 'Themes on GitHub', to: `${GITHUB}/themes` },
+      { label: 'Extensions on GitHub', to: `${GITHUB}/extensions` },
+      { label: 'Security policy', to: `${GITHUB}/components-web-app/blob/main/SECURITY.md` },
+      { label: 'Contributing', to: `${GITHUB}/components-web-app/blob/main/CONTRIBUTING.md` },
+      { label: 'Code of conduct', to: `${GITHUB}/components-web-app/blob/main/CODE_OF_CONDUCT.md` },
+      { label: 'MIT licence', to: `${GITHUB}/components-web-app/blob/main/LICENSE` }
+    ]
+  },
+  {
+    heading: 'Legal',
+    links: [
+      { label: 'Privacy', to: '/privacy' },
+      { label: 'Silverback Web Apps', to: 'https://silverbackwebapps.com' }
+    ]
+  }
 ]
