@@ -1,4 +1,4 @@
-/* Built for Agencies only: the sites' strip, the video still to record, the procurement checklist, the table's CWA column */
+/* Built for Agencies only: the sites' strip, the video still to record, the two checklists (costs, procurement), the table's CWA column */
 :where(.promo).agencies {
   /* The features sit at their own height, so a short picture leaves no screen of black under it */
   .feat .wrap {
@@ -215,10 +215,27 @@
     text-decoration-color: currentColor;
   }
 
+  /* Nothing extra to pass on: the same checklist with four items, four across on wide screens, then the note */
+  .tick-list.tick-four {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .tick-note {
+    max-width: 52em;
+    margin-top: var(--s4);
+    font-size: 16px;
+    line-height: 1.6;
+    color: var(--cwa-para);
+  }
+
   .cmp-more {
     margin-top: var(--s3);
   }
 
+  @media (max-width: 1100px) {
+    .tick-list.tick-four {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
   @media (max-width: 900px) {
     .tick-list {
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -232,7 +249,8 @@
     }
   }
   @media (max-width: 700px) {
-    .tick-list {
+    .tick-list,
+    .tick-list.tick-four {
       grid-template-columns: minmax(0, 1fr);
       gap: var(--s3);
     }

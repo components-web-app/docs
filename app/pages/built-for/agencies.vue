@@ -130,7 +130,7 @@ onMounted(edges)
       </ul>
     </section>
 
-    <section class="plain">
+    <section class="plain costs">
       <div class="wrap">
         <div class="head">
           <NightHtml
@@ -138,15 +138,11 @@ onMounted(edges)
             :html="page.costs.title"
           />
         </div>
-        <ul class="lines">
-          <NightHtml
-            v-for="line in page.costs.items"
-            :key="line"
-            as="li"
-            :html="line"
-          />
-        </ul>
-        <p class="cost">
+        <PromoTicks
+          class="tick-four"
+          :items="page.costs.items"
+        />
+        <p class="tick-note">
           {{ page.costs.note }}
         </p>
       </div>
@@ -205,28 +201,7 @@ onMounted(edges)
             :html="page.compliance.title"
           />
         </div>
-        <ul class="tick-list">
-          <li
-            v-for="item in page.compliance.items"
-            :key="item.title"
-          >
-            <UIcon
-              name="i-heroicons-check-circle"
-              class="tick-icon"
-            />
-            <div>
-              <b>{{ item.title }}</b>
-              <p>{{ item.text }}</p>
-              <NuxtLink
-                v-if="item.link"
-                class="tick-link"
-                :to="item.link.to"
-              >
-                {{ item.link.label }}
-              </NuxtLink>
-            </div>
-          </li>
-        </ul>
+        <PromoTicks :items="page.compliance.items" />
       </div>
     </section>
 

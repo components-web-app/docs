@@ -69,10 +69,14 @@ sites:
 costs:
   title: Nothing extra <em>to pass on.</em>
   items:
-    - <b>No licence fees.</b> CWA is free and MIT licensed, with every feature included.
-    - <b>No per-seat fees.</b> Give everyone at your client’s office a login.
-    - <b>Your servers.</b> Host it where you or your client choose.
-    - <b>No lock-in.</b> The content is in your own database and the code is in your own repository.
+    - title: No licence fees
+      text: CWA is free and MIT licensed, with every feature included.
+    - title: No per-seat fees
+      text: Give everyone at your client’s office a login.
+    - title: Your servers
+      text: Host it where you or your client choose.
+    - title: No lock-in
+      text: The content is in your own database and the code is in your own repository.
   note: You pay for hosting, and for the time to build, upgrade and look after the site.
 # What's in the box: the diagram and its words come from content/built-for/developers.yml (stack), so the two pages match
 performance:
