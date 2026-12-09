@@ -53,8 +53,9 @@ flood:
     - Design the components
     - Make it look like their brand
   yoursLabel: Your part
-  end: '{N} things off your plate.'
-  more: See all the features
+  links:
+    - label: See all the features
+      to: /features
 # The sites themselves are realSites in app/utils/site.ts
 live:
   title: All built with CWA. <em>No two alike.</em>

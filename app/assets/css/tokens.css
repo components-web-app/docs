@@ -29,6 +29,8 @@
   --cwa-inline-code: #f1ede8;
   --cwa-focus: #1d1b18;
   --cwa-control: #e6e1da;
+  /* A ticked item's mark: a muted green, never the brand teal */
+  --cwa-tick: #3d7a4a;
   --cwa-teal-hover: #115e59;
   --cwa-mark-partly: #8a6d00;
   --cwa-mark-no: #b91c1c;
@@ -83,6 +85,7 @@ html.night {
   --cwa-inline-code: #1d1b19;
   --cwa-focus: #fff;
   --cwa-control: #2a2622;
+  --cwa-tick: #7db88a;
   --cwa-teal-hover: #99f6e4;
   --cwa-mark-partly: #e6d38a;
   --cwa-mark-no: #f0a3a3;

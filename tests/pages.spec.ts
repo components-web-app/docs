@@ -66,22 +66,26 @@ test('home - the client brief plays once, and comes from the Features page', asy
   const flood = page.locator('.steps .flood')
   await expect(flood.locator('h2')).toHaveText(`You make the components. ${total} things off your plate.`)
   await expect(flood.locator('.brief.ended')).toHaveCount(0)
-  // Screen readers get every line as a plain list; the animation is hidden from them
-  const lines = await flood.locator('ul.sr-only li').count()
-  expect(lines).toBeGreaterThanOrEqual(20)
-  await expect(flood.locator('.brief-lines')).toHaveAttribute('aria-hidden', 'true')
+  // Every line is in the list from the start, for screen readers
+  expect(await flood.locator('.brief-lines li').count()).toBeGreaterThanOrEqual(20)
   await flood.scrollIntoViewIfNeeded()
   const button = flood.getByRole('button', { name: 'Pause: the client brief' })
   await expect(button).toBeVisible()
   await expect(flood.locator('.brief.ended')).toHaveCount(1, { timeout: 15000 })
   await expect(flood.locator('.count')).toHaveText(String(total))
   await expect(flood.getByRole('button', { name: 'Replay: the client brief' })).toBeVisible()
+  // Then the list scrolls, from the keyboard too, and the developer's part is still in view
+  const list = flood.getByRole('region', { name: /client brief/ })
+  await expect(list).toHaveAttribute('tabindex', '0')
+  expect(await list.evaluate(element => element.scrollHeight > element.clientHeight && element.scrollTop > 0)).toBe(true)
+  await expect(flood.locator('.yours li').last()).toBeInViewport()
+  await expect(flood.getByRole('link', { name: 'See all the features' })).toBeVisible()
   await page.close()
 })
 
 test('home - the dotted line keeps clear of the words, buttons and code', async ({ page }) => {
   const near = () => page.evaluate(() => {
-    const things = [...document.querySelectorAll('.home-page :is(h1, h2, p, .go a, button, .who > div, .cb, .more)')]
+    const things = [...document.querySelectorAll('.home-page :is(h1, h2, p, .go a, button, .steps .who > a, .cb, .more)')]
       .map(thing => ({ name: `${thing.tagName} ${thing.textContent?.trim().slice(0, 30)}`, ...thing.getBoundingClientRect().toJSON() }))
       .filter(thing => thing.width)
     const marks = [...document.querySelectorAll('.line-art > *')].map(mark => mark.getBoundingClientRect())
@@ -108,6 +112,50 @@ test('home - the dotted line keeps clear of the words, buttons and code', async 
   // Phones have no line
   await page.setViewportSize({ width: 390, height: 844 })
   await expect(page.locator('.line-art > *')).toHaveCount(0)
+})
+
+test('home - the dotted line follows a live resize, and every arrow meets its step', async ({ page }) => {
+  // Each step's heading and each Built for card has an arrow head just above it
+  const misses = () => page.evaluate(() => {
+    const marks = [...document.querySelectorAll('.line-art > *')].map(mark => mark.getBoundingClientRect())
+    const em = parseFloat(getComputedStyle(document.querySelector('.steps')!).fontSize)
+    const targets = [...document.querySelectorAll('.steps > section:not(:first-child) h2, .steps .who > a')]
+      .map(target => ({ name: target.textContent?.trim().slice(0, 30), box: target.getBoundingClientRect() }))
+    return {
+      marks: marks.length,
+      missed: targets.filter(({ box }) => !marks.some(mark => mark.bottom <= box.top + 2 && mark.bottom >= box.top - em * 3
+        && mark.right >= box.left - em * 6 && mark.left <= box.right + em * 6)).map(({ name }) => name)
+    }
+  })
+  await page.setViewportSize({ width: 1440, height: 900 })
+  await page.goto('/')
+  await page.waitForLoadState('networkidle')
+  for (const [width, height] of [[1440, 900], [1024, 768], [768, 1024], [390, 844], [1280, 800]] as const) {
+    await page.setViewportSize({ width, height })
+    await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))))
+    await page.waitForTimeout(300)
+    const { marks, missed } = await misses()
+    if (width < 900) {
+      // Stacked layouts and phones have no line
+      expect(marks, `${width} wide`).toBe(0)
+      continue
+    }
+    expect(marks, `${width} wide`).toBeGreaterThan(100)
+    expect(missed, `${width} wide`).toEqual([])
+  }
+})
+
+test('home - Built for links to its three pages, with an arrow to each', async ({ page }) => {
+  for (const [width, height, part] of [[1440, 900, '.steps'], [390, 844, '.phone']] as const) {
+    await page.setViewportSize({ width, height })
+    await page.goto('/')
+    await page.waitForLoadState('networkidle')
+    const links = page.locator(`${part} .who a`)
+    await expect(links).toHaveText(['Developers →', 'Agencies →', 'Content managers →'])
+    for (const [index, path] of ['/built-for/developers', '/built-for/agencies', '/built-for/content-managers'].entries()) {
+      await expect(links.nth(index)).toHaveAttribute('href', path)
+    }
+  }
 })
 
 test('home - phones get their own order, and one clip plays at a time', async ({ page }) => {
@@ -142,7 +190,7 @@ test('home - readable without JavaScript', async ({ browser, baseURL }) => {
   await page.goto('/')
   await expect(page.locator('.steps').getByText('class Sign extends AbstractComponent')).toBeVisible()
   await expect(page.locator('.steps .flood .brief.ended ol li').first()).toBeAttached()
-  await expect(page.locator('.steps .flood .brief-end a')).toBeVisible()
+  await expect(page.locator('.steps .flood .brief-after a')).toBeVisible()
   await context.close()
 })
 

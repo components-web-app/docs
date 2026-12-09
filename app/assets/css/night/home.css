@@ -602,13 +602,28 @@
     height: calc(var(--row) * 5);
     overflow: hidden;
   }
-  .brief.moving .brief-lines {
+  .brief.moving:not(.ended) .brief-lines {
     -webkit-mask: linear-gradient(transparent, #000 calc(var(--row) * 1.1));
     mask: linear-gradient(transparent, #000 calc(var(--row) * 1.1));
   }
+  /* While it plays, the newest line is on the bottom row; once it's finished, the list scrolls */
   .brief ol {
-    translate: 0 calc(var(--shift) * var(--row) * -1);
+    translate: 0 calc(var(--shift) * var(--row));
     transition: translate .35s ease;
+  }
+  .brief.ended ol {
+    translate: none;
+    transition: none;
+  }
+  .brief.ended .brief-lines {
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    scrollbar-color: var(--cwa-line-bold) transparent;
+  }
+  .brief-lines:focus-visible {
+    outline: 2px solid var(--cwa-text);
+    outline-offset: -2px;
   }
   .brief :is(ol, .yours) li {
     display: flex;
@@ -632,8 +647,7 @@
     opacity: 1;
   }
   .brief ol li.done i {
-    border-color: rgb(255 236 214 / .3);
-    background: rgb(255 236 214 / .12);
+    border-color: rgb(255 236 214 / .22);
   }
   .brief ol li i::after {
     content: "";
@@ -642,7 +656,7 @@
     top: 1px;
     width: 5px;
     height: 10px;
-    border: solid var(--cwa-text);
+    border: solid var(--cwa-tick);
     border-width: 0 2px 2px 0;
     rotate: 45deg;
     opacity: 0;
@@ -651,19 +665,17 @@
   .brief ol li.done i::after {
     opacity: 1;
   }
-  /* Written in left to right, then struck through, on one line or two */
+  /* Written in left to right, then greyed once it's ticked */
   .brief ol span {
     clip-path: inset(0 100% 0 0);
     color: var(--cwa-text);
-    text-decoration: line-through 1.5px transparent;
-    transition: clip-path var(--w) linear, color .3s, text-decoration-color .25s;
+    transition: clip-path var(--w) linear, color .3s;
   }
   .brief ol li.on span {
     clip-path: inset(-4px -4px -4px 0);
   }
   .brief ol li.done span {
-    color: var(--cwa-muted);
-    text-decoration-color: currentColor;
+    color: var(--cwa-dim);
   }
   .brief .yours {
     border-top: 1px solid var(--warm);
@@ -684,26 +696,7 @@
     font-size: 14px;
     font-weight: 500;
   }
-  .brief-end.brief-end {
-    max-width: none;
-    margin: 0;
-    padding: 16px 28px 20px;
-    border-top: 1px solid var(--warm);
-    font-size: 16px;
-    color: var(--cwa-muted);
-    opacity: 0;
-    transition: opacity .5s .3s;
-  }
-  .brief-end a {
-    color: var(--cwa-teal);
-    text-decoration: underline;
-    text-decoration-color: var(--cwa-teal-deep);
-    text-underline-offset: .25em;
-  }
-  .brief-end a:hover {
-    color: var(--cwa-text);
-  }
-  .brief.ended :is(.yours, .brief-end) {
+  .brief.ended .yours {
     opacity: 1;
     translate: none;
   }
@@ -711,16 +704,26 @@
   .brief.quick * {
     transition: none !important;
   }
-  .flood > button {
+  .brief-after {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    width: min(760px, 100%);
+    margin-top: 28px;
+  }
+  .brief-after .go {
+    margin: 0;
+  }
+  .brief-after > button {
     display: flex;
     align-items: center;
     justify-content: center;
     width: 44px;
     height: 44px;
-    margin: 8px 0 0 min(716px, calc(100% - 44px));
-    align-self: center;
+    margin-right: -12px;
   }
-  .flood > button svg {
+  .brief-after > button svg {
     width: 20px;
     height: 20px;
     fill: currentColor;
@@ -855,8 +858,7 @@
       line-height: 21px;
     }
     .brief-head,
-    .brief :is(ol, .yours) li,
-    .brief-end.brief-end {
+    .brief :is(ol, .yours) li {
       padding-inline: 16px;
     }
     .brief :is(ol, .yours) li {

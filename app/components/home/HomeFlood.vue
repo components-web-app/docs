@@ -1,11 +1,11 @@
 <script setup lang="ts">
 /*
  * A client's brief for the cheese shop, worked through once when it scrolls into view: each line
- * is written in, ticked and struck through, slowly at first, then quicker, while the counter runs
- * up to every feature CWA has. Two lines stay at the end, the developer's part. The lines are the
- * `brief` lines in content/features.yml, so the Features page and this list stay one list.
- * Screen readers get the lines as a plain list; without JavaScript, or with less motion, it's
- * finished from the start.
+ * comes in at the bottom and is ticked, slowly at first, then quicker, while the list moves up and
+ * the counter runs up to every feature CWA has. Two lines stay below it, the developer's part.
+ * Then the list scrolls, so every line can be read. The lines are the `brief` lines in
+ * content/features.yml, so the Features page and this list stay one list. Without JavaScript,
+ * or with less motion, it's finished from the start.
  */
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 const props = defineProps<{ flood: any, brief: { total: number, lines: string[] } }>()
@@ -33,9 +33,18 @@ const shown = computed(() => plan.value.filter(line => line.at <= elapsed.value)
 const done = computed(() => plan.value.filter(line => line.at + line.write <= elapsed.value).length)
 const ended = computed(() => elapsed.value >= end.value)
 const count = computed(() => ended.value ? total.value : Math.round(total.value * done.value / Math.max(1, lines.value.length)))
-const shift = computed(() => Math.max(0, shown.value - ROWS))
+// The newest line sits on the bottom row
+const shift = computed(() => ROWS - shown.value)
 
 const section = useTemplateRef('section')
+const scroller = useTemplateRef('scroller')
+// Once it's finished, the list scrolls, starting at the end; while it plays, it doesn't scroll
+watch(ended, async (now) => {
+  await nextTick()
+  scroller.value?.scrollTo({ top: now ? scroller.value.scrollHeight : 0, behavior: 'instant' })
+  // The dotted line round it measures again
+  if (now) dispatchEvent(new Event('cwa:relayout'))
+}, { flush: 'post' })
 const calm = ref(false)
 const quick = ref(false)
 const state = ref<'play' | 'pause' | 'replay'>('play')
@@ -74,6 +83,7 @@ function toggle() {
 }
 
 onMounted(() => {
+  scroller.value?.scrollTo({ top: scroller.value.scrollHeight, behavior: 'instant' })
   calm.value = matchMedia('(prefers-reduced-motion: reduce)').matches
   if (calm.value || !section.value) {
     return
@@ -100,7 +110,7 @@ onBeforeUnmount(() => {
     />
     <div
       class="brief"
-      :class="{ quick, ended, moving: shift > 0 }"
+      :class="{ quick, ended, moving: shift < 0 }"
       :style="{ '--shift': shift }"
     >
       <div
@@ -110,26 +120,12 @@ onBeforeUnmount(() => {
         <span>{{ flood.brief }}</span>
         <span class="count">{{ count }}</span>
       </div>
-      <h3 class="sr-only">
-        {{ flood.brief }}
-      </h3>
-      <ul class="sr-only">
-        <li
-          v-for="line in lines"
-          :key="line"
-        >
-          {{ line }}: done
-        </li>
-        <li
-          v-for="line in flood.yours"
-          :key="line"
-        >
-          {{ line }}: {{ flood.yoursLabel }}
-        </li>
-      </ul>
       <div
+        ref="scroller"
         class="brief-lines"
-        aria-hidden="true"
+        role="region"
+        :aria-label="flood.brief"
+        :tabindex="ended ? 0 : undefined"
       >
         <ol>
           <li
@@ -138,32 +134,27 @@ onBeforeUnmount(() => {
             :class="{ on: i < shown, done: i < done }"
             :style="{ '--w': `${plan[i]!.write}ms` }"
           >
-            <i /><span>{{ line }}</span>
+            <i aria-hidden="true" /><span>{{ line }}</span>
           </li>
         </ol>
       </div>
-      <ul
-        class="yours"
-        aria-hidden="true"
-      >
+      <ul class="yours">
         <li
           v-for="line in flood.yours"
           :key="line"
         >
-          <i /><span>{{ line }}</span><small>{{ flood.yoursLabel }}</small>
+          <i aria-hidden="true" /><span>{{ line }}</span><small>{{ flood.yoursLabel }}</small>
         </li>
       </ul>
-      <p class="brief-end">
-        {{ words(flood.end) }} <NuxtLink to="/features">
-          {{ flood.more }}
-        </NuxtLink>
-      </p>
     </div>
-    <HomePlayButton
-      v-if="!calm"
-      :state="state"
-      name="the client brief"
-      @click="toggle"
-    />
+    <div class="brief-after">
+      <NightLinks :links="flood.links" />
+      <HomePlayButton
+        v-if="!calm"
+        :state="state"
+        name="the client brief"
+        @click="toggle"
+      />
+    </div>
   </section>
 </template>
