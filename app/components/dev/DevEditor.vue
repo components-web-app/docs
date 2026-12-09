@@ -17,8 +17,9 @@ const props = defineProps<{
   fresh?: boolean
   peek?: { to?: CodeSample, path: string }
 }>()
-const emit = defineEmits<{ end: [ms: number], fit: [px: number] }>()
+const emit = defineEmits<{ end: [ms: number], fit: [px: number], touch: [] }>()
 
+const uid = useId()
 const PER_CHAR = 15
 const PEEK = 2600
 // Lines that are only scaffolding: shown at once, and dim
@@ -103,7 +104,25 @@ const plan = computed(() => {
   }
   return { at, shifts, end: time }
 })
-const peeking = computed(() => !!props.peek && props.t >= plan.value.end + 300)
+// The second tab shows for a moment once the typing is done; a reader who picks a tab gets that file, finished
+const picked = ref<'main' | 'peek'>()
+const peeking = computed(() => !!props.peek && (picked.value ? picked.value === 'peek' : props.t >= plan.value.end + 300))
+const done = computed(() => !!picked.value)
+const tabs = useTemplateRef<HTMLButtonElement[]>('tabs')
+function choose(which: 'main' | 'peek', focus = false) {
+  picked.value = which
+  emit('touch')
+  if (focus) {
+    nextTick(() => tabs.value?.[which === 'peek' ? 1 : 0]?.focus())
+  }
+}
+function arrow(event: KeyboardEvent) {
+  if (['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) {
+    event.preventDefault()
+    const next = event.key === 'Home' ? 'main' : event.key === 'End' ? 'peek' : peeking.value ? 'main' : 'peek'
+    choose(next, true)
+  }
+}
 
 const shift = computed(() => {
   let current = 0
@@ -143,8 +162,8 @@ const lines = computed(() => {
   return (props.to?.lines ?? []).map((line, index) => {
     const at = plan.value.at.get(index)
     const dim = BOILERPLATE.test(source[index]!)
-    if (!at) {
-      return { ...line, caret: false, lit: false, dim }
+    if (!at || done.value) {
+      return { ...line, caret: false, lit: !!at && !dim && !!source[index]!.trim(), dim }
     }
     const count = Math.max(0, Math.floor((props.t - at[0]) / PER_CHAR))
     // A line is lit once it starts, and only if it has something on it
@@ -156,31 +175,50 @@ const lines = computed(() => {
 <template>
   <div class="ds-editor cb">
     <div class="ds-tabbar">
+      <div
+        v-if="peek"
+        class="ds-tablist"
+        role="tablist"
+        aria-label="Open files"
+        @keydown="arrow"
+      >
+        <button
+          v-for="tab in ([{ id: 'main', path }, { id: 'peek', path: peek.path }] as const)"
+          :id="`${uid}-${tab.id}`"
+          ref="tabs"
+          :key="tab.id"
+          type="button"
+          role="tab"
+          class="ds-tab"
+          :class="{ 'ds-on': (tab.id === 'peek') === peeking }"
+          :aria-selected="(tab.id === 'peek') === peeking"
+          :aria-controls="`${uid}-panel`"
+          :tabindex="(tab.id === 'peek') === peeking ? 0 : -1"
+          @click="choose(tab.id)"
+        >
+          <NightFileIcon :file="tab.path" />
+          {{ file(tab.path) }}
+        </button>
+      </div>
       <span
-        class="ds-tab"
-        :class="{ 'ds-on': !peeking }"
+        v-else
+        class="ds-tab ds-on"
       >
         <NightFileIcon :file="path" />
         {{ file(path) }}
-      </span>
-      <span
-        v-if="peek"
-        class="ds-tab"
-        :class="{ 'ds-on': peeking }"
-      >
-        <NightFileIcon :file="peek.path" />
-        {{ file(peek.path) }}
       </span>
       <small>{{ peeking ? peek!.path : path }}</small>
     </div>
     <div class="ds-term-wrap">
       <pre
+        :id="`${uid}-panel`"
         ref="pre"
         class="ds-scroll"
         :style="{ '--lh': `${lineHeight}px` }"
         tabindex="0"
-        role="region"
-        :aria-label="peeking ? peek!.path : path"
+        :role="peek ? 'tabpanel' : 'region'"
+        :aria-labelledby="peek ? `${uid}-${peeking ? 'peek' : 'main'}` : undefined"
+        :aria-label="peek ? undefined : path"
         @wheel.passive="readerScrolled"
         @touchmove.passive="readerScrolled"
         @keydown="readerScrolled"

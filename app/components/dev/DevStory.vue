@@ -230,6 +230,7 @@ onBeforeUnmount(() => {
                           :t="t"
                           @end="codeEnd = $event"
                           @fit="fit = $event"
+                          @touch="pick('code')"
                         />
                       </Transition>
                     </div>

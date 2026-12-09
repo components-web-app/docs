@@ -418,6 +418,25 @@
     font: 500 13px/1 var(--cwa-font);
     color: #e4e4e7;
   }
+  /* Two open files are real tabs: a click or the arrow keys show the other file */
+  .ds-tablist {
+    display: flex;
+    align-self: stretch;
+    align-items: end;
+  }
+  button.ds-tab {
+    border-width: 2px 0 0;
+    border-style: solid;
+    cursor: pointer;
+  }
+  button.ds-tab:not(.ds-on):hover {
+    background: #1b1e26;
+    color: #e4e4e7;
+  }
+  button.ds-tab:focus-visible {
+    outline: 2px solid var(--cwa-teal);
+    outline-offset: -2px;
+  }
   /* With two files open, the other one's tab is quieter */
   .ds-tab:not(.ds-on):has(~ .ds-tab),
   .ds-tab ~ .ds-tab:not(.ds-on) {

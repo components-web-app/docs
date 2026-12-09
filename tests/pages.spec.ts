@@ -267,6 +267,15 @@ test('developers - with reduced motion each step is shown finished', async ({ br
   await page.locator('[data-step="4"]').evaluate(step => scrollTo(0, scrollY + step.getBoundingClientRect().top - innerHeight / 2 + step.clientHeight / 2))
   await page.getByRole('button', { name: 'Result' }).click()
   await expect(page.locator('.ds-json')).toContainText('/_api/component/signs/')
+  // Two open files are tabs: a click or the arrow keys show the other one, finished
+  await page.locator('[data-step="6"]').evaluate(step => scrollTo(0, scrollY + step.getBoundingClientRect().top - innerHeight / 2 + step.clientHeight / 2))
+  const tabs = page.getByRole('tablist', { name: 'Open files' })
+  await tabs.getByRole('tab', { name: 'ShopPage.vue' }).click()
+  await expect(tabs.getByRole('tab', { name: 'ShopPage.vue' })).toHaveAttribute('aria-selected', 'true')
+  await expect(page.getByRole('tabpanel')).toContainText('CwaComponentGroup')
+  await page.keyboard.press('ArrowLeft')
+  await expect(tabs.getByRole('tab', { name: 'Sign.vue' })).toBeFocused()
+  await expect(page.getByRole('tabpanel')).toContainText('defaultData')
   await context.close()
 })
 
