@@ -219,10 +219,11 @@ test('developers - the screen follows the story as it scrolls past', async ({ pa
     const top = await page.locator('.ds-screen').evaluate(screen => screen.getBoundingClientRect().top)
     expect(top).toBeGreaterThanOrEqual(0)
     expect(top).toBeLessThan(height / 2)
-    // The client publishes, then the visitor's laptop gets the notice and updates
-    await expect(page.locator('.ds-at-visitor')).toBeAttached({ timeout: 8000 })
-    await expect(page.locator('.ds-notice')).toContainText('The content on this page is outdated')
-    await expect(page.locator('.ds-device').nth(1).locator('.ds-sign')).toHaveText('Christmas cheese', { timeout: 8000 })
+    // The client publishes, then the visitor's window gets the notice and updates
+    await expect(page.locator('.ds-at-visitor')).toBeAttached({ timeout: 10000 })
+    await expect(page.locator('.ds-notice')).toContainText('The content on this page is outdated', { timeout: 5000 })
+    await expect(page.locator('.ds-device').nth(1).locator('.ds-sign')).toHaveText('Fresh brie today', { timeout: 8000 })
+    await expect(page.locator('.ds-device').nth(1).locator('.ds-sign')).toHaveClass(/ds-chalk/)
   }
 })
 
@@ -260,6 +261,12 @@ test('developers - with reduced motion each step is shown finished', async ({ br
   await expect(page.locator('.ds-term-body')).toContainText('Admin:     admin / admin')
   await page.locator('[data-step="5"]').evaluate(step => scrollTo(0, scrollY + step.getBoundingClientRect().top - innerHeight / 2 + step.clientHeight / 2))
   await expect(page.locator('.ds-editor')).toContainText('useCwaResourceModel')
+  // The switch shows what the code does
+  await page.getByRole('button', { name: 'Result' }).click()
+  await expect(page.locator('.ds-sign')).toContainText('Cheese, cut to order')
+  await page.locator('[data-step="4"]').evaluate(step => scrollTo(0, scrollY + step.getBoundingClientRect().top - innerHeight / 2 + step.clientHeight / 2))
+  await page.getByRole('button', { name: 'Result' }).click()
+  await expect(page.locator('.ds-json')).toContainText('/_api/component/signs/')
   await context.close()
 })
 

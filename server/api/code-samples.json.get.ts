@@ -2,6 +2,7 @@ import { createHighlighterCore } from 'shiki/core'
 import { createJavaScriptRegexEngine } from 'shiki/engine/javascript'
 import bash from '@shikijs/langs/bash'
 import css from '@shikijs/langs/css'
+import json from '@shikijs/langs/json'
 import php from '@shikijs/langs/php'
 import typescript from '@shikijs/langs/typescript'
 import vue from '@shikijs/langs/vue'
@@ -13,7 +14,7 @@ import type { CodeSample } from '#shared/code-samples'
  * pages can light single lines up (NightCode.vue) and the browser never loads Shiki.
  */
 
-const LANGS: Record<string, string> = { php: 'php', vue: 'vue', css: 'css', ts: 'typescript', sh: 'bash' }
+const LANGS: Record<string, string> = { php: 'php', vue: 'vue', css: 'css', ts: 'typescript', sh: 'bash', json: 'json' }
 const AROUND: Record<string, [before: string, after: string]> = {
   php: ['<?php', ''],
   typescript: ['const styles = {', '}'],
@@ -25,7 +26,7 @@ const COLOURS = ['#F97583', '#79B8FF', '#B392F0', '#85E89D', '#9ECBFF', '#FFAB70
 export default defineEventHandler(async () => {
   const storage = useStorage('assets:code-samples')
   const shiki = await createHighlighterCore({
-    langs: [bash, css, php, typescript, vue],
+    langs: [bash, css, json, php, typescript, vue],
     themes: [githubDark],
     engine: createJavaScriptRegexEngine({ forgiving: true })
   })

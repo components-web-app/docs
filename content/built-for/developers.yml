@@ -19,6 +19,8 @@ story:
   address: localhost
   back: Back-end
   front: Front-end
+  code: Code
+  result: Result
   steps:
     - title: One command, a running site
       text: <code>pnpm create cwa</code> asks five questions. Then <code>bin/up</code> starts the stack in Docker, loads a home page and prints your login.
@@ -28,16 +30,16 @@ story:
       text: Your components’ entities go in <code>api/src/Entity</code>. Their Vue files go in <code>app/app/cwa/components</code>, beside your layouts and page templates. The rest is plain Symfony and Nuxt.
     - title: Generate a component
       text: The generator asks what kind of component you want, writes <code>Sign.vue</code> and prints the command that makes <code>Sign.php</code>. Both files are new.
-    - title: Give it a field
-      text: The entity is a Doctrine class. One column for the sign’s text is all this one needs.
-    - title: Show it in Vue
-      text: <code>defineCwaConfig</code> names it for the Add dialog and lists its styles. <code>useCwaComponent</code> loads its data, and the template makes the text typeable in edit mode.
-    - title: Create the page template
-      text: Page templates go in <code>app/app/cwa/pages</code>. This one allows only a Sign, so that’s all your client can add here. Pick it as the Page UI when you create a page in the admin.
-    - title: Another style is one more line
+    - title: Create the back-end
+      text: The entity is a Doctrine class with one column for the sign’s text. API Platform gives every sign its own address in the API.
+    - title: Create the front-end
+      text: <code>useCwaComponent</code> loads the sign’s data. In edit mode, the template lets your client type straight into it.
+    - title: Your client can add it
+      text: <code>defineCwaConfig</code> gives the Sign its name and icon in the Add dialog, and the text a new one starts with. The page template’s component group allows only a Sign.
+    - title: A style is one line
       text: Add a line to <code>styles</code> and it’s in the Style menu. Your client picks it, and the sign changes.
-    - title: Draft first, then publish
-      text: Your client’s edits to a live sign stay a draft until they press Publish now. Visitors already on the page are then told there’s a new version.
+    - title: Draft, then publish
+      text: You wrote none of this. Your client’s changes stay a draft until they press Publish now. Visitors already on the page are told there’s a new version.
 
 map:
   title: Underneath, it’s Symfony and Nuxt.

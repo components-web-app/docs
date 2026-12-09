@@ -227,7 +227,7 @@ export function addedLines(before: string[], after: string[]): Set<number> {
 }
 
 /** A folder or file in the screen's file tree. `lit` marks CWA's parts, `ghost` one that comes later. */
-export type TreeRow = { name: string, depth: number, lit?: boolean, dim?: boolean, ghost?: boolean, at?: 'vue' | 'php' | 'page' }
+export type TreeRow = { name: string, depth: number, lit?: boolean, dim?: boolean, ghost?: boolean, at?: 'vue' | 'php' }
 
 export const apiTree: TreeRow[] = [
   { name: 'api/', depth: 0 },
@@ -300,6 +300,5 @@ export const sideTree: TreeRow[] = [
   { name: 'layouts/', depth: 2 },
   { name: 'Simple.vue', depth: 3 },
   { name: 'pages/', depth: 2 },
-  { name: 'SimplePage.vue', depth: 3 },
-  { name: 'ShopPage.vue', depth: 3, at: 'page', lit: true }
+  { name: 'SimplePage.vue', depth: 3 }
 ]

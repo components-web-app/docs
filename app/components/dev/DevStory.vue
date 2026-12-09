@@ -7,7 +7,8 @@ import type { CodeSample } from '#shared/code-samples'
  * reduced motion it's shown finished.
  */
 type Step = { title: string, text: string }
-const props = defineProps<{ steps: Step[], samples: Record<string, CodeSample>, labels: { visitor: string, editor: string, address: string, screen: string, back: string, front: string } }>()
+type Labels = { visitor: string, editor: string, address: string, screen: string, back: string, front: string, code: string, result: string }
+const props = defineProps<{ steps: Step[], samples: Record<string, CodeSample>, labels: Labels }>()
 
 const SCREENS = ['term', 'tree', 'lit', 'gen', 'php', 'vue', 'add', 'style', 'publish'] as const
 const active = ref(0)
@@ -16,31 +17,54 @@ const reduced = ref(false)
 const screen = computed(() => SCREENS[active.value] ?? 'term')
 const sample = (name: string) => props.samples[name]
 
-// What the tree beside the terminal and the files shows
+// What the tree beside the generator shows
 const made = computed(() => {
-  const page = ['add', 'style', 'publish'].includes(screen.value)
   if (screen.value !== 'gen') {
-    return { vue: true, php: true, page }
+    return { vue: true, php: true }
   }
   const times = timeTerm(componentTerminal).times
-  return { vue: t.value >= times[VUE_MADE]!, php: t.value >= times[PHP_MADE]!, page }
+  return { vue: t.value >= times[VUE_MADE]!, php: t.value >= times[PHP_MADE]! }
 })
-// The one file a step is about is lit (the generator makes two)
-type File = 'vue' | 'php' | 'page'
-const lit = computed<File[]>(() => ({ gen: ['vue', 'php'], php: ['php'], add: ['page'] } as Record<string, File[]>)[screen.value] ?? ['vue'])
 
-// The file a step types, and once it's typed, the window shrinks into a corner over what it made
-const MORPH = 600
+// The file a step types: one file grows, one effect at a time. Step 7 also shows the page template.
 const editor = computed(() => ({
-  php: { from: sample('DevSign.gen.php'), to: sample('DevSign.php'), path: 'api/src/Entity/Component/Sign.php', lit: undefined },
-  vue: { from: sample('DevSign.gen.vue'), to: sample('DevSign.vue'), path: 'app/app/cwa/components/Sign/Sign.vue', lit: 'LazyCwaUiInlineEdit' },
-  add: { to: sample('DevShopPage.vue'), path: 'app/app/cwa/pages/ShopPage.vue', fresh: true, lit: 'allowed-components' },
-  style: { from: sample('DevSign.styles.gen.ts'), to: sample('DevSign.styles.ts'), path: 'app/app/cwa/components/Sign/Sign.vue', start: 300, top: 1, lit: 'Price ticket' }
-} as Record<string, { from?: CodeSample, to?: CodeSample, path: string, scriptFirst?: boolean, fresh?: boolean, start?: number, top?: number, lit?: string }>)[screen.value])
-const admin = computed(() => ({ vue: 'inline', add: 'add', style: 'style', publish: 'publish' } as const)[screen.value as 'vue'])
+  php: { from: sample('DevSign.gen.php'), to: sample('DevSign.php'), path: 'src/Entity/Component/Sign.php' },
+  vue: { to: sample('DevSign.vue'), fresh: true, path: 'app/cwa/components/Sign/Sign.vue' },
+  add: { from: sample('DevSign.vue'), to: sample('DevSign.add.vue'), path: 'app/cwa/components/Sign/Sign.vue', peek: { to: sample('DevShopPage.vue'), path: 'app/cwa/pages/ShopPage.vue' } },
+  style: { from: sample('DevSign.add.vue'), to: sample('DevSign.style.vue'), path: 'app/cwa/components/Sign/Sign.vue' }
+} as Record<string, { from?: CodeSample, to?: CodeSample, path: string, fresh?: boolean, peek?: { to?: CodeSample, path: string } }>)[screen.value])
+
+/*
+ * A code step shows its code, then once it's written, what it does. A switch above the screen flips
+ * between the two; once the reader has used it, the step stays where they put it.
+ */
+type Face = 'code' | 'result'
+const HOLD = 1200
+const MORPH = 500
 const codeEnd = ref(Number.POSITIVE_INFINITY)
-watch(screen, () => codeEnd.value = Number.POSITIVE_INFINITY)
-const pip = computed(() => ['vue', 'add', 'style'].includes(screen.value) && t.value >= codeEnd.value)
+const chosen = ref<Face>()
+const pickedAt = ref<number>()
+watch(screen, () => {
+  codeEnd.value = Number.POSITIVE_INFINITY
+  chosen.value = undefined
+  pickedAt.value = undefined
+})
+const flipAt = computed(() => Math.min(codeEnd.value + HOLD, pickedAt.value ?? Number.POSITIVE_INFINITY))
+// With reduced motion nothing flips by itself: the code stays, and the switch shows the result
+const face = computed<Face>(() => chosen.value ?? (!reduced.value && t.value >= codeEnd.value + HOLD ? 'result' : 'code'))
+function pick(next: Face) {
+  if (next === 'result' && pickedAt.value === undefined && t.value < flipAt.value) {
+    pickedAt.value = t.value
+  }
+  chosen.value = next
+}
+const result = computed(() => ({ php: 'json', vue: 'inline', add: 'add', style: 'style', publish: 'publish' } as const)[screen.value as 'php'])
+const resultT = computed(() => screen.value === 'publish' ? t.value : t.value - flipAt.value - MORPH)
+const showResult = computed(() => screen.value === 'publish' || (!!result.value && face.value === 'result'))
+
+// The window fits its file, up to the screen's height; the site uses the same window
+const fit = ref<number>()
+const fitStyle = computed(() => fit.value && screen.value !== 'gen' ? { '--fit': `${fit.value}px` } : undefined)
 
 const list = useTemplateRef<HTMLElement>('list')
 let observer: IntersectionObserver | undefined
@@ -112,7 +136,8 @@ onBeforeUnmount(() => {
     <div class="ds-stage">
       <figure
         class="ds-screen"
-        role="img"
+        :class="{ 'ds-bare': !['term', 'tree', 'lit'].includes(screen) }"
+        role="group"
         :aria-label="`${labels.screen}: ${steps[active]?.title}`"
       >
         <Transition
@@ -144,40 +169,73 @@ onBeforeUnmount(() => {
             v-else
             key="work"
             class="ds-work"
+            :class="{ 'ds-fit': !!fitStyle }"
+            :style="fitStyle"
           >
-            <DevAdmin
-              v-if="admin"
-              class="ds-behind"
-              :class="{ 'ds-shown': pip || screen === 'publish', 'ds-beside': pip }"
-              :step="admin"
-              :t="screen === 'publish' ? t : t - codeEnd - MORPH"
-              :labels="labels"
-            />
             <div
-              class="ds-code"
-              :class="{ 'ds-pip': pip, 'ds-gone': screen === 'publish' }"
+              v-if="result && screen !== 'publish'"
+              class="ds-switch"
+              role="group"
+              :aria-label="labels.screen"
+              :data-face="face"
             >
-              <div :class="['ds-split', { 'ds-wide': screen === 'gen', 'ds-narrow': screen === 'vue' || screen === 'style' }]">
-                <DevTree
-                  class="ds-side"
-                  :rows="sideTree"
-                  :made="made"
-                  :lit="lit"
+              <button
+                type="button"
+                :aria-pressed="face === 'code'"
+                @click="pick('code')"
+              >
+                {{ labels.code }}
+              </button>
+              <button
+                type="button"
+                :aria-pressed="face === 'result'"
+                @click="pick('result')"
+              >
+                {{ labels.result }}
+              </button>
+            </div>
+            <div class="ds-win">
+              <Transition name="ds-face">
+                <DevAdmin
+                  v-if="showResult && result"
+                  :key="result"
+                  class="ds-face"
+                  :step="result"
+                  :t="resultT"
+                  :labels="labels"
+                  :json="sample('DevSign.json')"
                 />
-                <DevTerm
-                  v-if="screen === 'gen'"
-                  :script="componentTerminal"
-                  :t="t"
-                />
-                <DevEditor
-                  v-else-if="editor"
-                  :key="screen"
-                  v-bind="editor"
-                  :t="t"
-                  :hold="pip ? editor.lit : undefined"
-                  @end="codeEnd = $event"
-                />
-              </div>
+                <div
+                  v-else
+                  class="ds-face ds-code"
+                >
+                  <div :class="['ds-split', screen === 'gen' ? 'ds-wide' : 'ds-narrow']">
+                    <DevTree
+                      class="ds-side"
+                      :rows="sideTree"
+                      :made="made"
+                      :lit="['vue', 'php']"
+                    />
+                    <div class="ds-pane">
+                      <Transition name="ds-swap">
+                        <DevTerm
+                          v-if="screen === 'gen'"
+                          :script="componentTerminal"
+                          :t="t"
+                        />
+                        <DevEditor
+                          v-else-if="editor"
+                          :key="screen"
+                          v-bind="editor"
+                          :t="t"
+                          @end="codeEnd = $event"
+                          @fit="fit = $event"
+                        />
+                      </Transition>
+                    </div>
+                  </div>
+                </div>
+              </Transition>
             </div>
           </div>
         </Transition>

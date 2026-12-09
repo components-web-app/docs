@@ -1,0 +1,29 @@
+<script setup lang="ts">
+import type { IriProp } from '#cwa/composables/cwa-resource'
+
+defineCwaConfig({
+  name: 'Sign',
+  description: 'One line on a shop sign',
+  icon: 'lucide:signpost',
+  defaultData: { text: 'Cheese, cut to order' },
+  styles: {
+    chalk: { label: 'Chalkboard', classes: 'bg-black text-white' },
+  },
+})
+
+const props = defineProps<IriProp>()
+const { resource, exposeMeta, $cwa } = useCwaComponent(props)
+const text = useCwaResourceModel<string>(toRef(props, 'iri'), 'text')
+defineExpose(exposeMeta)
+</script>
+
+<template>
+  <p class="px-6 py-4 text-2xl">
+    <LazyCwaUiInlineEdit
+      v-if="$cwa.admin.isEditing"
+      :model="text"
+      label="Sign"
+    />
+    <template v-else>{{ resource?.data?.text }}</template>
+  </p>
+</template>

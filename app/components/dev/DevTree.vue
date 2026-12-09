@@ -6,8 +6,8 @@
  */
 const props = defineProps<{
   rows: TreeRow[]
-  made?: { vue?: boolean, php?: boolean, page?: boolean }
-  lit?: ('vue' | 'php' | 'page')[]
+  made?: { vue?: boolean, php?: boolean }
+  lit?: ('vue' | 'php')[]
   head?: { label: string, logos: string[] }
 }>()
 const { baseURL } = useRuntimeConfig().app

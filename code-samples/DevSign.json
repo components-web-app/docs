@@ -1,0 +1,16 @@
+{
+  "@context": "/_api/contexts/Sign",
+  "@id": "/_api/component/signs/0193b7e2-4f6a-7c1d-9a3e-5b2f8c4d1e07",
+  "@type": "Sign",
+  "text": "Cheese, cut to order",
+  "uiComponent": null,
+  "uiClassNames": null,
+  "publishedAt": "2026-12-09T10:30:00+00:00",
+  "_metadata": {
+    "publishable": {
+      "published": true,
+      "publishedAt": "2026-12-09T10:30:00+00:00",
+      "locationCount": 1
+    }
+  }
+}

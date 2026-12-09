@@ -3,8 +3,9 @@
  * On phones the screen is pinned under the header and the steps pass beneath it.
  */
 :where(.promo) {
+  /* Clear space between the hero's rule and the first step */
   .top + section.story {
-    padding-top: 0;
+    padding-top: clamp(64px, 8vw, 120px);
   }
   .ds {
     --ds-h: min(600px, calc(100svh - var(--bar) - 120px));
@@ -30,7 +31,7 @@
     transition: background .5s ease-in-out, border-color .5s ease-in-out, box-shadow .5s ease-in-out;
   }
   /* When the website is the subject, the screen becomes the laptop */
-  .ds-screen:has(.ds-behind.ds-shown) {
+  .ds-screen.ds-bare {
     border-color: transparent;
     background: transparent;
     box-shadow: none;
@@ -349,6 +350,7 @@
     display: grid;
     grid-template-columns: minmax(0, 15em) minmax(0, 1fr);
     grid-template-rows: minmax(0, 1fr);
+    height: 100%;
     transition: grid-template-columns .5s ease-in-out;
   }
   /* Once the files exist, the tree makes way for the file */
@@ -360,7 +362,7 @@
   }
   /* While the generator runs, the terminal takes most of the width */
   .ds-split.ds-wide {
-    grid-template-columns: minmax(0, 190px) minmax(0, 1fr);
+    grid-template-columns: minmax(0, 215px) minmax(0, 1fr);
     height: 100%;
   }
   .ds-split > * {
@@ -416,6 +418,13 @@
     font: 500 13px/1 var(--cwa-font);
     color: #e4e4e7;
   }
+  /* With two files open, the other one's tab is quieter */
+  .ds-tab:not(.ds-on):has(~ .ds-tab),
+  .ds-tab ~ .ds-tab:not(.ds-on) {
+    border-top-color: transparent;
+    background: transparent;
+    color: #a1a1aa;
+  }
   .ds-tabbar small {
     overflow: hidden;
     align-self: center;
@@ -466,71 +475,69 @@
     color: #e4e4e7;
   }
 
-  /* The admin on a page, with a few lines of code above it */
-  /* The code's window, full size while it types, then small in a corner over what it made */
+  /* A code step's window: its code, or once written, what it does. It fits its file. */
   .ds-work {
     position: relative;
     height: 100%;
   }
-  .ds-behind {
+  .ds-win {
     position: absolute;
     inset: 0;
-    opacity: 0;
-    transition: opacity .5s ease-in-out;
-  }
-  .ds-behind.ds-shown {
-    opacity: 1;
-  }
-  /* The site moves over for the small code window, which overlaps its edge */
-  .ds-behind .ds-device {
-    transition: padding .6s ease-in-out;
-  }
-  .ds-behind.ds-beside .ds-device {
-    padding-left: calc(46% - 10px);
-    padding-right: 24px;
-  }
-  .ds .ds-pip .ds-editor code > span {
-    padding-left: calc(14px + var(--i) * 1ch);
-  }
-  .ds .ds-pip .ds-editor code > span::before {
-    display: none;
-  }
-  .ds-code {
-    position: absolute;
-    top: 0;
-    left: 0;
-    z-index: 2;
-    width: 100%;
-    height: 100%;
     overflow: hidden;
-    border: 1px solid transparent;
-    background: #121214;
-    transition: top .6s ease-in-out, left .6s ease-in-out, width .6s ease-in-out, height .6s ease-in-out, opacity .4s ease-in-out, border-radius .6s;
-  }
-  .ds-code.ds-pip,
-  .ds-code.ds-gone {
-    top: 22%;
-    left: 14px;
-    width: 46%;
-    height: 56%;
-    border-color: #52525b;
+    border: 1px solid #3f3f46;
     border-radius: 10px;
-    box-shadow: 0 24px 60px -12px #000c;
+    background: #121214;
+    box-shadow: 0 30px 80px -30px #000;
+    transition: top .5s ease-in-out, height .5s ease-in-out;
   }
-  .ds-code.ds-gone {
+  .ds-fit .ds-win {
+    top: calc((100% - min(100%, var(--fit))) / 2);
+    bottom: auto;
+    height: min(100%, var(--fit));
+  }
+  .ds-face {
+    position: absolute;
+    inset: 0;
+  }
+  .ds-face-enter-active,
+  .ds-face-leave-active {
+    transition: opacity .45s ease-in-out;
+  }
+  .ds-face-enter-from,
+  .ds-face-leave-to {
     opacity: 0;
-    pointer-events: none;
   }
-  .ds-pip .ds-split,
-  .ds-gone .ds-split {
-    grid-template-columns: 0 minmax(0, 1fr);
+  /* The result fills the window: its browser has no frame of its own */
+  .ds-win .ds-laptop {
+    height: 100%;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
   }
-  .ds-pip .ds-side,
-  .ds-gone .ds-side {
-    visibility: hidden;
+  /* The API's answer, as a browser shows JSON */
+  .ds-fit .ds-switch {
+    top: calc((100% - min(100%, var(--fit))) / 2 - 46px);
   }
-  .ds .ds-pip .ds-editor pre {
-    font-size: 12px;
+  .ds-json {
+    flex: 1;
+    margin: 0;
+    padding: 14px 18px;
+    overflow: auto;
+    background: #121214;
+    font: 13px/1.6 var(--cwa-mono);
+    color: #e1e4e8;
+  }
+  .ds-json code > span {
+    display: block;
+    padding-left: calc(var(--i) * 1ch);
+    white-space: pre;
+  }
+  /* Boilerplate in a file stays dim */
+  .ds .ds-editor code > span.ds-dim {
+    opacity: .5;
+  }
+  .ds-sign.ds-blank {
+    min-height: 1.6em;
   }
   .ds-morph-enter-active,
   .ds-morph-leave-active {
@@ -581,35 +588,28 @@
     overflow: hidden;
     background: #fff;
   }
-  /* Two laptops side by side on a track, one in view at a time */
+  /* Browser windows the size of the screen, side by side on a track, one in view at a time */
   .ds-device {
-    align-items: center;
-    padding: 4px 26px 20px;
-  }
-  .ds-who {
-    margin-bottom: 12px;
-    font: 600 12px/1 var(--cwa-font);
-    letter-spacing: .06em;
-    text-transform: uppercase;
-    color: #d4d4d8;
+    position: relative;
   }
   .ds-laptop {
     position: relative;
     width: 100%;
-    padding: 10px;
-    border: 1px solid #52525b;
-    border-radius: 14px 14px 4px 4px;
-    background: #18181b;
+    overflow: hidden;
+    border: 1px solid #3f3f46;
+    border-radius: 10px;
+    box-shadow: 0 30px 80px -30px #000;
   }
-  .ds-laptop::after {
-    content: '';
+  .ds-who {
     position: absolute;
-    right: -22px;
-    bottom: -16px;
-    left: -22px;
-    height: 14px;
-    border-radius: 2px 2px 14px 14px;
-    background: linear-gradient(#71717a, #3f3f46);
+    top: 46px;
+    right: 12px;
+    z-index: 3;
+    padding: 3px 9px;
+    border-radius: 99px;
+    background: #18181b;
+    font: 600 12px/1.2 var(--cwa-font);
+    color: #e4e4e7;
   }
   .ds-browser {
     display: flex;
@@ -676,13 +676,15 @@
     gap: 12px;
     height: 44px;
     padding: 0 12px;
-    border-top: 3px solid #4f8ff7;
-    background: #35302e;
+    border-top: 3px solid #60a5fa;
+    background: #1c1917;
     color: #fff;
   }
   .ds-done {
+    min-width: 72px;
     padding: 6px 14px;
-    background: #1d4ed8;
+    background: #2563eb;
+    text-align: center;
     font-size: 13px;
     font-weight: 600;
   }
@@ -744,24 +746,16 @@
     max-width: none;
     min-height: 66px;
     margin-top: 18px;
+    position: relative;
     padding: 16px 24px;
-    border: 1px solid #d6d3d1;
-    border-radius: 8px;
     font-size: 22px;
     line-height: 32px;
     color: #1c1917;
     transition: background .35s, color .35s;
   }
   .ds-sign.ds-chalk {
-    border-color: #1c1917;
     background: #000;
     color: #fff;
-  }
-  .ds-sign.ds-ticket {
-    border-color: #fcd34d;
-    background: #fcd34d;
-    font-weight: 700;
-    color: #1c1917;
   }
   .ds-page .ds-sign.ds-is-draft {
     outline: 2px solid #f97316;
@@ -955,7 +949,7 @@
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .ds-pointer, .ds-editor code, .ds-tree li, .ds-dialog, .ds-dialog-panel, .ds-sign.ds-fresh, .ds-track, .ds-code, .ds-device, .ds-tree li.ds-row-enter-active, .ds-tree li.ds-row-leave-active, .ds-chevron {
+    .ds-pointer, .ds-editor code, .ds-tree li, .ds-dialog, .ds-dialog-panel, .ds-sign.ds-fresh, .ds-track, .ds-win, .ds-device, .ds-tree li.ds-row-enter-active, .ds-tree li.ds-row-leave-active, .ds-chevron {
       transition: none;
       animation: none;
     }
@@ -965,12 +959,6 @@
   }
 
   @media (max-width: 700px) {
-    /* No room for a second window: once typed, the code makes way for what it made */
-    .ds-code.ds-pip {
-      opacity: 0;
-      pointer-events: none;
-    }
-    .ds-behind.ds-beside .ds-device,
     .ds-device {
       padding: 10px 14px 24px;
     }
@@ -1078,6 +1066,101 @@
     }
     .ds-tabs span:nth-child(2), .ds-tabs span:nth-child(4) {
       display: none;
+    }
+  }
+}
+
+:where(.promo) {
+  /* The code and its result: a switch above the screen picks which is big */
+  .ds-switch {
+    position: absolute;
+    top: -46px;
+    transition: top .5s ease-in-out;
+    right: 0;
+    z-index: 3;
+    display: flex;
+    padding: 3px;
+    border: 1px solid #3f3f46;
+    border-radius: 99px;
+    background: #18181b;
+  }
+  .ds-switch::before {
+    content: "";
+    position: absolute;
+    top: 3px;
+    bottom: 3px;
+    left: 3px;
+    width: calc(50% - 3px);
+    border-radius: 99px;
+    background: #3f3f46;
+    transition: translate .35s ease-in-out;
+  }
+  .ds-switch[data-face="result"]::before {
+    translate: 100% 0;
+  }
+  .ds-switch button {
+    position: relative;
+    min-width: 76px;
+    padding: 5px 14px;
+    border-radius: 99px;
+    font: 600 13px/1.2 var(--cwa-font);
+    color: #a1a1aa;
+    cursor: pointer;
+    transition: color .35s;
+  }
+  .ds-switch button[aria-pressed="true"] {
+    color: #fff;
+  }
+  .ds-switch button:focus-visible {
+    outline: 2px solid var(--cwa-teal);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ds-switch::before, .ds-win, .ds-face-enter-active, .ds-face-leave-active {
+      transition: none;
+      animation: none;
+    }
+  }
+  @media (max-width: 700px) {
+    .ds-switch,
+    .ds-fit .ds-switch {
+      top: -42px;
+    }
+  }
+}
+
+:where(.promo) {
+  /* The terminal and the file it made swap in one place: the file grows out of its row in the tree */
+  .ds-pane {
+    position: relative;
+    min-width: 0;
+  }
+  .ds-pane > * {
+    position: absolute;
+    inset: 0;
+  }
+  .ds-swap-enter-active,
+  .ds-swap-leave-active {
+    transition: opacity .45s ease-in-out, scale .45s ease-in-out;
+  }
+  .ds-swap-enter-active {
+    transform-origin: 0 30%;
+  }
+  .ds-swap-enter-from {
+    opacity: 0;
+    scale: .9;
+  }
+  .ds-swap-leave-to {
+    opacity: 0;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .ds-swap-enter-active,
+    .ds-swap-leave-active {
+      transition: opacity .2s;
+    }
+    .ds-swap-enter-from {
+      scale: 1;
     }
   }
 }

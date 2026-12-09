@@ -54,7 +54,7 @@ const tile = (name: string) => `tile-${name.toLowerCase().replace('frankenphp', 
         <DevStory
           :steps="page.story.steps"
           :samples="samples ?? {}"
-          :labels="{ visitor: page.story.visitor, editor: page.story.editor, address: page.story.address, screen: page.story.screen, back: page.story.back, front: page.story.front }"
+          :labels="{ visitor: page.story.visitor, editor: page.story.editor, address: page.story.address, screen: page.story.screen, back: page.story.back, front: page.story.front, code: page.story.code, result: page.story.result }"
         />
       </div>
     </section>
