@@ -205,7 +205,10 @@ test('developers - the screen follows the story as it scrolls past', async ({ pa
     const story = page.locator('.ds')
     const reach = (index: number) => page.locator(`[data-step="${index}"]`).evaluate((step) => {
       const box = step.getBoundingClientRect()
-      scrollTo(0, scrollY + box.top - innerHeight * (innerWidth < 701 ? 0.68 : 0.5) + (innerWidth < 701 ? 0 : box.height / 2))
+      // The screen's middle, where a step opens
+      const stage = document.querySelector<HTMLElement>('.ds-stage')!
+      const middle = innerWidth < 701 ? innerHeight * 0.68 : parseFloat(getComputedStyle(stage).top) + stage.offsetHeight / 2
+      scrollTo(0, scrollY + box.top - middle + (innerWidth < 701 ? 0 : box.height / 2))
     })
     // The terminal types, then the folders, the generator, the two files and the admin
     for (const [index, screen] of [[0, 'term'], [1, 'tree'], [3, 'gen'], [5, 'vue'], [6, 'add'], [8, 'publish']] as const) {
@@ -216,7 +219,10 @@ test('developers - the screen follows the story as it scrolls past', async ({ pa
     const top = await page.locator('.ds-screen').evaluate(screen => screen.getBoundingClientRect().top)
     expect(top).toBeGreaterThanOrEqual(0)
     expect(top).toBeLessThan(height / 2)
-    await expect(page.locator('.ds-inset')).toContainText('Christmas cheese', { timeout: 8000 })
+    // The client publishes, then the visitor's laptop gets the notice and updates
+    await expect(page.locator('.ds-at-visitor')).toBeAttached({ timeout: 8000 })
+    await expect(page.locator('.ds-notice')).toContainText('The content on this page is outdated')
+    await expect(page.locator('.ds-device').nth(1).locator('.ds-sign')).toHaveText('Christmas cheese', { timeout: 8000 })
   }
 })
 
@@ -230,7 +236,10 @@ test('developers - each terminal ends with its last line in view', async ({ brow
     for (const index of [0, 3]) {
       await page.locator(`[data-step="${index}"]`).evaluate((step) => {
         const box = step.getBoundingClientRect()
-        scrollTo(0, scrollY + box.top - innerHeight * (innerWidth < 701 ? 0.68 : 0.5) + (innerWidth < 701 ? 0 : box.height / 2))
+        // The screen's middle, where a step opens
+        const stage = document.querySelector<HTMLElement>('.ds-stage')!
+        const middle = innerWidth < 701 ? innerHeight * 0.68 : parseFloat(getComputedStyle(stage).top) + stage.offsetHeight / 2
+        scrollTo(0, scrollY + box.top - middle + (innerWidth < 701 ? 0 : box.height / 2))
       })
       await expect(page.locator('.ds')).toHaveAttribute('data-screen', index ? 'gen' : 'term')
       await expect.poll(() => page.locator('.ds-term-body').evaluate((body) => {

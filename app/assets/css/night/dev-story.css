@@ -19,23 +19,6 @@
     grid-column: 2;
     grid-row: 1;
   }
-  .ds-logos {
-    position: absolute;
-    bottom: calc(100% + 14px);
-    left: 0;
-    height: 1.1em;
-  }
-  .ds-logos img {
-    height: 1.1em;
-    filter: brightness(0) invert(1);
-    opacity: .8;
-  }
-  .ds-fade-enter-active, .ds-fade-leave-active {
-    transition: opacity .3s;
-  }
-  .ds-fade-enter-from, .ds-fade-leave-to {
-    opacity: 0;
-  }
   .ds-screen {
     position: relative;
     height: var(--ds-h);
@@ -44,13 +27,22 @@
     border-radius: 10px;
     background: #121214;
     box-shadow: 0 30px 80px -30px #000;
+    transition: background .5s ease-in-out, border-color .5s ease-in-out, box-shadow .5s ease-in-out;
+  }
+  /* When the website is the subject, the screen becomes the laptop */
+  .ds-screen:has(.ds-behind.ds-shown) {
+    border-color: transparent;
+    background: transparent;
+    box-shadow: none;
   }
 
   /* The steps */
   .ds-steps {
     grid-column: 1;
     grid-row: 1;
-    padding: calc(var(--ds-h) * .35) 0 calc(var(--ds-h) * .5);
+    /* Step 1's middle starts level with the screen's, and each step reaches that line as it opens */
+    margin-top: calc((var(--ds-h) - 74svh) / 2);
+    padding-bottom: calc(var(--ds-h) * .5);
   }
   .ds-steps > li {
     display: flex;
@@ -76,14 +68,65 @@
   }
 
   /* The terminal */
+  /*
+   * Three surfaces, each always drawn the same way: the terminal is near-black with a centred
+   * "Terminal" title; the editor is slate blue with a file tree, tabs and line numbers; the site is
+   * a light browser on a laptop.
+   */
   .ds-term {
     display: flex;
     flex-direction: column;
     height: 100%;
     min-width: 0;
-    background: #121214;
+    background: #0a0a0b;
+  }
+  .ds-term .ds-cap {
+    justify-content: flex-start;
+    background: #26262a;
+    border-bottom-color: #000;
+  }
+  .ds-term .ds-cap span {
+    position: absolute;
+    left: 50%;
+    margin: 0;
+    color: #d4d4d8;
+    translate: -50% 0;
+  }
+  .ds-term-wrap {
+    position: relative;
+    flex: 1;
+    min-height: 0;
+  }
+  .ds-scroll {
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: transparent transparent;
+  }
+  .ds-scroll:hover,
+  .ds-scroll:focus-visible {
+    scrollbar-color: #52525b transparent;
+  }
+  .ds-scroll:focus-visible {
+    outline: 2px solid var(--cwa-teal);
+    outline-offset: -2px;
+  }
+  .ds-latest {
+    position: absolute;
+    bottom: 12px;
+    left: 50%;
+    translate: -50% 0;
+    z-index: 2;
+    padding: 5px 12px;
+    border: 1px solid #52525b;
+    border-radius: 99px;
+    background: #27272a;
+    box-shadow: 0 8px 20px -6px #000;
+    font: 600 12px/1.2 var(--cwa-font);
+    color: #fff;
+    cursor: pointer;
   }
   .ds-cap {
+    position: relative;
     display: flex;
     flex: none;
     align-items: center;
@@ -106,9 +149,7 @@
   }
   .ds-term-body {
     position: relative;
-    flex: 1;
-    min-height: 0;
-    overflow: hidden;
+    height: 100%;
     padding: 14px 16px;
     font: 12px/18px var(--cwa-mono);
     color: #e4e4e7;
@@ -116,7 +157,6 @@
   .ds-term-body pre {
     margin: 0;
     font: inherit;
-    transition: translate .15s linear;
   }
   .ds-key {
     position: absolute;
@@ -198,7 +238,9 @@
     grid-template-columns: 1fr 1fr;
     gap: 24px;
     height: 100%;
-    padding: 32px;
+    padding: 52px 32px 24px;
+    background: #171a21 radial-gradient(circle at 18px 18px, #3f3f46 5px, transparent 5.5px), radial-gradient(circle at 36px 18px, #3f3f46 5px, transparent 5.5px), radial-gradient(circle at 54px 18px, #3f3f46 5px, transparent 5.5px);
+    background-repeat: no-repeat;
   }
   .ds-tree {
     font: 14px/1 var(--cwa-mono);
@@ -207,11 +249,36 @@
   .ds-tree li {
     display: flex;
     align-items: center;
-    gap: 8px;
-    min-height: 32px;
-    padding: 0 10px 0 calc(10px + var(--d) * 20px);
+    gap: 6px;
+    height: 30px;
+    overflow: hidden;
+    padding: 0 10px 0 calc(6px + var(--d) * 18px);
     border-radius: 6px;
     transition: color .4s, background .4s, opacity .4s;
+  }
+  .ds-chevron {
+    flex: none;
+    color: #71717a;
+    transition: rotate .25s ease-out;
+  }
+  .ds-chevron.ds-open {
+    rotate: 90deg;
+  }
+  .ds-chevron.ds-none {
+    visibility: hidden;
+  }
+  /* A folder opening: its rows ease in one after another, and the rows below ease down */
+  .ds-row-enter-active {
+    transition: height .25s ease-out var(--delay), opacity .25s ease-out var(--delay), translate .25s ease-out var(--delay);
+  }
+  .ds-row-leave-active {
+    transition: height .25s ease-out, opacity .2s ease-out;
+  }
+  .ds-row-enter-from,
+  .ds-row-leave-to {
+    height: 0;
+    opacity: 0;
+    translate: -8px 0;
   }
   .ds-tree-icon {
     flex: none;
@@ -241,7 +308,13 @@
   .ds-tree li.ds-lit {
     color: var(--cwa-teal);
     background: color-mix(in srgb, var(--cwa-teal) 12%, transparent);
-    animation: ds-in .5s ease-out both;
+    animation: ds-glow .5s ease-out calc(var(--delay, 0ms) + 250ms) both;
+  }
+  @keyframes ds-glow {
+    from {
+      color: #e4e4e7;
+      background: transparent;
+    }
   }
   .ds-tree li.ds-lit .ds-tree-icon {
     color: var(--cwa-teal);
@@ -268,6 +341,13 @@
     grid-template-rows: minmax(0, 1fr);
     transition: grid-template-columns .5s ease-in-out;
   }
+  /* Once the files exist, the tree makes way for the file */
+  .ds-split.ds-narrow {
+    grid-template-columns: 0 minmax(0, 1fr);
+  }
+  .ds-narrow .ds-side {
+    visibility: hidden;
+  }
   /* While the generator runs, the terminal takes most of the width */
   .ds-split.ds-wide {
     grid-template-columns: minmax(0, 190px) minmax(0, 1fr);
@@ -276,9 +356,14 @@
   .ds-split > * {
     min-height: 0;
   }
+  .ds-split {
+    background: #14161c;
+  }
   .ds-side {
-    padding: 20px 8px;
-    border-right: 1px solid #2a2a2e;
+    padding: 44px 8px 16px;
+    border-right: 1px solid #0c0d11;
+    background: #171a21 radial-gradient(circle at 18px 18px, #3f3f46 5px, transparent 5.5px), radial-gradient(circle at 36px 18px, #3f3f46 5px, transparent 5.5px), radial-gradient(circle at 54px 18px, #3f3f46 5px, transparent 5.5px);
+    background-repeat: no-repeat;
     font-size: 13px;
   }
   .ds-side li {
@@ -292,36 +377,74 @@
     padding-left: calc(4px + var(--d) * 10px);
   }
 
-  /* A file in an editor */
+  /* A file in an editor: tabs, line numbers, a slate tone */
   .ds-editor.cb {
     display: flex;
     flex-direction: column;
     height: 100%;
     border: 0;
-    background: #121214;
+    border-radius: 0;
+    background: #1b1e26;
   }
-  .ds-editor .cap {
+  .ds-tabbar {
+    display: flex;
     flex: none;
-    min-height: 36px;
-    font-size: 13px;
+    align-items: flex-end;
+    gap: 14px;
+    height: 36px;
+    padding-right: 14px;
+    background: #14161c;
+  }
+  .ds-tab {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    height: 30px;
+    padding: 0 14px;
+    border-top: 2px solid var(--cwa-teal);
+    background: #1b1e26;
+    font: 500 13px/1 var(--cwa-font);
+    color: #e4e4e7;
+  }
+  .ds-tabbar small {
+    overflow: hidden;
+    align-self: center;
+    font: 12px/1 var(--cwa-mono);
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    color: #8b90a0;
   }
   .ds .ds-editor pre {
-    flex: 1;
-    overflow: hidden;
+    position: absolute;
+    inset: 0;
+    height: auto;
+    margin: 0;
     white-space: pre;
-    padding: 16px 0;
+    padding: 14px 0;
+    background: none;
     font-size: 13px;
     line-height: 22px;
   }
   .ds .ds-editor code {
     width: max-content;
-    translate: 0 calc(var(--shift) * -22px);
-    transition: translate .6s ease-in-out;
+    min-width: 100%;
+    counter-reset: ln;
   }
   .ds .ds-editor code > span {
+    position: relative;
     min-height: 22px;
     text-indent: 0;
-    padding-left: calc(16px + var(--i) * 1ch);
+    padding-left: calc(52px + var(--i) * 1ch);
+    padding-right: 16px;
+    counter-increment: ln;
+  }
+  .ds .ds-editor code > span::before {
+    content: counter(ln);
+    position: absolute;
+    left: 0;
+    width: 36px;
+    text-align: right;
+    color: #5c6273;
   }
   .ds-editor code > span.ds-lit {
     border-left-color: var(--cwa-teal);
@@ -334,31 +457,207 @@
   }
 
   /* The admin on a page, with a few lines of code above it */
-  .ds-live {
-    display: flex;
-    flex-direction: column;
+  /* The code's window, full size while it types, then small in a corner over what it made */
+  .ds-work {
+    position: relative;
     height: 100%;
   }
-  .ds-strip.cb {
-    flex: none;
-    height: auto;
-    border-bottom: 1px solid #3f3f46;
+  .ds-behind {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    transition: opacity .5s ease-in-out;
   }
-  .ds .ds-strip pre {
-    flex: none;
-    height: calc(4 * 22px + 20px);
-    padding: 10px 0;
+  .ds-behind.ds-shown {
+    opacity: 1;
+  }
+  /* The site moves over for the small code window, which overlaps its edge */
+  .ds-behind .ds-device {
+    transition: padding .6s ease-in-out;
+  }
+  .ds-behind.ds-beside .ds-device {
+    padding-left: calc(46% - 10px);
+    padding-right: 24px;
+  }
+  .ds .ds-pip .ds-editor code > span {
+    padding-left: calc(14px + var(--i) * 1ch);
+  }
+  .ds .ds-pip .ds-editor code > span::before {
+    display: none;
+  }
+  .ds-code {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 2;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    border: 1px solid transparent;
+    background: #121214;
+    transition: top .6s ease-in-out, left .6s ease-in-out, width .6s ease-in-out, height .6s ease-in-out, opacity .4s ease-in-out, border-radius .6s;
+  }
+  .ds-code.ds-pip,
+  .ds-code.ds-gone {
+    top: 22%;
+    left: 14px;
+    width: 46%;
+    height: 56%;
+    border-color: #52525b;
+    border-radius: 10px;
+    box-shadow: 0 24px 60px -12px #000c;
+  }
+  .ds-code.ds-gone {
+    opacity: 0;
+    pointer-events: none;
+  }
+  .ds-pip .ds-split,
+  .ds-gone .ds-split {
+    grid-template-columns: 0 minmax(0, 1fr);
+  }
+  .ds-pip .ds-side,
+  .ds-gone .ds-side {
+    visibility: hidden;
+  }
+  .ds .ds-pip .ds-editor pre {
+    font-size: 12px;
+  }
+  .ds-morph-enter-active,
+  .ds-morph-leave-active {
+    transition: opacity .3s ease-in-out, scale .3s ease-in-out;
+  }
+  .ds-morph-enter-from,
+  .ds-morph-leave-to {
+    opacity: 0;
+    scale: .96;
+  }
+  .ds-sign.ds-fresh {
+    animation: ds-flash .8s ease-out;
   }
   .ds-admin {
+    position: relative;
+    height: 100%;
+    overflow: hidden;
+    font: 14px/1.4 'DM Sans', system-ui, sans-serif;
+    color: #1c1917;
+  }
+  .ds-track {
+    display: flex;
+    height: 100%;
+    transition: translate .6s ease-in-out;
+  }
+  .ds-at-visitor .ds-track {
+    translate: -100% 0;
+  }
+  .ds-device {
+    display: flex;
+    flex: 0 0 100%;
+    flex-direction: column;
+    min-width: 0;
+    height: 100%;
+  }
+  .ds-laptop {
+    display: flex;
+    flex: 1;
+    min-height: 0;
+  }
+  .ds-window {
     position: relative;
     display: flex;
     flex: 1;
     flex-direction: column;
+    min-width: 0;
     min-height: 0;
     overflow: hidden;
     background: #fff;
-    font: 14px/1.4 'DM Sans', system-ui, sans-serif;
-    color: #1c1917;
+  }
+  /* Two laptops side by side on a track, one in view at a time */
+  .ds-device {
+    align-items: center;
+    padding: 4px 26px 20px;
+  }
+  .ds-who {
+    margin-bottom: 12px;
+    font: 600 12px/1 var(--cwa-font);
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    color: #d4d4d8;
+  }
+  .ds-laptop {
+    position: relative;
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #52525b;
+    border-radius: 14px 14px 4px 4px;
+    background: #18181b;
+  }
+  .ds-laptop::after {
+    content: '';
+    position: absolute;
+    right: -22px;
+    bottom: -16px;
+    left: -22px;
+    height: 14px;
+    border-radius: 2px 2px 14px 14px;
+    background: linear-gradient(#71717a, #3f3f46);
+  }
+  .ds-browser {
+    display: flex;
+    flex: none;
+    align-items: center;
+    gap: 6px;
+    height: 32px;
+    padding: 0 10px;
+    background: #e7e5e4;
+  }
+  .ds-browser i {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: #a8a29e;
+  }
+  .ds-url {
+    flex: 0 1 60%;
+    margin-left: 10px;
+    padding: 3px 10px;
+    border-radius: 6px;
+    background: #fff;
+    font-size: 12px;
+    color: #57534e;
+  }
+  .ds-badge {
+    margin-left: auto;
+    padding: 3px 9px;
+    border-radius: 99px;
+    background: #2563eb;
+    font: 600 12px/1.2 var(--cwa-font);
+    font-style: normal;
+    color: #fff;
+  }
+  .ds-notice {
+    position: absolute;
+    top: 8px;
+    left: 50%;
+    z-index: 3;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 4px 4px 4px 12px;
+    background: #1c1917;
+    box-shadow: 0 10px 30px -8px #0008;
+    font-size: 13px;
+    white-space: nowrap;
+    color: #fff;
+    translate: -50% 0;
+    animation: ds-press .35s ease-out;
+  }
+  .ds-notice b {
+    padding: 4px 10px;
+    background: #2563eb;
+    font-weight: 600;
+  }
+  .ds-empty.ds-off {
+    opacity: 0;
   }
   .ds-bar {
     display: flex;
@@ -396,11 +695,6 @@
   }
   .ds-chip + .ds-you {
     margin-left: 0;
-  }
-  .ds-tick {
-    width: 20px;
-    height: 20px;
-    color: #84cc16;
   }
   .ds-site {
     position: relative;
@@ -450,8 +744,7 @@
   }
   .ds-sign.ds-chalk {
     border-color: #1c1917;
-    background: #1c1917;
-    font-family: Georgia, serif;
+    background: #000;
     color: #fff;
   }
   .ds-sign.ds-ticket {
@@ -474,47 +767,6 @@
   }
   .ds-sign .ds-caret {
     width: 2px;
-  }
-  .ds-inset {
-    position: absolute;
-    right: 16px;
-    bottom: 16px;
-    width: 46%;
-    overflow: hidden;
-    border: 1px solid #d6d3d1;
-    border-radius: 8px;
-    background: #fff;
-    box-shadow: 0 12px 32px -12px #0006;
-    font-size: 12px;
-  }
-  .ds-inset small {
-    display: block;
-    padding: 6px 12px;
-    background: #f5f5f4;
-    font-size: 12px;
-    font-weight: 600;
-    color: #57534e;
-  }
-  .ds-inset .ds-page {
-    padding: 10px 14px 14px;
-  }
-  .ds-inset h4 {
-    font-size: 15px;
-  }
-  .ds-inset .ds-sign {
-    min-height: 0;
-    margin-top: 8px;
-    padding: 8px 12px;
-    font-size: 14px;
-    line-height: 20px;
-  }
-  .ds-inset .ds-sign.ds-fresh {
-    animation: ds-flash .8s ease-out;
-  }
-  @keyframes ds-flash {
-    from {
-      box-shadow: 0 0 0 6px #4ade80;
-    }
   }
   .ds-manager {
     position: relative;
@@ -693,7 +945,7 @@
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .ds-pointer, .ds-editor code, .ds-tree li, .ds-dialog, .ds-dialog-panel, .ds-inset .ds-sign.ds-fresh {
+    .ds-pointer, .ds-editor code, .ds-tree li, .ds-dialog, .ds-dialog-panel, .ds-sign.ds-fresh, .ds-track, .ds-code, .ds-device, .ds-row-enter-active, .ds-row-leave-active, .ds-chevron {
       transition: none;
       animation: none;
     }
@@ -703,6 +955,15 @@
   }
 
   @media (max-width: 700px) {
+    /* No room for a second window: once typed, the code makes way for what it made */
+    .ds-code.ds-pip {
+      opacity: 0;
+      pointer-events: none;
+    }
+    .ds-behind.ds-beside .ds-device,
+    .ds-device {
+      padding: 10px 14px 24px;
+    }
     .ds {
       --ds-h: min(48svh, 400px);
       display: block;
@@ -713,11 +974,6 @@
       margin: 0 calc(var(--side) * -1);
       padding: 44px var(--side) 0;
       background: linear-gradient(var(--cwa-bg) 88%, transparent);
-    }
-    .ds-logos {
-      top: 14px;
-      left: var(--side);
-      bottom: auto;
     }
     .ds-screen {
       border-radius: 8px;
@@ -768,15 +1024,12 @@
       font-size: 12px;
       line-height: 20px;
     }
-    .ds .ds-editor code {
-      translate: 0 calc(var(--shift) * -20px);
-    }
     .ds .ds-editor code > span {
       min-height: 20px;
-      padding-left: calc(10px + var(--i) * 1ch);
+      padding-left: calc(36px + var(--i) * 1ch);
     }
-    .ds .ds-strip pre {
-      height: calc(4 * 20px + 16px);
+    .ds .ds-editor code > span::before {
+      width: 26px;
     }
     .ds-page {
       padding: 12px 16px;
@@ -815,11 +1068,6 @@
     }
     .ds-tabs span:nth-child(2), .ds-tabs span:nth-child(4) {
       display: none;
-    }
-    .ds-inset {
-      right: 8px;
-      bottom: 8px;
-      width: 58%;
     }
   }
 }

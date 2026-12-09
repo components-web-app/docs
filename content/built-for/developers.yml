@@ -14,7 +14,9 @@ hero:
 # The story beside the screen (DevStory.vue). The screen's terminals and files are in app/utils/dev-story.ts and code-samples/DevSign.*
 story:
   screen: What the screen shows
-  visitor: What visitors see
+  visitor: A visitor, already on the page
+  editor: Your client, editing
+  address: localhost
   back: Back-end
   front: Front-end
   steps:
@@ -30,12 +32,12 @@ story:
       text: The entity is a Doctrine class. One column for the sign’s text is all this one needs.
     - title: Show it in Vue
       text: <code>defineCwaConfig</code> names it for the Add dialog and lists its styles. <code>useCwaComponent</code> loads its data, and the template makes the text typeable in edit mode.
-    - title: Your page decides what goes where
-      text: This page template only allows a Sign, so the Add dialog opens straight on it. Your client picks a style and adds it.
+    - title: Create the page template
+      text: Page templates go in <code>app/app/cwa/pages</code>. This one allows only a Sign, so that’s all your client can add here. Pick it as the Page UI when you create a page in the admin.
     - title: Another style is one more line
       text: Add a line to <code>styles</code> and it’s in the Style menu. Your client picks it, and the sign changes.
     - title: Draft first, then publish
-      text: Once a sign is live, your client’s edits wait as a draft with an orange outline. Visitors see the published sign until your client presses Publish now.
+      text: Your client’s edits to a live sign stay a draft until they press Publish now. Visitors already on the page are then told there’s a new version.
 
 map:
   title: Underneath, it’s Symfony and Nuxt.
