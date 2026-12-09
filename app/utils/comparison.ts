@@ -250,8 +250,8 @@ export const COMPARISON_ROWS: ComparisonRow[] = [
   },
   {
     id: 'ai',
-    short: 'An AI assistant works in drafts, as the editor',
-    label: 'An AI assistant can edit, in drafts and with the editor\'s own permissions',
+    short: 'Manage content with your own AI assistant',
+    label: 'Manage content with your own AI assistant',
     cells: {
       cwa: c('yes', 'Drafts unless an admin allows live changes; the admin\'s own permissions; never deletes'),
       wordpress: c('partly', 'An official add-on runs as the signed-in user, but edits no content until a developer adds it'),
