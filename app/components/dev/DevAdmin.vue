@@ -26,6 +26,7 @@ type Scene = {
   sign?: 'plain' | 'chalk'
   status?: 'new' | 'Draft' | 'Live'
   dialog?: boolean
+  hint?: boolean
   tab?: 'ui'
   list?: boolean
   text: string
@@ -55,6 +56,7 @@ const scene = computed<Scene>(() => {
       cursor: !at(500) ? undefined : !at(1600) ? 'edit' : !at(3000) ? 'plus' : !at(4100) ? 'add' : !at(5000) ? 'draft' : undefined,
       editing: at(1000),
       dialog: at(2450) && !added,
+      hint: at(2000) && !at(2300),
       sign: added ? 'plain' : undefined,
       status: !added ? undefined : at(4600) ? 'Draft' : 'new',
       text: OLD_TEXT
@@ -132,6 +134,7 @@ onBeforeUnmount(() => observer?.disconnect())
         <small
           v-if="step === 'publish'"
           class="ds-who"
+          :class="`ds-who-${who}`"
         >{{ who === 'editor' ? labels.editor : labels.visitor }}</small>
         <div class="ds-laptop">
           <div class="ds-window">
@@ -192,7 +195,11 @@ onBeforeUnmount(() => observer?.disconnect())
                     class="ds-empty"
                     :class="{ 'ds-off': !scene.editing }"
                   >
-                    <i data-c="plus" />
+                    <i data-c="plus">+</i>
+                    <small
+                      v-if="scene.hint"
+                      class="ds-hint"
+                    >Visitors see nothing here until a component is added. Use + to add one.</small>
                   </div>
                   <p
                     v-else

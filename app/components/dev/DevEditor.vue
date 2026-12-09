@@ -48,7 +48,14 @@ function measure() {
   const line = parseFloat(style.getPropertyValue('--line')) || 22
   lineHeight.value = Math.min(line, Math.max(line - 7, Math.floor(room / count)))
   rows.value = Math.max(3, Math.floor(room / lineHeight.value))
-  emit('fit', Math.ceil(bar + padding + count * lineHeight.value + 2))
+  chrome.value = bar + padding + 2
+  fit()
+}
+// The window is as tall as the file in front: the peeked file when it's shown
+const chrome = ref(0)
+function fit() {
+  const shown = text(peeking.value ? props.peek?.to : props.to).length
+  emit('fit', Math.ceil(chrome.value + shown * lineHeight.value))
 }
 let observer: ResizeObserver | undefined
 onMounted(() => {
@@ -125,6 +132,7 @@ function latest() {
   go(true)
 }
 watch([shift, peeking], () => go(true))
+watch(peeking, fit)
 onMounted(() => go(false))
 
 const lines = computed(() => {
