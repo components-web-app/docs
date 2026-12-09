@@ -14,10 +14,35 @@ defineOgImage('Docs.satori', {
   description: page.value.description
 })
 const products = COMPARISON_CLOSEST.products.map(id => COMPARISON_PRODUCTS.find(product => product.id === id)!)
+
+// The sites' strip scrolls sideways by touch, trackpad, Tab or the arrow buttons; the buttons move one card
+const strip = useTemplateRef('strip')
+const atStart = ref(true)
+const atEnd = ref(false)
+function edges() {
+  const element = strip.value
+  if (!element) {
+    return
+  }
+  atStart.value = element.scrollLeft < 8
+  atEnd.value = element.scrollLeft + element.clientWidth > element.scrollWidth - 8
+}
+function slide(direction: number) {
+  const element = strip.value
+  const card = element?.querySelector('li')
+  if (!element || !card) {
+    return
+  }
+  element.scrollBy({ left: direction * (card.offsetWidth + 24), behavior: prefersStill() ? 'auto' : 'smooth' })
+}
+function host(url: string) {
+  return new URL(url).host
+}
+onMounted(edges)
 </script>
 
 <template>
-  <div class="night-page promo tall-clips">
+  <div class="night-page promo tall-clips agencies">
     <section class="top">
       <div class="wrap">
         <div class="say">
@@ -43,28 +68,58 @@ const products = COMPARISON_CLOSEST.products.map(id => COMPARISON_PRODUCTS.find(
 
     <section class="sites">
       <div class="wrap">
-        <div class="head">
+        <div class="head sites-head">
           <h2>{{ page.sites.title }}</h2>
+          <div
+            class="sites-nav"
+            aria-hidden="true"
+          >
+            <button
+              type="button"
+              tabindex="-1"
+              :disabled="atStart"
+              @click="slide(-1)"
+            >
+              <UIcon name="i-heroicons-arrow-left" />
+            </button>
+            <button
+              type="button"
+              tabindex="-1"
+              :disabled="atEnd"
+              @click="slide(1)"
+            >
+              <UIcon name="i-heroicons-arrow-right" />
+            </button>
+          </div>
         </div>
-        <div class="two-up">
+      </div>
+      <ul
+        ref="strip"
+        class="strip"
+        :aria-label="page.sites.label"
+        @scroll.passive="edges"
+      >
+        <li
+          v-for="site in page.sites.items"
+          :key="site.url"
+        >
           <a
-            v-for="site in page.sites.items"
-            :key="site.url"
             :href="site.url"
+            target="_blank"
+            rel="noopener noreferrer"
           >
             <PromoImg
               :src="site.src"
               alt=""
+              :width="720"
+              :height="450"
             />
-            <span>{{ site.name }}</span>
+            <b>{{ site.name }}</b>
+            <span class="site-line">{{ site.line }}</span>
+            <small>{{ host(site.url) }}</small>
           </a>
-        </div>
-        <NightHtml
-          as="p"
-          class="more-sites"
-          :html="page.sites.more"
-        />
-      </div>
+        </li>
+      </ul>
     </section>
 
     <section class="plain">
@@ -86,75 +141,74 @@ const products = COMPARISON_CLOSEST.products.map(id => COMPARISON_PRODUCTS.find(
       </div>
     </section>
 
+    <section class="asked">
+      <div class="wrap">
+        <NightHtml
+          as="h2"
+          :html="page.questions.title"
+        />
+        <ul class="cards">
+          <li
+            v-for="item in page.questions.items"
+            :key="item.title"
+          >
+            <UIcon
+              :name="item.icon"
+              class="card-icon"
+            />
+            <h3>{{ item.title }}</h3>
+            <NightHtml
+              as="p"
+              :html="item.text"
+            />
+          </li>
+        </ul>
+      </div>
+    </section>
+
     <section class="ref">
       <div class="wrap">
         <div class="pair">
-          <h2>{{ page.questions.title }}</h2>
-          <div class="facts">
-            <div
-              v-for="item in page.questions.items"
-              :key="item.title"
-            >
-              <h3>{{ item.title }}</h3>
-              <NightHtml
-                as="p"
-                :html="item.text"
-              />
-            </div>
-          </div>
-        </div>
-        <div class="pair">
-          <h2>{{ page.fit.title }}</h2>
           <div>
-            <div class="fit">
-              <div
-                v-for="side in [page.fit.good, page.fit.else]"
-                :key="side.title"
-              >
-                <h3>{{ side.title }}</h3>
-                <ul>
-                  <NightHtml
-                    v-for="item in side.items"
-                    :key="item"
-                    as="li"
-                    :html="item"
-                  />
-                </ul>
-              </div>
-            </div>
-            <table class="cmp">
-              <caption>{{ page.fit.caption }}</caption>
-              <thead>
-                <tr>
-                  <th><span class="vh">What</span></th>
-                  <th
-                    v-for="product in products"
-                    :key="product.id"
-                    scope="col"
-                  >
-                    {{ product.name }}
-                  </th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr
-                  v-for="row in COMPARISON_CLOSEST.rows"
-                  :key="row.id"
-                >
-                  <th scope="row">
-                    {{ row.short ?? row.label }}
-                  </th>
-                  <td
-                    v-for="product in products"
-                    :key="product.id"
-                    :class="`v-${row.cells[product.id]?.value}`"
-                  >
-                    {{ COMPARISON_MARKS[row.cells[product.id]?.value ?? 'unknown'] }}
-                  </td>
-                </tr>
-              </tbody>
-            </table>
+            <h2>{{ page.fit.title }}</h2>
+            <NightLinks
+              class="cmp-more"
+              kind="read"
+              :links="page.fit.links"
+            />
           </div>
+          <table class="cmp">
+            <caption>{{ page.fit.caption }}</caption>
+            <thead>
+              <tr>
+                <th><span class="vh">What</span></th>
+                <th
+                  v-for="product in products"
+                  :key="product.id"
+                  scope="col"
+                >
+                  {{ product.name }}
+                </th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr
+                v-for="row in COMPARISON_CLOSEST.rows"
+                :key="row.id"
+              >
+                <th scope="row">
+                  {{ row.short ?? row.label }}
+                </th>
+                <td
+                  v-for="product in products"
+                  :key="product.id"
+                  :class="`v-${row.cells[product.id]?.value}`"
+                >
+                  {{ COMPARISON_MARKS[row.cells[product.id]?.value ?? 'unknown'] }}
+                </td>
+              </tr>
+            </tbody>
+          </table>
         </div>
       </div>
     </section>
@@ -189,3 +243,5 @@ const products = COMPARISON_CLOSEST.products.map(id => COMPARISON_PRODUCTS.find(
 <style src="~/assets/css/night/code.css"></style>
 
 <style src="~/assets/css/night/promo.css"></style>
+
+<style src="~/assets/css/night/agencies.css"></style>

@@ -1,0 +1,182 @@
+/* Built for Agencies only: the sites' strip, the video still to record, the table's CWA column */
+:where(.promo).agencies {
+  /* The features sit at their own height, so a short picture leaves no screen of black under it */
+  .feat .wrap {
+    min-height: 0;
+  }
+
+  /* A video still to record: a dashed outline saying what it will show, as in the docs */
+  .soon {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: var(--s2);
+    aspect-ratio: 8 / 5;
+    padding: var(--s4);
+    border: 1px dashed var(--cwa-line-bold);
+    color: var(--cwa-muted);
+  }
+  .feat.flip .soon {
+    order: -1;
+  }
+  .soon-icon {
+    width: 28px;
+    height: 28px;
+    color: var(--cwa-teal);
+  }
+  .soon figcaption {
+    max-width: 36em;
+    font-size: 16px;
+    line-height: 1.6;
+  }
+  .soon b {
+    display: block;
+    margin-bottom: 4px;
+    color: var(--cwa-text);
+  }
+
+  /* On phones the buttons come before the clip, so they're in reach without watching it */
+  @media (max-width: 700px) {
+    .top .act {
+      order: 0;
+    }
+  }
+
+  /* Real sites: a row of cards that scrolls sideways and snaps to each, running off the right edge */
+  .sites-head {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    gap: var(--s3);
+  }
+  .sites-nav {
+    display: flex;
+    gap: 8px;
+  }
+  .sites-nav button {
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    border: 1px solid var(--cwa-line-bold);
+    color: var(--cwa-text);
+  }
+  .sites-nav button:hover:not(:disabled) {
+    border-color: var(--cwa-teal);
+    color: var(--cwa-teal);
+  }
+  .sites-nav button:disabled {
+    opacity: .35;
+    cursor: default;
+  }
+  .sites-nav .iconify {
+    width: 20px;
+    height: 20px;
+  }
+  .strip {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: min(40vw, 560px);
+    gap: 24px;
+    padding: 4px var(--side) 16px;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--side);
+    scrollbar-width: thin;
+    scrollbar-color: var(--cwa-line-bold) transparent;
+  }
+  .strip li {
+    position: relative;
+    scroll-snap-align: start;
+  }
+  .strip a {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    color: var(--cwa-text);
+    text-decoration: none;
+  }
+  .strip img {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    object-position: top;
+    filter: brightness(.85);
+    outline: 1px solid var(--cwa-line-bold);
+    outline-offset: -1px;
+    transition: filter .2s;
+  }
+  .strip a:is(:hover, :focus-visible) img {
+    filter: none;
+  }
+  .strip b {
+    margin-top: var(--s2);
+    font-size: 1.1em;
+  }
+  .strip a:hover b {
+    color: var(--cwa-teal);
+  }
+  .strip .site-line {
+    margin-top: 4px;
+    font-size: 16px;
+    line-height: 1.5;
+    color: var(--cwa-para);
+  }
+  .strip small {
+    margin-top: 6px;
+    font-size: 14px;
+    color: var(--cwa-muted);
+  }
+
+  /* The comparison: CWA's column on a panel, its marks coloured like the others' */
+  .cmp :is(thead th, td):nth-child(2) {
+    padding-left: 16px;
+    background: var(--cwa-panel);
+  }
+  .cmp thead th:nth-child(2) {
+    color: var(--cwa-teal);
+  }
+  .cmp td.v-yes {
+    color: var(--cwa-teal);
+  }
+  .cmp td.v-no {
+    color: var(--cwa-mark-no);
+  }
+  .cmp td:is(.v-partly, .v-paid) {
+    color: var(--cwa-mark-partly);
+  }
+  .cmp caption {
+    caption-side: bottom;
+    padding: var(--s2) 0 0;
+    font-size: 14px;
+  }
+  .cmp-more {
+    margin-top: var(--s3);
+  }
+  .ref .cmp {
+    margin-top: 0;
+  }
+
+  @media (max-width: 900px) {
+    .strip {
+      grid-auto-columns: min(78vw, 420px);
+      gap: 16px;
+    }
+    .sites-nav {
+      display: none;
+    }
+  }
+  @media (max-width: 700px) {
+    .feat.flip .soon {
+      order: 0;
+    }
+    .cmp-more {
+      margin-bottom: var(--s3);
+    }
+    .soon {
+      aspect-ratio: auto;
+      padding: var(--s3);
+    }
+  }
+}

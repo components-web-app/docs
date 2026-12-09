@@ -3,7 +3,7 @@ description: Hand over a site your clients can edit, with the design still yours
 navigation: false
 hero:
   title: Hand over the site. <em>Keep the design.</em>
-  description: Your client looks after their own words, pictures and pages, with the blocks and styles you made. A year later it still looks like your work.
+  description: Your client looks after their own words, pictures and pages. Clients can only use the blocks and styles you built, so the design can’t drift.
   links:
     - label: Try it live
       to: demo
@@ -19,14 +19,15 @@ sections:
   - title: Not too much freedom. Not too many forms.
     text: 'Some tools give clients the whole design to play with. Others give them a wall of forms. CWA sits between: your client edits the real page, using only the blocks and styles you made.'
     flip: true
-    ill:
-      src: ill-home-builders.svg
-      alt: 'A website builder in the middle, linked to the tools around it: layout, text, settings, people, design and media'
+    # A video still to record, shown as a dashed placeholder until then
+    soon:
+      title: Video to come
+      text: 'A client editing inside the choices their agency gave them. They retype the sign on the page, add a block from the short list the agency made, then open the Style menu and pick one of its looks. There’s no font, colour or size to change. They publish.'
   - title: They pick a style. You made the styles.
     text: There are no font menus or colour pickers unless you build them. Your client chooses from the looks you designed, and sees each one on the page.
     code:
       sample: Sign.styles.ts
-      caption: 'Sign.vue: the two styles'
+      caption: 'Sign.vue: the four styles in its menu'
     small: Each box on your wireframe becomes a component like this one. Build it once, then restyle it for the next client.
     clip:
       wide: styles-desktop
@@ -34,7 +35,7 @@ sections:
       label: The Style menu offering only the shop’s own styles, and the sign changing with each one
       name: client picks a style for the sign
   - title: Fewer “can you just change this?” calls.
-    text: New opening hours. A new team photo. A page for the summer sale. Your client does them on the page they’re looking at, and you get the calls about new work instead.
+    text: New opening hours. A new team photo. A page for Christmas hampers. Your client does them on the page they’re looking at. Routine edits stay with the client. Your calls are about new work.
     flip: true
     clip:
       wide: new-page-desktop
@@ -43,14 +44,29 @@ sections:
       name: client makes a new page
 sites:
   title: Real sites, built with CWA.
+  # A strip of cards that scrolls sideways; each opens the site in a new tab
+  label: Sites built with CWA
   items:
     - name: Dons Hub
       url: https://donshub.com
       src: site-donshub
+      line: A home for AFC Wimbledon fans, with match-day chat and predictions.
     - name: SRNT-E
       url: https://srnt-e.org
       src: site-srnte
-  more: And <a href="https://5980bc.com">5980bc</a>, <a href="https://smokinginengland.info">Smoking in England</a> and <a href="https://cymrukitchens.com">Cymru Kitchens</a>.
+      line: The European society for nicotine and tobacco research, and its conference.
+    - name: Smoking in England
+      url: https://smokinginengland.info
+      src: site-smokinginengland
+      line: Findings from the Smoking Toolkit Study, in graphs.
+    - name: 5980bc
+      url: https://5980bc.com
+      src: site-5980bc
+      line: Georgian natural wine from Kakheti.
+    - name: Cymru Kitchens
+      url: https://cymrukitchens.com
+      src: site-cymrukitchens
+      line: A family-run kitchen business, established in 1989.
 costs:
   title: Nothing extra to pass on.
   items:
@@ -60,28 +76,27 @@ costs:
     - <b>No lock-in.</b> The content is in your own database and the code is in your own repository.
   note: You pay for hosting, and for the time to build, upgrade and look after the site.
 questions:
-  title: For whoever signs it off.
+  title: For whoever <em>signs it off.</em>
   items:
+    - title: Is it right for us?
+      icon: i-heroicons-check-badge
+      text: It is if you design and build custom sites and hand them over, and you’re happy running Docker hosting, or already do.
     - title: What skills do we need?
+      icon: i-heroicons-wrench-screwdriver
       text: PHP with Symfony for the back end, Vue with Nuxt for the front end, and someone comfortable with Docker to run it. A new project comes with the hosting setup and pipelines ready to configure. Your clients need no code at all.
     - title: Can we get paid support?
+      icon: i-heroicons-lifebuoy
       text: Yes. <a href="https://silverbackwebapps.com/">Silverback Web Apps</a> created CWA and maintain it. They can help with setup, upgrades and building components. Email <a href="mailto:hello@cwa.rocks">hello@cwa.rocks</a>.
     - title: What guarantees are there?
+      icon: i-heroicons-scale
       text: It’s open source, so the code comes as it is, with no warranty or promised response time.
+# The table's rows and marks are in utils/comparison.ts
 fit:
-  title: Is it right for you?
-  good:
-    title: A good fit if you
-    items:
-      - design and build custom sites, then hand them over
-      - have PHP and Vue developers, or want to
-      - need to host it yourselves
-  else:
-    title: Choose something else if you
-    items:
-      - don’t have a developer
-      - want hosting done for you
+  title: How it compares.
   caption: CWA vs the two closest products, as of December 2026
+  links:
+    - label: Compare in full
+      to: /compare
 closing:
   title: Show a client <em>tomorrow.</em>
   text: You’re signed in already, it’s private to your browser, and it’s deleted after 15 minutes without use.
