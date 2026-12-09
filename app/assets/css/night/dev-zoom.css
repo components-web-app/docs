@@ -1,13 +1,7 @@
-/* The story's last beat (DevZoom.vue): a file tree, the chosen file's code, and the page it makes */
+/* After the story, an overview (DevZoom.vue): a file tree, the page each file makes, and its code */
 :where(.promo) {
   .zoom .head {
     max-width: 760px;
-  }
-  .zoom .head .n {
-    display: block;
-    margin-bottom: 12px;
-    font: 600 14px/1 var(--cwa-mono);
-    color: var(--cwa-teal);
   }
   .zoom .head p {
     margin-top: var(--s3);
@@ -128,25 +122,25 @@
     font: 12px/1.4 var(--cwa-font);
     color: #57534e;
   }
-  .dz-articles {
+  .dz-products {
     display: inline-flex;
     flex: none;
     padding: 2px;
     border-radius: 99px;
     background: #d6d3d1;
   }
-  .dz-articles button {
+  .dz-products button {
     padding: 3px 12px;
     border-radius: 99px;
     font: 600 12px/1.4 var(--cwa-font);
     color: #44403c;
     cursor: pointer;
   }
-  .dz-articles button[aria-pressed="true"] {
+  .dz-products button[aria-pressed="true"] {
     background: #1c1917;
     color: #fafaf9;
   }
-  .dz-articles button:focus-visible {
+  .dz-products button:focus-visible {
     outline: 2px solid #0f766e;
     outline-offset: 1px;
   }

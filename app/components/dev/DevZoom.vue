@@ -2,25 +2,26 @@
 import type { CodeSample } from '#shared/code-samples'
 
 /*
- * The story's last beat: a small site, file by file. The files are tabs; each shows its code and,
- * beside it, the page it renders with the part that file makes marked. The article files show one
- * page template rendering two articles. Nothing plays by itself: it starts on the layout.
+ * After the story, an overview: a small site, file by file. The files are tabs; each shows its code and,
+ * beside it, the page it renders with the part that file makes marked. The page template and the
+ * product page data show one template making a page for each product. Nothing plays by itself: it
+ * starts on the layout.
  */
 type ZoomFile = { id: string, path: string, sample: string, part: string, tag: string }
-type Article = { name: string, path: string, title: string, banner: string, body: string }
+type Product = { name: string, path: string, description: string, banner: string }
 const props = defineProps<{
   files: ZoomFile[]
-  articles: Article[]
+  products: Product[]
   samples: Record<string, CodeSample>
-  labels: { files: string, code: string, preview: string, article: string }
+  labels: { files: string, code: string, preview: string, product: string }
 }>()
 
 const chosen = ref(props.files[0]?.id ?? '')
 const file = computed(() => props.files.find(item => item.id === chosen.value) ?? props.files[0]!)
-const onArticle = computed(() => ['article', 'data'].includes(file.value.part))
+const onProduct = computed(() => ['template', 'data'].includes(file.value.part))
 const which = ref(0)
-const article = computed(() => props.articles[which.value] ?? props.articles[0]!)
-const address = computed(() => onArticle.value ? article.value.path : '/shop')
+const product = computed(() => props.products[which.value] ?? props.products[0]!)
+const address = computed(() => onProduct.value ? product.value.path : '/shop')
 
 // The tree: folders as plain rows, files as tabs, in the order they're listed
 const ROOTS = ['app/app/cwa/', 'api/src/Entity/']
@@ -145,13 +146,13 @@ const on = (part: string) => file.value.part === part
           <i aria-hidden="true" /><i aria-hidden="true" /><i aria-hidden="true" />
           <span aria-hidden="true">localhost{{ address }}</span>
           <div
-            v-if="onArticle"
-            class="dz-articles"
+            v-if="onProduct"
+            class="dz-products"
             role="group"
-            :aria-label="labels.article"
+            :aria-label="labels.product"
           >
             <button
-              v-for="(item, index) in articles"
+              v-for="(item, index) in products"
               :key="item.path"
               type="button"
               :aria-pressed="which === index"
@@ -167,14 +168,14 @@ const on = (part: string) => file.value.part === part
         >
           <div class="dz-site">
             <header :class="{ 'dz-mark': on('layout') }">
-              <b>Cheese &amp; Co</b><small>Shop · Articles</small>
+              <b>Cheese &amp; Co</b><small>Shop · Cheeses</small>
               <em
                 v-if="on('layout')"
                 class="dz-tag"
               >{{ file.tag }}</em>
             </header>
             <main
-              v-if="!onArticle"
+              v-if="!onProduct"
               class="dz-main"
             >
               <h4>Our cheeses</h4>
@@ -215,32 +216,34 @@ const on = (part: string) => file.value.part === part
               mode="out-in"
             >
               <main
-                :key="article.path"
+                :key="product.path"
                 class="dz-main"
-                :class="{ 'dz-mark': on('article') }"
+                :class="{ 'dz-mark': on('template') }"
               >
                 <em
-                  v-if="on('article')"
+                  v-if="on('template')"
                   class="dz-tag"
                 >{{ file.tag }}</em>
                 <h4 :class="{ 'dz-mark': on('data') }">
-                  {{ article.title }}<em
+                  {{ product.name }}<em
                     v-if="on('data')"
                     class="dz-tag"
                   >{{ file.tag }}</em>
                 </h4>
                 <p
-                  class="dz-sign"
-                  :class="{ 'dz-mark': on('data') }"
-                >
-                  {{ article.banner }}
-                </p>
-                <p
                   class="dz-body"
                   :class="{ 'dz-mark': on('data') }"
                 >
-                  {{ article.body }}
+                  {{ product.description }}
                 </p>
+                <div class="dz-group">
+                  <p
+                    class="dz-sign"
+                    :class="{ 'dz-mark': on('data') }"
+                  >
+                    {{ product.banner }}
+                  </p>
+                </div>
               </main>
             </Transition>
             <footer :class="{ 'dz-mark': on('layout') }">

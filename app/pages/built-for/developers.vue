@@ -3,6 +3,8 @@
 definePageMeta({ colorMode: 'dark' })
 const page = await useNightPage('/built-for/developers')
 const { data: samples } = await useCodeSamples()
+// The lines the story's code steps have the reader write
+const written = computed(() => Object.values(storyLines(samples.value ?? undefined)).reduce((total, count) => total + count, 0))
 const { data: extensions } = await useExtensions()
 // The themes and extensions shown small beside Extend it
 const picks = computed(() => (page.value.extend.picks as string[]).map(slug => extensions.value.find(item => item.slug === slug)).filter(item => !!item))
@@ -54,10 +56,16 @@ const tile = (name: string) => `tile-${name.toLowerCase().replace('frankenphp', 
 
     <section class="story">
       <div class="wrap">
+        <div class="head">
+          <NightHtml
+            as="h2"
+            :html="page.story.title.replace('{n}', String(written))"
+          />
+        </div>
         <DevStory
           :steps="page.story.steps"
           :samples="samples ?? {}"
-          :labels="{ visitor: page.story.visitor, editor: page.story.editor, address: page.story.address, screen: page.story.screen, back: page.story.back, front: page.story.front, code: page.story.code, result: page.story.result, lines: page.story.lines, total: page.story.total }"
+          :labels="{ visitor: page.story.visitor, editor: page.story.editor, address: page.story.address, screen: page.story.screen, back: page.story.back, front: page.story.front, code: page.story.code, result: page.story.result, lines: page.story.lines, line: page.story.line, total: page.story.total }"
         />
       </div>
     </section>
@@ -65,7 +73,6 @@ const tile = (name: string) => `tile-${name.toLowerCase().replace('frankenphp', 
     <section class="zoom">
       <div class="wrap">
         <div class="head">
-          <span class="n">{{ page.zoom.number }}</span>
           <NightHtml
             as="h2"
             :html="page.zoom.title"
@@ -74,7 +81,7 @@ const tile = (name: string) => `tile-${name.toLowerCase().replace('frankenphp', 
         </div>
         <DevZoom
           :files="page.zoom.files"
-          :articles="page.zoom.articles"
+          :products="page.zoom.products"
           :samples="samples ?? {}"
           :labels="page.zoom.labels"
         />

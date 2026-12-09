@@ -6,8 +6,8 @@ import type { CodeSample } from '#shared/code-samples'
  * the top with the steps passing under it). Each step plays on the screen once it's reached; with
  * reduced motion it's shown finished.
  */
-type Step = { title: string, text: string }
-type Labels = { visitor: string, editor: string, address: string, screen: string, back: string, front: string, code: string, result: string, lines: string, total: string }
+type Step = { title: string, text: string, after?: string }
+type Labels = { visitor: string, editor: string, address: string, screen: string, back: string, front: string, code: string, result: string, lines: string, line: string, total: string }
 const props = defineProps<{ steps: Step[], samples: Record<string, CodeSample>, labels: Labels }>()
 
 const SCREENS = ['term', 'lit', 'gen', 'php', 'vue', 'add', 'style', 'publish'] as const
@@ -59,35 +59,47 @@ function pick(next: Face) {
   chosen.value = next
 }
 /*
- * Lines you wrote: the code steps' new lines, counted from the same files the editor types. A step's
- * lines are added once its typing lands; the number counts up and a chip with what was added flies in.
+ * Lines left to write: the code steps' new lines, counted from the same files the editor types. In the
+ * gap after each step, "N lines left" with an aside on that step. It fades in as it comes
+ * into view, the number rolling down from the previous gap's. With reduced motion it's just shown.
  */
 const written = computed(() => storyLines(props.samples))
-const lines = computed(() => SCREENS.reduce((total, name, index) => {
-  const landed = index < active.value || (index === active.value && (t.value >= codeEnd.value || face.value === 'result'))
-  return total + (landed ? written.value[name] ?? 0 : 0)
-}, 0))
 const total = computed(() => Object.values(written.value).reduce((sum, count) => sum + count, 0))
-const counted = ref(0)
-const added = ref<{ count: number, at: number }>()
-let counting = 0
-watch(lines, (to, from) => {
-  cancelAnimationFrame(counting)
-  if (reduced.value || to < from) {
-    counted.value = to
+// Gap k follows step k - 1: what was left before that step, what's left after it, and what it wrote
+const gaps = computed(() => {
+  let remaining = total.value
+  // One more after the last step, before the page moves on
+  return [...SCREENS, 'end'].map((_, index) => {
+    const from = remaining
+    const wrote = index ? written.value[SCREENS[index - 1]!] ?? 0 : 0
+    remaining -= wrote
+    return { from, to: remaining, wrote }
+  })
+})
+const aside = (index: number) => {
+  const gap = gaps.value[index]!
+  return (props.steps[index - 1]?.after ?? '').replace('{n}', String(gap.wrote))
+}
+// Each gap once it's come into view: the number shown, rolling from `from` to `to`
+const seen = ref<number[]>([])
+const value = ref<number[]>([])
+let rolling = 0
+function roll(index: number) {
+  const { from, to } = gaps.value[index]!
+  seen.value = [...seen.value, index]
+  if (reduced.value || from === to) {
+    value.value[index] = to
     return
   }
-  const at = performance.now()
-  added.value = { count: to - from, at }
-  setTimeout(() => added.value?.at === at && (added.value = undefined), 1200)
   const begin = performance.now()
   const step = (now: number) => {
-    const done = Math.min(1, (now - begin) / 300)
-    counted.value = Math.round(from + (to - from) * done)
-    counting = done < 1 ? requestAnimationFrame(step) : 0
+    const done = Math.min(1, (now - begin - 250) / 600)
+    value.value[index] = Math.round(from - (from - to) * Math.max(0, done) ** 0.6)
+    rolling = done < 1 ? requestAnimationFrame(step) : 0
   }
-  counting = requestAnimationFrame(step)
-})
+  rolling = requestAnimationFrame(step)
+}
+let gapObserver: IntersectionObserver | undefined
 
 const result = computed(() => ({ php: 'json', vue: 'inline', add: 'add', style: 'style', publish: 'publish' } as const)[screen.value as 'php'])
 const resultT = computed(() => screen.value === 'publish' ? t.value : t.value - flipAt.value - MORPH)
@@ -98,6 +110,7 @@ const fit = ref<number>()
 const fitStyle = computed(() => fit.value && screen.value !== 'gen' ? { '--fit': `${fit.value}px` } : undefined)
 
 const list = useTemplateRef<HTMLElement>('list')
+const stageOf = () => list.value?.parentElement?.querySelector<HTMLElement>(':scope > .ds-stage') ?? null
 let observer: IntersectionObserver | undefined
 let frame = 0
 let start = 0
@@ -127,7 +140,7 @@ function open(index: number) {
 
 // On wider screens, a thin line through the middle of the pinned screen
 function line() {
-  const stage = list.value?.previousElementSibling as HTMLElement | null
+  const stage = stageOf()
   if (!stage) {
     return '-55% 0px -40% 0px'
   }
@@ -138,7 +151,7 @@ function line() {
 // On phones, a line just below the pinned screen, so the step being read is never under it.
 // Its cards also come to rest there (scroll-margin-top in the CSS).
 function below() {
-  const stage = list.value?.previousElementSibling as HTMLElement | null
+  const stage = stageOf()
   const bottom = (stage?.offsetHeight ?? innerHeight * 0.6) + 24
   // The page's own scroll-padding-top (for the site header) is added to a card's scroll-margin-top
   const padding = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0
@@ -163,11 +176,23 @@ onMounted(() => {
   for (const step of list.value?.querySelectorAll('[data-step]') ?? []) {
     observer.observe(step)
   }
+  gapObserver = new IntersectionObserver((entries) => {
+    for (const entry of entries) {
+      const index = Number((entry.target as HTMLElement).dataset.gap)
+      if (entry.isIntersecting && !seen.value.includes(index)) {
+        roll(index)
+      }
+    }
+  }, { rootMargin: '0px 0px -15% 0px' })
+  for (const gap of list.value?.querySelectorAll('[data-gap]') ?? []) {
+    gapObserver.observe(gap)
+  }
 })
 onBeforeUnmount(() => {
   observer?.disconnect()
   cancelAnimationFrame(frame)
-  cancelAnimationFrame(counting)
+  cancelAnimationFrame(rolling)
+  gapObserver?.disconnect()
 })
 </script>
 
@@ -177,17 +202,6 @@ onBeforeUnmount(() => {
     :data-screen="screen"
   >
     <div class="ds-stage">
-      <p
-        class="ds-count"
-        aria-hidden="true"
-      >
-        {{ labels.lines }} <b>{{ counted }}</b>
-        <em
-          v-if="added"
-          :key="added.at"
-          class="ds-added"
-        >+{{ added.count }}</em>
-      </p>
       <figure
         class="ds-screen"
         :class="{ 'ds-bare': !['term', 'lit'].includes(screen) }"
@@ -310,12 +324,32 @@ onBeforeUnmount(() => {
         :data-step="index"
         :class="{ 'ds-on': index === active }"
       >
+        <p
+          v-if="index"
+          class="ds-gap"
+          :class="{ 'ds-in': seen.includes(index) }"
+          :data-gap="index"
+          aria-hidden="true"
+        >
+          <span><b>{{ value[index] ?? gaps[index]!.from }}</b> {{ (value[index] ?? gaps[index]!.from) === 1 ? labels.line : labels.lines }}</span>
+          <small>{{ aside(index) }}</small>
+        </p>
         <b class="ds-num">{{ index + 1 }}</b>
         <h3>{{ step.title }}</h3>
         <NightHtml
           as="p"
           :html="step.text"
         />
+        <p
+          v-if="index === steps.length - 1"
+          class="ds-gap ds-gap-end"
+          :class="{ 'ds-in': seen.includes(index + 1) }"
+          :data-gap="index + 1"
+          aria-hidden="true"
+        >
+          <span><b>{{ value[index + 1] ?? gaps[index + 1]!.from }}</b> {{ (value[index + 1] ?? gaps[index + 1]!.from) === 1 ? labels.line : labels.lines }}</span>
+          <small>{{ aside(index + 1) }}</small>
+        </p>
       </li>
     </ol>
     <p class="sr-only">

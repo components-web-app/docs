@@ -1,9 +1,9 @@
-<!-- A page template: decides which components a page allows -->
+<!-- A page template: which components a page allows, for plain pages and every product -->
 <script setup lang="ts">
 import type { IriProp } from '#cwa/composables/cwa-resource'
 
 defineCwaConfig({
-  name: 'Shop page',
+  name: 'Product page',
 })
 
 const props = defineProps<IriProp>()
@@ -11,6 +11,10 @@ const props = defineProps<IriProp>()
 
 <template>
   <main class="mx-auto max-w-3xl px-6 py-10">
+    <template v-if="$cwa.resources.pageData.value">
+      <h1>{{ $cwa.resources.pageData.value.data?.name }}</h1>
+      <p>{{ $cwa.resources.pageData.value.data?.description }}</p>
+    </template>
     <CwaComponentGroup
       reference="signs"
       :location="props.iri"

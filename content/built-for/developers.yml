@@ -21,37 +21,48 @@ story:
   front: Front-end
   code: Code
   result: Result
-  lines: 'Lines you wrote:'
+  lines: lines left to code
+  line: line left to code
+  # Each step's `after` is the aside under "N lines left" in the gap after it ({n}: the lines it wrote)
+  # Above the story; {n} is counted from its files
+  title: Just <em>{n}</em> lines of code to write.
   # Read out once at the end of the story; {n} is counted from its files
   total: In total you wrote {n} lines.
   steps:
     - title: One command, a running site
       text: <code>pnpm create cwa</code> asks five questions. Then <code>bin/up</code> starts the stack in Docker, loads a home page and prints your login.
+      after: No lines written yet.
     - title: Two folders you already know
       text: <code>api/</code> is a Symfony app with API Platform, and <code>app/</code> is a Nuxt app. CWA lives in a few folders. Your components’ entities go in <code>api/src/Entity</code>, and their Vue files in <code>app/app/cwa/components</code>, beside your layouts and page templates.
+      after: Still haven’t had to code.
     - title: Generate a component
       text: The generator asks what kind of component you want, writes <code>Sign.vue</code> and prints the command that makes <code>Sign.php</code>. Both files are new.
+      after: Generated code doesn’t count.
     - title: Create the back-end
       text: The entity is a Doctrine class with one column for the sign’s text. API Platform gives every sign its own address in the API.
+      after: '{n} lines: a column and its property.'
     - title: Create the front-end
       text: <code>useCwaComponent</code> loads the sign’s data. In edit mode, the template lets your client type straight into it.
+      after: Most of those are the template itself.
     - title: Your client can add it
       text: <code>defineCwaConfig</code> gives the Sign its name and icon in the Add dialog, and the text a new one starts with. The page template’s component group allows only a Sign.
+      after: '{n} lines to put it in the Add dialog.'
     - title: A style is one line
       text: Add a line to <code>styles</code> and it’s in the Style menu. Your client picks it, and the sign changes.
+      after: '{n} lines, and it’s in the Style menu.'
     - title: Draft, then publish
       text: You wrote none of this. Your client’s changes stay a draft until they press Publish now. Visitors already on the page are told there’s a new version.
+      after: That’s the whole component.
 
-# The last beat of the story (DevZoom.vue): a small site, file by file, beside what each file makes
+# After the story, an overview (DevZoom.vue): a small site, file by file, beside what each file makes
 zoom:
-  number: 9
   title: Zoom out. <em>The whole site, file by file.</em>
   text: Pick a file to see its code and the part of the page it makes.
   labels:
     files: Files
     code: Code
     preview: What it makes
-    article: Article
+    product: Product
   files:
     - id: layout
       path: app/app/cwa/layouts/primary.vue
@@ -59,15 +70,10 @@ zoom:
       part: layout
       tag: The layout
     - id: shop
-      path: app/app/cwa/pages/ShopPage.vue
-      sample: ZoomShopPage.vue
-      part: group
-      tag: The page template’s component group
-    - id: article
-      path: app/app/cwa/pages/ArticlePage.vue
-      sample: ZoomArticlePage.vue
-      part: article
-      tag: One template, a page for every article
+      path: app/app/cwa/pages/ProductPageTemplate.vue
+      sample: ZoomProductPage.vue
+      part: template
+      tag: One template, a page for every product
     - id: sign
       path: app/app/cwa/components/Sign/Sign.vue
       sample: ZoomSign.vue
@@ -84,21 +90,20 @@ zoom:
       part: text
       tag: The Sign’s text, from the API
     - id: data
-      path: api/src/Entity/ArticleData.php
-      sample: ZoomArticleData.php
+      path: api/src/Entity/ProductData.php
+      sample: ZoomProductData.php
       part: data
-      tag: This article’s data
-  articles:
+      tag: This product’s data
+  # The pages ProductPageTemplate.vue makes from ProductData, one per product
+  products:
     - name: Brie
-      path: /articles/brie
-      title: Brie, ripe this week
+      path: /products/brie
+      description: Soft and creamy. Take it out of the fridge an hour before you eat it.
       banner: Fresh brie today
-      body: Soft and creamy. Take it out of the fridge an hour before you eat it.
     - name: Stilton
-      path: /articles/stilton
-      title: Stilton for Christmas
+      path: /products/stilton
+      description: Blue, rich and aged for twelve weeks. Orders close on the 20th.
       banner: Order your Stilton now
-      body: Blue, rich and aged for twelve weeks. Orders close on the 20th.
 
 # What's in the box (DevStack.vue): the parts, and what each says when it's pointed at
 stack:

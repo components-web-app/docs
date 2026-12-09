@@ -272,8 +272,8 @@ test('developers - with reduced motion each step is shown finished', async ({ br
   await page.locator('[data-step="4"]').evaluate(step => scrollTo(0, scrollY + step.getBoundingClientRect().top - innerHeight / 2 + step.clientHeight / 2))
   await expect(page.locator('.ds')).toHaveAttribute('data-screen', 'vue')
   await expect(page.locator('.ds-editor')).toContainText('useCwaResourceModel')
-  // The lines written so far, counted from the files: the entity's and this one's
-  await expect(page.locator('.ds-count b')).not.toHaveText('0')
+  // The lines left to write, counted from the files: the gap before step 1 has them all
+  await expect(page.locator('.ds-gap b').first()).toHaveText(/^[1-9]\d*$/)
   await expect(page.locator('.ds > .sr-only')).toHaveText(/^In total you wrote [1-9]\d* lines\.$/)
   // The switch shows what the code does
   await page.getByRole('button', { name: 'Result' }).click()
@@ -286,8 +286,8 @@ test('developers - with reduced motion each step is shown finished', async ({ br
   await page.locator('[data-step="5"]').evaluate(step => scrollTo(0, scrollY + step.getBoundingClientRect().top - innerHeight / 2 + step.clientHeight / 2))
   await expect(page.locator('.ds')).toHaveAttribute('data-screen', 'add')
   const tabs = page.getByRole('tablist', { name: 'Open files' })
-  await tabs.getByRole('tab', { name: 'ShopPage.vue' }).click()
-  await expect(tabs.getByRole('tab', { name: 'ShopPage.vue' })).toHaveAttribute('aria-selected', 'true')
+  await tabs.getByRole('tab', { name: 'ProductPageTemplate.vue' }).click()
+  await expect(tabs.getByRole('tab', { name: 'ProductPageTemplate.vue' })).toHaveAttribute('aria-selected', 'true')
   await expect(page.locator('.ds').getByRole('tabpanel')).toContainText('CwaComponentGroup')
   await page.keyboard.press('ArrowLeft')
   await expect(tabs.getByRole('tab', { name: 'Sign.vue' })).toBeFocused()
@@ -307,14 +307,15 @@ test('developers - zoom out: each file shows its code and the part of the page i
   // The arrow keys move between the files
   await files.getByRole('tab', { name: 'primary.vue' }).focus()
   await page.keyboard.press('ArrowDown')
-  await expect(files.getByRole('tab', { name: 'ShopPage.vue' })).toBeFocused()
+  await expect(files.getByRole('tab', { name: 'ProductPageTemplate.vue' })).toBeFocused()
   await expect(page.locator('.dz').getByRole('tabpanel')).toContainText('CwaComponentGroup')
-  // One page template, a page for every article
-  await files.getByRole('tab', { name: 'ArticleData.php' }).click()
+  // One page template, a page for every product
+  await files.getByRole('tab', { name: 'ProductData.php' }).click()
   await expect(page.locator('.dz').getByRole('tabpanel')).toContainText('AbstractPageData')
   await expect(page.locator('.dz-main h4')).toContainText('Brie')
   await page.getByRole('button', { name: 'Stilton' }).click()
   await expect(page.locator('.dz-main h4')).toContainText('Stilton')
+  await expect(page.locator('.dz-bar')).toContainText('localhost/products/stilton')
 })
 
 for (const [from, to] of [['/about', '/built-for/developers'], ['/built-for-business', '/built-for/agencies'], ['/why-cwa', '/compare']] as const) {

@@ -289,7 +289,7 @@ export const BOILERPLATE = /^\s*(<!--|\/\/ |<\?php|import |const props = defineP
 export const STORY_EDITS = {
   php: { from: 'DevSign.gen.php', to: 'DevSign.php', path: 'src/Entity/Component/Sign.php' },
   vue: { base: 'DevSign.gen.vue', to: 'DevSign.vue', fresh: true, path: 'app/cwa/components/Sign/Sign.vue' },
-  add: { from: 'DevSign.vue', to: 'DevSign.add.vue', path: 'app/cwa/components/Sign/Sign.vue', peek: { to: 'DevShopPage.vue', path: 'app/cwa/pages/ShopPage.vue' } },
+  add: { from: 'DevSign.vue', to: 'DevSign.add.vue', path: 'app/cwa/components/Sign/Sign.vue', peek: { to: 'DevProductPage.vue', path: 'app/cwa/pages/ProductPageTemplate.vue' } },
   style: { from: 'DevSign.add.vue', to: 'DevSign.style.vue', path: 'app/cwa/components/Sign/Sign.vue' }
 } as Record<string, { from?: string, base?: string, to: string, fresh?: boolean, path: string, peek?: { to: string, path: string } }>
 
