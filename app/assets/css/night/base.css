@@ -87,6 +87,10 @@
   .line-art .on {
     opacity: .9;
   }
+  /* The arrowhead that ends the first stretch on load: GSAP fades it on the first scroll */
+  .line-art .cue {
+    transition: none;
+  }
   @media (prefers-reduced-motion: reduce) {
     .line-art * {
       transition: none;
