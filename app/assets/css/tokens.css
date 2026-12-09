@@ -28,6 +28,11 @@
   --cwa-code-line: #e0dad2;
   --cwa-inline-code: #f1ede8;
   --cwa-focus: #1d1b18;
+  --cwa-control: #e6e1da;
+  --cwa-teal-hover: #115e59;
+  --cwa-mark-partly: #8a6d00;
+  --cwa-mark-no: #b91c1c;
+  --cwa-mark-planned: #1d4ed8;
 
   --cwa-font: 'DM Sans', ui-sans-serif, system-ui, sans-serif;
   --cwa-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace;
@@ -42,6 +47,14 @@
   --cwa-h2: clamp(25px, 1vw + 16px, 30px);
   --cwa-h3: 21px;
   --cwa-h4: 18px;
+
+  /* The display scale: the marketing pages, which grow with the window */
+  --cwa-show-body: clamp(17px, min(1.35vw, 2.4vh), 24px);
+  --cwa-show-h1: clamp(40px, min(4.4vw, 8.4vh), 104px);
+  --cwa-show-h2: clamp(32px, min(3.5vw, 6.6vh), 86px);
+  --cwa-show-phone-body: 17px;
+  --cwa-show-phone-h1: min(44px, 11.6vw);
+  --cwa-show-phone-h2: min(32px, 8.4vw);
 }
 
 .dark,
@@ -69,4 +82,9 @@ html.night {
   --cwa-code-line: #312e2a;
   --cwa-inline-code: #1d1b19;
   --cwa-focus: #fff;
+  --cwa-control: #2a2622;
+  --cwa-teal-hover: #99f6e4;
+  --cwa-mark-partly: #e6d38a;
+  --cwa-mark-no: #f0a3a3;
+  --cwa-mark-planned: #a5c8f5;
 }

@@ -13,268 +13,276 @@ defineOgImage('Docs.satori', {
   title: page.value.title,
   description: page.value.description
 })
-const logos = [['symfony', 'Symfony'], ['api-platform', 'API Platform'], ['nuxt', 'Nuxt']]
-const { baseURL } = useRuntimeConfig().app
-
-// One dotted line, from the top into the first section
-const root = useTemplateRef<HTMLElement>('root')
-const art = useTemplateRef<SVGSVGElement>('art')
-useDottedLine(art, ({ W, em, box, dot }) => {
-  const heading = box(root.value?.querySelector('#files h2'))
-  const x0 = W * 0.56
-  const y0 = box(root.value?.querySelector('.top')).b + em * 1.2
-  const x1 = heading.l + em * 3
-  const y1 = heading.t - em * 1.7
-  const m = (y0 + y1) / 2
-  const q = Math.min((y1 - y0) * 0.3, em * 3.4)
-  const xm = (x0 + x1) / 2
-  dot(`M${x0} ${y0}C${x0 + em} ${m - q * 0.2} ${x0 - em} ${m + q * 0.35} ${x0 - em * 6} ${m + q * 0.35}S${xm + q * 0.4} ${m + q * 0.9} ${xm - q * 0.75} ${m + q * 0.15}S${xm - q * 0.1} ${m - q * 1.05} ${xm + q * 0.5} ${m - q * 0.35}S${xm - q * 0.7} ${m + q * 0.75} ${xm - q * 2.2} ${m + q * 0.2}S${x1 - em * 0.6} ${m - q * 0.5} ${x1} ${y1}`)
-})
+// On phones, each step of the first hour folds, and its title opens it
+const phone = usePhone()
+const open = ref<number[]>([])
+const flip = (index: number) => open.value = open.value.includes(index) ? open.value.filter(item => item !== index) : [...open.value, index]
+const tile = (name: string) => `tile-${name.toLowerCase().replace('frankenphp', 'franken-php')}.svg`
 </script>
 
 <template>
-  <div
-    ref="root"
-    class="night-page dev-page"
-  >
+  <div class="night-page promo">
     <section class="top">
-      <NightHtml
-        as="h1"
-        :html="page.hero.title"
-      />
-      <p>{{ page.hero.description }}</p>
-      <div class="cmd">
-        <code>{{ page.hero.command }}</code><NightCopy :text="page.hero.command" />
-      </div>
-      <NightLinks :links="page.hero.links" />
-      <div class="logos">
-        <img
-          v-for="[id, name] in logos"
-          :key="id"
-          :src="`${baseURL}images/logos/logo-${id}.svg`"
-          :alt="name"
-        >
-      </div>
-    </section>
-
-    <section id="files">
-      <div class="lead">
-        <NightHtml
-          as="h2"
-          :html="page.files.title"
-        />
-      </div>
-      <NightFiles
-        :files="page.files.items"
-        :samples="samples"
-        :alt="page.files.alt"
-      >
-        <NightLinks
-          kind="read"
-          :links="page.files.links"
-        />
-      </NightFiles>
-    </section>
-
-    <section>
-      <div class="lead">
-        <NightHtml
-          as="h2"
-          :html="page.first.title"
-        />
-        <p>{{ page.first.description }}</p>
-      </div>
-      <ol class="hour">
-        <li
-          v-for="step in page.first.steps"
-          :key="step.title"
-        >
-          <div
-            v-if="step.terminal"
-            class="term"
-            role="img"
-            :aria-label="step.alt"
-          >
-            <NightHtml
-              as="pre"
-              :html="step.terminal"
-            />
-          </div>
-          <NightImage
-            v-else
-            :src="step.src"
-            :alt="step.alt"
-            :width="1920"
-            :height="800"
+      <div class="wrap">
+        <div class="say">
+          <NightHtml
+            as="h1"
+            :html="page.hero.title"
           />
-          <h3>{{ step.title }}</h3>
-          <p>{{ step.text }}</p>
-        </li>
-      </ol>
-      <NightLinks
-        kind="read"
-        :links="page.first.links"
-      />
-    </section>
-
-    <section>
-      <div class="lead">
-        <NightHtml
-          as="h2"
-          :html="page.limits.title"
-        />
-        <p>{{ page.limits.description }}</p>
-      </div>
-      <div class="limit">
-        <div>
-          <NightCode
-            :sample="samples['HomePageTemplate.vue']"
-            :path="page.limits.path"
-          />
-          <p>{{ page.limits.text }}</p>
+          <p>{{ page.hero.description }}</p>
         </div>
-        <NightImage
-          src="dev-dialog"
-          :width="1440"
-          :height="768"
-          :alt="page.limits.alt"
-        />
-      </div>
-      <div class="api">
-        <h3>{{ page.limits.api.title }}</h3>
-        <p>{{ page.limits.api.text }}</p>
-        <dl>
-          <div
-            v-for="item in page.limits.api.items"
-            :key="item.title"
-          >
-            <dt>{{ item.title }}</dt>
-            <NightHtml
-              as="dd"
-              :html="item.text"
-            />
+        <div class="act">
+          <div class="cmd">
+            <code>{{ page.hero.command }}</code><NightCopy :text="page.hero.command" />
           </div>
-        </dl>
+          <NightLinks :links="page.hero.links" />
+        </div>
+        <PromoClip v-bind="page.hero.clip" />
       </div>
-      <NightLinks
-        kind="read"
-        :links="page.limits.links"
-      />
     </section>
 
-    <section>
-      <div class="lead">
-        <NightHtml
-          as="h2"
-          :html="page.map.title"
+    <section class="see">
+      <div class="wrap">
+        <div class="head">
+          <NightHtml
+            as="h2"
+            :html="page.files.title"
+          />
+        </div>
+        <PromoFiles
+          :files="page.files.items"
+          :samples="samples"
+          :alt="page.files.alt"
         />
-        <p>{{ page.map.description }}</p>
+        <PromoDocs :links="page.files.links" />
       </div>
-      <figure
-        class="map"
-        role="img"
-        :aria-label="page.map.alt"
-      >
-        <NightMap />
-      </figure>
-      <ol class="flow">
-        <li
-          v-for="step in page.map.steps"
-          :key="step.title"
-        >
-          <b>{{ step.title }}</b>{{ step.text }}
-        </li>
-      </ol>
-      <NightHtml
-        v-for="note in page.map.notes"
-        :key="note"
-        as="p"
-        class="busy"
-        :html="note"
-      />
-      <NightLinks
-        kind="read"
-        :links="page.map.links"
-      />
     </section>
 
-    <section>
-      <div class="lead">
-        <NightHtml
-          as="h2"
-          :html="page.running.title"
-        />
+    <section class="hour">
+      <div class="wrap">
+        <div class="head">
+          <NightHtml
+            as="h2"
+            :html="page.first.title"
+          />
+          <p>{{ page.first.description }}</p>
+        </div>
+        <ol class="steps">
+          <li
+            v-for="(step, index) in page.first.steps"
+            :key="step.title"
+            :class="{ fold: phone, open: open.includes(index) }"
+          >
+            <b class="num">{{ index + 1 }}</b>
+            <div class="txt">
+              <h3>
+                <button
+                  v-if="phone"
+                  type="button"
+                  :aria-expanded="open.includes(index)"
+                  @click="flip(index)"
+                >
+                  {{ step.title }}
+                </button>
+                <template v-else>
+                  {{ step.title }}
+                </template>
+              </h3>
+              <p>{{ step.text }}</p>
+            </div>
+            <div class="see">
+              <div
+                v-if="step.terminal"
+                class="term"
+                role="img"
+                :aria-label="step.alt"
+              >
+                <NightHtml
+                  as="pre"
+                  :html="step.terminal"
+                />
+              </div>
+              <PromoImg
+                v-else
+                :src="step.src"
+                :alt="step.alt"
+                :width="1920"
+                :height="800"
+              />
+            </div>
+          </li>
+        </ol>
+        <PromoDocs :links="page.first.links" />
       </div>
-      <div class="rows">
-        <div
-          v-for="item in page.running.items"
-          :key="item.title"
-        >
-          <h3>{{ item.title }}<small>{{ item.label }}</small></h3>
-          <div>
+    </section>
+
+    <section class="keys">
+      <div class="wrap">
+        <div class="row">
+          <div class="head">
             <NightHtml
-              as="p"
-              :html="item.text"
+              as="h2"
+              :html="page.limits.title"
             />
-            <NightLinks
-              kind="read"
-              :links="item.links"
-            />
+            <p>{{ page.limits.description }}</p>
+          </div>
+          <PromoImg
+            class="dialog"
+            src="dev-dialog"
+            :alt="page.limits.alt"
+            :width="1440"
+            :height="768"
+          />
+        </div>
+        <div class="row two">
+          <div class="rule">
+            <PromoFold :label="page.limits.fold">
+              <NightCode
+                :sample="samples['HomePageTemplate.vue']"
+                :path="page.limits.path"
+              />
+            </PromoFold>
+            <p>{{ page.limits.text }}</p>
+          </div>
+          <div class="api">
+            <h3>{{ page.limits.api.title }}</h3>
+            <p>{{ page.limits.api.text }}</p>
+            <PromoFold :label="page.limits.api.fold">
+              <ul class="nos">
+                <li
+                  v-for="item in page.limits.api.items"
+                  :key="item.title"
+                >
+                  <b>422</b>
+                  <div>
+                    <h3>{{ item.title }}</h3>
+                    <NightHtml
+                      as="p"
+                      :html="item.text"
+                    />
+                  </div>
+                </li>
+              </ul>
+            </PromoFold>
           </div>
         </div>
+        <PromoDocs :links="page.limits.links" />
       </div>
     </section>
 
-    <section>
-      <div class="lead">
-        <NightHtml
-          as="h2"
-          :html="page.questions.title"
-        />
-      </div>
-      <div class="asks">
-        <details
-          v-for="item in page.questions.items"
-          :key="item.title"
-        >
-          <summary><h3>{{ item.title }}</h3></summary>
+    <section class="under">
+      <div class="wrap">
+        <div class="head with-ill">
           <div>
             <NightHtml
-              as="p"
-              :html="item.text"
+              as="h2"
+              :html="page.map.title"
             />
-            <NightLinks
-              kind="read"
-              :links="item.links"
-            />
+            <p>{{ page.map.description }}</p>
           </div>
-        </details>
+          <figure class="ill">
+            <PromoImg
+              src="ill-home-giants.svg"
+              :alt="page.map.ill"
+              :width="303"
+              :height="303"
+            />
+          </figure>
+        </div>
+        <figure
+          class="map"
+          role="img"
+          :aria-label="page.map.alt"
+        >
+          <PromoMap />
+        </figure>
+        <PromoFold :label="page.map.fold">
+          <ol class="flow">
+            <li
+              v-for="step in page.map.steps"
+              :key="step.title"
+            >
+              <b>{{ step.title }}</b>{{ step.text }}
+            </li>
+          </ol>
+        </PromoFold>
+        <NightHtml
+          as="p"
+          class="note"
+          :html="page.map.note"
+        />
+        <PromoDocs :links="page.map.links" />
       </div>
     </section>
+
+    <section class="ref">
+      <div class="wrap">
+        <div class="pair">
+          <div>
+            <NightHtml
+              as="h2"
+              :html="page.running.title"
+            />
+            <ul
+              class="tiles"
+              aria-label="What the template runs on"
+            >
+              <li
+                v-for="name in page.running.tools"
+                :key="name"
+              >
+                <PromoImg
+                  :src="tile(name)"
+                  alt=""
+                  :width="40"
+                  :height="40"
+                />
+                <span>{{ name }}</span>
+              </li>
+            </ul>
+          </div>
+          <div class="hosts">
+            <div
+              v-for="item in page.running.items"
+              :key="item.title"
+            >
+              <h3>{{ item.title }} <small>{{ item.label }}</small></h3>
+              <p>{{ item.text }}</p>
+              <PromoDocs :links="item.links" />
+            </div>
+          </div>
+        </div>
+        <div class="pair">
+          <NightHtml
+            as="h2"
+            :html="page.questions.title"
+          />
+          <PromoAsks :items="page.questions.items" />
+        </div>
+      </div>
+    </section>
+
+    <PromoCommunity />
 
     <section class="end">
-      <NightHtml
-        as="h2"
-        :html="page.closing.title"
-      />
-      <div class="cmd">
-        <code>{{ page.hero.command }}</code><NightCopy :text="page.hero.command" />
+      <div class="wrap">
+        <div>
+          <NightHtml
+            as="h2"
+            :html="page.closing.title"
+          />
+        </div>
+        <div class="act">
+          <div class="cmd">
+            <code>{{ page.hero.command }}</code><NightCopy :text="page.hero.command" />
+          </div>
+          <NightLinks :links="page.closing.links" />
+        </div>
       </div>
-      <NightLinks :links="page.closing.links" />
     </section>
-
-    <NightCommunity />
-
-    <svg
-      ref="art"
-      class="line-art"
-      aria-hidden="true"
-    />
   </div>
 </template>
 
-<style src="~/assets/css/night/base.css"></style>
-
 <style src="~/assets/css/night/code.css"></style>
 
-<style src="~/assets/css/night/developers.css"></style>
+<style src="~/assets/css/night/promo.css"></style>

@@ -1,12 +1,12 @@
 <script setup lang="ts">
 import { withBase } from 'ufo'
 
-// Copy from content/ that may hold <em>, <code> or links. Links to this site get the version's base
+// Copy from content/ that may hold <em>, <code>, links or a [[fact]] (utils/facts.ts). Links to this site get the version's base
 // path, and open without a full page load.
 const props = withDefaults(defineProps<{ html?: string, as?: string }>(), { html: '', as: 'span' })
 const router = useRouter()
 const { baseURL } = useRuntimeConfig().app
-const out = computed(() => props.html.replace(/href="(\/[^"]*)"/g, (_, path) => `href="${withBase(path, baseURL)}"`))
+const out = computed(() => withFacts(props.html).replace(/href="(\/[^"]*)"/g, (_, path) => `href="${withBase(path, baseURL)}"`))
 
 function open(event: MouseEvent) {
   const link = (event.target as Element).closest('a')

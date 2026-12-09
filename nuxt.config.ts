@@ -265,8 +265,11 @@ export default defineNuxtConfig({
 
   // Under a path (/edge, /2.0), image sources carry the base URL, so the image server would
   // read `/edge/logo.svg` as `public/edge/logo.svg`. The alias sends it to `public/logo.svg`.
+  // Contributors' GitHub pictures are fetched and resized when the site is built, then served from
+  // here, so a visitor's browser never asks GitHub for them.
   image: {
-    alias: docsPrefix ? { [`${docsPrefix}/`]: '/' } : {}
+    alias: docsPrefix ? { [`${docsPrefix}/`]: '/' } : {},
+    domains: ['avatars.githubusercontent.com']
   },
 
   // The site is prerendered (nuxt generate), so OG images are generated at build time

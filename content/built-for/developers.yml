@@ -10,10 +10,15 @@ hero:
       to: /guides/your-first-component
     - label: Try it live
       to: demo
+  clip:
+    wide: editing-page
+    tall: editing-phone
+    label: An editor typing on the cheese shop’s page and choosing a style for the sign
+    name: an editor changes the sign
 # `at` and `phone`: where each part is in the wide and the tall picture, in percent (left, top, width, height).
 # `view` lights it in the picture without the editor.
 files:
-  title: See it on the page. <em>Know which file it is.</em>
+  title: See it on the page. Know which file it is.
   alt: The cheese shop’s page in edit mode. The sign, Christmas cheese, is selected, and the manager bar is open below it with Title and Intro fields.
   items:
     - id: layout
@@ -59,7 +64,7 @@ files:
     - label: Component Files
       to: /nuxt-module/building-your-ui/creating-components
 first:
-  title: From an empty folder <em>to your own component.</em>
+  title: From an empty folder to your own component.
   description: You need Docker with about 4 GiB of memory, Node 22.13 or later, and pnpm 12.
   steps:
     - title: Run the create command
@@ -77,7 +82,7 @@ first:
       src: dev-first-home
       alt: A new CWA site in edit mode. It says Welcome to CWA, with a blue plus button below.
     - title: Make your component
-      text: The first two commands create the files. Add your fields and your template, then run the migrations.
+      text: The first two commands create the files. Add your fields and template, then run the migrations.
       alt: The terminal, running the two generators and the two migration commands
       terminal: |-
         <u>$</u> docker compose exec app pnpm exec cwa make:component
@@ -98,14 +103,16 @@ first:
     - label: Your First Component
       to: /guides/your-first-component
 limits:
-  title: Give them the keys. <em>Keep the design.</em>
+  title: Give them the keys. Keep the design.
   description: One sign at the top of the shop, and it has to be a price ticket.
   path: app/app/cwa/pages/HomePageTemplate.vue
+  fold: See the template’s code
   text: That’s all an editor can add here. Default is the plain version, with no style.
   alt: The Add a component window. It offers only Sign, and the Style menu has Default and Price ticket.
   api:
     title: The API says no, too
     text: We skipped the admin and sent it these. Each came back as a 422.
+    fold: See the three requests
     items:
       - title: A second sign
         text: "“…is full: it holds at most 1 component.”"
@@ -119,9 +126,9 @@ limits:
     - label: Component Groups › Limiting a Component’s UI and Styles
       to: /api/components/component-groups#limiting-a-components-ui-and-styles
 map:
-  title: Underneath, it’s <em>Symfony and Nuxt.</em>
-  description: One container does the lot. Caddy handles HTTPS, with the cache, live updates and PHP built into it. Nuxt runs beside it. The teal parts are yours.
-  alt: "One container holds Caddy and your Symfony app. Caddy is one Go program that handles HTTPS, compression and rate limits, with three modules built in: Souin, the cache; Mercure, for live updates; and FrankenPHP, which runs PHP. FrankenPHP runs your Symfony app, with API Platform and CWA, for /_api requests. The browser asks Caddy for pages and for /_api. The cache answers first if it can. Pages that aren’t cached go to Nuxt, which runs outside the container and asks for content back in through Caddy and the cache. Symfony uses PostgreSQL and media storage, clears what changed from the cache, and sends live changes to browsers through Mercure. You write the Vue files in Nuxt and the PHP classes in Symfony."
+  title: Underneath, it’s Symfony and Nuxt.
+  description: Built on API Platform and Nuxt. One container does the lot. Caddy handles HTTPS, with the cache, live updates and PHP built into it. Nuxt runs beside it. The teal parts are yours.
+  alt: "Caddy is one Go program that handles HTTPS, compression and rate limits, with three parts built in: Souin, the cache; Mercure, for live updates; and FrankenPHP, which runs PHP. The browser asks Caddy for pages and for /_api. The cache answers first if it can. If not, FrankenPHP runs your Symfony app, with API Platform and CWA, which uses PostgreSQL and media storage. Pages that aren’t cached go to Nuxt, which runs beside Caddy and asks for their content back in through Caddy and the cache. When something is published, the app clears what changed from the cache and sends live updates to open browsers through Mercure. You write the PHP classes in Symfony and the Vue files in Nuxt."
   steps:
     - title: Someone opens a page
       text: Caddy sends the cached copy. If there isn’t one, Nuxt renders the page, getting its content back through Caddy and the same cache.
@@ -129,9 +136,9 @@ map:
       text: The browser asks Caddy for the next page’s content, from the cache or the API. There’s no full reload.
     - title: An editor publishes
       text: The API clears the cached pages that used that content, and Mercure tells any open browsers.
-  notes:
-    - 'This is how the template sets it up. Busy sites on Kubernetes can move the cache and Mercure out of the container: <a href="/deployment/scaled-mode">Deployment › Scaled Mode</a>.'
-    - '<b>Already on Symfony?</b> You can add CWA to your own app. You’ll need recent versions of PHP, Symfony and API Platform, and you set up the users, security and Mercure by hand: <a href="/api/bundle-setup">Bundle Setup</a>.'
+  ill: Two figures marked API Platform and Nuxt, holding up a bridge where the CWA logo is being built
+  fold: 'Step by step: a request through the stack'
+  note: 'This is how the template sets it up. Busy sites on Kubernetes can move the cache and Mercure out of the container: <a href="/deployment/scaled-mode">Deployment › Scaled Mode</a>.'
   links:
     - label: How It All Works
       to: /core-concepts/architecture
@@ -140,7 +147,8 @@ map:
     - label: Real-Time Updates
       to: /api/real-time
 running:
-  title: Your servers. <em>Your code.</em>
+  title: Your servers. Your code.
+  tools: [Caddy, FrankenPHP, Souin, Mercure, Flysystem, Helm, GitLab]
   items:
     - title: On one server
       label: Preview
@@ -157,10 +165,10 @@ running:
         - label: Scaled Mode
           to: /deployment/scaled-mode
 questions:
-  title: The <em>hard questions</em>
+  title: The hard questions
   items:
     - title: Why not something else?
-      text: ApostropheCMS and EmDash are the closest. Both have version history and content in several languages built in, and CWA doesn’t. If you need those, start there. Choose CWA if your team likes Symfony and Nuxt, or if editors need to work on a page together, or draft and schedule one component at a time.
+      text: '[[historyClosest]] Choose CWA if your team likes Symfony and Nuxt, or if editors need to work on a page together, or draft and schedule one component at a time.'
       links:
         - label: How CWA Compares
           to: /compare
@@ -169,16 +177,16 @@ questions:
       links:
         - label: Releases › Versions and support
           to: /getting-started/releases#versions-and-support
-    - title: What are upgrades like?
-      text: Composer updates the bundle and pnpm updates the module. Every breaking change comes with upgrade notes, so read the notes for each release you skip. The project files are yours from day one, so you bring template changes across yourself.
-      links:
-        - label: Releases
-          to: /getting-started/releases
     - title: What if the project stops?
       text: 'Your site keeps running, on your servers, with your content in your database. It’s all ordinary Symfony and Nuxt, and it’s all public and MIT licensed. Any developer who knows PHP and Nuxt can pick it up. Have a look at the code and see: the <a href="https://github.com/components-web-app/api-components-bundle">API bundle</a>, the <a href="https://github.com/components-web-app/cwa-nuxt-module">Nuxt module</a> and the <a href="https://github.com/components-web-app/components-web-app">template</a>.'
       links:
         - label: How It All Works › What CWA Is Built On
           to: /core-concepts/architecture#what-cwa-is-built-on
+    - title: What are upgrades like?
+      text: Composer updates the bundle and pnpm updates the module. Every breaking change comes with upgrade notes, so read the notes for each release you skip. The project files are yours from day one, so you bring template changes across yourself.
+      links:
+        - label: Releases
+          to: /getting-started/releases
     - title: How do I report a security problem?
       text: Privately, as each repository’s SECURITY.md explains. Only the latest prerelease gets fixes, so keep up to date. There’s no warranty or promised response time.
       links:
@@ -204,6 +212,11 @@ questions:
       links:
         - label: Installation › Answering the questions with options
           to: /getting-started/installation#answering-the-questions-with-options
+    - title: Already on Symfony?
+      text: You can add CWA to your own app. You’ll need recent versions of PHP, Symfony and API Platform, and you set up the users, security and Mercure by hand.
+      links:
+        - label: Bundle Setup
+          to: /api/bundle-setup
 closing:
   title: Start with <em>one component.</em>
   links:

@@ -23,6 +23,8 @@ export interface ComparisonProduct {
 export interface ComparisonRow {
   id: string
   label: string
+  /** For the small table beside the closest products */
+  short?: string
   cells: Record<string, ComparisonCell>
 }
 
@@ -155,6 +157,7 @@ const c = (value: ComparisonValue, note: string): ComparisonCell => ({ value, no
 export const COMPARISON_ROWS: ComparisonRow[] = [
   {
     id: 'live-page',
+    short: 'Editors work on the live page',
     label: 'Editors work on the live page of your own front end',
     cells: {
       cwa: c('yes', 'On the live site, in edit mode'),
@@ -189,6 +192,7 @@ export const COMPARISON_ROWS: ComparisonRow[] = [
   },
   {
     id: 'cache',
+    short: 'Publishing clears only the pages that changed',
     label: 'Publishing clears only the pages that changed, out to the CDN',
     cells: {
       cwa: c('yes', 'Built in, by cache tag; Cloudflare\'s edge needs an API token'),
@@ -240,6 +244,7 @@ export const COMPARISON_ROWS: ComparisonRow[] = [
   },
   {
     id: 'realtime',
+    short: 'Editors see each other working',
     label: 'Editors see each other working, in real time',
     cells: {
       cwa: c('yes', 'See who\'s on each page and in each field; rich text merges as you type, with live cursors'),
@@ -311,3 +316,45 @@ export const COMPARISON_ROWS: ComparisonRow[] = [
 // The home page shows the rows where CWA differs most, against the products people ask about most.
 export const COMPARISON_HOME_ROWS = ['live-page', 'realtime', 'cache', 'scheduling', 'open-source', 'included']
 export const COMPARISON_HOME_PRODUCTS = ['cwa', 'wordpress', 'storyblok', 'sanity', 'payload', 'webflow']
+
+/**
+ * What CWA doesn't have built in yet, beside the two closest products. Only Built for Agencies shows
+ * these rows; the sentences that say the same are in app/utils/facts.ts.
+ */
+export const COMPARISON_MISSING_ROWS: ComparisonRow[] = [
+  {
+    id: 'version-history',
+    label: 'Version history built in',
+    cells: {
+      cwa: c('no', 'Not built in'),
+      apostrophe: c('yes', 'Built in'),
+      emdash: c('yes', 'Built in')
+    }
+  },
+  {
+    id: 'languages',
+    label: 'Content in several languages built in',
+    cells: {
+      cwa: c('no', 'Not built in'),
+      apostrophe: c('yes', 'Built in'),
+      emdash: c('yes', 'Built in')
+    }
+  }
+]
+
+/** Built for Agencies' table: CWA beside the two closest products */
+export const COMPARISON_CLOSEST = {
+  products: ['cwa', 'apostrophe', 'emdash'],
+  rows: [...COMPARISON_ROWS.filter(row => ['live-page', 'realtime', 'cache'].includes(row.id)), ...COMPARISON_MISSING_ROWS]
+}
+
+/** How each mark reads */
+export const COMPARISON_MARKS: Record<ComparisonValue, string> = {
+  yes: 'Yes',
+  partly: 'Partly',
+  no: 'No',
+  paid: 'Paid plan',
+  planned: 'Planned',
+  unknown: 'Not checked',
+  text: ''
+}
