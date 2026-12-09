@@ -307,20 +307,9 @@
     white-space: nowrap;
     animation: dz-tag-in .2s ease-out both;
   }
-  @keyframes dz-tag-in {
-    from {
-      opacity: 0;
-      translate: 0 -6px;
-    }
-  }
   @media (prefers-reduced-motion: reduce) {
     .dz-tag {
       animation-name: dz-tag-fade;
-    }
-    @keyframes dz-tag-fade {
-      from {
-        opacity: 0;
-      }
     }
   }
 
@@ -356,3 +345,15 @@
   }
 }
 
+/* Keyframes can't be nested in a rule, so they're all here */
+@keyframes dz-tag-in {
+  from {
+    opacity: 0;
+    translate: 0 -6px;
+  }
+}
+@keyframes dz-tag-fade {
+  from {
+    opacity: 0;
+  }
+}
