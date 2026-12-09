@@ -41,19 +41,81 @@ story:
     - title: Draft, then publish
       text: You wrote none of this. Your client’s changes stay a draft until they press Publish now. Visitors already on the page are told there’s a new version.
 
-map:
-  title: Underneath, it’s Symfony and Nuxt.
-  description: Built on API Platform and Nuxt. One container does the lot. Caddy handles HTTPS, with the cache, live updates and PHP built into it. Nuxt runs beside it. The teal parts are yours.
-  alt: "Caddy is one Go program that handles HTTPS, compression and rate limits, with three parts built in: Souin, the cache; Mercure, for live updates; and FrankenPHP, which runs PHP. The browser asks Caddy for pages and for /_api. The cache answers first if it can. If not, FrankenPHP runs your Symfony app, with API Platform and CWA, which uses PostgreSQL and media storage. Pages that aren’t cached go to Nuxt, which runs beside Caddy and asks for their content back in through Caddy and the cache. When something is published, the app clears what changed from the cache and sends live updates to open browsers through Mercure. You write the PHP classes in Symfony and the Vue files in Nuxt."
-  steps:
-    - title: Someone opens a page
-      text: Caddy sends the cached copy. If there isn’t one, Nuxt renders the page, getting its content back through Caddy and the same cache.
-    - title: They click a link
-      text: The browser asks Caddy for the next page’s content, from the cache or the API. There’s no full reload.
-    - title: An editor publishes
-      text: The API clears the cached pages that used that content, and Mercure tells any open browsers.
-  ill: Two figures marked API Platform and Nuxt, holding up a bridge where the CWA logo is being built
-  note: 'This is how the template sets it up. Busy sites on Kubernetes can move the cache and Mercure out of the container.'
+# What's in the box (DevStack.vue): the parts, and what each says when it's pointed at
+stack:
+  title: What’s in <em>the box.</em>
+  description: HTTPS, a cache, live updates, PHP, an API and a front end, all set up and wired together. You write the teal parts and choose where the database and files live.
+  labels:
+    kicker: How it fits together
+    prompt: Point at a part, tab to it or tap it to see what it does and where its requests go.
+    included: Included and set up
+    yours: Your code
+    choice: Your choice
+  summary:
+    - 'Included and set up: Caddy, the web server, with three parts built in: Souin, the cache; FrankenPHP, which runs PHP; and Mercure, the live-updates hub.'
+    - 'Included, with your code: the CWA API (Symfony and API Platform), where your PHP classes go, and the CWA Front-end (Nuxt), where your Vue files go.'
+    - 'Your choice: the database (PostgreSQL) and media storage.'
+    - The browser sends every request to Caddy. If Souin, the cache, has a copy, it answers straight away. Signed-in requests and writes skip the cache.
+    - Pages go to the CWA Front-end, which asks the API for their content back through Caddy, so it shares the cache.
+    - API requests go through FrankenPHP to the CWA API, which reads and writes the database and media storage.
+    - Browsers load images from their public URL, which can be a CDN.
+    - When content changes, the API clears what changed from the cache and publishes the change to Mercure. Browsers subscribe to Mercure and get the change live.
+  parts:
+    browser:
+      title: Browser
+      sub: Visitors and editors
+      where: Where it starts
+      text: Visitors reading the site and editors in the admin. Every request goes to Caddy, and a connection stays open to Mercure for live updates. After the first page, the front end runs in the browser and asks the API directly. Images load from their public URL, which can be a CDN in front of the bucket.
+    caddy:
+      title: Caddy
+      sub: Web server
+      where: Included and set up
+      setup: 'Set up for you: the Caddyfile, with HTTPS, compression, rate limits and the cache rules.'
+      text: Every request reaches Caddy. It serves HTTPS on a single server (on Kubernetes, the ingress in front of it does), compresses responses and rate-limits requests the cache can’t answer. The cache, the live-updates hub and PHP are built into it. Signed-in requests and every write skip the cache and go straight to PHP.
+    souin:
+      title: Souin
+      sub: The cache
+      where: 'Included: built into Caddy'
+      setup: 'Set up for you: what gets cached, and clearing by tag when content changes.'
+      text: 'Stores rendered pages and API responses. When it has a copy, the answer goes straight back without touching the front end or PHP. It only answers visitors’ GET requests: a request with the login cookie or an Authorization header, and every write, skips the cache and goes straight to PHP. When content changes, the API clears only what used it, by tag.'
+    franken:
+      title: FrankenPHP
+      sub: Runs PHP
+      where: 'Included: built into Caddy'
+      setup: 'Set up for you: in production it keeps the API loaded between requests (worker mode).'
+      text: 'Runs PHP inside Caddy. API requests the cache can’t answer come here, and so do the ones that skip it: anything from a signed-in user (the login cookie or an Authorization header) and every write. It runs the CWA API for them.'
+    mercure:
+      title: Mercure
+      sub: Live updates
+      where: 'Included: built into Caddy'
+      setup: 'Set up for you: the hub runs inside Caddy, and the API publishes to it.'
+      text: The live-updates hub. Browsers subscribe to it. When content changes, the API publishes the change here, and every open browser showing it gets the new content.
+    nuxt:
+      title: CWA Front-end
+      sub: Nuxt
+      code: Your Vue files
+      where: Included, with your code
+      setup: 'Set up for you: Nuxt with the CWA module and admin. You add your Vue files.'
+      text: Renders your pages. On the server it asks the API for each page’s content, back in through Caddy, so it shares the cache with browsers. Then it takes over in the browser. Your Vue files are the components it renders.
+    symfony:
+      title: CWA API
+      sub: Symfony · API Platform
+      code: Your PHP classes
+      where: Included, with your code
+      setup: 'Set up for you: Symfony, API Platform and the CWA bundle. You add your PHP classes.'
+      text: Your API. Your PHP classes describe your components and pages. It reads and writes the database, stores uploaded files, clears what changed from the cache by tag, and publishes changes to Mercure.
+    media:
+      title: Media
+      sub: Files and images
+      where: Your choice
+      setup: 'Your choice: your own Cloud Storage bucket (with a CDN in front if you like), or a volume on a single server that Caddy serves at /uploads.'
+      text: Uploaded files and their image variants. The API writes them and gives out their public URLs; the front end only puts those URLs in the page. The browser loads them from the public URL, which can be a CDN in front of the bucket.
+    postgres:
+      title: Database
+      sub: PostgreSQL
+      where: Your choice
+      setup: 'Your choice: the template runs PostgreSQL for you, or point DATABASE_URL at a managed database.'
+      text: PostgreSQL holds your pages, components and users. Only the API talks to it.
 running:
   title: Kubernetes <em>made easy.</em>
   text: A Helm chart, with GitLab or GitHub pipelines that build, test and deploy. You bring the cluster. Nuxt scales by itself, and the API scales too once you turn on scaled mode.

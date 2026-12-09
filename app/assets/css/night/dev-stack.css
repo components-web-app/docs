@@ -1,0 +1,259 @@
+/* What's in the box: the stack diagram on the Developers page (DevStack.vue).
+ * Three roles, three colours: included (warm grey), your code (teal, the two chips only),
+ * your choice (sand, the database and media). Static: the only motion is a quick fade on hover. */
+.dev-stack {
+  --dev-stack-choice: #d9c6a3;
+  --dev-stack-choice-edge: #b8a27c;
+}
+.dev-stack-canvas svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 0 auto;
+  overflow: visible;
+}
+.dev-stack-canvas .wide {
+  max-width: 992px;
+}
+.dev-stack-canvas .tall {
+  display: none;
+}
+.dev-stack text {
+  font-family: var(--cwa-font);
+}
+.dev-stack .group-label {
+  font-size: 12px;
+  letter-spacing: .1em;
+  fill: var(--cwa-dim);
+}
+.dev-stack .group-rule {
+  stroke: var(--cwa-section-rule);
+  stroke-width: 1;
+}
+
+.dev-stack .node {
+  cursor: pointer;
+  outline: none;
+  transition: opacity .15s;
+}
+.dev-stack .node .box {
+  fill: var(--cwa-raised);
+  stroke: var(--cwa-line-bold);
+  stroke-width: 1;
+  transition: stroke .15s;
+}
+.dev-stack .node .box.frame {
+  fill: var(--cwa-panel);
+}
+.dev-stack .node .name-gap {
+  fill: var(--cwa-bg);
+}
+.dev-stack .node .hit {
+  fill: transparent;
+}
+.dev-stack .node .device {
+  color: var(--cwa-muted);
+  transition: color .15s;
+}
+.dev-stack .node .title {
+  font-size: 17px;
+  font-weight: 600;
+  fill: var(--cwa-text);
+}
+.dev-stack .node .sub {
+  font-size: 14px;
+  fill: var(--cwa-dim);
+}
+.dev-stack .node .chip {
+  fill: rgb(94 234 212 / .07);
+  stroke: var(--cwa-teal-deep);
+}
+.dev-stack .node .chip-t {
+  font-family: var(--cwa-mono);
+  font-size: 12px;
+  fill: var(--cwa-teal);
+}
+.dev-stack .node .store {
+  fill: var(--dev-stack-choice);
+  stroke: var(--dev-stack-choice-edge);
+  stroke-width: 1;
+}
+.dev-stack .node .rim {
+  fill: none;
+  stroke: var(--dev-stack-choice-edge);
+  stroke-width: 1;
+}
+.dev-stack .node .store-t {
+  font-size: 15px;
+  font-weight: 600;
+  fill: var(--cwa-bg);
+}
+.dev-stack .node .ring {
+  fill: none;
+  stroke: var(--cwa-focus);
+  stroke-width: 2;
+  opacity: 0;
+}
+.dev-stack .node:focus-visible .ring {
+  opacity: 1;
+}
+
+/* Lines: static, with solid heads in the line's own colour */
+.dev-stack .lane .base {
+  fill: none;
+  stroke: var(--cwa-dim);
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+  opacity: .7;
+  transition: opacity .15s, stroke .15s;
+}
+.dev-stack .lane .head {
+  fill: var(--cwa-dim);
+  transition: fill .15s;
+}
+
+/* A part in focus: it and its lines in full warm white, everything else steps back */
+.dev-stack.focused .node {
+  opacity: .3;
+}
+.dev-stack.focused .node.on {
+  opacity: 1;
+}
+.dev-stack.focused .node.lead .box {
+  stroke: var(--cwa-text);
+}
+.dev-stack.focused .node.on .device {
+  color: var(--cwa-text);
+}
+.dev-stack.focused .lane {
+  opacity: .2;
+  transition: opacity .15s;
+}
+.dev-stack.focused .lane.on {
+  opacity: 1;
+}
+.dev-stack.focused .lane.on .base {
+  stroke: var(--cwa-text);
+  stroke-width: 1.75;
+  opacity: 1;
+}
+.dev-stack.focused .lane.on .head {
+  fill: var(--cwa-text);
+}
+
+/* One fixed place for the words */
+.dev-stack-panel {
+  min-height: 228px;
+  margin-top: var(--s4);
+  padding-top: 22px;
+  border-top: 1px solid var(--cwa-section-rule);
+}
+.dev-stack-panel .kicker {
+  margin-bottom: 6px;
+  font-size: 13px;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--cwa-dim);
+}
+.dev-stack-panel h3 {
+  margin: 0 0 6px;
+  font-size: 21px;
+  font-weight: 600;
+  color: var(--cwa-text);
+}
+.dev-stack-panel p {
+  max-width: 44em;
+  margin: 0;
+  font-size: 17px;
+  line-height: 1.6;
+  color: var(--cwa-muted);
+}
+.dev-stack-panel p.setup {
+  margin-top: 10px;
+  padding-left: 12px;
+  border-left: 2px solid var(--cwa-line-bold);
+  font-size: 15px;
+  color: var(--cwa-para);
+}
+.dev-stack-panel p.setup.choice {
+  border-left-color: var(--dev-stack-choice);
+}
+
+.dev-stack-legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px 28px;
+  margin-top: var(--s3);
+  font-size: 14px;
+  color: var(--cwa-muted);
+}
+.dev-stack-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.dev-stack-legend .swatch {
+  display: inline-block;
+  width: 22px;
+  height: 14px;
+}
+.dev-stack-legend .incl {
+  border: 1px solid var(--cwa-line-bold);
+  background: var(--cwa-raised);
+}
+.dev-stack-legend .yours {
+  border: 1px solid var(--cwa-teal-deep);
+  background: rgb(94 234 212 / .07);
+}
+.dev-stack-legend .choice {
+  border-radius: 50% / 30%;
+  background: var(--dev-stack-choice);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dev-stack :is(.node, .node .box, .node .device, .lane, .lane .base, .lane .head) {
+    transition: none;
+  }
+}
+
+/* Phones: the same layout turned on its side, and the words stick to the bottom of the screen */
+@media (max-width: 700px) {
+  .dev-stack-canvas .wide {
+    display: none;
+  }
+  .dev-stack-canvas .tall {
+    display: block;
+    max-width: 440px;
+  }
+  .dev-stack .tall .node .title {
+    font-size: 14px;
+  }
+  .dev-stack .tall .node .sub {
+    font-size: 12.5px;
+  }
+  .dev-stack .tall .node .chip-t {
+    font-size: 11px;
+  }
+  .dev-stack .tall .node .store-t {
+    font-size: 14px;
+  }
+  .dev-stack-panel {
+    position: sticky;
+    bottom: 0;
+    z-index: 2;
+    max-height: 46vh;
+    min-height: 0;
+    margin: var(--s3) calc(-1 * var(--side)) 0;
+    padding: 16px var(--side) 20px;
+    overflow-y: auto;
+    background: var(--cwa-bg);
+    box-shadow: 0 -24px 24px -12px var(--cwa-bg);
+  }
+  .dev-stack-panel h3 {
+    font-size: 19px;
+  }
+  .dev-stack-panel p {
+    font-size: 16px;
+  }
+}

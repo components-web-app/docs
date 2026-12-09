@@ -815,85 +815,6 @@
     overflow-wrap: anywhere;
   }
 
-  /* The diagram */
-  .map svg {
-    width: 100%;
-  }
-  .map .tall {
-    display: none;
-  }
-  .map rect.b {
-    fill: var(--cwa-bg);
-    stroke: var(--cwa-dim);
-    stroke-width: 1.5;
-  }
-  .map rect.cad {
-    fill: var(--cwa-raised);
-  }
-  .map rect.tile {
-    fill: var(--cwa-control);
-  }
-  .map .t {
-    font: 700 20px var(--cwa-font);
-    fill: var(--cwa-text);
-  }
-  .map .s {
-    font: 16px var(--cwa-font);
-    fill: var(--cwa-para);
-  }
-  .map .y {
-    fill: var(--cwa-bg);
-    stroke: var(--cwa-teal);
-    stroke-width: 1.5;
-  }
-  .map .yt {
-    font: 700 16px var(--cwa-font);
-    fill: var(--cwa-teal);
-    text-anchor: middle;
-  }
-  .map .l {
-    fill: none;
-    stroke: var(--cwa-para);
-    stroke-width: 1.6;
-  }
-  .map .g {
-    stroke-dasharray: 6 6;
-  }
-  .map .me {
-    stroke: var(--cwa-teal);
-    stroke-width: 3;
-  }
-  .map .n {
-    font: 16px var(--cwa-font);
-    fill: var(--cwa-para);
-  }
-  .map .n.k {
-    font-weight: 700;
-    fill: var(--cwa-teal);
-  }
-  .flow {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: var(--s4) clamp(32px, 4vw, 72px);
-    margin-top: var(--s6);
-  }
-  .flow b {
-    display: block;
-    margin-bottom: 8px;
-    font-size: 1.1em;
-    color: var(--cwa-text);
-  }
-  .flow li {
-    max-width: 22em;
-    color: var(--cwa-para);
-  }
-  .note {
-    max-width: 46em;
-    margin-top: var(--s5);
-    font-size: 16px;
-    color: var(--cwa-muted);
-  }
-
   /* The illustrations: flat teal figures on a round disc, where there's no clip */
   .ill {
     display: grid;
@@ -1764,24 +1685,6 @@
     }
     .nos b {
       font-size: 36px;
-    }
-    .map .wide {
-      display: none;
-    }
-    .map .tall {
-      display: block;
-      max-width: 420px;
-    }
-    .map :is(.s, .n, .yt) {
-      font-size: 15px;
-    }
-    .map .t {
-      font-size: 18px;
-    }
-    .flow {
-      grid-template-columns: minmax(0, 1fr);
-      gap: var(--s3);
-      margin-top: var(--s3);
     }
     .feat .wrap,
     .ghead,

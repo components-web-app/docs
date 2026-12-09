@@ -55,6 +55,7 @@ export default defineContentConfig({
         missing: z.record(z.string(), z.any()).optional(),
         files: z.record(z.string(), z.any()).optional(),
         map: z.record(z.string(), z.any()).optional(),
+        stack: z.record(z.string(), z.any()).optional(),
         first: z.record(z.string(), z.any()).optional(),
         limits: z.record(z.string(), z.any()).optional(),
         running: z.record(z.string(), z.any()).optional(),

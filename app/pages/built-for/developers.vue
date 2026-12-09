@@ -64,43 +64,29 @@ const tile = (name: string) => `tile-${name.toLowerCase().replace('frankenphp', 
 
     <section class="under">
       <div class="wrap">
-        <div class="head with-ill">
-          <div>
-            <NightHtml
-              as="h2"
-              :html="page.map.title"
-            />
-            <p>{{ page.map.description }}</p>
-          </div>
-          <figure class="ill">
-            <PromoImg
-              src="ill-home-giants.svg"
-              :alt="page.map.ill"
-              :width="303"
-              :height="303"
-            />
-          </figure>
+        <div class="head">
+          <NightHtml
+            as="h2"
+            :html="page.stack.title"
+          />
+          <p>{{ page.stack.description }}</p>
         </div>
-        <figure
-          class="map"
-          role="img"
-          :aria-label="page.map.alt"
-        >
-          <PromoMap />
+        <figure class="box-figure">
+          <DevStack
+            :parts="page.stack.parts"
+            :labels="page.stack.labels"
+          />
+          <figcaption class="sr-only">
+            <ul>
+              <li
+                v-for="line in page.stack.summary"
+                :key="line"
+              >
+                {{ line }}
+              </li>
+            </ul>
+          </figcaption>
         </figure>
-        <ol class="flow">
-          <li
-            v-for="step in page.map.steps"
-            :key="step.title"
-          >
-            <b>{{ step.title }}</b>{{ step.text }}
-          </li>
-        </ol>
-        <NightHtml
-          as="p"
-          class="note"
-          :html="page.map.note"
-        />
       </div>
     </section>
 
@@ -248,3 +234,5 @@ const tile = (name: string) => `tile-${name.toLowerCase().replace('frankenphp', 
 <style src="~/assets/css/night/dev-story.css"></style>
 
 <style src="~/assets/css/night/dev-page.css"></style>
+
+<style src="~/assets/css/night/dev-stack.css"></style>
