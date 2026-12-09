@@ -16,20 +16,18 @@ defineOgImage('Docs.satori', {
 
 <template>
   <div class="night-page promo support">
-    <section class="top dev-top">
-      <div class="wrap">
-        <div class="say">
-          <NightHtml
-            as="h1"
-            :html="page.hero.title"
-          />
-          <p>{{ page.hero.description }}</p>
-        </div>
-        <div class="act">
-          <NightLinks :links="page.hero.links" />
-        </div>
+    <NightTop>
+      <div class="say">
+        <NightHtml
+          as="h1"
+          :html="page.hero.title"
+        />
+        <p>{{ page.hero.description }}</p>
       </div>
-    </section>
+      <div class="act">
+        <NightLinks :links="page.hero.links" />
+      </div>
+    </NightTop>
 
     <section class="plans">
       <div class="wrap">

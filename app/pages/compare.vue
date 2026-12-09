@@ -20,20 +20,18 @@ const rows = COMPARISON_ROWS.map(row => row.id)
 
 <template>
   <div class="night-page promo">
-    <section class="top dev-top">
-      <div class="wrap">
-        <div class="say">
-          <NightHtml
-            as="h1"
-            :html="page.hero.title"
-          />
-          <p>{{ page.hero.description }}</p>
-        </div>
-        <div class="act">
-          <NightLinks :links="page.hero.links" />
-        </div>
+    <NightTop>
+      <div class="say">
+        <NightHtml
+          as="h1"
+          :html="page.hero.title"
+        />
+        <p>{{ page.hero.description }}</p>
       </div>
-    </section>
+      <div class="act">
+        <NightLinks :links="page.hero.links" />
+      </div>
+    </NightTop>
 
     <section class="glance">
       <div class="wrap">
