@@ -64,6 +64,8 @@ export function useDottedLine(art: Ref<SVGSVGElement | null>, plan?: (line: Line
   let media: ReturnType<typeof import('gsap').gsap.matchMedia> | undefined
   let unwatch: (() => void) | undefined
   let unmounted = false
+  // What the line was last laid out from: laying it out again from the same is skipped
+  let laid = ''
   // Once a frame at most, after whatever changed has been laid out
   const later = () => {
     cancelAnimationFrame(pending)
@@ -77,12 +79,13 @@ export function useDottedLine(art: Ref<SVGSVGElement | null>, plan?: (line: Line
     if (!around || !art.value) {
       return
     }
-    art.value.replaceChildren()
-    parts = []
-    cue = undefined
-    first = Number.NEGATIVE_INFINITY
     // Where a step's words and clip are stacked, spacing alone separates the steps
     if (matchMedia(SMALL).matches) {
+      art.value.replaceChildren()
+      parts = []
+      cue = undefined
+      first = Number.NEGATIVE_INFINITY
+      laid = ''
       return
     }
     const origin = around.getBoundingClientRect()
@@ -106,6 +109,21 @@ export function useDottedLine(art: Ref<SVGSVGElement | null>, plan?: (line: Line
       head.setAttribute('stroke-width', String(R * 1.7))
       return head
     }
+
+    // The plan first: if the line would come out the same, the dots stay as they are, with no fade
+    const paths: string[] = []
+    ;(plan ?? markedLine(around))({ W, em, box, dot: d => paths.push(d) })
+    const key = [W, em, innerHeight, Math.round(reach(0)), calm, ...paths].join('|')
+    if (key === laid) {
+      draw()
+      return
+    }
+    laid = key
+    parts = []
+    cue = undefined
+    first = Number.NEGATIVE_INFINITY
+    // Built off the page and drawn before it goes in, so the dots already showing don't fade in again
+    const built = document.createDocumentFragment()
 
     const dot = (d: string) => {
       const guide = document.createElementNS(SVG, 'path') as SVGPathElement
@@ -131,11 +149,11 @@ export function useDottedLine(art: Ref<SVGSVGElement | null>, plan?: (line: Line
       dots.push(arrow(guide.getPointAtLength(length), guide.getPointAtLength(length - em)))
       lowest.push(lowest.at(-1)!)
       along.push(length)
-      art.value?.append(...dots)
+      built.append(...dots)
       parts.push({ dots, lowest, along, on: 0, guide })
     }
 
-    ;(plan ?? markedLine(around))({ W, em, box, dot })
+    paths.forEach(dot)
 
     // The first stretch: down to near the bottom of the window as the page opens, at least a few dots
     const start = parts[0]
@@ -146,9 +164,10 @@ export function useDottedLine(art: Ref<SVGSVGElement | null>, plan?: (line: Line
       cue = arrow(start.guide.getPointAtLength(tip + gap * 0.8), start.guide.getPointAtLength(tip - em))
       cue.classList.add('cue', 'on')
       cue.style.opacity = scrollY > 8 ? '0' : ''
-      art.value.append(cue)
+      built.append(cue)
     }
     draw()
+    art.value.replaceChildren(built)
   }
 
   // How many of a part's dots show with the line drawn down to `y`
@@ -204,7 +223,7 @@ export function useDottedLine(art: Ref<SVGSVGElement | null>, plan?: (line: Line
       gsap.fromTo(state, { y: () => reach(0) }, {
         y: () => reach(ScrollTrigger.maxScroll(window)),
         ease: 'none',
-        scrollTrigger: { start: 0, end: 'max', scrub: 0.6, invalidateOnRefresh: true },
+        scrollTrigger: { start: 0, end: 'max', scrub: 0.2, invalidateOnRefresh: true },
         onUpdate: draw
       })
       // The arrowhead goes on the first scroll, and comes back at the top
