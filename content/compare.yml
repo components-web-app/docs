@@ -11,12 +11,6 @@ hero:
       to: '#with'
     - label: Try it live
       to: demo
-  # The card beside the words: CWA vs each product in turn, on these rows (ids in app/utils/comparison.ts)
-  card:
-    rows: [live-page, guardrails, realtime, phone, cache]
-    description: CWA’s marks beside each other product’s in turn, for working on the live page, keeping the design, editing together, editing from a phone and clearing only the pages that changed. The full table is below.
-    pause: Pause the comparison
-    play: Play the comparison
 glance:
   title: CWA vs <em>other CMS solutions.</em>
   description: One product at a time, with the reason for every mark, how the product charges and where each cell came from.
