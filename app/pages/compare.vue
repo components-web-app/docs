@@ -144,7 +144,7 @@ const mark = (cell?: ComparisonCell) => COMPARISON_MARKS[cell?.value ?? 'unknown
           :key="product.id"
           class="pane"
         >
-          <h3>CWA beside {{ product.name }}</h3>
+          <h3>CWA vs {{ product.name }}</h3>
           <p class="asof">
             Accurate as of {{ product.asOf ?? COMPARISON_AS_OF }}.
           </p>

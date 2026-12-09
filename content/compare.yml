@@ -7,12 +7,12 @@ hero:
   title: Pick CWA when editors work on the live page <em>and you own the stack.</em>
   small: 'Accurate as of October 2026 (ApostropheCMS and EmDash: December 2026). Products and prices change quickly, so check each one’s current documentation and pricing before you decide.'
 glance:
-  title: CWA beside ten products.
+  title: CWA vs ten products.
   caption: Every product, at a glance. Choose a product’s name to see why for every mark, and how each one charges.
   legend: <b>Partly</b> means the product does some of it, as the note says. <b>Paid plan</b> means the free version doesn’t include it. <b>Not checked</b> means we couldn’t confirm it from the product’s own pages.
 product:
   title: One product at a time.
-  description: CWA beside the product you’re weighing it against, with the reason for every mark and where it came from.
+  description: CWA vs the product you’re weighing it against, with the reason for every mark and where it came from.
   first: apostrophe
 approaches:
   title: Compared with other approaches

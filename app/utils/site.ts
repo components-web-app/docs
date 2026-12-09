@@ -148,37 +148,25 @@ export const footerColumns: FooterColumn[] = [
     links: [
       { label: 'Compare', to: '/compare' },
       ...COMPARISON_PRODUCTS.filter(product => product.id !== 'cwa')
-        .map(product => ({ label: `CWA beside ${product.name}`, to: `/compare#with-${product.id}` }))
+        .map(product => ({ label: `CWA vs ${product.name}`, to: `/compare#with-${product.id}` }))
     ]
   },
   {
     heading: 'Docs',
     links: [
       { label: 'Getting started', to: '/getting-started' },
-      { label: 'Installation', to: '/getting-started/installation' },
       { label: 'Guides', to: '/guides' },
-      { label: 'Core concepts', to: '/core-concepts' },
       { label: 'API', to: '/api' },
       { label: 'Nuxt module', to: '/nuxt-module' },
-      { label: 'Extending the CWA', to: '/extending-the-cwa' },
-      { label: 'Deployment', to: '/deployment' },
-      { label: 'Quiz', to: '/quiz' },
-      { label: 'llms.txt', to: '/llms.txt' },
-      { label: 'llms-full.txt', to: '/llms-full.txt' }
+      { label: 'Deployment', to: '/deployment' }
     ]
   },
   {
     heading: 'Project',
     links: [
       { label: 'CWA on GitHub', to: GITHUB },
-      { label: 'The template on GitHub', to: `${GITHUB}/components-web-app` },
-      { label: 'The API bundle on GitHub', to: `${GITHUB}/api-components-bundle` },
-      { label: 'The Nuxt module on GitHub', to: `${GITHUB}/cwa-nuxt-module` },
-      { label: 'Themes on GitHub', to: `${GITHUB}/themes` },
-      { label: 'Extensions on GitHub', to: `${GITHUB}/extensions` },
       { label: 'Security policy', to: `${GITHUB}/components-web-app/blob/main/SECURITY.md` },
       { label: 'Contributing', to: `${GITHUB}/components-web-app/blob/main/CONTRIBUTING.md` },
-      { label: 'Code of conduct', to: `${GITHUB}/components-web-app/blob/main/CODE_OF_CONDUCT.md` },
       { label: 'MIT licence', to: `${GITHUB}/components-web-app/blob/main/LICENSE` }
     ]
   },

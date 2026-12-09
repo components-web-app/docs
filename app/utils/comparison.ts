@@ -341,7 +341,7 @@ export const COMPARISON_MISSING_ROWS: ComparisonRow[] = [
   }
 ]
 
-/** Built for Agencies' table: CWA beside the two closest products */
+/** Built for Agencies' table: CWA vs the two closest products */
 export const COMPARISON_CLOSEST = {
   products: ['cwa', 'apostrophe', 'emdash'],
   rows: [...['live-page', 'realtime', 'cache'].map(id => COMPARISON_ROWS.find(row => row.id === id)!), ...COMPARISON_MISSING_ROWS]
