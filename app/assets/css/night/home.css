@@ -599,8 +599,11 @@
     color: var(--cwa-text);
   }
   .brief-lines {
-    height: calc(var(--row) * 5);
+    height: calc(var(--row) * 7);
     overflow: hidden;
+  }
+  .brief.ended .brief-lines {
+    height: calc(var(--row) * 5);
   }
   .brief.moving:not(.ended) .brief-lines {
     -webkit-mask: linear-gradient(transparent, #000 calc(var(--row) * 1.1));
@@ -677,7 +680,14 @@
   .brief ol li.done span {
     color: var(--cwa-dim);
   }
+  /* The developer's note beside each line */
+  .brief ol small {
+    color: var(--cwa-dim);
+    font-size: .8em;
+  }
   .brief .yours {
+    height: 0;
+    overflow: hidden;
     border-top: 1px solid var(--warm);
     opacity: 0;
     translate: 0 8px;
@@ -697,6 +707,7 @@
     font-weight: 500;
   }
   .brief.ended .yours {
+    height: auto;
     opacity: 1;
     translate: none;
   }

@@ -8,9 +8,10 @@
  * or with less motion, it's finished from the start.
  */
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
-const props = defineProps<{ flood: any, brief: { total: number, lines: string[] } }>()
+const props = defineProps<{ flood: any, brief: { total: number, lines: { text: string, dev?: string }[] } }>()
 
-const ROWS = 5
+// Rows the card holds while it plays; at the end, the developer's two lines take the last two
+const ROWS = 7
 const total = computed(() => props.brief.total)
 const lines = computed(() => props.brief.lines)
 const words = (text: string) => text.replaceAll('{N}', String(total.value))
@@ -130,11 +131,11 @@ onBeforeUnmount(() => {
         <ol>
           <li
             v-for="(line, i) in lines"
-            :key="line"
+            :key="line.text"
             :class="{ on: i < shown, done: i < done }"
             :style="{ '--w': `${plan[i]!.write}ms` }"
           >
-            <i aria-hidden="true" /><span>{{ line }}</span>
+            <i aria-hidden="true" /><span>{{ line.text }}<small v-if="line.dev"> ({{ line.dev }})</small></span>
           </li>
         </ol>
       </div>

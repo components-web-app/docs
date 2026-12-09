@@ -4,7 +4,7 @@ import type { CodeSample } from '#shared/code-samples'
 // The home page under the hero, on phones. Every part goes heading, one line, then something to look
 // at. `tall` clips are for phones held upright.
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
-const props = defineProps<{ page: any, samples: Record<string, CodeSample>, brief: { total: number, lines: string[] } }>()
+const props = defineProps<{ page: any, samples: Record<string, CodeSample>, brief: { total: number, lines: { text: string, dev?: string }[] } }>()
 const steps = computed(() => props.page.steps)
 const films = computed(() => [
   { ...steps.value.edit, clip: 'stype', tall: 'type' },

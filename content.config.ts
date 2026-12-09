@@ -48,6 +48,7 @@ export default defineContentConfig({
             title: z.string(),
             text: z.string(),
             brief: z.string().optional(),
+            dev: z.string().optional(),
             briefOrder: z.number().optional()
           }))
         })).optional(),

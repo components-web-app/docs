@@ -35,8 +35,9 @@ groups:
     title: Run it
     description: On your own servers, with the hard parts set up.
     areas: [running, speed]
-# `brief` is the same thing in a client's words, for the home page's client brief. The brief plays
-# the items with `briefOrder` first, in that order, then the rest as they come here.
+# `brief` is the same thing in a client's words, for the home page's client brief, and `dev` is
+# what the developer jots beside it. `briefOrder` puts the lines in the order a project goes:
+# what the client asks for, building and filling the site, launch, then life after it.
 areas:
   - id: editing
     title: Editing
@@ -44,7 +45,8 @@ areas:
     items:
       - title: Page editing
         text: "In-context editing: click something on the real page and change it there."
-        brief: We need to change the words on the page ourselves
+        brief: We want to update the website ourselves
+        dev: in-page editing
         briefOrder: 1
       - title: Text editor
         text: A rich text editor that works on the page. It comes with the starter themes, and developers choose its buttons.
@@ -52,7 +54,9 @@ areas:
         text: Pick a component from a searchable list, with a description of each one.
       - title: Styles
         text: Choose from the looks your developer made, so the page always fits the design.
-        brief: Keep it on-brand, whoever edits it
+        brief: It must stay on-brand, whoever edits it
+        dev: styles
+        briefOrder: 2
       - title: Reordering
         text: Drag and drop, or use Move up and Move down. A drop can be undone.
       - title: Moving
@@ -60,39 +64,53 @@ areas:
       - title: Shared content
         text: Show one component in several places, and edit it once. You can see everywhere it’s used.
         brief: Change the opening hours once, everywhere
+        dev: shared component
+        briefOrder: 15
       - title: See who’s editing
         text: See who else is on the page and what they’re working on.
       - title: Collaborative editing
         text: Two people can type in the same text at once, with each other’s cursors showing.
-        brief: Two of us editing at once
+        brief: Several of us filling it in at once
+        dev: live co-editing
+        briefOrder: 13
       - title: Conflict warnings
         text: If someone else changes the same field, you choose whose version to keep.
-        brief: Don’t lose my changes when someone else edits too
+        brief: Don’t lose my changes when someone else edits
+        dev: conflict check
+        briefOrder: 14
       - title: Keyboard editing
         text: Tab to any component, then press Enter to select it.
       - title: Dashboard
         text: One place for pages, data, routes, layouts, users and settings. It works on a phone too.
         brief: Update it from my phone
+        dev: mobile admin
+        briefOrder: 22
   - id: publishing
     title: Publishing
     description: Get it ready first, then choose when people see it.
     items:
       - title: Drafts
         text: Change part of a live page while visitors still see the published version.
-        brief: Get the new prices ready before anyone sees them
-        briefOrder: 2
+        brief: Get it all ready before anyone sees it
+        dev: drafts
+        briefOrder: 12
       - title: Fix a live typo, keep your draft
         text: Turn on Edit published version to change the live words straight away. Your draft stays as it is.
-        brief: Fix a typo now without publishing my draft
+        brief: Fix a typo without publishing my draft
+        dev: edit published version
+        briefOrder: 20
       - title: Scheduling
         text: "Scheduled publishing: pick a date and time, and the change goes live by itself."
         brief: Put the Christmas offer live at midnight
-        briefOrder: 3
+        dev: scheduled publishing
+        briefOrder: 19
       - title: Page launches
         text: Schedule a whole page, and the pages under it wait until it’s live.
       - title: Taking pages offline
         text: Hide a page without losing its address or its content.
         brief: Hide the summer menu until next year
+        dev: unpublish, keep the URL
+        briefOrder: 21
       - title: Publishing checks
         text: Let a draft be half finished, and ask for the missing parts before it’s published.
       - title: Live updates
@@ -100,33 +118,43 @@ areas:
       - title: Maintenance mode
         text: Close the site to visitors with one switch, while admins carry on working.
         brief: Close the site while we sort something out
+        dev: maintenance mode
+        briefOrder: 23
   - id: pages
     title: Pages and SEO
     description: Make pages, and help people find them.
     items:
       - title: New pages
         text: Editors make pages from your page templates, without a developer.
-        brief: Add pages without calling the developer
-        briefOrder: 4
+        brief: Add new pages without calling you
+        dev: page templates
+        briefOrder: 3
       - title: Articles, events and products
         text: Design the page once. Each new record gets its own page.
-        brief: Add a new cheese and it gets its own page
+        brief: Every cheese gets its own page
+        dev: page data
+        briefOrder: 4
       - title: Nested pages
         text: Put pages inside pages, with addresses to match.
       - title: Friendly URLs
         text: CWA suggests an address from the page’s title, and editors can change it.
       - title: Redirects
         text: Change or move a page and its old address sends people to the new one. You can add your own too.
-        brief: Old links must still work after we rename pages
+        brief: The old site’s links must still work
+        dev: redirects
+        briefOrder: 17
       - title: Page titles
         text: Set the SEO title and meta description of every page.
-        brief: Choose the title Google shows for each page
+        brief: Search engine optimised
+        dev: meta, sitemap, robots
+        briefOrder: 10
       - title: Sitemap
         text: An XML sitemap of every live page, kept up to date for you.
-        brief: A sitemap for Google
       - title: Share images
         text: An Open Graph image for every page, made from its title and description.
-        brief: A proper picture when someone shares a page
+        brief: Looks good when we share it on LinkedIn
+        dev: OG image
+        briefOrder: 11
       - title: Canonical URLs
         text: Tell search engines which address is the real one.
       - title: Robots.txt
@@ -143,7 +171,6 @@ areas:
         text: Sign in, sign out and stay signed in, with the pages already made.
       - title: Password resets
         text: People ask for a link by email and choose a new password.
-        brief: People must be able to reset their password
       - title: Email verification
         text: Check that an address is real when someone joins or changes it.
       - title: User accounts
@@ -151,11 +178,15 @@ areas:
       - title: User roles
         text: Let someone edit content, manage users, or both.
         brief: Staff can edit, but not manage users
+        dev: roles
+        briefOrder: 16
       - title: My account
         text: People change their own email address and password.
       - title: Private pages
         text: Keep pages for signed-in people, or for one role.
-        brief: Some pages for signed-in members only
+        brief: A members-only area
+        dev: private pages, logins
+        briefOrder: 7
   - id: media
     title: Media and forms
     description: Pictures, files and messages.
@@ -164,7 +195,9 @@ areas:
         text: Choose a picture and see it on the page.
       - title: Image resizing
         text: Each picture is made in several sizes as WebP, so phones don’t load a huge one.
-        brief: Photos mustn’t slow the site down on phones
+        brief: Fast on phones, even with big photos
+        dev: WebP sizes, srcset
+        briefOrder: 8
       - title: Big photos
         text: Large photos are made smaller in the browser before they’re sent.
       - title: Files and video
@@ -173,12 +206,16 @@ areas:
         text: Keep files on your server, in Google Cloud Storage or in S3.
       - title: Forms
         text: Developers build a form once, and editors place it on any page.
-        brief: A contact form we can put on any page
+        brief: A contact form
+        dev: Symfony form
+        briefOrder: 6
       - title: Form checks
         text: Mistakes show while people fill in the form, using the same rules as the server.
       - title: Lists and search
         text: Show a list of articles or products, with pages, sorting and a search box.
-        brief: A list of all our cheeses, with a search box
+        brief: A list of our cheeses people can search
+        dev: collection, search
+        briefOrder: 5
   - id: developers
     title: For developers
     description: It’s a Symfony app and a Nuxt app, and both are yours.
@@ -215,7 +252,9 @@ areas:
     items:
       - title: Seriously fast pages
         text: Pages are served from cache, and publishing clears only the pages that use what changed.
-        brief: It has to be fast
+        brief: It has to load fast
+        dev: page cache, purge on publish
+        briefOrder: 9
       - title: Scales with your traffic
         text: On Kubernetes, more copies of Nuxt start by themselves when it’s busy. The API does the same once you turn on scaled mode.
       - title: Light on servers
@@ -234,16 +273,25 @@ areas:
         text: GitLab and GitHub pipelines that build, test and deploy.
       - title: Review apps
         text: Give a branch its own site, to check before it goes live.
+        brief: Try new features before they go live
+        dev: branch review sites
+        briefOrder: 24
       - title: Kubernetes
         text: A Helm chart you own, ready for your cluster.
       - title: One server
         text: Run it with Docker Compose on one server.
       - title: Safe database changes
         text: See the SQL first, take a backup, and migrate before the new version starts.
+        brief: Don’t let an update break the site
+        dev: CI, backup before migrating
+        briefOrder: 25
       - title: Rate limits
         text: Floods of made-up addresses are stopped before they reach your app.
       - title: Error emails
         text: Get an email when the API fails.
+        brief: Someone hears straight away if it breaks
+        dev: error emails
+        briefOrder: 18
       - title: Clean-up
         text: Find content and files that nothing uses any more, and delete them.
       - title: Test tools
