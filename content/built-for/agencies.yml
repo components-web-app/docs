@@ -79,6 +79,37 @@ performance:
   text: Around 3,500 cached requests a second, 35 ms for the slowest 5%, while the site’s PHP and Nuxt containers together used under one CPU core and under 1 GB of memory. Measured across nine live CWA sites on Cloudflare’s free plan.
   note: 'October 2026: 50 visitors at once, each loading a page and its data. At rest, a whole site uses about 0.6 GB and a fiftieth of a core.'
   spec: 'Runs on a small server: 1 CPU and 1 GB of memory.'
+# What a procurement or compliance checklist asks: a bold label and one line each, a docs link where a reader wants detail
+compliance:
+  title: Ticks the boxes <em>procurement asks about.</em>
+  items:
+    - title: Built to WCAG 2.2 AA
+      text: The editing screens work by keyboard, with Skip to content and a clear focus ring.
+    - title: A role for each job
+      text: Editors change the content, user admins manage the logins, and no one can give a role they don’t have.
+      link:
+        label: Admin Roles
+        to: /api/users/admin-roles
+    - title: Every change on record
+      text: See who changed what and when, and put back an earlier version.
+    - title: Strong passwords
+      text: At least 12 characters, and a password known from a data breach is turned away.
+    - title: Guarded sign-in
+      text: After five wrong passwords, sign-in has to wait, and the sign-in cookie is never sent from another site.
+    - title: Data where you put it
+      text: You choose the servers and the country they’re in. That’s where the content and the user accounts live.
+    - title: Backups
+      text: The hosting setup can back up the database before a deploy changes it, or whenever you ask.
+      link:
+        label: Migrations and Backups
+        to: /deployment/migrations-and-backups
+    - title: AI only if you allow it
+      text: The assistant is off until you turn it on. It has the editor’s own permissions, leaves drafts unless you let it publish, and never deletes.
+    - title: A security policy
+      text: Problems are reported privately, and each major version gets security fixes for three years.
+      link:
+        label: Releases › Versions and Support
+        to: /getting-started/releases#versions-and-support
 questions:
   title: For whoever <em>signs it off.</em>
   items:

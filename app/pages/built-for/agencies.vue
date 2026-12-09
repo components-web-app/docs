@@ -197,6 +197,39 @@ onMounted(edges)
       </div>
     </section>
 
+    <section class="ticks">
+      <div class="wrap">
+        <div class="head">
+          <NightHtml
+            as="h2"
+            :html="page.compliance.title"
+          />
+        </div>
+        <ul class="tick-list">
+          <li
+            v-for="item in page.compliance.items"
+            :key="item.title"
+          >
+            <UIcon
+              name="i-heroicons-check-circle"
+              class="tick-icon"
+            />
+            <div>
+              <b>{{ item.title }}</b>
+              <p>{{ item.text }}</p>
+              <NuxtLink
+                v-if="item.link"
+                class="tick-link"
+                :to="item.link.to"
+              >
+                {{ item.link.label }}
+              </NuxtLink>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
     <section class="asked">
       <div class="wrap">
         <NightHtml

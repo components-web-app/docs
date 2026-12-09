@@ -69,6 +69,7 @@ export default defineContentConfig({
         audience: z.record(z.string(), z.any()).optional(),
         sites: z.record(z.string(), z.any()).optional(),
         costs: z.record(z.string(), z.any()).optional(),
+        compliance: z.record(z.string(), z.any()).optional(),
         fit: z.record(z.string(), z.any()).optional(),
         performance: z.record(z.string(), z.any()).optional(),
         groups: z.array(z.any()).optional(),
