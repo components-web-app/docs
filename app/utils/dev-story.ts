@@ -71,7 +71,7 @@ export function playTerm(script: TermEvent[], times: number[], t: number) {
 }
 
 const SITES = '{c:~/sites} $ '
-const PROJECT = '{c:~/sites/my-project} $ '
+const PROJECT = '{c:$} '
 const BAR = '{gr:│}'
 const ON = '{c:│}'
 const END = '{c:└}'
@@ -140,7 +140,7 @@ export const createTerminal: TermEvent[] = [
 ]
 
 /** A Symfony console yes/no question, as make:api-component asks it */
-const confirm = (question: string) => ` {g:${question}} (yes/no) [{y:no}]:`
+const confirm = (question: string, attribute: string, rest: string) => ` {g:${question}} {y:${attribute}} {g:${rest}} (yes/no) [{y:no}]:`
 
 /** The module's generator, then the bundle's maker */
 export const componentTerminal: TermEvent[] = [
@@ -163,11 +163,12 @@ export const componentTerminal: TermEvent[] = [
   { do: 'print', lines: ['', '{g:✓} Created {b:app/cwa/components/Sign/Sign.vue}', '', '{b:Next: create the API component}', 'Run in your API project:', '', '  {c:php bin/console make:api-component Sign --publishable}', '', PROJECT], caret: 0 },
   { do: 'type', text: 'docker compose exec php bin/console make:api-component Sign --publishable', wait: 900 },
   { do: 'key', key: 'Enter' },
-  { do: 'print', lines: ['', confirm('Add {y:#[Timestamped]} behaviour (createdAt / modifiedAt)?'), ' > '], wait: 600, caret: 0 },
+  { do: 'print', lines: ['', confirm('Add', '#[Timestamped]', 'behaviour (createdAt / modifiedAt)?'), ' > '], wait: 600, caret: 0 },
   { do: 'key', key: 'Enter', wait: 800 },
-  { do: 'print', lines: ['', confirm('Add {y:#[Uploadable]} behaviour (includes a file property)?'), ' > '], caret: 0 },
+  { do: 'print', lines: ['', confirm('Add', '#[Uploadable]', 'behaviour (includes a file property)?'), ' > '], caret: 0 },
   { do: 'key', key: 'Enter', wait: 800 },
-  { do: 'print', lines: ['', ' {g:created}: src/Entity/Component/Sign.php', '', '{ok:                    }', '{ok:  Success!          }', '{ok:                    }', '', ' Next: run {y:php bin/console make:migration} to generate the migration for your new component.', ' {y:Always review the generated migration} before running it — adjust column types, lengths, or indexes to match your requirements.', '', PROJECT], wait: 500, caret: 0 }
+  { do: 'print', lines: ['', ' {g:created}: src/Entity/Component/Sign.php', '', '{ok:                    }', '{ok:  Success!          }', '{ok:                    }', '', ' Next: run {y:php bin/console make:migration} to generate the migration for',
+    ' your new component.', ' {y:Always review the generated migration} before running it — adjust column', ' types, lengths, or indexes to match your requirements.', '', PROJECT], wait: 500, caret: 0 }
 ]
 /** Events of `componentTerminal` after which Sign.vue and then Sign.php exist */
 export const VUE_MADE = 16

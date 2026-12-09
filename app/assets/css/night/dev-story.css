@@ -109,8 +109,8 @@
     flex: 1;
     min-height: 0;
     overflow: hidden;
-    padding: 16px 20px;
-    font: 13px/20px var(--cwa-mono);
+    padding: 14px 16px;
+    font: 12px/18px var(--cwa-mono);
     color: #e4e4e7;
   }
   .ds-term-body pre {
@@ -266,6 +266,11 @@
     display: grid;
     grid-template-columns: minmax(0, 15em) minmax(0, 1fr);
     grid-template-rows: minmax(0, 1fr);
+    transition: grid-template-columns .5s ease-in-out;
+  }
+  /* While the generator runs, the terminal takes most of the width */
+  .ds-split.ds-wide {
+    grid-template-columns: minmax(0, 190px) minmax(0, 1fr);
     height: 100%;
   }
   .ds-split > * {
@@ -279,6 +284,12 @@
   .ds-side li {
     min-height: 28px;
     padding-left: calc(6px + var(--d) * 14px);
+  }
+  .ds-wide .ds-side {
+    font-size: 12px;
+  }
+  .ds-wide .ds-side li {
+    padding-left: calc(4px + var(--d) * 10px);
   }
 
   /* A file in an editor */

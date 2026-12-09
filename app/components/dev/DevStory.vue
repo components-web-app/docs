@@ -119,7 +119,7 @@ onBeforeUnmount(() => {
         </div>
         <div
           v-else-if="screen === 'gen' || screen === 'php' || screen === 'vue'"
-          class="ds-split"
+          :class="['ds-split', { 'ds-wide': screen === 'gen' }]"
         >
           <DevTree
             class="ds-side"
