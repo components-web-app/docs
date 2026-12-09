@@ -45,8 +45,8 @@ steps:
       label: How drafts and scheduling work
       to: /features#publishing
   midnight:
-    title: You can leave the desk. <em>It goes live automatically.</em>
-    film: The developer leaves and the lamp goes off. In the dark, the phone reaches 00:00 and the sign on the page changes by itself.
+    title: They can leave the desk. <em>It goes live automatically.</em>
+    film: The person at the desk leaves and the lamp goes off. In the dark, the phone reaches 00:00 and the sign on the page changes by itself.
   phoneDraft:
     title: <em>It’s a draft</em> until the day they choose.
     description: Set a date and time, and it goes live automatically.
