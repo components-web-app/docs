@@ -38,7 +38,10 @@ function vercelRedirects(rules: RouteRulesMap) {
 
 const routeRules = withVersionPrefix({
   '/api/search.json': { prerender: true },
-  // Why CWA was split between Built for Business and the comparison page
+  // About and Built for Business became the Built for pages
+  '/about': { redirect: { to: '/built-for/developers', statusCode: 301 } },
+  '/built-for-business': { redirect: { to: '/built-for/agencies', statusCode: 301 } },
+  // Why CWA became the comparison page
   '/why-cwa': { redirect: { to: '/compare', statusCode: 301 } },
   // cwa-api was one page until it was split into per-service sub-pages
   '/nuxt-module/cwa-api': { redirect: { to: '/nuxt-module/cwa-api/overview', statusCode: 301 } },
@@ -158,7 +161,9 @@ export default defineNuxtConfig({
     },
     // The quiz bank (quiz/config.yml and quiz/bank/**) for the /api/quiz/* routes (server/utils/quiz-bank.ts)
     serverAssets: [
-      { baseName: 'quiz', dir: fileURLToPath(new URL('./quiz', import.meta.url)), pattern: '**/*.yml' }
+      { baseName: 'quiz', dir: fileURLToPath(new URL('./quiz', import.meta.url)), pattern: '**/*.yml' },
+      // The code shown on the marketing pages (server/api/code-samples.json.get.ts)
+      { baseName: 'code-samples', dir: fileURLToPath(new URL('./code-samples', import.meta.url)) }
     ],
     prerender: {
       routes: [
@@ -173,9 +178,8 @@ export default defineNuxtConfig({
         '/api/docs-version.json',
         // The chat assistant's retrieval corpus, fetched by the /api/chat edge function
         '/api/chat-index.json',
-        // Server-highlighted snippets for the marketing pages (useHighlightedCode)
-        '/api/highlighted-code/index.json',
-        '/api/highlighted-code/about.json',
+        // The marketing pages' code (useCodeSamples)
+        '/api/code-samples.json',
         // The quiz: two page shells, and its data, which no page links to
         '/quiz',
         '/quiz/play',

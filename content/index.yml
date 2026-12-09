@@ -1,243 +1,99 @@
-title: 'CWA - Components Web App'
-description: 'Developers build the blocks. Editors build the website: the low-code website builder for custom web apps, edited right on the live page.'
+title: 'CWA: Clients edit their content. Not your design.'
+description: The open source CMS for custom-built websites. Your clients edit the real page and create new ones, all with the design you built.
 navigation: false
 hero:
-  title: 'Developers build the blocks.<br><span class="text-primary-400">Editors build the website.</span>'
-  description: 'The <span class="text-primary-400 font-semibold">low-code website builder</span> for custom web apps. Editors build pages <span class="text-primary-400 font-semibold">right on the live site</span> from components your developers made, and everything stays on brand. A new component starts at a few lines of code.'
-  orientation: vertical
+  title: Clients edit their content. <em>Not your design.</em>
+  description: The <em>open source CMS</em> for custom-built websites. Your clients edit the real page and create new ones, all with the design you built.
   links:
-    - label: Open the playground
-      icon: i-heroicons-play-circle
-      to: 'https://trycwa.com/start'
-      target: _blank
-      size: xl
+    - label: Try it live
+      to: https://trycwa.com/start
     - label: Get started
-      icon: i-ph-rocket-launch-duotone
-      to: '/getting-started'
-      size: xl
-      color: neutral
-      variant: subtle
-  code: |
-    ```bash [Terminal]
-    pnpm create cwa my-project
-    ```
-features:
-  title: 'That feeling when<br><span class="text-primary-400">all the hard work is done for you</span>'
+      to: /getting-started
+  film: Two people edit a cheese shop’s page together, then change the headline’s style and publish it.
+# phoneTitle, phoneText and phoneFilm replace the others on phones, where some steps are joined.
+# The films are described for people who can't see them.
+steps:
+  data:
+    title: Set up the <em>data class.</em>
+    description: 'Two fields: a title and a line under it. Symfony generates the migration, and API Platform gives you the API.'
+    phoneTitle: One PHP class. <em>One Vue file.</em>
+  component:
+    title: Add the <em><span class="_">front-end</span> component.</em>
+    description: Your HTML, and the styles your client can pick. A few lines of code, a little bit of styling, and that’s all.
+  real:
+    title: And it’s <em>real.</em>
+    description: From wireframe to working page. Logins, drafts, editing and publishing were already there.
+    film: On the monitor, a wireframe turns piece by piece into the finished cheese shop page.
+  edit:
+    title: Your client <em>edits the content.</em>
+    description: They click it and type, on the real page. You didn’t build an editor.
+    film: The sign is clicked and its words change to Christmas cheese.
+    phoneFilm: The sign’s words change to Christmas cheese. Price ticket is picked from the Style menu and the sign turns yellow.
+  design:
+    title: They can’t break <em>your design.</em>
+    description: They pick from the styles you made. No fonts or colour pickers.
+    film: Price ticket is picked from the Style menu and the sign turns yellow.
+  draft:
+    title: <em>It’s a draft</em> until the day they choose.
+    description: Set a date and time for unpublished changes to go live.
+    film: 12/12/2026 00:00 is typed as the go-live date and Schedule is clicked.
+  midnight:
+    title: You can leave the desk. <em>It goes live automatically.</em>
+    film: The developer leaves and the lamp goes off. In the dark, the phone reaches 00:00 and the sign on the page changes by itself.
+    phoneFilm: 12/12/2026 00:00 is typed as the go-live date and Schedule is clicked. In the dark room the phone reaches 00:00 and the sign on the page changes by itself.
+flood:
+  title: You make the components. <em>We give you the rest...</em>
   links:
-    - label: 'More about the CWA'
-      trailingIcon: 'i-heroicons-eye-20-solid'
-      color: 'primary'
-      to: '/about'
-      size: xl
+    - label: See all the features
+      to: /features
+  alt: The dark room with nobody in it. The monitor still shows the Christmas cheese sign.
+  # Five to read first, then the rest. Phones show the first ten of the rest. A | starts a new line.
+  big:
+    - Edit on|the page
+    - Type together,|live
+    - Drafts,|block by block
+    - Schedule a|block or a page
+    - Updates without|a refresh
+  rest:
+    - See who’s editing
+    - Styles you designed
+    - Drag to reorder
+    - Edit on your phone
+    - New pages without a developer
+    - An instant API
+    - Fix a live typo, keep your draft
+    - Move a page, keep its links
+    - Share a block across pages
+    - Images resized for you
+    - See everywhere it’s used
+    - Limits the API enforces
+    - Page templates
+    - Add your own admin pages
+    - Pages served from cache
+    - Only changed pages cleared
+    - Share images made for you
+    - One server does the lot
+    - Deploy pipelines included
+# The sites themselves are realSites in app/utils/site.ts
+live:
+  title: All built with CWA. <em>No two alike.</em>
+  description: Free and MIT licensed. Nine years in the making.
+  alt: A dark room with a monitor on the desk, showing a real site built with CWA.
+audience:
+  title: Built for
   items:
-    - title: 'Build on the live page'
-      description: 'Editors add, arrange and edit components on the real site, not in a form somewhere else. Developers decide what can go where, so every page looks right.'
-      icon: 'i-heroicons-cursor-arrow-rays-20-solid'
-      spotlight: true
-    - title: 'Everything is included'
-      description: 'Sign-in, users, forms, image uploads, SEO, sitemaps, share images, drafts, real-time updates and a deploy pipeline come ready on day one. That''s why it''s low-code: most of it is already written.'
-      icon: 'i-heroicons-gift-20-solid'
-      spotlight: true
-    - title: 'Fast by default'
-      description: 'Almost every visit is served straight from cache, and publishing clears only the pages that changed. Sites stay fast on small servers, and edits appear the moment they''re published.'
-      icon: 'i-heroicons-bolt-20-solid'
-      spotlight: true
-    - title: 'Yours to own'
-      description: 'Free, open source and MIT licensed. Host it on your own servers, keep your own data, and never pay per seat or get locked in.'
-      icon: 'i-heroicons-lock-open-20-solid'
-      spotlight: true
-
-benefits:
-  sections:
-    - title: 'The missing link in<br><span class="text-primary-400">website builders</span>'
-      description: Traditional website builders take control and crucial decisions away from the professionals while increasing complexity for users.
-      id: professionals
-      align: right
-      image: '/images/home/home-builders.svg'
-      features:
-        - name: Build the website you want
-          description: No hacking another builder to fit. Developers build the components your site needs, custom to your users.
-          icon: i-heroicons-computer-desktop
-        - name: On brand, every time
-          description: Styles are set up in advance to match your branding, so editors choose from your design instead of inventing a new one.
-          icon: i-heroicons-paint-brush
-        - name: New pages fit right in
-          description: The right balance of freedom and guardrails means every new page looks like it belongs.
-          icon: i-heroicons-puzzle-piece
-    - title: 'A real editorial workflow,<br><span class="text-primary-400">included</span>'
-      description: The tools content teams usually pay extra for come with every site.
-      id: workflow
-      align: left
-      image: '/images/home/home-workflow.svg'
-      features:
-        - name: Draft, refine, publish
-          description: Edits stay in a private draft until you publish.
-          icon: i-heroicons-pencil-square
-        - name: Schedule it
-          description: Choose when new content goes live, and it publishes itself.
-          icon: i-heroicons-calendar-days
-        - name: Edit once, update everywhere
-          description: Put one component on as many pages as you like, and change it in one place.
-          icon: i-heroicons-squares-2x2
-        - name: Work together, live
-          description: Editors see each other's changes as they happen, and visitors are told the moment a page they're reading has changed.
-          icon: i-heroicons-arrow-path
-    - title: 'Supercharge your<br><span class="text-primary-400">business</span>'
-      description: The CWA reduces your team's workload and increases productivity.
-      id: supercharge
-      align: right
-      image: '/images/home/home-supercharge.svg'
-      features:
-        - name: For Agencies
-          description: One predictable structure across every client site, so each new project starts further ahead and your clients are impressed.
-          icon: i-heroicons-presentation-chart-line
-        - name: For Developers
-          description: Low-code components on frameworks you already enjoy, with advanced features in a few lines and you staying in control.
-          icon: i-heroicons-code-bracket
-        - name: For Web Admins
-          description: Updating the website or creating new pages is as easy as clicking on the page and typing.
-          icon: i-heroicons-device-phone-mobile
-      links:
-        - label: Built for business
-          to: /built-for-business
-          color: gray
-          icon: i-heroicons-arrow-right-20-solid
-          trailing: true
-          size: xl
-          class: ml-0
-    - title: 'Built on the<br><span class="text-primary-400">shoulders of giants</span>'
-      description: |
-        The CWA is built on the shoulders of giants, on the latest version of each, for maximum flexibility and extensibility.
-      id: shoulders
-      align: left
-      image: '/images/home/home-giants.svg'
-      features:
-        - name: The latest of everything
-          description: Symfony 8, API Platform 5 and Nuxt 4, served by FrankenPHP. Years of support ahead, current security fixes, and no legacy code to fight.
-          icon: i-heroicons-sparkles
-        - name: Symfony bundle with API Platform
-          description: An incredibly powerful and well maintained framework. Extend API Platform and Symfony functionality for services such as SAML authentication protocols or API proxies.
-          icon: i-custom-api-platform
-        - name: Front-end Nuxt module
-          description: Nuxt and Vue are among the most enjoyable front-end frameworks to use. Our CWA Nuxt module provides easy to use composables along with a full management system.
-          icon: i-simple-icons-nuxtdotjs
-
-code:
-  tabs:
-    - key: back-end
-      label: '1. Back End'
-    - key: front-end
-      label: '2. Front End'
-  backEnd:
-    description: |
-      With our API built on top of API Platform and Symfony, it is incredibly simple to setup a component.
-      <br><br>
-      We provide helpful traits and attributes to quickly add advanced functionality such as draft/live components or handling file uploads.
-    code: |
-      ```php [api/src/Entity/Title.php]
-      <?php
-
-      namespace App\Entity;
-
-      use ApiPlatform\Metadata\ApiResource;
-      use Doctrine\ORM\Mapping as ORM;
-      use Silverback\ApiComponentsBundle\Annotation as Silverback;
-      use Silverback\ApiComponentsBundle\Entity\Core\AbstractComponent;
-      use Silverback\ApiComponentsBundle\Entity\Utility\PublishableTrait;
-      use Symfony\Component\Validator\Constraints as Assert;
-
-      #[Silverback\Publishable]
-      #[ApiResource(mercure: true)]
-      #[ORM\Entity]
-      class Title extends AbstractComponent
-      {
-        use PublishableTrait;
-
-        #[Assert\NotBlank(groups: ['Title:published'])]
-        #[ORM\Column(type: 'text', nullable: true)]
-        public ?string $title = null;
-      }
-
-      ```
-  frontEnd:
-    tabs:
-      - key: page
-        label: 'Page'
-        description: |
-          The CWA Nuxt module means you have nearly all the functionality you need right from the start.
-          <br><br>
-          You'll quickly setup layouts and pages, using our `<CwaComponentGroup />`{class="mx-0.5 px-1 py-0.5 rounded font-bold text-nowrap text-base bg-primary-100 dark:bg-primary-800"} Vue component to define where your CWA components will appear.
-        code: |
-          ```vue [app/cwa/pages/PrimaryPageTemplate.vue]
-          <template>
-            <div>
-              <CwaComponentGroup
-                reference="primary"
-                :location="props.iri"
-              />
-            </div>
-          </template>
-
-          <script setup lang="ts">
-          import type { IriProp } from '#cwa/composables/cwa-resource'
-
-          const props = defineProps<IriProp>()
-          </script>
-          ```
-      - key: component
-        label: 'Component'
-        description: |
-          With a few composables and very little code you can quickly create your CWA components. This is the whole component.
-          <br><br>
-          Load the data provided by the API and add any functionality you need just like any other Vue component.
-        code: |
-          ```vue [app/cwa/components/Title/Title.vue]
-          <template>
-            <h1 class="text-primary text-4xl font-extrabold">
-              {{ resource?.data?.title || 'No Title' }}
-            </h1>
-          </template>
-
-          <script setup lang="ts">
-          import type { IriProp } from '#cwa/composables/cwa-resource'
-          import { useCwaComponent } from '#imports'
-
-          const props = defineProps<IriProp>()
-          const { resource, exposeMeta } = useCwaComponent(props)
-          defineExpose(exposeMeta)
-          </script>
-          ```
-
-      - key: admin
-        label: 'Admin'
-        description: |
-          Once you have your data and component setup, all that’s left is to add your own custom tabs into our Components Manager Toolbar.
-          <br><br>
-          With very little code (using our composables and pre-built Vue components) the end-user will be able to manage this new component using the component manager toolbar.
-        code: |
-          ```vue [app/cwa/components/Title/admin/Title.vue]
-          <template>
-            <CwaUiManagerTab>
-              <CwaUiInput
-                field="title"
-                label="Title"
-                width="lg"
-              />
-            </CwaUiManagerTab>
-          </template>
-
-          <script setup lang="ts">
-          import { useCwaResourceManagerTab } from '#imports'
-
-          const { exposeMeta } =
-            useCwaResourceManagerTab({ name: 'Title' })
-
-          defineExpose(exposeMeta)
-          </script>
-          ```
-
-
-
-contributors:
-  title: With help from our <span class="text-primary">amazing community</span>
-  align: center
+    - label: Developers
+      to: /built-for/developers
+      action:
+        label: Build your first component
+        to: /guides/your-first-component
+    - label: Agencies
+      to: /built-for/agencies
+      action:
+        label: See a demo site you can show clients
+        to: https://trycwa.com/start
+    - label: Content managers
+      to: /built-for/content-managers
+      action:
+        label: Try editing the cheese shop
+        to: https://trycwa.com/start

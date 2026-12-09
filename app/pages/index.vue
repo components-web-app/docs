@@ -1,113 +1,264 @@
 <script setup lang="ts">
-import HomeSponsors from '~/components/home/HomeSponsors.vue'
-import HomeContributors from '~/components/home/HomeContributors.vue'
-import HomeCode from '~/components/home/HomeCode.vue'
-import HomeHero from '~/components/home/HomeHero.vue'
-
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
-const { data: page } = await useAsyncData<any>('home', () => queryCollection('pages').path('/').first())
+// The copy is in content/index.yml and the code in code-samples/. PORTING.md says which mock-up
+// this came from. Classes: `dk` is hidden on phones, `ph` is only for them.
+definePageMeta({ colorMode: 'dark', scrollToTop: true })
+const page = await useNightPage('/')
+const { data: samples } = await useCodeSamples()
+const { baseURL } = useRuntimeConfig().app
 
 useSeoMeta({
   titleTemplate: '',
-  title: page.value?.title,
-  ogTitle: page.value?.title,
-  description: page.value?.description,
-  ogDescription: page.value?.description
+  title: page.value.title,
+  ogTitle: page.value.title,
+  description: page.value.description,
+  ogDescription: page.value.description
 })
 
-definePageMeta({
-  scrollToTop: true
-})
+const steps = computed(() => page.value.steps)
+const LOGOS = [['symfony', 'Symfony'], ['api-platform', 'API Platform'], ['nuxt', 'Nuxt']] as const
+const logo = (id: string) => `${baseURL}images/logos/logo-${id}.svg`
+const full = ref(false)
+
+const root = useTemplateRef<HTMLElement>('root')
+const art = useTemplateRef<SVGSVGElement>('art')
+useDottedLine(root, art)
 </script>
 
 <template>
-  <div>
-    <HomeHero />
-    <div class="bg-primary/5 dark:bg-feature/65">
-      <UPageSection
-        class="mb-20 sm:mb-24"
-        :ui="{ container: 'flex flex-col lg:grid py-16 sm:py-20 lg:py-20 gap-16 sm:gap-y-24' }"
-      >
-        <template
-          v-if="page?.features?.title"
-          #title
-        >
-          <span v-html="page?.features?.title" />
-        </template>
-        <div class="flex flex-col gap-y-24">
-          <UPageGrid class="grid-cols-1 sm:grid-cols-2 lg:grid-cols-2">
-            <UPageCard
-              v-for="(item, index) of page?.features?.items"
-              :key="index"
-              v-bind="item"
-            />
-          </UPageGrid>
-          <div class="flex flex-wrap justify-center gap-4">
-            <UButton
-              v-for="link in page?.features?.links"
-              :key="link.label"
-              v-bind="link"
-              size="xl"
-            />
-          </div>
+  <div
+    ref="root"
+    class="night-page home-page"
+  >
+    <div class="hero">
+      <div>
+        <NightHtml
+          as="h1"
+          :html="page.hero.title"
+        />
+        <NightHtml
+          as="p"
+          :html="page.hero.description"
+        />
+        <NightLinks :links="page.hero.links" />
+        <div class="logos quiet">
+          <img
+            v-for="[id, name] in LOGOS"
+            :key="id"
+            :src="logo(id)"
+            :alt="name"
+          >
         </div>
-      </UPageSection>
+      </div>
+      <HomePlayer :label="page.hero.film" />
     </div>
 
-    <UPageSection
-      v-for="(section, index) in page?.benefits?.sections"
-      :key="index"
-      orientation="horizontal"
-      :reverse="section.align === 'left'"
-      :description="section.description"
-      :features="section.features?.map((f: any) => ({ ...f, title: f.name }))"
-      :links="section.links"
-      :ui="{ container: 'flex flex-col lg:grid pt-0 sm:pt-0 lg:pt-0 pb-32 sm:pb-32 lg:pb-32 gap-8 sm:gap-16' }"
+    <div
+      class="steps"
+      :class="{ full }"
     >
-      <template #title>
-        <span v-html="section.title" />
-      </template>
-      <div class="flex justify-center">
-        <NuxtImg
-          width="448"
-          height="448"
-          :src="section.image"
-          :alt="section.title"
-          class="w-full max-w-md"
-        />
-      </div>
-    </UPageSection>
+      <section class="one">
+        <div>
+          <NightHtml
+            as="h2"
+            class="dk"
+            :html="steps.data.title"
+          />
+          <NightHtml
+            as="h2"
+            class="ph"
+            :html="steps.data.phoneTitle"
+          />
+          <p class="dk">
+            {{ steps.data.description }}
+          </p>
+          <div class="logos">
+            <img
+              v-for="[id, name] in LOGOS.slice(0, 2)"
+              :key="id"
+              :src="logo(id)"
+              :alt="name"
+            >
+          </div>
+          <div class="bits ph">
+            <NightCode
+              :sample="samples['Sign.short.php']"
+              path="Sign.php"
+              short
+            />
+            <NightCode
+              :sample="samples['Sign.short.ts']"
+              path="Sign.vue"
+              short
+            />
+            <button
+              type="button"
+              class="files"
+              :aria-expanded="full"
+              @click="full = !full"
+            >
+              {{ full ? 'Show only the main lines' : 'See the full files' }}
+            </button>
+          </div>
+        </div>
+        <HomeDesk>
+          <NightCode
+            :sample="samples['Sign.php']"
+            path="api/src/Entity/Sign.php"
+          />
+        </HomeDesk>
+      </section>
 
-    <HomeComparison />
+      <section class="two">
+        <div>
+          <NightHtml
+            as="h2"
+            :html="steps.component.title"
+          />
+          <p>{{ steps.component.description }}</p>
+          <div class="logos">
+            <img
+              :src="logo('nuxt')"
+              alt="Nuxt"
+            >
+          </div>
+        </div>
+        <figure class="sharp">
+          <NightCode
+            class="long"
+            :sample="samples['Sign.vue']"
+            path="app/app/cwa/components/Sign/Sign.vue"
+          />
+        </figure>
+      </section>
 
-    <HomeCode class="mb-24" />
+      <section class="made">
+        <div>
+          <NightHtml
+            as="h2"
+            :html="steps.real.title"
+          />
+          <p>{{ steps.real.description }}</p>
+        </div>
+        <figure>
+          <HomeFilm
+            clip="real"
+            tall="real"
+            :label="steps.real.film"
+          />
+        </figure>
+      </section>
 
-    <UPageSection
-      v-for="(section, index) in page?.benefits?.afterCode"
-      :key="`after-${index}`"
-      orientation="horizontal"
-      :reverse="section.align === 'left'"
-      :description="section.description"
-      :features="section.features?.map((f: any) => ({ ...f, title: f.name }))"
-      :links="section.links"
-      :ui="{ container: 'flex flex-col lg:grid pt-0 sm:pt-0 lg:pt-0 pb-32 sm:pb-32 lg:pb-32 gap-8 sm:gap-16' }"
-    >
-      <template #title>
-        <span v-html="section.title" />
-      </template>
-      <div class="flex justify-center">
-        <NuxtImg
-          width="448"
-          height="448"
-          :src="section.image"
-          :alt="section.title"
-          class="w-full max-w-md"
-        />
-      </div>
-    </UPageSection>
+      <section class="edit">
+        <div>
+          <h2>
+            <NightHtml :html="steps.edit.title" />
+            <NightHtml
+              class="ph"
+              :html="steps.design.title"
+            />
+          </h2>
+          <p class="dk">
+            {{ steps.edit.description }}
+          </p>
+          <p class="ph">
+            {{ steps.design.description }}
+          </p>
+        </div>
+        <figure class="sharp">
+          <HomeFilm
+            clip="stype"
+            tall="edit"
+            :label="steps.edit.film"
+            :tall-label="steps.edit.phoneFilm"
+          />
+        </figure>
+      </section>
 
-    <HomeContributors />
+      <section class="dk">
+        <div>
+          <NightHtml
+            as="h2"
+            :html="steps.design.title"
+          />
+          <p>{{ steps.design.description }}</p>
+          <div class="line">
+            <b>Sign.vue</b>
+            <code>ticket: { label: <i>'Price ticket'</i>, <span class="_">classes: <i>'price-ticket'</i> }</span></code>
+          </div>
+        </div>
+        <figure class="sharp">
+          <HomeFilm
+            clip="sstyle"
+            :label="steps.design.film"
+          />
+        </figure>
+      </section>
 
-    <HomeSponsors class="pb-20" />
+      <section class="dk">
+        <div>
+          <NightHtml
+            as="h2"
+            :html="steps.draft.title"
+          />
+          <p>{{ steps.draft.description }}</p>
+        </div>
+        <figure class="sharp">
+          <HomeFilm
+            clip="sdate"
+            :label="steps.draft.film"
+          />
+        </figure>
+      </section>
+
+      <section class="mid">
+        <div>
+          <NightHtml
+            as="h2"
+            :html="steps.midnight.title"
+          />
+          <p class="ph">
+            {{ steps.draft.description }}
+          </p>
+        </div>
+        <figure>
+          <HomeFilm
+            clip="end"
+            tall="night"
+            :label="steps.midnight.film"
+            :tall-label="steps.midnight.phoneFilm"
+          />
+        </figure>
+      </section>
+
+      <HomeFlood :flood="page.flood" />
+      <HomeLive :live="page.live" />
+
+      <section class="plain end">
+        <div>
+          <h2>{{ page.audience.title }}</h2>
+          <div class="who">
+            <div
+              v-for="item in page.audience.items"
+              :key="item.to"
+            >
+              <SiteNavLink :link="{ to: item.to, label: `${item.label} →` }" />
+              <SiteNavLink :link="item.action" />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <svg
+        ref="art"
+        class="line-art"
+        aria-hidden="true"
+      />
+    </div>
   </div>
 </template>
+
+<style src="~/assets/css/night/base.css"></style>
+
+<style src="~/assets/css/night/code.css"></style>
+
+<style src="~/assets/css/night/home.css"></style>

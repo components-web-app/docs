@@ -17,7 +17,8 @@ const SKIP_KEYS = new Set([
   // and the `alt` text is real descriptive copy. `src` below drops the path.
   'src', 'avatar', 'srcset', 'width', 'height', 'loading',
   'color', 'size', 'variant', 'orientation', 'align', 'class', 'ui', 'id',
-  'spotlight', 'navigation', 'reverse', 'external'
+  'spotlight', 'navigation', 'reverse', 'external',
+  'type', 'file', 'path', 'clip', 'phoneClip', 'sample'
 ])
 
 /** Keys that introduce a new labelled block rather than a bare paragraph. */

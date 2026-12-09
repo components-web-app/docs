@@ -68,12 +68,7 @@ None of these leave your browser except the `vip` cookies, which are sent back t
 
 ## Content from other services
 
-Some pages load content from other services, which then receive your IP address and browser details:
-
-- **Vimeo:** the About page embeds a video from Vimeo. Vimeo may set its own cookies when the player loads. See [Vimeo's privacy policy](https://vimeo.com/privacy).
-- **GitHub avatars:** the home page shows contributors' GitHub profile pictures, loaded through GitHub and Nuxt's image service (`ipx.nuxt.com`).
-
-Fonts and the docs search are served from cwa.rocks itself, so they send nothing to anyone else.
+Fonts, pictures, videos and the docs search are served from cwa.rocks itself, so they send nothing to anyone else.
 
 ## Changes
 

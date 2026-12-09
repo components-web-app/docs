@@ -1,0 +1,88 @@
+title: Built for Content Managers
+description: Change your website by clicking on it and typing.
+navigation: false
+hero:
+  title: Click it. Type. <em>That’s the new website.</em>
+  description: You change your website by changing your website. No forms to hunt through, and no guessing how it’ll look.
+  links:
+    - label: Try editing the cheese shop
+      to: https://trycwa.com/start
+  film: Two people edit a cheese shop’s page together, then change the headline’s style and publish it.
+sections:
+  - type: pictures
+    title: Give it <em>a different look.</em>
+    body:
+      - Pick a style from the menu and see it on the page straight away. Every choice was designed for your site, so there isn’t a wrong one.
+    images:
+      - src: menu
+        width: 840
+        height: 500
+        alt: The Style menu, with Centred, Underlined, Cheese label and Price ticket
+      - src: ticket
+        width: 1200
+        height: 318
+        alt: The sign in the Price ticket style
+  - type: text
+    title: Need a new page? <em>Make one.</em>
+    body:
+      - "Give it a title and an address, then add what it needs: some words, a picture, a button. You choose from blocks made for your site, so it looks like it belongs."
+      - Moving a page later? Its old address sends people to the new one.
+  - type: pictures
+    flip: true
+    title: Write it now. <em>Show it later.</em>
+    body:
+      - Your changes are saved as a draft while you work. Visitors keep seeing the old version until you press Publish.
+      - Or pick a day and time, and go home. It’ll publish itself.
+    images:
+      - src: date
+        width: 820
+        height: 124
+        alt: Schedule switched on, with Go live set to 12/12/2026 00:00
+    pair:
+      - src: old
+        width: 1200
+        height: 747
+        alt: The sign says Do you like cheese?
+        caption: Before midnight
+      - src: live
+        width: 1200
+        height: 747
+        alt: The sign says Christmas cheese
+        caption: After midnight
+  - type: text
+    title: Work on it <em>together.</em>
+    body:
+      - See who else is on the page and what they’re editing. Their changes appear as they save. If you both change the same thing, you’re asked which one to keep, so nobody’s work quietly disappears.
+  - type: split
+    columns:
+      - title: Things you <em>can’t break</em>
+        items:
+          - The design. Fonts, colours and spacing are looked after for you.
+          - The live words, while you’re working on a draft.
+          - The layout. Blocks only go where they’re meant to fit.
+      - title: Things that happen <em>straight away</em>
+        items:
+          - <b>Moving a block.</b> Visitors see the new order at once. If you drag it, you get a few seconds to undo.
+          - <b>Removing a live block.</b> It goes from the site right away. You’re asked first, so take a second to check.
+          - <b>Adding a block.</b> Its place is saved at once, but visitors won’t see the block until you publish it.
+        body:
+          - A few blocks may not have drafts. If you don’t see a Publish button, your changes are live as you make them. Not sure? Ask your developer.
+faq:
+  title: Questions
+  items:
+    - question: Do I need to know any code?
+      answer: No. If you can click and type, you’re ready. Someone builds the site for you first.
+    - question: Can I do it on my phone?
+      answer: Yes. Editing works on a phone too, and the menus open from the bottom of the screen.
+    - question: What if I change my mind?
+      answer: Delete the draft and the live version stays as it was. Once you’ve published, there’s no list of old versions to go back to, so keep a copy of anything you might want again.
+    - question: Can I use the same thing on several pages?
+      answer: Yes. Put one block in as many places as you like. Change it once and it changes everywhere.
+    - question: Can I fix a typo without publishing my draft?
+      answer: Yes. Switch to the published version, fix it, then go back to your draft. The fix goes live as you type, and your draft keeps its own wording.
+closing:
+  title: Go on, <em>change something.</em>
+  description: It’s a pretend cheese shop. You can’t upset anyone.
+  links:
+    - label: Try editing the cheese shop
+      to: https://trycwa.com/start

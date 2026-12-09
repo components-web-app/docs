@@ -2,7 +2,7 @@ import { queryCollection } from '@nuxt/content/server'
 import { DOCS_CHANNELS, DEFAULT_CHANNEL_ID } from '#shared/docs-versions'
 
 // Pages that aren't in a content collection
-const APP_PAGES = ['/', '/about', '/built-for-business', '/quiz', '/quiz/play']
+const APP_PAGES = ['/', '/features', '/built-for/developers', '/built-for/agencies', '/built-for/content-managers', '/quiz', '/quiz/play']
 
 /**
  * <prefix>/api/docs-version.json: which documentation version this build is, the channel

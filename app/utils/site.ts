@@ -40,3 +40,12 @@ export function absoluteUrl(path: string, siteUrl: string) {
   const clean = path.length > 1 ? path.replace(/\/+$/, '') : path
   return `${siteUrl}${clean}`
 }
+
+/** Real sites built with CWA. Pictures: images/built-for/site-<id>.webp and clips/screen-<id>-*.webp. */
+export const realSites = [
+  { id: 'donshub', name: 'Dons Hub', url: 'https://donshub.com' },
+  { id: '5980bc', name: '5980bc', url: 'https://5980bc.com' },
+  { id: 'smokinginengland', name: 'Smoking in England', url: 'https://smokinginengland.info' },
+  { id: 'srnte', name: 'SRNT-E', url: 'https://srnt-e.org' },
+  { id: 'cymrukitchens', name: 'Cymru Kitchens', url: 'https://cymrukitchens.com' }
+]

@@ -1,0 +1,21 @@
+<script setup lang="ts">
+const props = defineProps<{ state: 'play' | 'pause' | 'replay' }>()
+const ICONS = {
+  play: 'M5 3l12 7-12 7z',
+  pause: 'M4 3h4v14H4zM12 3h4v14h-4z',
+  replay: 'M10 4V1L5 5l5 4V6a5 5 0 1 1-5 5H3a7 7 0 1 0 7-7z'
+}
+const label = computed(() => ({ play: 'Play', pause: 'Pause', replay: 'Replay' })[props.state])
+</script>
+
+<template>
+  <button
+    type="button"
+    :aria-label="label"
+  >
+    <svg
+      viewBox="0 0 20 20"
+      aria-hidden="true"
+    ><path :d="ICONS[state]" /></svg>
+  </button>
+</template>

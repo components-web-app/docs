@@ -71,7 +71,7 @@ describe('retrieval over the docs', { skip: index ? false : `no index at ${index
     ['Should I put Cloudflare in front of my site?', '/deployment/cloudflare', 3],
     ['How do I draft changes and publish them later?', 'publish', 5],
     ['What does useCwaComponent return?', '/nuxt-module/composables/component/use-cwa-component', 3],
-    ['Is CWA a good fit for a small business website?', '/built-for-business', 6]
+    ['Is CWA a good fit for an agency?', '/built-for/agencies', 6]
   ]
 
   for (const [question, expected, within] of cases) {

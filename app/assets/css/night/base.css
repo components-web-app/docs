@@ -1,0 +1,77 @@
+/* What the dark marketing pages share. Sizes follow the window, so a page looks the same on a laptop and a big monitor. */
+:where(.night-page) {
+  font: clamp(17px, min(1.45vw, 2.5vh), 31px)/1.55 'DM Sans', system-ui, sans-serif;
+  color: #efeae3;
+  -webkit-font-smoothing: antialiased;
+
+  :where(h1, h2, h3) {
+    font-weight: 700;
+  }
+  h1 {
+    font-size: clamp(40px, min(5.6vw, 10.4vh), 140px);
+    line-height: 1.04;
+    letter-spacing: -.03em;
+    text-wrap: balance;
+  }
+  h2 {
+    font-size: clamp(32px, min(3.5vw, 6.6vh), 86px);
+    line-height: 1.1;
+    letter-spacing: -.02em;
+    text-wrap: balance;
+  }
+  em {
+    font-style: normal;
+    color: #5eead4;
+  }
+  p {
+    margin-top: 1em;
+    max-width: 34em;
+    color: #ece7df;
+    text-wrap: pretty;
+  }
+  button {
+    cursor: pointer;
+  }
+  :is(a, button, pre, summary, input):focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 3px;
+  }
+  .go {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 1.6em;
+  }
+  .go a {
+    padding: .75em 1.3em;
+    border: 1px solid #57504a;
+    background: #050504;
+    font-size: .88em;
+    font-weight: 600;
+    line-height: 1.4;
+    color: #efeae3;
+  }
+  .go a:hover {
+    border-color: #5eead4;
+  }
+  .go .m {
+    border-color: #5eead4;
+    background: #5eead4;
+    color: #062b27;
+  }
+  .go .m:hover {
+    border-color: #99f6e4;
+    background: #99f6e4;
+  }
+  @media (max-width: 900px), (max-aspect-ratio: 6/5) {
+    & {
+      font-size: clamp(18px, 2.5vw, 26px);
+    }
+    h1 {
+      font-size: clamp(38px, 8vw, 84px);
+    }
+    h2 {
+      font-size: clamp(32px, 6.2vw, 68px);
+    }
+  }
+}

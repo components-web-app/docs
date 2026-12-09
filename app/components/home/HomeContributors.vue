@@ -28,7 +28,7 @@ const { data: page } = useNuxtData<any>('home')
       }"
     >
       <template #title>
-        <span v-html="page?.contributors?.title" />
+        With help from our <span class="text-primary">amazing community</span>
       </template>
 
       <template #description>

@@ -1,0 +1,21 @@
+.cheese-label,
+.price-ticket {
+  width: fit-content;
+  margin-inline: auto;
+  padding: 1.25rem 3rem 1.5rem;
+  text-align: center;
+}
+:is(.cheese-label, .price-ticket) h1 {
+  font: 400 clamp(2.5rem, 7vw, 5rem)/1.1 'DM Serif Display', serif;
+}
+.cheese-label {
+  border: 2px solid;
+  outline: 7px solid #fbf4e2;
+  background: #fbf4e2;
+  color: #1f4d3a;
+}
+.price-ticket {
+  background: #f4c95d;
+  color: #261f17;
+  rotate: -2deg;
+}

@@ -1,0 +1,28 @@
+<script setup lang="ts">
+import { withBase } from 'ufo'
+
+// Copy from content/ that may hold <em>, <code> or links. Links to this site get the version's base
+// path, and open without a full page load.
+const props = withDefaults(defineProps<{ html?: string, as?: string }>(), { html: '', as: 'span' })
+const router = useRouter()
+const { baseURL } = useRuntimeConfig().app
+const out = computed(() => props.html.replace(/href="(\/[^"]*)"/g, (_, path) => `href="${withBase(path, baseURL)}"`))
+
+function open(event: MouseEvent) {
+  const link = (event.target as Element).closest('a')
+  if (!link || event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || link.origin !== location.origin || link.protocol === 'mailto:') {
+    return
+  }
+  event.preventDefault()
+  router.push(link.pathname.replace(baseURL, '/') + link.search + link.hash)
+}
+</script>
+
+<template>
+  <!-- eslint-disable vue/no-v-html, vue/no-v-text-v-html-on-component -->
+  <component
+    :is="as"
+    @click="open"
+    v-html="out"
+  />
+</template>
