@@ -32,9 +32,6 @@ const rows = COMPARISON_ROWS.map(row => row.id)
         <div class="act">
           <NightLinks :links="page.hero.links" />
         </div>
-        <p class="small">
-          {{ page.hero.small }}
-        </p>
       </div>
     </section>
 

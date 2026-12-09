@@ -5,7 +5,6 @@ navigation: false
 hero:
   title: Pick CWA when editors work on the live page <em>and you own the stack.</em>
   description: CWA beside WordPress, Storyblok, Contentful, Sanity, Payload, ApostropheCMS, EmDash, Drupal, Webflow and Wix Studio, with the reason for every mark.
-  small: 'Checked between October and December 2026 (ApostropheCMS and EmDash: December 2026). Products and prices change quickly, so check each one’s current documentation and pricing before you decide.'
   links:
     - label: See every row
       to: '#with'
