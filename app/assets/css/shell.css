@@ -127,18 +127,51 @@ html:is(.dark, .night) .site-footer {
 .menu > [aria-expanded=true] svg {
   transform: rotate(180deg);
 }
+/* It drops from the header, over the header's own line, as one surface */
 .site-header .menu-panel {
   position: absolute;
-  top: calc(100% + 13px);
+  top: calc(100% + 11.5px);
   left: -24px;
   display: grid;
   gap: 20px;
   padding: 20px 12px 12px;
   border: 1px solid var(--shell-line);
-  background: var(--shell-panel);
-  box-shadow: 0 24px 48px rgb(0 0 0 / .28);
+  border-top: 0;
+  background: var(--cwa-menu);
+  box-shadow: 0 18px 40px -8px rgb(0 0 0 / .32);
   white-space: normal;
   font-weight: 400;
+  transition: opacity .16s ease-out, translate .16s ease-out, display .16s allow-discrete;
+}
+@starting-style {
+  .site-header .menu-panel {
+    opacity: 0;
+    translate: 0 -5px;
+  }
+}
+.site-header .menu > [aria-expanded=false] + .menu-panel {
+  opacity: 0;
+  translate: 0 -5px;
+  transition-duration: .1s;
+  transition-timing-function: ease-in;
+}
+/* Its links follow, one after another */
+.site-header .menu-item {
+  animation: menu-item .2s ease-out both;
+  animation-delay: calc(var(--i, 0) * 25ms);
+}
+@keyframes menu-item {
+  from {
+    opacity: 0;
+    translate: 0 -3px;
+  }
+}
+/* Moving from one open menu to the next swaps what's in it, without the drop */
+.site-header.swap .menu-panel {
+  transition: none;
+}
+.site-header.swap .menu-item {
+  animation: none;
 }
 .menu-group > b {
   display: block;
@@ -164,6 +197,7 @@ html:is(.dark, .night) .site-footer {
   align-items: flex-start;
   gap: 14px;
   padding: 10px 12px;
+  transition: background-color .12s;
 }
 .menu-item .tile {
   flex: none;
@@ -174,6 +208,7 @@ html:is(.dark, .night) .site-footer {
   border: 1px solid var(--shell-line);
   background: var(--shell-bg);
   color: var(--shell-text);
+  transition: border-color .12s, color .12s, background-color .12s;
 }
 .menu-item .tile .iconify {
   width: 20px;
@@ -193,13 +228,14 @@ html:is(.dark, .night) .site-footer {
   line-height: 20px;
   color: var(--shell-muted);
 }
-.site-header .menu-item:hover,
-.site-panel .menu-item:hover {
-  background: color-mix(in srgb, var(--shell-text) 7%, transparent);
+.site-header .menu-item:is(:hover, :focus-visible),
+.site-panel .menu-item:is(:hover, :focus-visible) {
+  background: color-mix(in srgb, var(--shell-text) 6%, transparent);
   color: inherit;
 }
-.menu-item:hover .tile {
-  border-color: color-mix(in srgb, var(--shell-text) 40%, transparent);
+.menu-item:is(:hover, :focus-visible) .tile {
+  border-color: color-mix(in srgb, var(--shell-teal) 55%, transparent);
+  color: var(--shell-teal);
 }
 .menu-item.router-link-active strong {
   text-decoration: underline;
@@ -648,5 +684,14 @@ html.night .site-footer {
   .site-burger,
   .site-panel {
     display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .site-header .menu-panel,
+  .site-header .menu-item,
+  .menu-item .tile,
+  .menu > button svg {
+    transition: none;
+    animation: none;
   }
 }

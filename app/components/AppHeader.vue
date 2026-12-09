@@ -47,6 +47,9 @@ const panelElement = ref<HTMLElement | null>(null)
 const openMenu = ref<string | null>(null)
 let openedByHover = false
 let hoverTimer: ReturnType<typeof setTimeout> | undefined
+// Going straight from one open menu to another swaps the links without the panel's drop
+const menuSwap = ref(false)
+watch(openMenu, (now, before) => menuSwap.value = !!(now && before))
 
 function toggleMenu(id: string) {
   clearTimeout(hoverTimer)
@@ -183,7 +186,7 @@ function askAi() {
   <header
     ref="bar"
     class="site-header"
-    :class="{ scrolled, 'docs-bar': docsBar }"
+    :class="{ scrolled, 'docs-bar': docsBar, 'swap': menuSwap }"
   >
     <NuxtLink
       to="/"

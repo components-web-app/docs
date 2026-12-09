@@ -8,6 +8,8 @@
   --cwa-bg: #fff;
   --cwa-panel: #f7f5f2;
   --cwa-raised: #efebe6;
+  /* The header's open menus: a step up from the page */
+  --cwa-menu: #fdfcfa;
   --cwa-text: #1d1b18;
   --cwa-para: #2b2824;
   --cwa-muted: #5b554e;
@@ -64,6 +66,7 @@ html.night {
   --cwa-bg: #050504;
   --cwa-panel: #0c0c0b;
   --cwa-raised: #151412;
+  --cwa-menu: #100f0d;
   --cwa-text: #efeae3;
   --cwa-para: #ece7df;
   --cwa-muted: #b3aca2;

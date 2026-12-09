@@ -7,6 +7,8 @@ import type { HeaderMenu, MenuGroup } from '~/utils/site'
  */
 const props = defineProps<{ menu: HeaderMenu, phone?: boolean }>()
 const heading = (group: MenuGroup, index: number) => props.phone && index === 0 ? props.menu.label : group.heading
+// Each link's place in the whole menu, so they can arrive one after another
+const place = (group: number, item: number) => props.menu.groups.slice(0, group).reduce((sum, { items }) => sum + items.length, 0) + item
 </script>
 
 <template>
@@ -27,9 +29,10 @@ const heading = (group: MenuGroup, index: number) => props.phone && index === 0 
       >{{ heading(group, index) }}</b>
       <div class="menu-items">
         <SiteMenuItem
-          v-for="item in group.items"
+          v-for="(item, i) in group.items"
           :key="item.to"
           :item="item"
+          :style="{ '--i': place(index, i) }"
         />
       </div>
     </div>

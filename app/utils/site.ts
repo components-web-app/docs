@@ -26,9 +26,9 @@ export type MenuGroup = { heading?: string, items: MenuItem[] }
 export type HeaderMenu = { id: string, label: string, groups: MenuGroup[] }
 
 const BUILT_FOR_ICONS: Record<string, string> = {
-  '/built-for/developers': 'i-heroicons-code-bracket',
-  '/built-for/agencies': 'i-heroicons-briefcase',
-  '/built-for/content-managers': 'i-heroicons-pencil-square'
+  '/built-for/developers': 'i-heroicons-code-bracket-20-solid',
+  '/built-for/agencies': 'i-heroicons-briefcase-20-solid',
+  '/built-for/content-managers': 'i-heroicons-pencil-square-20-solid'
 }
 
 /** The header's menus, on wide screens and in the phone menu. */
@@ -46,9 +46,9 @@ export const headerMenus: HeaderMenu[] = [
     label: 'Product',
     groups: [{
       items: [
-        { label: 'Features', to: '/features', icon: 'i-heroicons-squares-2x2', note: 'Editing, drafts, scheduling, SEO, logins and more' },
-        { label: 'Compare', to: '/compare', icon: 'i-heroicons-scale', note: 'CWA side by side with WordPress, Storyblok and others' },
-        { label: 'Try it live', to: 'demo', target: '_blank', icon: 'i-heroicons-cursor-arrow-rays', note: 'Edit a CWA site yourself. No sign-up.' }
+        { label: 'Features', to: '/features', icon: 'i-heroicons-squares-2x2-20-solid', note: 'Editing, drafts, scheduling, SEO, logins and more' },
+        { label: 'Compare', to: '/compare', icon: 'i-heroicons-scale-20-solid', note: 'CWA side by side with WordPress, Storyblok and others' },
+        { label: 'Try it live', to: 'demo', target: '_blank', icon: 'i-heroicons-cursor-arrow-rays-20-solid', note: 'Edit a CWA site yourself. No sign-up.' }
       ]
     }]
   },
@@ -59,19 +59,19 @@ export const headerMenus: HeaderMenu[] = [
       {
         heading: 'Documentation',
         items: [
-          { label: 'Getting started', to: '/getting-started', icon: 'i-heroicons-rocket-launch', note: 'Install CWA and sign in to your first site' },
-          { label: 'Guides', to: '/guides', icon: 'i-heroicons-map', note: 'Build a small site, from a layout to a dynamic page' },
-          { label: 'Core concepts', to: '/core-concepts', icon: 'i-heroicons-light-bulb', note: 'How a CWA site works, from the request to the admin' },
-          { label: 'API', to: '/api', icon: 'i-heroicons-server-stack', note: 'The Symfony bundle and the resources it registers' },
-          { label: 'Nuxt module', to: '/nuxt-module', icon: 'i-heroicons-puzzle-piece', note: 'What @cwa/nuxt does, part by part' },
-          { label: 'Deployment', to: '/deployment', icon: 'i-heroicons-cloud-arrow-up', note: 'One server with Docker Compose, or Kubernetes' }
+          { label: 'Getting started', to: '/getting-started', icon: 'i-heroicons-rocket-launch-20-solid', note: 'Install CWA and sign in to your first site' },
+          { label: 'Guides', to: '/guides', icon: 'i-heroicons-map-20-solid', note: 'Build a small site, from a layout to a dynamic page' },
+          { label: 'Core concepts', to: '/core-concepts', icon: 'i-heroicons-light-bulb-20-solid', note: 'How a CWA site works, from the request to the admin' },
+          { label: 'API', to: '/api', icon: 'i-heroicons-server-stack-20-solid', note: 'The Symfony bundle and the resources it registers' },
+          { label: 'Nuxt module', to: '/nuxt-module', icon: 'i-heroicons-puzzle-piece-20-solid', note: 'What @cwa/nuxt does, part by part' },
+          { label: 'Deployment', to: '/deployment', icon: 'i-heroicons-cloud-arrow-up-20-solid', note: 'One server with Docker Compose, or Kubernetes' }
         ]
       },
       {
         heading: 'Keep up',
         items: [
-          { label: 'Quiz', to: '/quiz', icon: 'i-heroicons-academic-cap', note: 'Up to ten short questions about CWA' },
-          { label: 'Releases', to: '/getting-started/releases', icon: 'i-heroicons-tag', note: 'The latest bundle, module and template releases' }
+          { label: 'Quiz', to: '/quiz', icon: 'i-heroicons-academic-cap-20-solid', note: 'Up to ten short questions about CWA' },
+          { label: 'Releases', to: '/getting-started/releases', icon: 'i-heroicons-tag-20-solid', note: 'The latest bundle, module and template releases' }
         ]
       }
     ]
