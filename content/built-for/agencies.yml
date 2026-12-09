@@ -27,7 +27,7 @@ sections:
     text: There are no font menus or colour pickers unless you build them. Your client chooses from the looks you designed, and sees each one on the page.
     code:
       sample: Sign.styles.ts
-      caption: 'Sign.vue: the four styles in its menu'
+      caption: 'Sign.vue: the two styles in its menu'
     clip:
       wide: styles-desktop
       tall: styles-portrait
