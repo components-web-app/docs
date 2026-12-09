@@ -137,47 +137,34 @@ const on = (part: string) => file.value.part === part
       role="tabpanel"
       :aria-labelledby="`dz-tab-${file.id}`"
     >
-      <Transition
-        name="dz-swap"
-        mode="out-in"
-      >
-        <NightCode
-          :key="file.id"
-          class="dz-code"
-          :sample="samples[file.sample]"
-          :path="file.path"
-          short
-        />
-      </Transition>
-
       <figure class="dz-view">
         <figcaption class="sr-only">
           {{ labels.preview }}: {{ file.tag }}
         </figcaption>
-        <div
-          v-if="onArticle"
-          class="dz-articles"
-          role="group"
-          :aria-label="labels.article"
-        >
-          <button
-            v-for="(item, index) in articles"
-            :key="item.path"
-            type="button"
-            :aria-pressed="which === index"
-            @click="which = index"
+        <div class="dz-bar">
+          <i aria-hidden="true" /><i aria-hidden="true" /><i aria-hidden="true" />
+          <span aria-hidden="true">localhost{{ address }}</span>
+          <div
+            v-if="onArticle"
+            class="dz-articles"
+            role="group"
+            :aria-label="labels.article"
           >
-            {{ item.name }}
-          </button>
+            <button
+              v-for="(item, index) in articles"
+              :key="item.path"
+              type="button"
+              :aria-pressed="which === index"
+              @click="which = index"
+            >
+              {{ item.name }}
+            </button>
+          </div>
         </div>
         <div
           class="dz-browser"
           aria-hidden="true"
         >
-          <div class="dz-bar">
-            <i /><i /><i />
-            <span>localhost{{ address }}</span>
-          </div>
           <div class="dz-site">
             <header :class="{ 'dz-mark': on('layout') }">
               <b>Cheese &amp; Co</b><small>Shop · Articles</small>
@@ -262,6 +249,19 @@ const on = (part: string) => file.value.part === part
           </div>
         </div>
       </figure>
+
+      <Transition
+        name="dz-swap"
+        mode="out-in"
+      >
+        <NightCode
+          :key="file.id"
+          class="dz-code"
+          :sample="samples[file.sample]"
+          :path="file.path"
+          short
+        />
+      </Transition>
     </div>
   </div>
 </template>

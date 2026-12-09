@@ -136,7 +136,7 @@
     padding: 0 14px;
     border-bottom: 1px solid #2a2a2e;
     background: #18181b;
-    font: 500 12px/1 var(--cwa-font);
+    font: 500 12px/1.4 var(--cwa-font);
     color: var(--cwa-dim);
   }
   .ds-cap i {
@@ -244,7 +244,7 @@
     background-repeat: no-repeat;
   }
   .ds-tree {
-    font: 14px/1 var(--cwa-mono);
+    font: 14px/1.4 var(--cwa-mono);
     color: #e4e4e7;
   }
   /* A row is clipped by its own box, so while it opens or closes its text keeps its height */
@@ -264,6 +264,8 @@
   /* A name too long for the panel ends in an ellipsis, inside the row's highlight */
   .ds-tree-row > span {
     min-width: 0;
+    padding-block: 2px;
+    line-height: 1.4;
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
@@ -416,7 +418,7 @@
     padding: 0 14px;
     border-top: 2px solid var(--cwa-teal);
     background: #1b1e26;
-    font: 500 13px/1 var(--cwa-font);
+    font: 500 13px/1.4 var(--cwa-font);
     color: #e4e4e7;
   }
   /* Two open files are real tabs: a click or the arrow keys show the other file */
@@ -449,7 +451,7 @@
     min-width: 0;
     overflow: hidden;
     align-self: center;
-    font: 12px/1 var(--cwa-mono);
+    font: 12px/1.4 var(--cwa-mono);
     white-space: nowrap;
     text-overflow: ellipsis;
     color: #8b90a0;

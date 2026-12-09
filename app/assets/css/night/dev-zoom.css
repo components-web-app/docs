@@ -44,7 +44,7 @@
     padding: 18px 8px;
     border-right: 1px solid #0c0d11;
     background: #171a21;
-    font: 13px/1 var(--cwa-mono);
+    font: 13px/1.4 var(--cwa-mono);
     color: #a1a1aa;
   }
   .dz-row {
@@ -58,6 +58,8 @@
   }
   .dz-row span {
     min-width: 0;
+    padding-block: 2px;
+    line-height: 1.4;
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
@@ -90,22 +92,83 @@
     height: 15px;
   }
 
-  /* The code and the page, side by side */
+  /* The page on top, its code below, each flush in its pane */
   .dz-panel {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
-    align-items: start;
-    gap: 24px;
-    padding: 24px;
+    grid-template-rows: auto minmax(0, 1fr);
+    min-height: 760px;
+    border-left: 1px solid #0c0d11;
   }
+  .dz-view {
+    margin: 0;
+    border-bottom: 1px solid #0c0d11;
+  }
+  .dz-bar {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 40px;
+    padding: 4px 12px;
+    background: #e7e5e4;
+  }
+  .dz-bar i {
+    flex: none;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: #a8a29e;
+  }
+  .dz-bar > span {
+    flex: 1;
+    min-width: 0;
+    margin-left: 8px;
+    padding: 4px 10px;
+    border-radius: 4px;
+    background: #fff;
+    font: 12px/1.4 var(--cwa-font);
+    color: #57534e;
+  }
+  .dz-articles {
+    display: inline-flex;
+    flex: none;
+    padding: 2px;
+    border-radius: 99px;
+    background: #d6d3d1;
+  }
+  .dz-articles button {
+    padding: 3px 12px;
+    border-radius: 99px;
+    font: 600 12px/1.4 var(--cwa-font);
+    color: #44403c;
+    cursor: pointer;
+  }
+  .dz-articles button[aria-pressed="true"] {
+    background: #1c1917;
+    color: #fafaf9;
+  }
+  .dz-articles button:focus-visible {
+    outline: 2px solid #0f766e;
+    outline-offset: 1px;
+  }
+  .dz-browser {
+    background: #fff;
+    color: #1c1917;
+  }
+  /* The code: no name above it (the tree shows it) and the editor's own small inset */
   .dz-code.cb {
     margin: 0;
-    border-radius: 8px;
+    border: 0;
+    border-radius: 0;
+    background: #18181b;
+  }
+  .dz-code.cb .cap {
+    display: none;
   }
   /* Long lines wrap, their next rows hanging 2ch in */
   .dz-code.cb pre {
+    padding: 14px 0;
     font-size: 13px;
-    line-height: 21px;
+    line-height: 22px;
     white-space: pre-wrap;
     overflow-wrap: anywhere;
   }
@@ -113,8 +176,8 @@
     width: auto;
   }
   .dz-code.cb code > span {
-    min-height: 21px;
-    padding: 0 16px 0 calc(21px + var(--i) * 1ch + 2ch);
+    min-height: 22px;
+    padding: 0 16px 0 calc(16px + var(--i) * 1ch + 2ch);
     text-indent: -2ch;
   }
   .dz-swap-enter-active,
@@ -125,68 +188,19 @@
   .dz-swap-leave-to {
     opacity: 0;
   }
-  .dz-view {
-    margin: 0;
-  }
-  .dz-articles {
-    display: inline-flex;
-    margin-bottom: 12px;
-    padding: 3px;
-    border: 1px solid #3f3f46;
-    border-radius: 99px;
-    background: #18181b;
-  }
-  .dz-articles button {
-    padding: 5px 14px;
-    border-radius: 99px;
-    font: 600 13px/1.2 var(--cwa-font);
-    color: #a1a1aa;
-    cursor: pointer;
-  }
-  .dz-articles button[aria-pressed="true"] {
-    background: #3f3f46;
-    color: #fafafa;
-  }
-  .dz-articles button:focus-visible {
-    outline: 2px solid var(--cwa-teal);
-    outline-offset: 1px;
-  }
 
-  /* The page, drawn in HTML */
-  .dz-browser {
-    overflow: hidden;
-    border: 1px solid #3f3f46;
-    border-radius: 8px;
-    background: #fff;
-    color: #1c1917;
-  }
-  .dz-bar {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    height: 30px;
-    padding: 0 10px;
-    background: #e7e5e4;
-  }
-  .dz-bar i {
-    width: 9px;
-    height: 9px;
-    border-radius: 50%;
-    background: #a8a29e;
-  }
-  .dz-bar span {
-    flex: 1;
-    margin-left: 8px;
-    padding: 3px 10px;
-    border-radius: 4px;
-    background: #fff;
-    font: 12px/1.2 var(--cwa-font);
-    color: #57534e;
-  }
   .dz-site {
     display: flex;
     flex-direction: column;
-    min-height: 330px;
+    min-height: 360px;
+  }
+  .dz-site p {
+    max-width: none;
+  }
+  /* Parts as wide as the page are outlined inside it, so the pane's edge doesn't cut the line */
+  .dz-site > .dz-mark,
+  .dz-site > .dz-main.dz-mark {
+    outline-offset: -3px;
   }
   .dz-site header {
     position: relative;
@@ -316,7 +330,7 @@
     }
   }
 
-  /* Phones: the files as a menu, then the code, then the page */
+  /* Phones: the files as a menu, then the page, then its code */
   @media (max-width: 900px) {
     .dz {
       grid-template-columns: minmax(0, 1fr);
@@ -336,23 +350,15 @@
       border: 1px solid #3f3f46;
       border-radius: 6px;
       background: #1b1e26;
-      font: 14px/1.2 var(--cwa-mono);
+      font: 14px/1.4 var(--cwa-mono);
       color: #e4e4e7;
     }
     .dz-panel {
-      grid-template-columns: minmax(0, 1fr);
-      padding: 16px;
+      min-height: 0;
+      margin-top: 16px;
+      border-left: 0;
+      border-top: 1px solid #0c0d11;
     }
   }
 }
 
-/* The story's payoff: how many lines it took */
-:where(.promo) .zoom .payoff {
-  max-width: 760px;
-  margin-bottom: var(--s6);
-  padding-left: 18px;
-  border-left: 3px solid var(--cwa-teal);
-  font-size: clamp(20px, 2.2vw, 26px);
-  line-height: 1.4;
-  color: var(--cwa-head, #fafafa);
-}

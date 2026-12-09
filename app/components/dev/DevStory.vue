@@ -7,7 +7,7 @@ import type { CodeSample } from '#shared/code-samples'
  * reduced motion it's shown finished.
  */
 type Step = { title: string, text: string }
-type Labels = { visitor: string, editor: string, address: string, screen: string, back: string, front: string, code: string, result: string, lines: string }
+type Labels = { visitor: string, editor: string, address: string, screen: string, back: string, front: string, code: string, result: string, lines: string, total: string }
 const props = defineProps<{ steps: Step[], samples: Record<string, CodeSample>, labels: Labels }>()
 
 const SCREENS = ['term', 'lit', 'gen', 'php', 'vue', 'add', 'style', 'publish'] as const
@@ -67,6 +67,7 @@ const lines = computed(() => SCREENS.reduce((total, name, index) => {
   const landed = index < active.value || (index === active.value && (t.value >= codeEnd.value || face.value === 'result'))
   return total + (landed ? written.value[name] ?? 0 : 0)
 }, 0))
+const total = computed(() => Object.values(written.value).reduce((sum, count) => sum + count, 0))
 const counted = ref(0)
 const added = ref<{ count: number, at: number }>()
 let counting = 0
@@ -317,5 +318,8 @@ onBeforeUnmount(() => {
         />
       </li>
     </ol>
+    <p class="sr-only">
+      {{ labels.total.replace('{n}', String(total)) }}
+    </p>
   </div>
 </template>
