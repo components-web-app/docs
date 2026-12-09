@@ -60,6 +60,37 @@ test('home - the feature words are measured properly with reduced motion', async
   expect(places[0]).toEqual(places[1])
 })
 
+test('home - the dotted line keeps clear of the words, buttons and code', async ({ page }) => {
+  const near = () => page.evaluate(() => {
+    const things = [...document.querySelectorAll('.home-page :is(h1, h2, p, .go a, button, .line, .who > div, .cb, .more)')]
+      .map(thing => ({ name: `${thing.tagName} ${thing.textContent?.trim().slice(0, 30)}`, ...thing.getBoundingClientRect().toJSON() }))
+      .filter(thing => thing.width)
+    const marks = [...document.querySelectorAll('.line-art > *')].map(mark => mark.getBoundingClientRect())
+    const hits = marks.flatMap(mark => things
+      .filter(thing => Math.hypot(Math.max(thing.left - mark.right, mark.left - thing.right, 0), Math.max(thing.top - mark.bottom, mark.top - thing.bottom, 0)) < 16)
+      .map(thing => thing.name))
+    return { marks: marks.length, hits: [...new Set(hits)] }
+  })
+  const sizes = [[1024, 768], [1280, 800], [1440, 900], [1800, 1100], [2560, 1300]] as const
+  for (const fresh of [true, false]) {
+    for (const [width, height] of sizes) {
+      await page.setViewportSize({ width, height })
+      if (fresh) {
+        await page.goto('/')
+        await page.waitForLoadState('networkidle')
+      }
+      await page.evaluate(() => document.fonts.ready)
+      await page.waitForTimeout(300)
+      const { marks, hits } = await near()
+      expect(marks).toBeGreaterThan(100)
+      expect(hits, `${width} wide${fresh ? '' : ', after a resize'}`).toEqual([])
+    }
+  }
+  // Phones have no line
+  await page.setViewportSize({ width: 390, height: 844 })
+  await expect(page.locator('.line-art > *')).toHaveCount(0)
+})
+
 test('home - readable without JavaScript', async ({ browser, baseURL }) => {
   const context = await browser.newContext({ javaScriptEnabled: false, baseURL })
   const page = await context.newPage()
