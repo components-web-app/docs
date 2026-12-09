@@ -19,14 +19,14 @@ steps:
     phoneTitle: One PHP class. <em>One Vue file.</em>
   component:
     title: Add the <em><span class="_">front-end</span> component.</em>
-    description: Your HTML, and the styles your client can pick. A few lines of code, a little bit of styling, and that’s all.
+    description: Your template file, and the styles your client can pick. A few lines of code, a little bit of styling, and that’s all.
   real:
     title: And it’s <em>real.</em>
     description: From wireframe to working page. Logins, drafts, editing and publishing were already there.
     film: On the monitor, a wireframe turns piece by piece into the finished cheese shop page.
   edit:
     title: Your client <em>edits the content.</em>
-    description: They click it and type, on the real page. You didn’t build an editor.
+    description: They click it and type, on the real page. You didn’t bolt on a CMS.
     film: The sign is clicked and its words change to Christmas cheese.
     phoneFilm: The sign’s words change to Christmas cheese. Price ticket is picked from the Style menu and the sign turns yellow.
   design:
