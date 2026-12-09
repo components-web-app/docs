@@ -101,6 +101,8 @@ defineOgImage('Docs.satori', {
   </div>
 </template>
 
+<style src="~/assets/css/night/code.css"></style>
+
 <style src="~/assets/css/night/promo.css"></style>
 
 <style scoped>

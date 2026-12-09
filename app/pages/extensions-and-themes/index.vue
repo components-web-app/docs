@@ -58,7 +58,10 @@ const groups = computed(() => [
             <div class="txt">
               <b class="n">{{ index + 1 }}</b>
               <h3>{{ item.title }}</h3>
-              <p>{{ item.text }}</p>
+              <NightHtml
+                as="p"
+                :html="item.text"
+              />
             </div>
             <NightCode
               :sample="samples[item.sample]"

@@ -1,5 +1,17 @@
 /* The code block: github-dark, with square corners. NightCode.vue draws it. */
 :where(.night-page) {
+  /* Code in a sentence (a file, a command, a function): a small chip, so it reads as code */
+  :where(code):not(pre code, .cmd code, .cb code) {
+    padding: .12em .4em;
+    border: 1px solid var(--cwa-code-line);
+    border-radius: 4px;
+    background: var(--cwa-inline-code);
+    font: .86em/1 var(--cwa-mono);
+    color: var(--cwa-text);
+    white-space: nowrap;
+    box-decoration-break: clone;
+    -webkit-box-decoration-break: clone;
+  }
   .cb {
     min-width: 0;
     margin: 0;

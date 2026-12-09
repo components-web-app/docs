@@ -73,9 +73,6 @@
     outline: 3px solid var(--cwa-focus);
     outline-offset: 3px;
   }
-  p code {
-    font: .88em var(--cwa-mono);
-  }
   [hidden] {
     display: none !important;
   }

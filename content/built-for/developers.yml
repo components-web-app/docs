@@ -73,7 +73,7 @@ questions:
       text: 'The API bundle, the Nuxt module and the template are public on GitHub, under the <a href="https://github.com/components-web-app/components-web-app/blob/main/LICENSE">MIT licence</a>. Your site runs on your servers, with your content in your database.'
     - title: Can AI build this for me?
       icon: i-heroicons-sparkles
-      text: 'It can help. CWA is ordinary PHP, Vue and CSS in predictable places, so an assistant can follow it. Point yours at <a href="/llms.txt">llms.txt</a>, or <a href="/llms-full.txt">llms-full.txt</a> for all of these docs as plain text. The create command takes an option for every question, so it runs without prompts.'
+      text: 'It can help. CWA is ordinary PHP, Vue and CSS in predictable places, so an assistant can follow it. Point yours at <a href="/llms.txt"><code>llms.txt</code></a>, or <a href="/llms-full.txt"><code>llms-full.txt</code></a> for all of these docs as plain text. <code>pnpm create cwa</code> takes an option for every question, so it runs without prompts.'
 extend:
   title: Extend <em>it.</em>
   text: Extensions add a feature to any CWA site, such as a shop. Themes bring the components, page templates and look, and your project changes any file it wants.

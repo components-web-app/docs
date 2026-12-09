@@ -27,7 +27,7 @@ how:
       sample: Extension.admin.ts
       path: cwa-shop/module.ts
     - title: A theme is one line
-      text: Put it in extends. A file in your own project with the same name wins, and the theme’s styles and settings fill in the rest.
+      text: Put it in <code>extends</code>. A file in your own project with the same name wins, and the theme’s styles and settings fill in the rest.
       sample: Theme.nuxt.ts
       path: app/nuxt.config.ts
 available:
