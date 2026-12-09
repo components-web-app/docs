@@ -1,11 +1,11 @@
 // How CWA compares with other ways to build an editable website, product by product.
-// One source for the tables on /compare and Built for Agencies. A feature CWA doesn't have yet shows
-// only here, so the day it lands is a change to this file alone.
+// One source for the tables on /compare and Built for Agencies.
 // Every cell came from the product's own docs, feature or pricing pages, read on COMPARISON_AS_OF,
-// or on the product's own `asOf` if it was read at another time.
+// or on the product's own `asOf` if it was read at another time. The AI assistant, version history
+// and phone rows were read for every product in December 2026.
 // Re-check prices and plan limits before changing a cell: they move often.
 
-export const COMPARISON_AS_OF = 'October 2026'
+export const COMPARISON_AS_OF = 'October to December 2026'
 
 export type ComparisonValue = 'yes' | 'partly' | 'no' | 'paid' | 'planned' | 'unknown' | 'text'
 
@@ -35,6 +35,10 @@ export const COMPARISON_PRODUCTS: ComparisonProduct[] = [
     id: 'wordpress',
     name: 'WordPress',
     sources: [
+      { label: 'Revisions', url: 'https://wordpress.org/documentation/article/revisions/' },
+      { label: 'MCP Adapter', url: 'https://developer.wordpress.org/news/2026/02/from-abilities-to-ai-agents-introducing-the-wordpress-mcp-adapter/' },
+      { label: 'Mobile apps', url: 'https://wordpress.org/mobile/' },
+      { label: 'The app on self-hosted sites', url: 'https://make.wordpress.org/mobile/2022/07/27/refocusing-the-wordpress-app-on-core-features/' },
       { label: 'Synced patterns', url: 'https://wordpress.org/documentation/article/reusable-blocks/' },
       { label: 'Post status', url: 'https://wordpress.org/documentation/article/post-status/' },
       { label: 'Curating the editor', url: 'https://developer.wordpress.org/block-editor/how-to-guides/curating-the-editor-experience/' },
@@ -47,6 +51,10 @@ export const COMPARISON_PRODUCTS: ComparisonProduct[] = [
     id: 'storyblok',
     name: 'Storyblok',
     sources: [
+      { label: 'History', url: 'https://www.storyblok.com/docs/manuals/history' },
+      { label: 'MCP server', url: 'https://www.storyblok.com/docs/tooling/mcp-server' },
+      { label: 'MCP server setup', url: 'https://www.storyblok.com/docs/tooling/mcp-server/setup' },
+      { label: 'Visual Editor manual', url: 'https://www.storyblok.com/docs/manuals/visual-editor' },
       { label: 'Visual Editor', url: 'https://www.storyblok.com/docs/concepts/visual-editor' },
       { label: 'Fields', url: 'https://www.storyblok.com/docs/concepts/fields' },
       { label: 'Cache invalidation', url: 'https://www.storyblok.com/docs/api/content-delivery/v2/getting-started/cache-invalidation' },
@@ -57,6 +65,10 @@ export const COMPARISON_PRODUCTS: ComparisonProduct[] = [
     id: 'contentful',
     name: 'Contentful',
     sources: [
+      { label: 'Versions', url: 'https://www.contentful.com/help/content-and-entries/versions/' },
+      { label: 'MCP server', url: 'https://www.contentful.com/developers/docs/tools/mcp-server/' },
+      { label: 'Content Operations Agent', url: 'https://www.contentful.com/help/ai-automations/content-operations-agent/' },
+      { label: 'Supported browsers', url: 'https://www.contentful.com/help/getting-started/contentful-web-app-overview/' },
       { label: 'Live preview', url: 'https://www.contentful.com/developers/docs/tutorials/preview/live-preview/' },
       { label: 'Webhooks', url: 'https://www.contentful.com/help/faq/webhooks/' },
       { label: 'Pricing', url: 'https://www.contentful.com/pricing/' }
@@ -66,6 +78,10 @@ export const COMPARISON_PRODUCTS: ComparisonProduct[] = [
     id: 'sanity',
     name: 'Sanity',
     sources: [
+      { label: 'History', url: 'https://www.sanity.io/docs/user-guides/history-experience' },
+      { label: 'MCP server', url: 'https://www.sanity.io/docs/ai/mcp-server' },
+      { label: 'Content Agent', url: 'https://www.sanity.io/docs/content-agent/introduction' },
+      { label: 'Studio on narrow screens', url: 'https://www.sanity.io/docs/changelog/studio-NS4zMC4w' },
       { label: 'Visual editing overlays', url: 'https://www.sanity.io/docs/visual-editing/visual-editing-overlays' },
       { label: 'Caching in Next.js', url: 'https://www.sanity.io/docs/nextjs/caching-and-revalidation-in-nextjs' },
       { label: 'Repository and licence', url: 'https://github.com/sanity-io/sanity' },
@@ -76,6 +92,10 @@ export const COMPARISON_PRODUCTS: ComparisonProduct[] = [
     id: 'payload',
     name: 'Payload',
     sources: [
+      { label: 'Versions', url: 'https://payloadcms.com/docs/versions/overview' },
+      { label: 'MCP plugin', url: 'https://payloadcms.com/docs/plugins/mcp' },
+      { label: 'MCP plugin source', url: 'https://github.com/payloadcms/payload/tree/main/packages/plugin-mcp/src' },
+      { label: 'Admin panel', url: 'https://payloadcms.com/docs/admin/overview' },
       { label: 'Live preview', url: 'https://payloadcms.com/docs/live-preview/overview' },
       { label: 'Drafts and scheduling', url: 'https://payloadcms.com/docs/versions/drafts' },
       { label: 'Locked documents', url: 'https://payloadcms.com/docs/admin/locked-documents' },
@@ -88,6 +108,9 @@ export const COMPARISON_PRODUCTS: ComparisonProduct[] = [
     name: 'ApostropheCMS',
     asOf: 'December 2026',
     sources: [
+      { label: 'Document Versions extension', url: 'https://apostrophecms.com/extensions/document-version' },
+      { label: 'AI Helper', url: 'https://apostrophecms.com/extensions/ai-helper' },
+      { label: 'Editing on a phone', url: 'https://apostrophecms.com/mobile-demo' },
       { label: 'Astro integration', url: 'https://github.com/apostrophecms/apostrophe/tree/main/packages/apostrophe-astro' },
       { label: 'Areas and widgets', url: 'https://apostrophecms.com/docs/guide/areas-and-widgets.html' },
       { label: 'Widget styles', url: 'https://apostrophecms.com/docs/guide/widget-styles.html' },
@@ -109,6 +132,9 @@ export const COMPARISON_PRODUCTS: ComparisonProduct[] = [
     name: 'EmDash',
     asOf: 'December 2026',
     sources: [
+      { label: 'MCP server', url: 'https://docs.emdashcms.com/reference/mcp-server/' },
+      { label: 'AI tools', url: 'https://docs.emdashcms.com/guides/ai-tools/' },
+      { label: 'Admin changelog', url: 'https://github.com/emdash-cms/emdash/blob/main/packages/admin/CHANGELOG.md' },
       { label: 'Working with content', url: 'https://docs.emdashcms.com/guides/working-with-content/' },
       { label: 'Blocks', url: 'https://docs.emdashcms.com/guides/blocks/' },
       { label: 'Sections', url: 'https://docs.emdashcms.com/guides/sections/' },
@@ -126,6 +152,11 @@ export const COMPARISON_PRODUCTS: ComparisonProduct[] = [
     id: 'drupal',
     name: 'Drupal',
     sources: [
+      { label: 'Revisions', url: 'https://www.drupal.org/docs/administering-a-drupal-site/node-revisions' },
+      { label: 'Diff', url: 'https://www.drupal.org/project/diff' },
+      { label: 'MCP Server', url: 'https://www.drupal.org/project/mcp_server' },
+      { label: 'AI Agents', url: 'https://www.drupal.org/project/ai_agents' },
+      { label: 'Site Agent', url: 'https://www.drupal.org/project/site_agent' },
       { label: 'Internal page cache', url: 'https://www.drupal.org/docs/administering-a-drupal-site/internal-page-cache' },
       { label: 'Cache tags', url: 'https://www.drupal.org/docs/drupal-apis/cache-api/cache-tags' },
       { label: 'Purge', url: 'https://www.drupal.org/project/purge' },
@@ -138,6 +169,10 @@ export const COMPARISON_PRODUCTS: ComparisonProduct[] = [
     id: 'webflow',
     name: 'Webflow',
     sources: [
+      { label: 'Backups', url: 'https://help.webflow.com/hc/en-us/articles/33961244069395-Save-and-restore-backups' },
+      { label: 'MCP server', url: 'https://developers.webflow.com/mcp/reference/how-it-works' },
+      { label: 'AI tools', url: 'https://developers.webflow.com/data/docs/ai-tools' },
+      { label: 'System requirements', url: 'https://help.webflow.com/hc/en-us/articles/33961260162323-Intro-to-Webflow' },
       { label: 'Pricing and features', url: 'https://webflow.com/pricing' },
       { label: 'Code components', url: 'https://developers.webflow.com/code-components/introduction' }
     ]
@@ -146,6 +181,9 @@ export const COMPARISON_PRODUCTS: ComparisonProduct[] = [
     id: 'wix',
     name: 'Wix Studio',
     sources: [
+      { label: 'Site history', url: 'https://support.wix.com/en/article/viewing-and-managing-your-site-history?tabs=Studio-Editor' },
+      { label: 'Wix MCP', url: 'https://dev.wix.com/docs/api-reference/articles/ai-tools/wix-mcp/about-the-wix-mcp' },
+      { label: 'Editing in the Wix app', url: 'https://support.wix.com/en/article/wix-app-request-editing-your-site-using-the-wix-app' },
       { label: 'Plans', url: 'https://www.wix.com/studio/plans' },
       { label: 'Editing permissions', url: 'https://support.wix.com/en/article/studio-editor-editing-permissions-per-page' },
       { label: 'Collaborating on a site', url: 'https://support.wix.com/en/article/studio-editor-collaborating-on-a-site' }
@@ -176,6 +214,7 @@ export const COMPARISON_ROWS: ComparisonRow[] = [
   },
   {
     id: 'guardrails',
+    short: 'Editors use only the blocks and styles you allow',
     label: 'Developers decide which blocks and styles editors can use',
     cells: {
       cwa: c('yes', 'Allowed components per component group, and preset styles'),
@@ -189,6 +228,60 @@ export const COMPARISON_ROWS: ComparisonRow[] = [
       drupal: c('partly', 'Layout Builder restrictions come from a contributed module'),
       webflow: c('yes', 'Designer-approved blocks and a content-only editing role'),
       wix: c('partly', 'Roles and per-page permissions; elements can\'t be locked')
+    }
+  },
+  {
+    id: 'realtime',
+    short: 'Editors see each other working',
+    label: 'Editors see each other working, in real time',
+    cells: {
+      cwa: c('yes', 'See who\'s on each page and in each field; rich text merges as you type, with live cursors'),
+      wordpress: c('no', 'Taken out of WordPress 7.0, not on the 7.2 roadmap'),
+      storyblok: c('unknown', 'Claimed in its marketing; not found in its docs'),
+      contentful: c('paid', 'Live collaboration on paid plans'),
+      sanity: c('yes', 'Real-time editing and presence on every plan'),
+      payload: c('no', 'One editor per document at a time'),
+      apostrophe: c('no', 'One editor per document at a time; another can take control'),
+      emdash: c('yes', 'Off by default; when on, rich text merges as you type, with live cursors'),
+      drupal: c('no', 'Not in core'),
+      webflow: c('yes', 'Real-time collaboration'),
+      wix: c('yes', 'Several people can edit at once')
+    }
+  },
+  {
+    id: 'ai',
+    short: 'An AI assistant works in drafts, as the editor',
+    label: 'An AI assistant can edit, in drafts and with the editor\'s own permissions',
+    cells: {
+      cwa: c('yes', 'Drafts unless an admin allows live changes; the admin\'s own permissions; never deletes'),
+      wordpress: c('partly', 'An official add-on runs as the signed-in user, but edits no content until a developer adds it'),
+      storyblok: c('partly', 'An official MCP server signs in as you; it can delete after a confirm'),
+      contentful: c('partly', 'Its MCP server and agent act as the signed-in user; the MCP server can publish and delete'),
+      sanity: c('yes', 'Its Content Agent leaves drafts, uses your permissions and can\'t delete; its MCP server can publish'),
+      payload: c('partly', 'An official MCP plugin acts as a user\'s API key; it can publish, and delete if allowed'),
+      apostrophe: c('no', 'Its AI Helper writes text for an editor to insert; nothing edits the site by itself'),
+      emdash: c('partly', 'A built-in MCP server limited by your role; it can publish and delete'),
+      drupal: c('partly', 'Contributed modules only; one keeps changes as drafts, the others vary'),
+      webflow: c('partly', 'An official MCP server works within your role; it can publish and delete'),
+      wix: c('partly', 'An official MCP signs in as you or with an API key, and can publish')
+    }
+  },
+  {
+    id: 'version-history',
+    short: 'Version history, with restore',
+    label: 'Earlier versions kept, and can be restored',
+    cells: {
+      cwa: c('yes', 'Every change to the content, with a preview and restore; kept 30 days by default'),
+      wordpress: c('yes', 'Revisions in core: compare and restore; all kept unless the host limits them'),
+      storyblok: c('partly', 'Restore any version; kept 1 day on the free plan, 30 or 180 days on paid plans'),
+      contentful: c('yes', 'Compare and restore entries or single fields, on the main environment'),
+      sanity: c('partly', 'Kept 3 days on the free plan, 90 or 365 days on paid plans'),
+      payload: c('yes', 'Once a developer turns it on: compare and restore; 100 per document by default'),
+      apostrophe: c('yes', 'Compare earlier versions and restore one to the draft'),
+      emdash: c('yes', 'View earlier versions and restore one as a new draft'),
+      drupal: c('yes', 'Revisions in core, with Revert; side by side needs the Diff module'),
+      webflow: c('paid', 'Site backups to preview and restore; the free plan keeps only the last two'),
+      wix: c('yes', 'Restore any of the last 1,000 saved versions; CMS items have their own history')
     }
   },
   {
@@ -207,6 +300,23 @@ export const COMPARISON_ROWS: ComparisonRow[] = [
       drupal: c('yes', 'In core, by cache tag; a CDN needs contributed modules'),
       webflow: c('yes', 'Managed, on Webflow\'s own hosting'),
       wix: c('partly', 'Managed; caches are cleared site-wide on publish')
+    }
+  },
+  {
+    id: 'phone',
+    label: 'Editors can make changes from a phone',
+    cells: {
+      cwa: c('yes', 'In edit mode on the page, laid out for a phone: a bottom bar, sheets and long press'),
+      wordpress: c('yes', 'Official iOS and Android apps; some features on self-hosted sites need Jetpack'),
+      storyblok: c('unknown', 'Not in its docs; there\'s a mobile preview but no app'),
+      contentful: c('no', 'Contentful says its web app doesn\'t support mobile browsers'),
+      sanity: c('partly', 'The Studio works in a phone browser, with its panels as tabs; no app'),
+      payload: c('unknown', 'No app, and nothing in its docs about phones'),
+      apostrophe: c('no', 'Editing is designed for a laptop or desktop, it says'),
+      emdash: c('yes', 'The admin works on phones; no app'),
+      drupal: c('unknown', 'No app, and no official word on editing from a phone'),
+      webflow: c('no', 'Needs a desktop or laptop with a mouse and keyboard'),
+      wix: c('unknown', 'Studio sites can\'t be edited in the Wix app; its browser editor on a phone not checked')
     }
   },
   {
@@ -244,21 +354,20 @@ export const COMPARISON_ROWS: ComparisonRow[] = [
     }
   },
   {
-    id: 'realtime',
-    short: 'Editors see each other working',
-    label: 'Editors see each other working, in real time',
+    id: 'included',
+    label: 'Sign-in, forms, image variants, SEO and deployment included',
     cells: {
-      cwa: c('yes', 'See who\'s on each page and in each field; rich text merges as you type, with live cursors'),
-      wordpress: c('no', 'Taken out of WordPress 7.0, not on the 7.2 roadmap'),
-      storyblok: c('unknown', 'Claimed in its marketing; not found in its docs'),
-      contentful: c('paid', 'Live collaboration on paid plans'),
-      sanity: c('yes', 'Real-time editing and presence on every plan'),
-      payload: c('no', 'One editor per document at a time'),
-      apostrophe: c('no', 'One editor per document at a time; another can take control'),
-      emdash: c('yes', 'Off by default; when on, rich text merges as you type, with live cursors'),
-      drupal: c('no', 'Not in core'),
-      webflow: c('yes', 'Real-time collaboration'),
-      wix: c('yes', 'Several people can edit at once')
+      cwa: c('yes', 'All of them, with structured data for search engines and a deploy pipeline for Docker or Kubernetes'),
+      wordpress: c('partly', 'Users and image sizes in core; forms, SEO and caching are plugins'),
+      storyblok: c('partly', 'An image service; no visitor sign-in, forms or hosting'),
+      contentful: c('partly', 'An image API; no visitor sign-in or forms'),
+      sanity: c('partly', 'An image pipeline; no visitor sign-in or forms'),
+      payload: c('partly', 'Sign-in, image sizes, and form and SEO plugins; deployment is yours'),
+      apostrophe: c('partly', 'Sign-in, image sizes, and free form and SEO modules; visitor sign-up is Pro, deployment is yours or its managed hosting'),
+      emdash: c('partly', 'Sign-in, a forms plugin, images and SEO; Docker and Cloudflare setup, but no Kubernetes or CI in its docs'),
+      drupal: c('partly', 'Users and image styles in core; forms and SEO are contributed modules'),
+      webflow: c('partly', 'Hosting, forms and SEO; member sign-in ended in January 2026'),
+      wix: c('yes', 'Hosting, SEO tools, members and forms (members and forms not re-checked)')
     }
   },
   {
@@ -294,57 +403,13 @@ export const COMPARISON_ROWS: ComparisonRow[] = [
       webflow: c('text', 'Per site, plus per-seat workspace plans'),
       wix: c('text', 'Per site')
     }
-  },
-  {
-    id: 'included',
-    label: 'Sign-in, forms, image variants, SEO and deployment included',
-    cells: {
-      cwa: c('yes', 'All of them, with a deploy pipeline for Docker or Kubernetes'),
-      wordpress: c('partly', 'Users and image sizes in core; forms, SEO and caching are plugins'),
-      storyblok: c('partly', 'An image service; no visitor sign-in, forms or hosting'),
-      contentful: c('partly', 'An image API; no visitor sign-in or forms'),
-      sanity: c('partly', 'An image pipeline; no visitor sign-in or forms'),
-      payload: c('partly', 'Sign-in, image sizes, and form and SEO plugins; deployment is yours'),
-      apostrophe: c('partly', 'Sign-in, image sizes, and free form and SEO modules; visitor sign-up is Pro, deployment is yours or its managed hosting'),
-      emdash: c('partly', 'Sign-in, a forms plugin, images and SEO; Docker and Cloudflare setup, but no Kubernetes or CI in its docs'),
-      drupal: c('partly', 'Users and image styles in core; forms and SEO are contributed modules'),
-      webflow: c('partly', 'Hosting, forms and SEO; member sign-in ended in January 2026'),
-      wix: c('yes', 'Hosting, SEO tools, members and forms (members and forms not re-checked)')
-    }
-  }
-]
-
-// The home page shows the rows where CWA differs most, against the products people ask about most.
-
-/**
- * What CWA doesn't have built in yet, beside the two closest products. Only Built for Agencies shows
- * these rows.
- */
-export const COMPARISON_MISSING_ROWS: ComparisonRow[] = [
-  {
-    id: 'version-history',
-    label: 'Version history built in',
-    cells: {
-      cwa: c('no', 'Not built in'),
-      apostrophe: c('yes', 'Built in'),
-      emdash: c('yes', 'Built in')
-    }
-  },
-  {
-    id: 'languages',
-    label: 'Content in several languages built in',
-    cells: {
-      cwa: c('no', 'Not built in'),
-      apostrophe: c('yes', 'Built in'),
-      emdash: c('yes', 'Built in')
-    }
   }
 ]
 
 /** Built for Agencies' table: CWA vs the two closest products */
 export const COMPARISON_CLOSEST = {
   products: ['cwa', 'apostrophe', 'emdash'],
-  rows: [...['live-page', 'realtime', 'cache'].map(id => COMPARISON_ROWS.find(row => row.id === id)!), ...COMPARISON_MISSING_ROWS]
+  rows: ['live-page', 'guardrails', 'realtime', 'ai', 'version-history', 'cache'].map(id => COMPARISON_ROWS.find(row => row.id === id)!)
 }
 
 /** How each mark reads */

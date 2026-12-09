@@ -230,7 +230,7 @@ onMounted(edges)
             />
             <NightLinks
               class="cmp-more"
-              kind="read"
+              :solid="false"
               :links="page.fit.links"
             />
           </div>

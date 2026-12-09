@@ -5,7 +5,7 @@ navigation: false
 hero:
   kicker: How CWA Compares
   title: Pick CWA when editors work on the live page <em>and you own the stack.</em>
-  small: 'Accurate as of October 2026 (ApostropheCMS and EmDash: December 2026). Products and prices change quickly, so check each one’s current documentation and pricing before you decide.'
+  small: 'Checked between October and December 2026 (ApostropheCMS and EmDash: December 2026). Products and prices change quickly, so check each one’s current documentation and pricing before you decide.'
 glance:
   title: CWA vs ten products.
   caption: Every product, at a glance. Choose a product’s name to see why for every mark, and how each one charges.
