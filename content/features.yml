@@ -4,6 +4,37 @@ navigation: false
 hero:
   title: The parts you <em>don’t have to build.</em>
   description: You design the site. CWA brings the editing, the logins, the SEO and the rest. It’s all free and open source.
+# The page's four groups, each with a clip or a picture, and the areas listed under each
+groups:
+  - id: edit
+    title: Edit
+    description: For the people who look after the words and pictures.
+    areas: [editing, media]
+    clip:
+      wide: styles-desktop
+      tall: styles-portrait
+      label: The Style menu offering only the shop’s own styles, and the sign changing with each one
+      name: picking a style for the sign
+  - id: publish
+    title: Publish safely
+    description: Get it ready first, then choose when people see it.
+    areas: [publishing, pages]
+    clip:
+      wide: schedule-desktop
+      tall: schedule-portrait
+      label: A go-live date being set, then the sign changing at midnight
+      name: scheduling the sign to go live
+  - id: build
+    title: Build
+    description: It’s a Symfony app and a Nuxt app, and both are yours.
+    areas: [developers, people]
+    image:
+      src: dev-dialog
+      alt: The Add a component window. It offers only Sign, and the Style menu has Default and Price ticket.
+  - id: run
+    title: Run it
+    description: On your own servers, with the hard parts set up.
+    areas: [running, speed]
 areas:
   - id: editing
     title: Editing
@@ -412,32 +443,6 @@ areas:
         link:
           label: Browser Tests
           to: /deployment/browser-tests
-missing:
-  title: Not included
-  description: So you know before you start.
-  items:
-    - title: Version history
-      text: You can throw away a draft, but you can’t go back to an older published version.
-    - title: Several languages
-      text: There’s no built-in way to translate a page.
-    - title: A media library
-      text: Pictures belong to the component they’re on. There’s no shared library or cropping tool.
-    - title: Approval steps
-      text: Anyone who can edit content can publish it.
-    - title: Draft links
-      text: People need a login to see a draft.
-    - title: Automatic end dates
-      text: You can schedule a page to go live, but not to come down.
-    - title: A form builder
-      text: Developers make the forms. Editors choose where they go.
-    - title: Single sign-on and two-factor login
-      text: You can add them with Symfony, but they aren’t set up for you.
-    - title: Site-wide search
-      text: Lists can be searched. There’s no one search for the whole site.
-    - title: Many sites in one admin
-      text: Each site is its own project, with its own database.
-    - title: Hosting
-      text: You run it on your own servers.
 closing:
   title: The quickest way to see it is <em>to edit something.</em>
   links:

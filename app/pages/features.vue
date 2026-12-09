@@ -12,84 +12,100 @@ defineOgImage('Docs.satori', {
   title: page.value.title,
   description: page.value.description
 })
+const area = (id: string) => page.value.areas.find((item: { id: string }) => item.id === id)
 </script>
 
 <template>
-  <div class="night-page features-page">
-    <div class="top">
-      <NightHtml
-        as="h1"
-        :html="page.hero.title"
-      />
-      <p>{{ page.hero.description }}</p>
-      <nav
-        class="jump"
-        aria-label="On this page"
-      >
-        <a
-          v-for="area in page.areas"
-          :key="area.id"
-          :href="`#${area.id}`"
-        >{{ area.title }}</a>
-        <a href="#not">{{ page.missing.title }}</a>
-      </nav>
-    </div>
-
-    <section
-      v-for="area in page.areas"
-      :id="area.id"
-      :key="area.id"
-      :aria-labelledby="`${area.id}-h`"
-    >
-      <div>
-        <h2 :id="`${area.id}-h`">
-          <em>{{ area.title }}</em>
-        </h2>
-        <p>{{ area.description }}</p>
-      </div>
-      <ul>
-        <li
-          v-for="item in area.items"
-          :key="item.title"
+  <div class="night-page promo tall-clips">
+    <section class="ftop">
+      <div class="wrap">
+        <NightHtml
+          as="h1"
+          :html="page.hero.title"
+        />
+        <p>{{ page.hero.description }}</p>
+        <nav
+          class="jump"
+          aria-label="On this page"
         >
-          <h3>{{ item.title }}</h3>
-          <p>{{ item.text }}</p>
-          <SiteNavLink :link="item.link" />
-        </li>
-      </ul>
+          <a
+            v-for="group in page.groups"
+            :key="group.id"
+            :href="`#${group.id}`"
+          >{{ group.title }}</a>
+        </nav>
+      </div>
     </section>
 
     <section
-      id="not"
-      aria-labelledby="not-h"
+      v-for="group in page.groups"
+      :id="group.id"
+      :key="group.id"
+      class="grp"
+      :aria-labelledby="`${group.id}-h`"
     >
-      <div>
-        <h2 id="not-h">
-          {{ page.missing.title }}
-        </h2>
-        <p>{{ page.missing.description }}</p>
-      </div>
-      <ul>
-        <li
-          v-for="item in page.missing.items"
-          :key="item.title"
+      <div class="wrap">
+        <div
+          class="ghead"
+          :class="{ bare: !group.clip && !group.image }"
         >
-          <h3>{{ item.title }}</h3>
-          <p>{{ item.text }}</p>
-        </li>
-      </ul>
+          <div>
+            <h2 :id="`${group.id}-h`">
+              {{ group.title }}
+            </h2>
+            <p>{{ group.description }}</p>
+          </div>
+          <PromoClip
+            v-if="group.clip"
+            v-bind="group.clip"
+          />
+          <PromoImg
+            v-else-if="group.image"
+            class="dialog"
+            :src="group.image.src"
+            :alt="group.image.alt"
+            :width="1440"
+            :height="768"
+          />
+        </div>
+        <div
+          v-for="id in group.areas"
+          :key="id"
+          class="sub"
+        >
+          <h3>{{ area(id).title }}</h3>
+          <PromoFold :label="`Show all ${area(id).items.length}`">
+            <ul class="fl">
+              <li
+                v-for="item in area(id).items"
+                :key="item.title"
+              >
+                <h4>{{ item.title }}</h4>
+                <p>{{ item.text }}</p>
+                <SiteNavLink :link="item.link" />
+              </li>
+            </ul>
+          </PromoFold>
+        </div>
+      </div>
     </section>
 
-    <div class="end">
-      <NightHtml
-        as="h2"
-        :html="page.closing.title"
-      />
-      <NightLinks :links="page.closing.links" />
-    </div>
+    <section class="end">
+      <div class="wrap">
+        <div>
+          <NightHtml
+            as="h2"
+            :html="page.closing.title"
+          />
+        </div>
+        <div class="act">
+          <NightLinks :links="page.closing.links" />
+        </div>
+      </div>
+    </section>
   </div>
 </template>
 
-<style src="~/assets/css/night/base.css"></style>
+<style src="~/assets/css/night/code.css"></style>
 
-<style src="~/assets/css/night/features.css"></style>
+<style src="~/assets/css/night/promo.css"></style>
