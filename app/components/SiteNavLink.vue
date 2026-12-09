@@ -9,7 +9,7 @@ defineProps<{
 
 <template>
   <NuxtLink
-    :to="link.to"
+    :to="linkTo(link.to)"
     :target="link.target"
   >
     {{ link.label }}<small v-if="note && link.note">{{ link.note }}</small>

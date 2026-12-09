@@ -6,7 +6,7 @@ hero:
   description: Your client looks after their own words, pictures and pages. They do it with the blocks and styles you made, so the site still looks like your work a year later.
   links:
     - label: Open a demo site
-      to: https://trycwa.com/start
+      to: demo:cheese-shop
     - label: How CWA Compares
       to: /compare
 sections:
@@ -80,4 +80,4 @@ closing:
   description: Open the demo, hand over the mouse and let them change something. You’re signed in already, it’s private to your browser, and it’s deleted after 15 minutes without use.
   links:
     - label: See a demo site you can show clients
-      to: https://trycwa.com/start
+      to: demo:cheese-shop

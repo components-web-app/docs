@@ -9,7 +9,7 @@ hero:
     - label: Build your first component
       to: /guides/your-first-component
     - label: Try it live
-      to: https://trycwa.com/start
+      to: demo
 example:
   title: Here’s one. <em>It’s a shop sign.</em>
   description: Two fields and two looks. This is all the code, ready to copy. Pick a feature to see the lines behind it.

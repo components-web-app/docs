@@ -6,7 +6,7 @@ hero:
   description: The <em>open source CMS</em> for custom-built websites. Your clients edit the real page and create new ones, all with the design you built.
   links:
     - label: Try it live
-      to: https://trycwa.com/start
+      to: demo
     - label: Get started
       to: /getting-started
   film: Two people edit a cheese shop’s page together, then change the headline’s style and publish it.
@@ -107,9 +107,9 @@ audience:
       to: /built-for/agencies
       action:
         label: See a demo site you can show clients
-        to: https://trycwa.com/start
+        to: demo:cheese-shop
     - label: Content managers
       to: /built-for/content-managers
       action:
         label: Try editing the cheese shop
-        to: https://trycwa.com/start
+        to: demo:cheese-shop

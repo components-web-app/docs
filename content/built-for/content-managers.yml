@@ -6,7 +6,7 @@ hero:
   description: You change your website by changing your website. No forms to hunt through, and no guessing how it’ll look.
   links:
     - label: Try editing the cheese shop
-      to: https://trycwa.com/start
+      to: demo:cheese-shop
   film: Two people edit a cheese shop’s page together, then change the headline’s style and publish it.
 sections:
   - type: pictures
@@ -85,4 +85,4 @@ closing:
   description: It’s a pretend cheese shop. You can’t upset anyone.
   links:
     - label: Try editing the cheese shop
-      to: https://trycwa.com/start
+      to: demo:cheese-shop

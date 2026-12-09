@@ -20,7 +20,15 @@ export const siteLinks: SiteLink[] = [
   { label: 'Docs', to: '/getting-started' }
 ]
 
-export const TRY_URL = 'https://trycwa.com/start'
+/** Demo sites: the choice of both, the cheese shop, and the playground (which the docs link to). */
+export const TRY_URL = 'https://trycwa.com/'
+export const CHEESE_SHOP_URL = 'https://trycwa.com/start/cheese-shop'
+export const PLAYGROUND_URL = 'https://trycwa.com/start'
+
+/** Links in content/*.yml name a demo instead of its address: `to: demo` or `to: demo:cheese-shop`. */
+const DEMOS: Record<string, string> = { 'demo': TRY_URL, 'demo:cheese-shop': CHEESE_SHOP_URL }
+export const linkTo = (to: string) => DEMOS[to] ?? to
+
 export const START_PATH = '/getting-started'
 
 /** Pages with the site's dark look, whatever colour the visitor chose for the docs. */

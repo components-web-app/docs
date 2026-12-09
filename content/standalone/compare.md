@@ -44,7 +44,7 @@ On the PHP side, CWA's closest neighbours are Symfony content platforms. If your
 
 ## Is CWA right for you?
 
-The comparison shows what CWA does. Whether it fits your project depends on your team and your clients: read [Built for Agencies](/built-for/agencies) or [Built for Developers](/built-for/developers), or [open the playground](https://trycwa.com/start) and edit a CWA site yourself.
+The comparison shows what CWA does. Whether it fits your project depends on your team and your clients: read [Built for Agencies](/built-for/agencies) or [Built for Developers](/built-for/developers), or [open a demo site](https://trycwa.com/) and edit a CWA site yourself.
 
 ::comparison-sources
 ::

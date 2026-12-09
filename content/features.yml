@@ -78,6 +78,11 @@ areas:
         link:
           label: Draft & Publish Workflow
           to: /core-concepts/draft-and-publish
+      - title: Fix a live typo, keep your draft
+        text: Turn on Edit published version to change the live words straight away. Your draft stays as it is.
+        link:
+          label: The Admin Panel › Scheduling a Publish
+          to: /core-concepts/admin-panel#scheduling-a-publish
       - title: Scheduling
         text: "Scheduled publishing: pick a date and time, and the change goes live by itself."
         link:
@@ -437,6 +442,6 @@ closing:
   title: The quickest way to see it is <em>to edit something.</em>
   links:
     - label: Try it live
-      to: https://trycwa.com/start
+      to: demo
     - label: Get started
       to: /getting-started
