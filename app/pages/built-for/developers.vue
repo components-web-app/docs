@@ -51,6 +51,7 @@ const tile = (name: string) => `tile-${name.toLowerCase().replace('frankenphp', 
           </div>
           <NightLinks :links="page.hero.links" />
         </div>
+        <DevHeroSplit :sample="samples?.['DevSign.vue']" />
       </div>
     </section>
 
@@ -258,6 +259,8 @@ const tile = (name: string) => `tile-${name.toLowerCase().replace('frankenphp', 
 <style src="~/assets/css/night/promo.css"></style>
 
 <style src="~/assets/css/night/dev-story.css"></style>
+
+<style src="~/assets/css/night/dev-hero-split.css"></style>
 
 <style src="~/assets/css/night/dev-page.css"></style>
 

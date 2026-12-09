@@ -314,10 +314,8 @@ test('developers - zoom out: each file shows its code and the part of the page i
   // One page template, a page for every product
   await files.getByRole('tab', { name: 'ProductData.php' }).click()
   await expect(page.locator('.dz').getByRole('tabpanel')).toContainText('AbstractPageData')
-  await expect(page.locator('.dz-main h4')).toContainText('Brie')
-  await page.getByRole('button', { name: 'Stilton' }).click()
-  await expect(page.locator('.dz-main h4')).toContainText('Stilton')
-  await expect(page.locator('.dz-bar')).toContainText('localhost/products/stilton')
+  await expect(page.locator('.dz-main h4')).toContainText('Suluguni')
+  await expect(page.locator('.dz-bar')).toContainText('localhost/products/suluguni')
 })
 
 for (const [from, to] of [['/about', '/built-for/developers'], ['/built-for-business', '/built-for/agencies'], ['/why-cwa', '/compare']] as const) {

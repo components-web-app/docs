@@ -64,7 +64,6 @@ zoom:
     files: Files
     code: Code
     preview: What it makes
-    product: Product
   files:
     - id: layout
       path: app/app/cwa/layouts/primary.vue
@@ -76,6 +75,11 @@ zoom:
       sample: ZoomProductPage.vue
       part: template
       tag: One template, a page for every product
+    - id: nav
+      path: app/app/cwa/components/NavigationLink/NavigationLink.vue
+      sample: ZoomNavigationLink.vue
+      part: nav
+      tag: 'The header’s links: editors manage them too'
     - id: sign
       path: app/app/cwa/components/Sign/Sign.vue
       sample: ZoomSign.vue
@@ -98,14 +102,14 @@ zoom:
       tag: This product’s data
   # The pages ProductPageTemplate.vue makes from ProductData, one per product
   products:
-    - name: Brie
-      path: /products/brie
-      description: Soft and creamy. Take it out of the fridge an hour before you eat it.
-      banner: Fresh brie today
-    - name: Stilton
-      path: /products/stilton
-      description: Blue, rich and aged for twelve weeks. Orders close on the 20th.
-      banner: Order your Stilton now
+    - name: Suluguni
+      path: /products/suluguni
+      description: Mild, salty and stretchy. The cheese that melts into khachapuri.
+      banner: Fresh suluguni today
+    - name: Imeretian
+      path: /products/imeretian
+      description: Fresh, soft and tangy, from Imereti in western Georgia.
+      banner: Fresh imeretian today
 
 # What's in the box (DevStack.vue): the parts, and what each says when it's pointed at
 stack:

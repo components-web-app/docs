@@ -1465,8 +1465,10 @@
     }
   }
   @media (max-width: 700px) {
-    .ds-body {
-      opacity: 1;
+    /* Not dimmed on phones: only faded as it goes under the screen */
+    .ds-body,
+    .ds-on > .ds-body {
+      opacity: var(--ds-under, 1);
     }
     .ds-count {
       font-size: 14px;
