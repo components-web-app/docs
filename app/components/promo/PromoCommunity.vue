@@ -2,7 +2,9 @@
 // GitHub stars and contributors, from /api/stats.json (fetched when the site is built). The pictures
 // are resized and served from this site by Nuxt Image, so nothing is sent to GitHub.
 const { data: stats } = await useFetch('/api/stats.json', {
-  transform: ({ stargazers, contributors }) => ({
+  // Without GitHub's answer the list is only a few seeded people: show their faces, but no counts
+  transform: ({ stargazers, contributors, fetched }) => ({
+    fetched,
     stars: stargazers,
     people: Object.values(contributors)
       .sort((a, b) => b.contributions - a.contributions)
@@ -18,7 +20,7 @@ const format = (count?: number) => count ? new Intl.NumberFormat('en-GB').format
       <div>
         <h2>With help from our <em>community.</em></h2>
         <p
-          v-if="stats"
+          v-if="stats?.fetched"
           class="counts"
         >
           <a

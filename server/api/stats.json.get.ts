@@ -16,11 +16,17 @@ type Contributors = {
 
 // Prerendered once per build (nuxt.config.ts), so there's no runtime cache. A cachedEventHandler served a stale
 // fallback from Vercel's restored build cache while the real fetch ran in the background, too late to be written.
+// In `nuxt dev` every page load asks again, which used up GitHub's 60 requests an hour without a token and left
+// only the seeded list: there a good answer is kept for an hour.
+type Stats = { contributors: Contributors, stargazers: number, fetched: boolean }
+let devCopy: { at: number, stats: Stats } | undefined
+
 export default defineEventHandler(async () => {
-  const allStats: {
-    contributors: Contributors
-    stargazers: number
-  } = {
+  if (import.meta.dev && devCopy && Date.now() - devCopy.at < 3600_000) {
+    return devCopy.stats
+  }
+  // `fetched` is false when GitHub couldn't be reached: the list is only the seeded people, so no count is shown
+  const allStats: Stats = {
     contributors: {
       lingxiankong: {
         username: 'lingxiankong',
@@ -41,7 +47,8 @@ export default defineEventHandler(async () => {
         contributions: 2
       }
     },
-    stargazers: 0
+    stargazers: 0,
+    fetched: false
   }
 
   const owner = 'components-web-app'
@@ -88,6 +95,10 @@ export default defineEventHandler(async () => {
         allStats.contributors[username] = seeded ? { ...contributor, contributions: contributor.contributions + seeded.contributions } : contributor
       }
       allStats.stargazers = fetched.stargazers
+      allStats.fetched = true
+      if (import.meta.dev) {
+        devCopy = { at: Date.now(), stats: allStats }
+      }
       console.info(`[stats] GitHub stats fetched ${auth ? 'with' : 'without'} a token`)
       break
     } catch (error) {
