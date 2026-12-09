@@ -16,14 +16,14 @@ hero:
     name: client changes the opening hours
 # Each feature has a clip or an illustration (ill), and `flip` puts it first
 sections:
-  - title: Not too much freedom. Not too many forms.
+  - title: Not too much freedom. <em>Not too many forms.</em>
     text: 'Some tools give clients the whole design to play with. Others give them a wall of forms. CWA sits between: your client edits the real page, using only the blocks and styles you made.'
     flip: true
     # A video still to record, shown as a dashed placeholder until then
     soon:
       title: Video to come
       text: 'A client editing inside the choices their agency gave them. They retype the sign on the page, add a block from the short list the agency made, then open the Style menu and pick one of its looks. There’s no font, colour or size to change. They publish.'
-  - title: They pick a style. You made the styles.
+  - title: They pick a style. <em>You made the styles.</em>
     text: There are no font menus or colour pickers unless you build them. Your client chooses from the looks you designed, and sees each one on the page.
     code:
       sample: Sign.styles.ts
@@ -34,7 +34,7 @@ sections:
       tall: styles-portrait
       label: The Style menu offering only the shop’s own styles, and the sign changing with each one
       name: client picks a style for the sign
-  - title: Fewer “can you just change this?” calls.
+  - title: Fewer <em>“can you just change this?”</em> calls.
     text: New opening hours. A new team photo. A page for Christmas hampers. Your client does them on the page they’re looking at. Routine edits stay with the client. Your calls are about new work.
     flip: true
     clip:
@@ -43,7 +43,7 @@ sections:
       label: A new Christmas hampers page being made from the shop’s own blocks
       name: client makes a new page
 sites:
-  title: Real sites, built with CWA.
+  title: Real sites, <em>built with CWA.</em>
   # A strip of cards that scrolls sideways; each opens the site in a new tab
   label: Sites built with CWA
   items:
@@ -68,7 +68,7 @@ sites:
       src: site-cymrukitchens
       line: A family-run kitchen business, established in 1989.
 costs:
-  title: Nothing extra to pass on.
+  title: Nothing extra <em>to pass on.</em>
   items:
     - <b>No licence fees.</b> CWA is free and MIT licensed, with every feature included.
     - <b>No per-seat fees.</b> Give everyone at your client’s office a login.
@@ -100,7 +100,7 @@ questions:
       text: Your sites keep running. CWA is free and open source under the MIT licence, and each site is ordinary Symfony and Nuxt code in your own repository. Any Symfony or Nuxt developer can pick it up and keep it going. Nothing switches off.
 # The table's rows and marks are in utils/comparison.ts
 fit:
-  title: How it compares.
+  title: How it <em>compares.</em>
   caption: CWA vs the two closest products, as of December 2026
   links:
     - label: Compare in full

@@ -72,7 +72,10 @@ onMounted(edges)
     <section class="sites">
       <div class="wrap">
         <div class="head sites-head">
-          <h2>{{ page.sites.title }}</h2>
+          <NightHtml
+            as="h2"
+            :html="page.sites.title"
+          />
           <div
             class="sites-nav"
             aria-hidden="true"
@@ -128,7 +131,10 @@ onMounted(edges)
     <section class="plain">
       <div class="wrap">
         <div class="head">
-          <h2>{{ page.costs.title }}</h2>
+          <NightHtml
+            as="h2"
+            :html="page.costs.title"
+          />
         </div>
         <ul class="lines">
           <NightHtml
@@ -218,7 +224,10 @@ onMounted(edges)
       <div class="wrap">
         <div class="pair">
           <div>
-            <h2>{{ page.fit.title }}</h2>
+            <NightHtml
+              as="h2"
+              :html="page.fit.title"
+            />
             <NightLinks
               class="cmp-more"
               kind="read"

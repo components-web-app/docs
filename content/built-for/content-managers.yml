@@ -15,14 +15,14 @@ hero:
     name: editing the sign on a phone
 # Each feature has a clip or an illustration (ill), and `flip` puts it first
 sections:
-  - title: Give it a different look.
+  - title: Give it <em>a different look.</em>
     text: Pick a style from the menu and see it on the page straight away. Every choice was designed for your site, so there isn’t a wrong one.
     clip:
       wide: styles-desktop
       tall: styles-portrait
       label: The Style menu, with the sign changing as each style is picked
       name: picking a style for the sign
-  - title: Need a new page? Make one.
+  - title: Need a new page? <em>Make one.</em>
     text: A news story, or a page for the summer campaign. Give it a title, then add blocks (a heading, a picture, a button). They’re made for your site, so the page looks like it belongs.
     small: Moving a page later? Its old address sends people to the new one.
     flip: true
@@ -31,7 +31,7 @@ sections:
       tall: new-page-portrait
       label: A Christmas hampers page being made, with a heading and a picture
       name: making a new page
-  - title: Write it now. Show it later.
+  - title: Write it now. <em>Show it later.</em>
     text: Your changes wait as a draft until you press Publish. Or pick a day and time, and go home. It’ll publish itself.
     small: Spotted a typo on the live page while a draft waits? Fix it on the live page, and your draft stays untouched.
     clip:
@@ -39,7 +39,7 @@ sections:
       tall: schedule-portrait
       label: A go-live date being set, then the sign changing at midnight
       name: scheduling the sign to go live
-  - title: Work on it together.
+  - title: Work on it <em>together.</em>
     text: See who else is on the page and what they’re editing. If you both change the same thing, you’re asked which one to keep, so nobody’s work quietly disappears.
     flip: true
     ill:
