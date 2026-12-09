@@ -1,6 +1,11 @@
 /*
- * The developers page's story (DevStory.vue): steps on the left scroll past a screen that stays put.
- * On phones the screen is pinned under the header and the steps pass beneath it.
+ * The developers page's story (DevStory.vue): steps on the left scroll past a screen that pins beside
+ * them. On phones the screen pins under the header and the steps pass beneath it.
+ *
+ * Each chapter (the steps between two lines across the page) has a rail beside it, placed by the
+ * script, with a sticky slot in it; the screen sits in the slot of the chapter being read. Each step's
+ * text is sticky in its own body, pinned level with the screen, and the spacer after it (--run windows
+ * long) is how far the step scrolls while its code is typed. The two pin and let go together.
  */
 :where(.promo) {
   /* Clear space between the hero's rule and the first step */
@@ -9,17 +14,31 @@
   }
   .ds {
     --ds-h: min(600px, calc(100svh - var(--bar) - 120px));
-    display: grid;
     --ds-gap: clamp(40px, 5vw, 96px);
-    grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
-    column-gap: var(--ds-gap);
-    align-items: start;
+    /* The row above the screen, for the count and the Code | Result switch */
+    --ds-row-gap: 12px;
+    --ds-row: calc(34px + var(--ds-row-gap));
+    /* Where the screen's top pins: the middle of the window under the bar, a little low */
+    --ds-pin: calc(var(--bar) + (100svh - var(--bar) - var(--ds-h)) / 2 + 20px);
+    /* Clear space between a leaving screen and the one coming back */
+    --ds-margin: max(48px, 6svh);
+    position: relative;
+  }
+  .ds-rail {
+    position: absolute;
+    z-index: 2;
+    left: calc((100% - var(--ds-gap)) / 3 + var(--ds-gap));
+    right: 0;
+    pointer-events: none;
+  }
+  .ds-slot {
+    position: sticky;
+    top: calc(var(--ds-pin) - var(--ds-row));
+    padding-top: var(--ds-row);
   }
   .ds-stage {
-    position: sticky;
-    top: calc(var(--bar) + (100svh - var(--bar) - var(--ds-h)) / 2 + 20px);
-    grid-column: 2;
-    grid-row: 1;
+    position: relative;
+    pointer-events: auto;
   }
   .ds-screen {
     position: relative;
@@ -39,32 +58,28 @@
   }
 
   /* The steps */
-  /* The list spans the page, for the lines between steps; each step's text keeps to the left column */
-  .ds-steps {
-    grid-column: 1 / -1;
-    grid-row: 1;
-    /* Step 1's middle starts level with the screen's, and each step reaches that line as it opens */
-    margin-top: calc((var(--ds-h) - 74svh) / 2);
-    padding-bottom: calc(var(--ds-h) * .5);
-    pointer-events: none;
-  }
-  .ds-body {
+  .ds-text {
+    position: sticky;
+    top: var(--ds-pin);
     display: flex;
     flex-direction: column;
     justify-content: center;
+    box-sizing: border-box;
     width: calc((100% - var(--ds-gap)) / 3);
-    /* At least the screen's height and a margin each side, so a screen coming back never reaches the next gap */
-    min-height: max(74svh, var(--ds-h) + 14svh);
-    pointer-events: auto;
+    height: var(--ds-h);
+  }
+  .ds-scrub {
+    height: calc(var(--run) * 100svh);
   }
   /*
-   * A line across the page after a step, in a gap taller than the window: the screen leaves before it
-   * and comes back after it (DevStory.vue moves both)
+   * A line across the page between chapters: a window's height and a margin each side, so the screen
+   * has left before the line and comes back after it (the script drifts and fades the line)
    */
-  /* Its height and the line's place in it are worked out by the script (DevStory.vue, gaps) */
   .ds-beat {
+    display: flex;
+    align-items: center;
     box-sizing: border-box;
-    height: 200svh;
+    height: calc(100svh + 2 * var(--ds-margin));
   }
   .ds-steps .ds-beat p {
     max-width: 22em;
@@ -75,7 +90,7 @@
     letter-spacing: -.02em;
     color: var(--cwa-text);
     text-wrap: balance;
-    will-change: transform;
+    will-change: transform, opacity;
   }
   .ds-num {
     font: 600 14px/1 var(--cwa-mono);
@@ -1073,42 +1088,45 @@
   @media (max-width: 700px) {
     .ds {
       --ds-h: min(48svh, 400px);
-      display: block;
+      --ds-row-gap: 8px;
+      /* The slot: the header's room, the count's row and the screen; the cards pin just under it */
+      --ds-slot: calc(44px + var(--ds-row) + var(--ds-h));
+      --ds-card: calc(var(--ds-slot) + 12px);
     }
-    .ds-stage {
-      z-index: 2;
+    .ds-rail {
+      left: calc(var(--side) * -1);
+      right: calc(var(--side) * -1);
+    }
+    .ds-slot {
       top: 0;
-      margin: 0 calc(var(--side) * -1);
-      padding: 44px var(--side) 0;
+      padding: calc(44px + var(--ds-row)) var(--side) 0;
       background: linear-gradient(var(--cwa-bg) 88%, transparent);
     }
     .ds-screen {
       border-radius: 8px;
     }
+    /* Room above the first card for the screen, which comes in with it */
     .ds-steps {
-      position: relative;
-      z-index: 1;
-      padding: 24px 0 30svh;
+      padding: var(--ds-card) 0 0;
     }
-    .ds-steps > li {
-      margin-bottom: 36svh;
+    .ds-scrub {
+      height: calc(var(--run) * 80svh);
     }
-    .ds-body {
-      scroll-margin-top: var(--ds-below, 60svh);
+    /* Each gap also has room at its end for the screen, above the next card */
+    .ds-beat {
+      height: calc(100svh + 2 * var(--ds-margin) + var(--ds-card));
+      padding-bottom: var(--ds-card);
     }
-    .ds-steps > li:has(.ds-beat) {
-      margin-bottom: 0;
-    }
-    /* A card fades as it reaches the pinned screen (the script sets --ds-under), so the two never overlap */
-    .ds-body {
-      opacity: var(--ds-under, 1);
+    /* A card pins under the screen, and fades as it goes under it (the script fades it) */
+    .ds-text {
+      top: var(--ds-card);
       width: auto;
-      min-height: 0;
+      height: auto;
       padding: 20px;
       border: 1px solid #3f3f46;
       background: var(--cwa-bg);
     }
-    /* Then room for the screen, which comes back before the next card */
+    /* The lines across the page, smaller */
     .ds-steps .ds-beat p {
       font-size: 1.9em;
     }
@@ -1389,52 +1407,41 @@
 }
 
 /*
- * The counter (DevStory.vue): it starts as the title's "21 lines of code", travels to just above the
- * screen and counts down there. The script places it; it's fixed so it can leave the title's flow.
+ * The counter (DevStory.vue): it starts over the title's "21 lines of code", travels to just above the
+ * screen and counts down there. It rides in the screen's stage, its bottom a row-gap above the screen;
+ * the script moves it from the title and pops it at 0.
  */
 :where(.promo) {
-  .ds-body {
+  .ds-text {
     opacity: .38;
     transition: opacity .3s;
   }
-  .ds-on > .ds-body {
+  .ds-on .ds-text {
     opacity: 1;
   }
   .ds-count {
-    position: fixed;
-    top: 0;
+    position: absolute;
+    bottom: calc(100% + var(--ds-row-gap));
     left: 0;
     z-index: 3;
     transform-origin: 0 0;
     font-size: 18px;
     pointer-events: none;
-    opacity: 0;
-  }
-  .ds-count.ds-live {
-    opacity: 1;
-    transition: opacity .6s ease-in-out;
-  }
-  .ds-count.ds-live.ds-gone {
-    opacity: 0;
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .ds-count.ds-live {
-      transition: none;
-    }
+    /* The title shows until the script hands over to the counter */
+    visibility: hidden;
   }
   .ds-count p {
     max-width: none;
     margin: 0;
   }
-  .ds-tally {
-    color: var(--cwa-text);
-  }
   /* Wrapped as the title is: the script gives it the title's width, scaled */
   .ds-tally {
+    color: var(--cwa-text);
     text-wrap: balance;
   }
   .ds-tally b {
     position: relative;
+    z-index: 0;
     display: inline-block;
     font-weight: inherit;
     font-variant-numeric: tabular-nums;
@@ -1442,54 +1449,27 @@
   .ds-tally-main {
     color: var(--cwa-teal);
   }
-  /* Level complete: the 0 pops, and a soft teal glow goes out from behind it, under the words */
-  @media (prefers-reduced-motion: no-preference) {
-    .ds-pop .ds-tally b {
-      z-index: 0;
-      animation: ds-pop .55s cubic-bezier(.3, 1.8, .5, 1);
-    }
-    .ds-pop .ds-tally b::after,
-    .ds-pop .ds-tally b::before {
-      content: "";
-      position: absolute;
-      z-index: -1;
-      inset: -.5em -.7em;
-      border-radius: 50%;
-      background: radial-gradient(closest-side, rgb(94 234 212 / .45), rgb(94 234 212 / .12) 60%, transparent);
-      opacity: 0;
-      animation: ds-ring .7s ease-out forwards;
-    }
-    .ds-pop .ds-tally b::before {
-      background: radial-gradient(closest-side, transparent 55%, rgb(94 234 212 / .35) 75%, transparent);
-      animation-delay: .1s;
-    }
+  /* Level complete: a soft teal glow goes out from behind the 0, under the words (the script plays it) */
+  .ds-glow {
+    position: absolute;
+    z-index: -1;
+    inset: -.5em -.7em;
+    border-radius: 50%;
+    background: radial-gradient(closest-side, rgb(94 234 212 / .5), rgb(94 234 212 / .14) 60%, transparent);
+    opacity: 0;
+    pointer-events: none;
   }
   @media (max-width: 700px) {
     /* Not dimmed on phones: only faded as it goes under the screen */
-    .ds-body,
-    .ds-on > .ds-body {
-      opacity: var(--ds-under, 1);
+    .ds-text,
+    .ds-on .ds-text {
+      opacity: 1;
+      transition: none;
     }
     .ds-count {
       font-size: 14px;
     }
-    /* Room above the pinned screen for the count and the switch */
-    .ds-stage {
-      --ds-row-gap: 8px;
-      padding-top: 72px;
-    }
   }
-}
-
-/* The count's level-complete moment */
-@keyframes ds-pop {
-  0% { scale: 1; }
-  40% { scale: 1.6; }
-  100% { scale: 1; }
-}
-@keyframes ds-ring {
-  0% { opacity: 1; scale: .3; }
-  100% { opacity: 0; scale: 1.9; }
 }
 
 /* Keyframes can't be nested in a rule, so they're all here */

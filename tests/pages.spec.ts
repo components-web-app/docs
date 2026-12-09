@@ -1,4 +1,4 @@
-import { test, expect } from '@playwright/test'
+import { test, expect, type Page } from '@playwright/test'
 import { vipRoute } from '../shared/vip.ts'
 
 const ROUTES = [
@@ -197,40 +197,60 @@ test('home - readable without JavaScript', async ({ browser, baseURL }) => {
   await context.close()
 })
 
+/*
+ * Scrolls the developers story to a point in step `index`: `at` 0 is where its text pins beside (on
+ * phones, under) the screen, and 1 where the two leave together. A step's code types as it scrolls.
+ */
+const reachStep = (page: Page, index: number, at = 0.5) => page.locator(`[data-step="${index}"] .ds-body`).evaluate((body, at) => {
+  const text = body.querySelector<HTMLElement>('.ds-text')!
+  const pin = parseFloat(getComputedStyle(text).top)
+  const box = body.getBoundingClientRect()
+  scrollTo(0, scrollY + box.top - pin + at * (box.height - text.offsetHeight))
+}, at)
+
 test('developers - the screen follows the story as it scrolls past', async ({ page }) => {
-  // Two screen sizes, each waiting for the publish scene to play out
   test.setTimeout(60000)
   for (const [width, height] of [[1440, 900], [390, 844]]) {
     await page.setViewportSize({ width, height })
     await page.goto('/built-for/developers')
     await page.waitForLoadState('networkidle')
     const story = page.locator('.ds')
-    const reach = (index: number) => page.locator(`[data-step="${index}"] .ds-body`).evaluate((step) => {
-      // On phones a step opens just below the pinned screen, where its card comes to rest
-      if (innerWidth < 701) {
-        return step.scrollIntoView({ block: 'start' })
-      }
-      const box = step.getBoundingClientRect()
-      // The screen's middle, where a step opens
-      const stage = document.querySelector<HTMLElement>('.ds-stage')!
-      const middle = parseFloat(getComputedStyle(stage).top) + stage.offsetHeight / 2
-      scrollTo(0, scrollY + box.top - middle + box.height / 2)
-    })
     // The terminal types, then the folders, the generator, the two files and the admin
     for (const [index, screen] of [[0, 'term'], [1, 'lit'], [2, 'gen'], [4, 'vue'], [5, 'add'], [7, 'publish']] as const) {
-      await reach(index)
+      await reachStep(page, index)
       await expect(story).toHaveAttribute('data-screen', screen)
     }
     // The screen stays in view while the steps pass it
     const top = await page.locator('.ds-screen').evaluate(screen => screen.getBoundingClientRect().top)
     expect(top).toBeGreaterThanOrEqual(0)
     expect(top).toBeLessThan(height / 2)
-    // The client publishes, then the visitor's window gets the notice and updates
-    await expect(page.locator('.ds-at-visitor')).toBeAttached({ timeout: 10000 })
-    await expect(page.locator('.ds-notice')).toContainText('The content on this page is outdated', { timeout: 5000 })
-    await expect(page.locator('.ds-device').nth(1).locator('.ds-sign')).toHaveText('Fresh brie today', { timeout: 8000 })
+    // Scrolling on, the client publishes, then the visitor's window gets the notice and updates
+    await reachStep(page, 7, 0.75)
+    await expect(page.locator('.ds-at-visitor')).toBeAttached()
+    await expect(page.locator('.ds-notice')).toContainText('The content on this page is outdated')
+    await reachStep(page, 7, 1)
+    await expect(page.locator('.ds-device').nth(1).locator('.ds-sign')).toHaveText('Fresh brie today')
     await expect(page.locator('.ds-device').nth(1).locator('.ds-sign')).toHaveClass(/ds-chalk/)
+    // Every line written by then: the count says 0
+    await expect(page.locator('.ds-count .ds-tally')).toHaveText('0 lines of code to write.')
   }
+})
+
+test('developers - a step’s code is typed as it scrolls, and is complete before it leaves', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 })
+  await page.goto('/built-for/developers')
+  await page.waitForLoadState('networkidle')
+  const editor = page.locator('.ds-editor')
+  // Just before the step pins, as its screen comes up, nothing is typed yet
+  await reachStep(page, 3, -0.35)
+  await expect(page.locator('.ds')).toHaveAttribute('data-screen', 'php')
+  await expect(editor).not.toContainText('#[ORM\\Column')
+  await reachStep(page, 3, 0.95)
+  await expect(editor).toContainText('#[ORM\\Column')
+  await expect(page.locator('.ds-under')).toContainText('/_api/component/signs')
+  // Scrolling back takes the typing back
+  await reachStep(page, 3, -0.35)
+  await expect(editor).not.toContainText('#[ORM\\Column')
 })
 
 test('developers - each terminal ends with its last line in view', async ({ browser, baseURL }) => {
@@ -241,17 +261,7 @@ test('developers - each terminal ends with its last line in view', async ({ brow
     await page.goto(`${baseURL}/built-for/developers`)
     await page.waitForLoadState('networkidle')
     for (const index of [0, 2]) {
-      await page.locator(`[data-step="${index}"] .ds-body`).evaluate((step) => {
-        // On phones a step opens just below the pinned screen, where its card comes to rest
-        if (innerWidth < 701) {
-          return step.scrollIntoView({ block: 'start' })
-        }
-        const box = step.getBoundingClientRect()
-        // The screen's middle, where a step opens
-        const stage = document.querySelector<HTMLElement>('.ds-stage')!
-        const middle = parseFloat(getComputedStyle(stage).top) + stage.offsetHeight / 2
-        scrollTo(0, scrollY + box.top - middle + box.height / 2)
-      })
+      await reachStep(page, index)
       await expect(page.locator('.ds')).toHaveAttribute('data-screen', index ? 'gen' : 'term')
       await expect.poll(() => page.locator('.ds-term-body').evaluate((body) => {
         const last = body.querySelector('.ds-line:last-child')!.getBoundingClientRect()
@@ -269,23 +279,25 @@ test('developers - with reduced motion each step is shown finished', async ({ br
   await page.goto(`${baseURL}/built-for/developers`)
   await page.waitForLoadState('networkidle')
   await expect(page.locator('.ds-term-body')).toContainText('Admin:     admin / admin')
-  await page.locator('[data-step="4"] .ds-body').evaluate(step => scrollTo(0, scrollY + step.getBoundingClientRect().top - innerHeight / 2 + step.clientHeight / 2))
+  await reachStep(page, 4)
   await expect(page.locator('.ds')).toHaveAttribute('data-screen', 'vue')
   await expect(page.locator('.ds-editor')).toContainText('useCwaResourceModel')
-  // The lines left to write, counted from the files, above the screen
+  // The lines left to write, counted from the files, above the screen; the title stays where it is
   await expect(page.locator('.ds-count .ds-tally')).toHaveText(/^Only [1-9]\d* lines of code to write\.$/)
+  await expect(page.locator('.ds-count')).toBeVisible()
+  await expect(page.locator('.story .head h2')).toBeVisible()
   await expect(page.locator('.ds > .sr-only')).toHaveText(/^In total you wrote [1-9]\d* lines\.$/)
   // The switch shows what the code does
   await page.getByRole('button', { name: 'Result' }).click()
   await expect(page.locator('.ds-sign')).toContainText('Cheese, cut to order')
   // Step 4 keeps its code in sight: the migration and the API's answer come in under the file
-  await page.locator('[data-step="3"] .ds-body').evaluate(step => scrollTo(0, scrollY + step.getBoundingClientRect().top - innerHeight / 2 + step.clientHeight / 2))
+  await reachStep(page, 3)
   await expect(page.locator('.ds')).toHaveAttribute('data-screen', 'php')
   await expect(page.locator('.ds-switch')).toHaveCount(0)
   await expect(page.locator('.ds-editor')).toContainText('Sign.php')
   await expect(page.locator('.ds-under')).toContainText('/_api/component/signs')
   // Two open files are tabs: a click or the arrow keys show the other one, finished
-  await page.locator('[data-step="5"] .ds-body').evaluate(step => scrollTo(0, scrollY + step.getBoundingClientRect().top - innerHeight / 2 + step.clientHeight / 2))
+  await reachStep(page, 5)
   await expect(page.locator('.ds')).toHaveAttribute('data-screen', 'add')
   const tabs = page.getByRole('tablist', { name: 'Open files' })
   await tabs.getByRole('tab', { name: 'ProductPageTemplate.vue' }).click()

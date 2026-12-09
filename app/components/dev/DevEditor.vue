@@ -6,7 +6,7 @@ import type { CodeSample } from '#shared/code-samples'
  * blank from the start and typed in, top to bottom, so nothing below them moves; boilerplate appears
  * at once and stays dim. When a block is out of view, the file scrolls to it as it starts. `peek` is a
  * second file, shown in its own tab for a moment once the typing is done. `end` says when it's all
- * done, and `fit` how tall the window needs to be for the whole file.
+ * done (the story scrolls `t` through it), and `fit` how tall the window needs to be for the whole file.
  */
 const props = defineProps<{
   to?: CodeSample
@@ -21,7 +21,8 @@ const emit = defineEmits<{ end: [ms: number], fit: [px: number], touch: [] }>()
 
 const uid = useId()
 const PER_CHAR = 15
-const PEEK = 2600
+// The peeked file stays in front for this long, in the step's scrolled time
+const PEEK = 1800
 // Lines that are only scaffolding, and the comment saying what a file is: shown at once, and dim
 // Closing lines appear at once too; the lines that matter are followed by a pause
 const INSTANT = /^\s*(<\/|[})\]]|\/>|$)/
@@ -58,7 +59,7 @@ function measure() {
   const line = parseFloat(style.getPropertyValue('--line')) || 22
   // On phones lines stay a readable size and the file scrolls to what's being typed; some lines wrap
   lineHeight.value = wrap.value ? line : Math.min(line, Math.max(line - 7, Math.floor(room / count)))
-  rows.value = Math.max(3, Math.floor(room / lineHeight.value * (wrap.value ? .7 : 1)))
+  rows.value = Math.max(3, Math.floor(room / lineHeight.value * (wrap.value ? 0.7 : 1)))
   chrome.value = bar + padding + 2
   fit()
 }
@@ -93,7 +94,6 @@ function fit() {
 let observer: ResizeObserver | undefined
 onMounted(() => {
   measure()
-  emit('end', plan.value.end + (props.peek ? PEEK : 0))
   observer = new ResizeObserver(measure)
   observer.observe(pre.value!.closest('.ds-work')!)
 })
@@ -187,6 +187,8 @@ function latest() {
   go(true)
 }
 watch([shift, peeking], () => go(true))
+// The story maps its scroll onto this, so it hears again whenever the plan changes (a remeasure)
+watch(() => plan.value.end, end => emit('end', end + (props.peek ? PEEK : 0)), { immediate: true })
 watch(peeking, fit)
 watch(open, () => nextTick(measure))
 onMounted(() => go(false))

@@ -331,3 +331,20 @@ function groupLines(lines: string[]) {
   return start < 0 || end < 0 ? 0 : end - start + 1
 }
 
+/** How long each of DevAdmin.vue's scenes takes to play out, in ms of its `t` */
+export const ADMIN_END = { json: 800, inline: 3200, add: 4800, style: 3600, publish: 7400 } as const
+
+/*
+ * The story's chapters: the steps that share one pinned screen. A step with an `after` line ends its
+ * chapter, and the screen leaves with the page before that line.
+ */
+export function storyChapters(steps: { after?: string }[]) {
+  const chapters: number[][] = [[]]
+  steps.forEach((step, index) => {
+    chapters.at(-1)!.push(index)
+    if (step.after && index < steps.length - 1) {
+      chapters.push([])
+    }
+  })
+  return chapters
+}
