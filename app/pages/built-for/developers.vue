@@ -62,6 +62,25 @@ const tile = (name: string) => `tile-${name.toLowerCase().replace('frankenphp', 
       </div>
     </section>
 
+    <section class="zoom">
+      <div class="wrap">
+        <div class="head">
+          <span class="n">{{ page.zoom.number }}</span>
+          <NightHtml
+            as="h2"
+            :html="page.zoom.title"
+          />
+          <p>{{ page.zoom.text }}</p>
+        </div>
+        <DevZoom
+          :files="page.zoom.files"
+          :articles="page.zoom.articles"
+          :samples="samples ?? {}"
+          :labels="page.zoom.labels"
+        />
+      </div>
+    </section>
+
     <section class="under">
       <div class="wrap">
         <div class="head">
@@ -234,5 +253,7 @@ const tile = (name: string) => `tile-${name.toLowerCase().replace('frankenphp', 
 <style src="~/assets/css/night/dev-story.css"></style>
 
 <style src="~/assets/css/night/dev-page.css"></style>
+
+<style src="~/assets/css/night/dev-zoom.css"></style>
 
 <style src="~/assets/css/night/dev-stack.css"></style>

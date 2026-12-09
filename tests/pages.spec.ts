@@ -204,14 +204,18 @@ test('developers - the screen follows the story as it scrolls past', async ({ pa
     await page.waitForLoadState('networkidle')
     const story = page.locator('.ds')
     const reach = (index: number) => page.locator(`[data-step="${index}"]`).evaluate((step) => {
+      // On phones a step opens just below the pinned screen, where its card comes to rest
+      if (innerWidth < 701) {
+        return step.scrollIntoView({ block: 'start' })
+      }
       const box = step.getBoundingClientRect()
       // The screen's middle, where a step opens
       const stage = document.querySelector<HTMLElement>('.ds-stage')!
-      const middle = innerWidth < 701 ? innerHeight * 0.68 : parseFloat(getComputedStyle(stage).top) + stage.offsetHeight / 2
-      scrollTo(0, scrollY + box.top - middle + (innerWidth < 701 ? 0 : box.height / 2))
+      const middle = parseFloat(getComputedStyle(stage).top) + stage.offsetHeight / 2
+      scrollTo(0, scrollY + box.top - middle + box.height / 2)
     })
     // The terminal types, then the folders, the generator, the two files and the admin
-    for (const [index, screen] of [[0, 'term'], [1, 'tree'], [3, 'gen'], [5, 'vue'], [6, 'add'], [8, 'publish']] as const) {
+    for (const [index, screen] of [[0, 'term'], [1, 'lit'], [2, 'gen'], [4, 'vue'], [5, 'add'], [7, 'publish']] as const) {
       await reach(index)
       await expect(story).toHaveAttribute('data-screen', screen)
     }
@@ -234,13 +238,17 @@ test('developers - each terminal ends with its last line in view', async ({ brow
     const page = await context.newPage()
     await page.goto(`${baseURL}/built-for/developers`)
     await page.waitForLoadState('networkidle')
-    for (const index of [0, 3]) {
+    for (const index of [0, 2]) {
       await page.locator(`[data-step="${index}"]`).evaluate((step) => {
+        // On phones a step opens just below the pinned screen, where its card comes to rest
+        if (innerWidth < 701) {
+          return step.scrollIntoView({ block: 'start' })
+        }
         const box = step.getBoundingClientRect()
         // The screen's middle, where a step opens
         const stage = document.querySelector<HTMLElement>('.ds-stage')!
-        const middle = innerWidth < 701 ? innerHeight * 0.68 : parseFloat(getComputedStyle(stage).top) + stage.offsetHeight / 2
-        scrollTo(0, scrollY + box.top - middle + (innerWidth < 701 ? 0 : box.height / 2))
+        const middle = parseFloat(getComputedStyle(stage).top) + stage.offsetHeight / 2
+        scrollTo(0, scrollY + box.top - middle + box.height / 2)
       })
       await expect(page.locator('.ds')).toHaveAttribute('data-screen', index ? 'gen' : 'term')
       await expect.poll(() => page.locator('.ds-term-body').evaluate((body) => {
@@ -259,24 +267,49 @@ test('developers - with reduced motion each step is shown finished', async ({ br
   await page.goto(`${baseURL}/built-for/developers`)
   await page.waitForLoadState('networkidle')
   await expect(page.locator('.ds-term-body')).toContainText('Admin:     admin / admin')
-  await page.locator('[data-step="5"]').evaluate(step => scrollTo(0, scrollY + step.getBoundingClientRect().top - innerHeight / 2 + step.clientHeight / 2))
+  await page.locator('[data-step="4"]').evaluate(step => scrollTo(0, scrollY + step.getBoundingClientRect().top - innerHeight / 2 + step.clientHeight / 2))
+  await expect(page.locator('.ds')).toHaveAttribute('data-screen', 'vue')
   await expect(page.locator('.ds-editor')).toContainText('useCwaResourceModel')
   // The switch shows what the code does
   await page.getByRole('button', { name: 'Result' }).click()
   await expect(page.locator('.ds-sign')).toContainText('Cheese, cut to order')
-  await page.locator('[data-step="4"]').evaluate(step => scrollTo(0, scrollY + step.getBoundingClientRect().top - innerHeight / 2 + step.clientHeight / 2))
+  await page.locator('[data-step="3"]').evaluate(step => scrollTo(0, scrollY + step.getBoundingClientRect().top - innerHeight / 2 + step.clientHeight / 2))
+  await expect(page.locator('.ds')).toHaveAttribute('data-screen', 'php')
   await page.getByRole('button', { name: 'Result' }).click()
   await expect(page.locator('.ds-json')).toContainText('/_api/component/signs/')
   // Two open files are tabs: a click or the arrow keys show the other one, finished
-  await page.locator('[data-step="6"]').evaluate(step => scrollTo(0, scrollY + step.getBoundingClientRect().top - innerHeight / 2 + step.clientHeight / 2))
+  await page.locator('[data-step="5"]').evaluate(step => scrollTo(0, scrollY + step.getBoundingClientRect().top - innerHeight / 2 + step.clientHeight / 2))
+  await expect(page.locator('.ds')).toHaveAttribute('data-screen', 'add')
   const tabs = page.getByRole('tablist', { name: 'Open files' })
   await tabs.getByRole('tab', { name: 'ShopPage.vue' }).click()
   await expect(tabs.getByRole('tab', { name: 'ShopPage.vue' })).toHaveAttribute('aria-selected', 'true')
-  await expect(page.getByRole('tabpanel')).toContainText('CwaComponentGroup')
+  await expect(page.locator('.ds').getByRole('tabpanel')).toContainText('CwaComponentGroup')
   await page.keyboard.press('ArrowLeft')
   await expect(tabs.getByRole('tab', { name: 'Sign.vue' })).toBeFocused()
-  await expect(page.getByRole('tabpanel')).toContainText('defaultData')
+  await expect(page.locator('.ds').getByRole('tabpanel')).toContainText('defaultData')
   await context.close()
+})
+
+test('developers - zoom out: each file shows its code and the part of the page it makes', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 })
+  await page.goto('/built-for/developers')
+  await page.waitForLoadState('networkidle')
+  const files = page.getByRole('tablist', { name: 'Files' })
+  // It starts on the layout
+  await expect(files.getByRole('tab', { name: 'primary.vue' })).toHaveAttribute('aria-selected', 'true')
+  await expect(page.locator('.dz').getByRole('tabpanel')).toContainText('useCwaLayout')
+  await expect(page.locator('.dz-tag')).toHaveText('The layout')
+  // The arrow keys move between the files
+  await files.getByRole('tab', { name: 'primary.vue' }).focus()
+  await page.keyboard.press('ArrowDown')
+  await expect(files.getByRole('tab', { name: 'ShopPage.vue' })).toBeFocused()
+  await expect(page.locator('.dz').getByRole('tabpanel')).toContainText('CwaComponentGroup')
+  // One page template, a page for every article
+  await files.getByRole('tab', { name: 'ArticleData.php' }).click()
+  await expect(page.locator('.dz').getByRole('tabpanel')).toContainText('AbstractPageData')
+  await expect(page.locator('.dz-main h4')).toContainText('Brie')
+  await page.getByRole('button', { name: 'Stilton' }).click()
+  await expect(page.locator('.dz-main h4')).toContainText('Stilton')
 })
 
 for (const [from, to] of [['/about', '/built-for/developers'], ['/built-for-business', '/built-for/agencies'], ['/why-cwa', '/compare']] as const) {

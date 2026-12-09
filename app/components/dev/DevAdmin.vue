@@ -3,10 +3,12 @@ import type { CodeSample } from '#shared/code-samples'
 
 /*
  * What a step's code does, in a browser window drawn in HTML. `json` is the API's answer for a sign;
- * `inline` types into a sign on the page; `add` turns edit mode on and adds a Sign; `style` picks its
- * style; `publish` changes the sign's text and style, publishes, then shows a visitor's window,
- * where the page says it's outdated until they update it. Each window's page is one element, so a
- * recording could go in its place. `t` is the ms since this part of the step began.
+ * `inline` types into a sign on the home page. The last three are one shop page, made from the page
+ * template, and each starts where the one before ended, so only what's new moves: `add` adds a Sign
+ * through the Add dialog and saves it as a draft; `style` picks its style; `publish` changes its text
+ * and publishes it, then shows a visitor's window, where the page says it's outdated until they
+ * update it. Each window's page is one element, so a recording could go in its place.
+ * `t` is the ms since this part of the step began.
  */
 const props = defineProps<{
   step: 'json' | 'inline' | 'add' | 'style' | 'publish'
@@ -26,6 +28,7 @@ type Scene = {
   sign?: 'plain' | 'chalk'
   status?: 'new' | 'Draft' | 'Live'
   dialog?: boolean
+  picked?: boolean
   hint?: boolean
   tab?: 'ui'
   list?: boolean
@@ -36,6 +39,9 @@ type Scene = {
   notice?: boolean
   seen?: { text: string, sign: 'plain' | 'chalk' }
 }
+
+// The home page for the first two; the shop page, from the page template, for the rest
+const shop = computed(() => !['json', 'inline'].includes(props.step))
 
 const scene = computed<Scene>(() => {
   if (props.step === 'json' || props.step === 'inline') {
@@ -50,15 +56,17 @@ const scene = computed<Scene>(() => {
     }
   }
   if (props.step === 'add') {
-    const added = at(3600)
+    // Already in edit mode: the client clicks +, picks the Sign, adds it, and saves it as a draft
+    const added = at(3000)
     return {
-      clicks: [1000, 2300, 3600, 4600],
-      cursor: !at(500) ? undefined : !at(1600) ? 'edit' : !at(3000) ? 'plus' : !at(4100) ? 'add' : !at(5000) ? 'draft' : undefined,
-      editing: at(1000),
-      dialog: at(2450) && !added,
-      hint: at(2000) && !at(2300),
+      clicks: [1000, 2100, 3000, 4000],
+      cursor: !at(400) ? undefined : !at(1500) ? 'plus' : !at(2500) ? 'sign-row' : !at(3500) ? 'add' : !at(4400) ? 'draft' : undefined,
+      editing: true,
+      dialog: at(1000) && !added,
+      picked: at(2100),
+      hint: at(500) && !at(1000),
       sign: added ? 'plain' : undefined,
-      status: !added ? undefined : at(4600) ? 'Draft' : 'new',
+      status: !added ? undefined : at(4000) ? 'Draft' : 'new',
       text: OLD_TEXT
     }
   }
@@ -74,23 +82,22 @@ const scene = computed<Scene>(() => {
       text: OLD_TEXT
     }
   }
-  // The client changes the live sign's text and style, then publishes; then a visitor's window
-  const published = at(5200)
-  const visitor = at(6000)
+  // The client changes the draft's text and publishes it; then a visitor's window, which had no sign
+  const published = at(3300)
+  const visitor = at(4000)
   return {
-    clicks: [900, 3000, 3700, 4400, 5200, 8200],
-    cursor: !at(400) ? undefined : !at(2600) ? 'text' : !at(3300) ? 'tab-ui' : !at(4000) ? 'select' : !at(4700) ? 'chalk' : !visitor ? 'publish' : !at(7400) ? undefined : 'update',
+    clicks: [900, 3300, 6400],
+    cursor: !at(400) ? undefined : !at(1300) ? 'text' : !at(2800) ? undefined : !visitor ? 'publish' : !at(5600) ? undefined : 'update',
     editing: true,
-    sign: at(4400) ? 'chalk' : 'plain',
-    status: at(1300) && !published ? 'Draft' : 'Live',
-    tab: at(3000) && !published ? 'ui' : undefined,
-    list: at(3700) && !at(4400),
+    sign: 'chalk',
+    status: published ? 'Live' : 'Draft',
+    tab: !published ? 'ui' : undefined,
     text: at(1300) ? typed(NEW_TEXT, 1300) : OLD_TEXT,
     typing: at(1300) && !at(1300 + NEW_TEXT.length * 70),
     selected: at(900) && !at(1300),
     visitor,
-    notice: at(6900) && !at(8200),
-    seen: at(8200) ? { text: NEW_TEXT, sign: 'chalk' } : { text: OLD_TEXT, sign: 'plain' }
+    notice: at(4900) && !at(6400),
+    seen: at(6400) ? { text: NEW_TEXT, sign: 'chalk' } : undefined
   }
 })
 
@@ -108,7 +115,7 @@ function place() {
   const rect = target.getBoundingClientRect()
   point.value = { x: rect.left - box.left + Math.min(rect.width / 2, 60), y: rect.top - box.top + rect.height / 2 }
 }
-watch(() => [scene.value.cursor, scene.value.dialog, scene.value.tab, scene.value.list, scene.value.status, scene.value.notice, scene.value.sign], () => nextTick(place), { flush: 'post' })
+watch(() => [scene.value.cursor, scene.value.dialog, scene.value.picked, scene.value.tab, scene.value.list, scene.value.status, scene.value.notice, scene.value.sign], () => nextTick(place), { flush: 'post' })
 let observer: ResizeObserver | undefined
 onMounted(() => {
   place()
@@ -140,7 +147,7 @@ onBeforeUnmount(() => observer?.disconnect())
           <div class="ds-window">
             <div class="ds-browser">
               <i /><i /><i />
-              <span class="ds-url">{{ step === 'json' ? `${labels.address}/_api/component/signs/0193b7e2…` : labels.address }}</span>
+              <span class="ds-url">{{ step === 'json' ? `${labels.address}/_api/component/signs/0193b7e2…` : shop ? `${labels.address}/shop` : labels.address }}</span>
               <em
                 v-if="step !== 'json' && who === 'editor' && scene.editing"
                 class="ds-badge"
@@ -179,17 +186,18 @@ onBeforeUnmount(() => observer?.disconnect())
                   <b data-c="update">Update</b>
                 </div>
                 <div class="ds-site-head">
-                  Home
+                  {{ shop ? 'Shop' : 'Home' }}
                 </div>
                 <div class="ds-page">
-                  <h4>Welcome to CWA</h4>
+                  <h4>{{ shop ? 'Our cheeses' : 'Welcome to CWA' }}</h4>
                   <p
-                    v-if="who === 'visitor'"
+                    v-if="who === 'visitor' && scene.seen"
                     class="ds-sign"
                     :class="[`ds-${scene.seen?.sign}`, { 'ds-fresh': scene.seen?.text === NEW_TEXT }]"
                   >
                     {{ scene.seen?.text }}
                   </p>
+                  <template v-else-if="who === 'visitor'" />
                   <div
                     v-else-if="!scene.sign"
                     class="ds-empty"
@@ -260,37 +268,44 @@ onBeforeUnmount(() => observer?.disconnect())
                   </ul>
                 </div>
               </div>
-              <div
-                v-if="who === 'editor' && scene.dialog"
-                class="ds-dialog"
-              >
-                <div class="ds-dialog-panel">
-                  <h5>Add a component</h5>
-                  <div class="ds-dialog-name">
-                    <svg
-                      viewBox="0 0 24 24"
-                      width="22"
-                      height="22"
-                      fill="none"
-                      stroke="currentColor"
-                      stroke-width="1.8"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                    ><path d="M12 13v8M12 3v3M18 6a2 2 0 0 1 1.4.6l2.3 2.4-2.3 2.4A2 2 0 0 1 18 12H6a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1z" /></svg>
-                    <div>
-                      <b>Sign</b>
-                      <small>One line on a shop sign</small>
+              <Transition name="ds-dlg">
+                <div
+                  v-if="who === 'editor' && scene.dialog"
+                  class="ds-dialog"
+                >
+                  <div class="ds-dialog-panel">
+                    <h5>Add a component</h5>
+                    <div
+                      class="ds-dialog-name"
+                      :class="{ 'ds-picked': scene.picked }"
+                      data-c="sign-row"
+                    >
+                      <svg
+                        viewBox="0 0 24 24"
+                        width="26"
+                        height="26"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.8"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      ><path d="M12 13v8M12 3v3M18 6a2 2 0 0 1 1.4.6l2.3 2.4-2.3 2.4A2 2 0 0 1 18 12H6a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1z" /></svg>
+                      <div>
+                        <b>Sign</b>
+                        <small>One line on a shop sign</small>
+                      </div>
+                    </div>
+                    <div class="ds-dialog-foot">
+                      <span>Cancel</span>
+                      <b
+                        class="ds-btn"
+                        :class="{ 'ds-off': !scene.picked }"
+                        data-c="add"
+                      >Add</b>
                     </div>
                   </div>
-                  <div class="ds-dialog-foot">
-                    <span>Cancel</span>
-                    <b
-                      class="ds-btn"
-                      data-c="add"
-                    >Add</b>
-                  </div>
                 </div>
-              </div>
+              </Transition>
             </template>
           </div>
         </div>

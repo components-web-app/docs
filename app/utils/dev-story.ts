@@ -229,31 +229,7 @@ export function addedLines(before: string[], after: string[]): Set<number> {
 /** A folder or file in the screen's file tree. `lit` marks CWA's parts, `ghost` one that comes later. */
 export type TreeRow = { name: string, depth: number, lit?: boolean, dim?: boolean, ghost?: boolean, at?: 'vue' | 'php' }
 
-export const apiTree: TreeRow[] = [
-  { name: 'api/', depth: 0 },
-  { name: 'bin/', depth: 1 },
-  { name: 'config/', depth: 1 },
-  { name: 'migrations/', depth: 1 },
-  { name: 'public/', depth: 1 },
-  { name: 'src/', depth: 1 },
-  { name: 'templates/', depth: 1 },
-  { name: 'tests/', depth: 1 },
-  { name: 'composer.json', depth: 1 },
-  { name: 'Dockerfile', depth: 1 }
-]
-
-export const appTree: TreeRow[] = [
-  { name: 'app/', depth: 0 },
-  { name: 'app/', depth: 1 },
-  { name: 'public/', depth: 1 },
-  { name: 'server/', depth: 1 },
-  { name: 'shared/', depth: 1 },
-  { name: 'nuxt.config.ts', depth: 1 },
-  { name: 'package.json', depth: 1 },
-  { name: 'Dockerfile', depth: 1 }
-]
-
-/** The same two folders, opened down to CWA's parts */
+/** The two folders, opened down to CWA's parts */
 export const apiTreeOpen: TreeRow[] = [
   { name: 'api/', depth: 0 },
   { name: 'bin/', depth: 1, dim: true },

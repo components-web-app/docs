@@ -25,9 +25,7 @@ story:
     - title: One command, a running site
       text: <code>pnpm create cwa</code> asks five questions. Then <code>bin/up</code> starts the stack in Docker, loads a home page and prints your login.
     - title: Two folders you already know
-      text: <code>api/</code> is a Symfony app with API Platform. <code>app/</code> is a Nuxt app. These will look familiar if you know Symfony and Nuxt.
-    - title: CWA lives in a few folders
-      text: Your components’ entities go in <code>api/src/Entity</code>. Their Vue files go in <code>app/app/cwa/components</code>, beside your layouts and page templates. The rest is plain Symfony and Nuxt.
+      text: <code>api/</code> is a Symfony app with API Platform, and <code>app/</code> is a Nuxt app. CWA lives in a few folders. Your components’ entities go in <code>api/src/Entity</code>, and their Vue files in <code>app/app/cwa/components</code>, beside your layouts and page templates.
     - title: Generate a component
       text: The generator asks what kind of component you want, writes <code>Sign.vue</code> and prints the command that makes <code>Sign.php</code>. Both files are new.
     - title: Create the back-end
@@ -40,6 +38,64 @@ story:
       text: Add a line to <code>styles</code> and it’s in the Style menu. Your client picks it, and the sign changes.
     - title: Draft, then publish
       text: You wrote none of this. Your client’s changes stay a draft until they press Publish now. Visitors already on the page are told there’s a new version.
+
+# The last beat of the story (DevZoom.vue): a small site, file by file, beside what each file makes
+zoom:
+  number: 9
+  title: Zoom out. <em>The whole site, file by file.</em>
+  text: Pick a file to see its code and the part of the page it makes.
+  labels:
+    files: Files
+    code: Code
+    preview: What it makes
+    article: Article
+  files:
+    - id: layout
+      path: app/app/cwa/layouts/primary.vue
+      sample: ZoomLayout.vue
+      part: layout
+      tag: The layout
+    - id: shop
+      path: app/app/cwa/pages/ShopPage.vue
+      sample: ZoomShopPage.vue
+      part: group
+      tag: The page template’s component group
+    - id: article
+      path: app/app/cwa/pages/ArticlePage.vue
+      sample: ZoomArticlePage.vue
+      part: article
+      tag: One template, a page for every article
+    - id: sign
+      path: app/app/cwa/components/Sign/Sign.vue
+      sample: ZoomSign.vue
+      part: sign
+      tag: A Sign
+    - id: admin
+      path: app/app/cwa/components/Sign/admin/Text.vue
+      sample: ZoomSignAdmin.vue
+      part: tab
+      tag: The Sign’s tab in the admin
+    - id: entity
+      path: api/src/Entity/Component/Sign.php
+      sample: ZoomSign.php
+      part: text
+      tag: The Sign’s text, from the API
+    - id: data
+      path: api/src/Entity/ArticleData.php
+      sample: ZoomArticleData.php
+      part: data
+      tag: This article’s data
+  articles:
+    - name: Brie
+      path: /articles/brie
+      title: Brie, ripe this week
+      banner: Fresh brie today
+      body: Soft and creamy. Take it out of the fridge an hour before you eat it.
+    - name: Stilton
+      path: /articles/stilton
+      title: Stilton for Christmas
+      banner: Order your Stilton now
+      body: Blue, rich and aged for twelve weeks. Orders close on the 20th.
 
 # What's in the box (DevStack.vue): the parts, and what each says when it's pointed at
 stack:

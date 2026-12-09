@@ -45,17 +45,42 @@ function measure() {
   const padding = parseFloat(style.paddingTop) + parseFloat(style.paddingBottom)
   const bar = pre.value.closest('.ds-editor')?.querySelector<HTMLElement>('.ds-tabbar')?.offsetHeight ?? 0
   const room = screen.clientHeight - (parseFloat(getComputedStyle(screen).getPropertyValue('--room')) || 0) - bar - 2 - padding
-  const count = Math.max(text(props.to).length, text(props.peek?.to).length)
+  wrap.value = style.whiteSpace === 'pre-wrap'
+    ? { width: pre.value.clientWidth - (parseFloat(style.getPropertyValue('--gutter')) || 52) - 16, ch: charWidth(style) }
+    : undefined
+  const count = Math.max(rowsOf(text(props.to)), rowsOf(text(props.peek?.to)))
   const line = parseFloat(style.getPropertyValue('--line')) || 22
   lineHeight.value = Math.min(line, Math.max(line - 7, Math.floor(room / count)))
   rows.value = Math.max(3, Math.floor(room / lineHeight.value))
   chrome.value = bar + padding + 2
   fit()
 }
+// On phones long lines wrap (white-space: pre-wrap), each wrapped row hanging 2ch in: how many rows a file takes
+const wrap = ref<{ width: number, ch: number }>()
+function rowsOf(lines: string[]) {
+  const room = wrap.value
+  if (!room) {
+    return lines.length
+  }
+  return lines.reduce((sum, line) => {
+    const indent = line.length - line.trimStart().length
+    const first = Math.max(8, Math.floor(room.width / room.ch) - indent)
+    const rest = line.trim().length - first
+    return sum + 1 + (rest > 0 ? Math.ceil(rest / Math.max(8, first - 2)) : 0)
+  }, 0)
+}
+function charWidth(style: CSSStyleDeclaration) {
+  const context = document.createElement('canvas').getContext('2d')
+  if (!context) {
+    return parseFloat(style.fontSize) * 0.6
+  }
+  context.font = `${style.fontSize} ${style.fontFamily}`
+  return context.measureText('0000000000').width / 10
+}
 // The window is as tall as the file in front: the peeked file when it's shown
 const chrome = ref(0)
 function fit() {
-  const shown = text(peeking.value ? props.peek?.to : props.to).length
+  const shown = rowsOf(text(peeking.value ? props.peek?.to : props.to))
   emit('fit', Math.ceil(chrome.value + shown * lineHeight.value))
 }
 let observer: ResizeObserver | undefined

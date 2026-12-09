@@ -259,7 +259,14 @@
     align-items: center;
     gap: 6px;
     height: 30px;
-    padding: 0 10px 0 calc(6px + var(--d) * 18px);
+    padding: 0 14px 0 calc(6px + var(--d) * 13px);
+  }
+  /* A name too long for the panel ends in an ellipsis, inside the row's highlight */
+  .ds-tree-row > span {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
   }
   .ds-chevron {
     flex: none;
@@ -362,7 +369,7 @@
   }
   /* While the generator runs, the terminal takes most of the width */
   .ds-split.ds-wide {
-    grid-template-columns: minmax(0, 215px) minmax(0, 1fr);
+    grid-template-columns: minmax(0, 236px) minmax(0, 1fr);
     height: 100%;
   }
   .ds-split > * {
@@ -378,15 +385,9 @@
     background-repeat: no-repeat;
     font-size: 13px;
   }
-  .ds-side li {
-    min-height: 28px;
-    padding-left: calc(6px + var(--d) * 14px);
-  }
-  .ds-wide .ds-side {
-    font-size: 12px;
-  }
-  .ds-wide .ds-side li {
-    padding-left: calc(4px + var(--d) * 10px);
+  /* Beside the terminal the tree is a little smaller; its rows keep the one indent (.ds-tree-row) */
+  .ds-side .ds-tree {
+    font-size: 13px;
   }
 
   /* A file in an editor: tabs, line numbers, a slate tone */
@@ -445,6 +446,7 @@
     color: #a1a1aa;
   }
   .ds-tabbar small {
+    min-width: 0;
     overflow: hidden;
     align-self: center;
     font: 12px/1 var(--cwa-mono);
@@ -928,29 +930,44 @@
     float: right;
     color: #a8a29e;
   }
+  /* The Add dialog is the step's news: the page behind dims and the panel rises; it leaves the same way */
   .ds-dialog {
     position: absolute;
     inset: 0;
+    z-index: 1;
     display: grid;
     place-items: center;
-    background: #0008;
-    animation: ds-fade-in .2s ease-out;
-  }
-  @keyframes ds-fade-in {
-    from {
-      opacity: 0;
-    }
+    background: #000a;
   }
   .ds-dialog-panel {
-    width: min(86%, 400px);
+    width: min(88%, 460px);
     background: #1c1917;
     color: #e7e5e4;
-    box-shadow: 0 20px 50px -10px #000;
-    animation: ds-rise .25s ease-out;
+    box-shadow: 0 24px 60px -10px #000;
   }
-  @keyframes ds-rise {
-    from {
-      translate: 0 8px;
+  .ds-dlg-enter-active,
+  .ds-dlg-leave-active {
+    transition: background .25s ease-out;
+  }
+  .ds-dlg-enter-active .ds-dialog-panel {
+    transition: opacity .25s ease-out, translate .25s ease-out;
+  }
+  .ds-dlg-leave-active .ds-dialog-panel {
+    transition: opacity .18s ease-in, translate .18s ease-in;
+  }
+  .ds-dlg-enter-from,
+  .ds-dlg-leave-to {
+    background: transparent;
+  }
+  .ds-dlg-enter-from .ds-dialog-panel,
+  .ds-dlg-leave-to .ds-dialog-panel {
+    opacity: 0;
+    translate: 0 24px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .ds-dlg-enter-from .ds-dialog-panel,
+    .ds-dlg-leave-to .ds-dialog-panel {
+      translate: none;
     }
   }
   .ds-dialog-panel h5 {
@@ -962,9 +979,22 @@
   .ds-dialog-name {
     display: flex;
     align-items: center;
-    gap: 12px;
-    padding: 12px 18px;
-    border-bottom: 1px solid #44403c;
+    gap: 14px;
+    margin: 12px;
+    padding: 12px 14px;
+    border: 1px solid #44403c;
+    transition: border-color .2s, background .2s;
+  }
+  /* The Sign, chosen */
+  .ds-dialog-name.ds-picked {
+    border-color: #2563eb;
+    background: #1e293b;
+  }
+  .ds-dialog-name.ds-picked svg {
+    color: #93c5fd;
+  }
+  .ds-btn.ds-off {
+    opacity: .45;
   }
   .ds-dialog-name svg {
     flex: none;
@@ -972,10 +1002,10 @@
   }
   .ds-dialog-name b {
     display: block;
-    font-size: 15px;
+    font-size: 16px;
   }
   .ds-dialog-name small {
-    font-size: 12px;
+    font-size: 13px;
     color: #a8a29e;
   }
   .ds-dialog .ds-field {
@@ -987,7 +1017,6 @@
     justify-content: flex-end;
     gap: 16px;
     padding: 12px 18px;
-    border-top: 1px solid #44403c;
     font-size: 13px;
   }
   .ds-pointer {
@@ -1038,7 +1067,9 @@
     }
     .ds-steps > li {
       min-height: 0;
-      margin-bottom: 40svh;
+      margin-bottom: 36svh;
+      scroll-margin-top: var(--ds-below, 60svh);
+      scroll-snap-align: start;
       padding: 20px;
       border: 1px solid #3f3f46;
       background: var(--cwa-bg);
@@ -1055,17 +1086,32 @@
     .ds-term-body .ds-line {
       min-height: 18px;
     }
+    /* Both trees side by side, smaller, so the front-end's folders are in view too */
     .ds-trees {
-      grid-template-columns: 1fr;
-      gap: 4px;
-      padding: 14px;
+      gap: 8px;
+      padding: 36px 10px 12px;
       align-content: start;
     }
     .ds-tree {
-      font-size: 12px;
+      font-size: 11px;
     }
     .ds-tree li, .ds-tree-row {
-      height: 24px;
+      height: 22px;
+    }
+    .ds-tree-row {
+      gap: 4px;
+      padding: 0 8px 0 calc(4px + var(--d) * 9px);
+    }
+    .ds-tree-icon {
+      width: 13px;
+      height: 13px;
+    }
+    .ds-tree-head {
+      margin: 0 0 8px 4px;
+      font-size: 11px;
+    }
+    .ds-tree-head img {
+      display: none;
     }
     .ds-split,
     .ds-split.ds-narrow,
@@ -1075,15 +1121,36 @@
     .ds-side {
       display: none;
     }
+    /* Smaller, and long lines wrap with their next rows hanging 2ch in, so nothing runs off the screen */
     .ds .ds-editor pre {
-      font-size: 12px;
-      --line: 20px;
+      font-size: 10.5px;
+      --line: 17px;
+      --gutter: 30px;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
+    .ds .ds-editor code {
+      width: auto;
     }
     .ds .ds-editor code > span {
-      padding-left: calc(36px + var(--i) * 1ch);
+      padding-left: calc(var(--gutter) + 2ch + var(--i) * 1ch);
+      padding-right: 10px;
+      text-indent: -2ch;
     }
     .ds .ds-editor code > span::before {
-      width: 26px;
+      width: 22px;
+      text-indent: 0;
+    }
+    .ds-tabbar {
+      gap: 10px;
+      padding-right: 10px;
+    }
+    .ds-tab {
+      padding: 0 10px;
+      font-size: 12px;
+    }
+    .ds-tabbar small {
+      font-size: 10.5px;
     }
     .ds-page {
       padding: 12px 16px;
@@ -1127,6 +1194,60 @@
 }
 
 :where(.promo) {
+  /* Chrome that comes with a step (the switch, a file's tab and path, a window's tag) settles in from above
+     and leaves upwards */
+  .ds-chrome-enter-active {
+    transition: opacity .2s ease-out, translate .2s ease-out;
+  }
+  .ds-chrome-leave-active {
+    transition: opacity .15s ease-in, translate .15s ease-in;
+  }
+  .ds-chrome-enter-from,
+  .ds-chrome-leave-to {
+    opacity: 0;
+    translate: 0 -7px;
+  }
+  .ds-tab,
+  .ds-tabbar small,
+  .ds-who {
+    animation: ds-chrome-in .2s ease-out both;
+  }
+  @keyframes ds-chrome-in {
+    from {
+      opacity: 0;
+      translate: 0 -7px;
+    }
+  }
+  /* The visitor's tag waits for their window to slide in */
+  .ds-who.ds-who-visitor {
+    animation: none;
+    opacity: 0;
+    translate: 0 -7px;
+    transition: opacity .2s ease-out, translate .2s ease-out;
+  }
+  .ds-at-visitor .ds-who.ds-who-visitor {
+    opacity: 1;
+    translate: 0 0;
+    transition-delay: .45s;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .ds-chrome-enter-from,
+    .ds-chrome-leave-to,
+    .ds-who.ds-who-visitor {
+      translate: none;
+    }
+    .ds-tab,
+    .ds-tabbar small,
+    .ds-who {
+      animation-name: ds-chrome-fade;
+    }
+  }
+  @keyframes ds-chrome-fade {
+    from {
+      opacity: 0;
+    }
+  }
+
   /* The code and its result: a switch above the screen picks which is big */
   .ds-switch {
     position: absolute;
@@ -1215,5 +1336,12 @@
     .ds-swap-enter-from {
       scale: 1;
     }
+  }
+}
+
+/* On phones each step's card settles just below the pinned screen */
+@media (max-width: 700px) {
+  :root:has(.ds-steps) {
+    scroll-snap-type: y proximity;
   }
 }

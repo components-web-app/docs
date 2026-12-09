@@ -10,11 +10,13 @@ type Step = { title: string, text: string }
 type Labels = { visitor: string, editor: string, address: string, screen: string, back: string, front: string, code: string, result: string }
 const props = defineProps<{ steps: Step[], samples: Record<string, CodeSample>, labels: Labels }>()
 
-const SCREENS = ['term', 'tree', 'lit', 'gen', 'php', 'vue', 'add', 'style', 'publish'] as const
+const SCREENS = ['term', 'lit', 'gen', 'php', 'vue', 'add', 'style', 'publish'] as const
 const active = ref(0)
 const t = ref(0)
 const reduced = ref(false)
 const screen = computed(() => SCREENS[active.value] ?? 'term')
+// The result's window crossfades only when its page changes: the API's answer, the home page, the shop page
+const scene = computed(() => result.value === 'json' ? 'json' : result.value === 'inline' ? 'home' : 'shop')
 const sample = (name: string) => props.samples[name]
 
 // What the tree beside the generator shows
@@ -104,6 +106,17 @@ function line() {
   return `${-Math.round(middle - 2)}px 0px ${-Math.round(innerHeight - middle - 2)}px 0px`
 }
 
+// On phones, a line just below the pinned screen, so the step being read is never under it.
+// Its cards also come to rest there (scroll-margin-top in the CSS).
+function below() {
+  const stage = list.value?.previousElementSibling as HTMLElement | null
+  const bottom = (stage?.offsetHeight ?? innerHeight * 0.6) + 24
+  // The page's own scroll-padding-top (for the site header) is added to a card's scroll-margin-top
+  const padding = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0
+  list.value?.style.setProperty('--ds-below', `${bottom - padding}px`)
+  return `${-bottom + 8}px 0px ${-Math.round(innerHeight - bottom - 60)}px 0px`
+}
+
 onMounted(() => {
   reduced.value = matchMedia('(prefers-reduced-motion: reduce)').matches
   if (reduced.value) {
@@ -117,7 +130,7 @@ onMounted(() => {
         open(Number((entry.target as HTMLElement).dataset.step))
       }
     }
-  }, { rootMargin: phone ? '-66% 0px -30% 0px' : line() })
+  }, { rootMargin: phone ? below() : line() })
   for (const step of list.value?.querySelectorAll('[data-step]') ?? []) {
     observer.observe(step)
   }
@@ -136,7 +149,7 @@ onBeforeUnmount(() => {
     <div class="ds-stage">
       <figure
         class="ds-screen"
-        :class="{ 'ds-bare': !['term', 'tree', 'lit'].includes(screen) }"
+        :class="{ 'ds-bare': !['term', 'lit'].includes(screen) }"
         role="group"
         :aria-label="`${labels.screen}: ${steps[active]?.title}`"
       >
@@ -151,17 +164,16 @@ onBeforeUnmount(() => {
             :t="t"
           />
           <div
-            v-else-if="screen === 'tree' || screen === 'lit'"
+            v-else-if="screen === 'lit'"
             key="trees"
-            class="ds-trees"
-            :class="{ 'ds-lit': screen === 'lit' }"
+            class="ds-trees ds-lit"
           >
             <DevTree
-              :rows="screen === 'lit' ? apiTreeOpen : apiTree"
+              :rows="apiTreeOpen"
               :head="{ label: labels.back, logos: ['symfony', 'api-platform'] }"
             />
             <DevTree
-              :rows="screen === 'lit' ? appTreeOpen : appTree"
+              :rows="appTreeOpen"
               :head="{ label: labels.front, logos: ['nuxt'] }"
             />
           </div>
@@ -172,33 +184,38 @@ onBeforeUnmount(() => {
             :class="{ 'ds-fit': !!fitStyle }"
             :style="fitStyle"
           >
-            <div
-              v-if="result && screen !== 'publish'"
-              class="ds-switch"
-              role="group"
-              :aria-label="labels.screen"
-              :data-face="face"
+            <Transition
+              name="ds-chrome"
+              appear
             >
-              <button
-                type="button"
-                :aria-pressed="face === 'code'"
-                @click="pick('code')"
+              <div
+                v-if="result && screen !== 'publish'"
+                class="ds-switch"
+                role="group"
+                :aria-label="labels.screen"
+                :data-face="face"
               >
-                {{ labels.code }}
-              </button>
-              <button
-                type="button"
-                :aria-pressed="face === 'result'"
-                @click="pick('result')"
-              >
-                {{ labels.result }}
-              </button>
-            </div>
+                <button
+                  type="button"
+                  :aria-pressed="face === 'code'"
+                  @click="pick('code')"
+                >
+                  {{ labels.code }}
+                </button>
+                <button
+                  type="button"
+                  :aria-pressed="face === 'result'"
+                  @click="pick('result')"
+                >
+                  {{ labels.result }}
+                </button>
+              </div>
+            </Transition>
             <div class="ds-win">
               <Transition name="ds-face">
                 <DevAdmin
                   v-if="showResult && result"
-                  :key="result"
+                  :key="scene"
                   class="ds-face"
                   :step="result"
                   :t="resultT"
