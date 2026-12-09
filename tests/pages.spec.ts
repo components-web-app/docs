@@ -2,8 +2,10 @@ import { test, expect } from '@playwright/test'
 
 const ROUTES = [
   { path: '/', name: 'home' },
-  { path: '/about', name: 'about' },
-  { path: '/built-for-business', name: 'built-for-business' },
+  { path: '/features', name: 'features' },
+  { path: '/built-for/developers', name: 'developers' },
+  { path: '/built-for/agencies', name: 'agencies' },
+  { path: '/built-for/content-managers', name: 'content-managers' },
   { path: '/getting-started', name: 'getting-started' },
   { path: '/getting-started/installation', name: 'installation' },
   { path: '/guides/your-first-layout', name: 'your-first-layout' },
@@ -13,6 +15,7 @@ const ROUTES = [
 for (const route of ROUTES) {
   test(`${route.name} - loads without error`, async ({ page }) => {
     const errors: string[] = []
+    page.on('console', message => /hydration/i.test(message.text()) && errors.push(message.text()))
     page.on('pageerror', err => errors.push(err.message))
 
     const response = await page.goto(route.path)
@@ -24,44 +27,55 @@ for (const route of ROUTES) {
   })
 }
 
-test('home - hero section renders', async ({ page }) => {
+test('home - the hero clip plays, and the clips below wait for a scroll', async ({ page }) => {
+  const clips: string[] = []
+  page.on('request', request => request.url().endsWith('.mp4') && clips.push(request.url()))
   await page.goto('/')
   await page.waitForLoadState('networkidle')
-  await expect(page.locator('header')).toBeVisible()
-  // CWA logo SVG in the hero
-  await expect(page.locator('main svg').first()).toBeVisible()
+  await expect(page.locator('h1')).toContainText('Clients edit their content.')
+  expect(new Set(clips).size).toBe(1)
 })
 
-test('home - features section renders', async ({ page }) => {
+test('home - a real site can be picked', async ({ page }) => {
   await page.goto('/')
   await page.waitForLoadState('networkidle')
-  await expect(page.getByText('all the hard work is done for you', { exact: false })).toBeVisible()
+  const button = page.getByRole('button', { name: 'Show SRNT-E on the screen' })
+  await button.click()
+  await expect(button).toHaveAttribute('aria-pressed', 'true')
+  await expect(page.getByRole('link', { name: 'Visit SRNT-E' })).toBeVisible()
 })
 
-test('about - hero title renders', async ({ page }) => {
-  await page.goto('/about')
-  await page.waitForLoadState('networkidle')
-  await expect(page.locator('h1').first()).toBeVisible()
+test('home - readable without JavaScript', async ({ browser, baseURL }) => {
+  const context = await browser.newContext({ javaScriptEnabled: false, baseURL })
+  const page = await context.newPage()
+  await page.goto('/')
+  await expect(page.getByText('class Sign extends AbstractComponent')).toBeVisible()
+  await expect(page.locator('.stage li').first()).toBeVisible()
+  await context.close()
 })
 
-test('about - video embed renders', async ({ page }) => {
-  await page.goto('/about')
+test('developers - picking a feature lights its lines', async ({ page }) => {
+  await page.goto('/built-for/developers')
   await page.waitForLoadState('networkidle')
-  await expect(page.locator('iframe[src*="vimeo"]')).toBeVisible()
+  await page.locator('.btns').getByRole('button', { name: 'Fields' }).click()
+  await expect(page.locator('.cb.on .lit').first()).toBeVisible()
 })
 
-test('built-for-business - hero renders', async ({ page }) => {
-  await page.goto('/built-for-business')
-  await page.waitForLoadState('networkidle')
-  await expect(page.locator('h1').first()).toBeVisible()
-})
+for (const [from, to] of [['/about', '/built-for/developers'], ['/built-for-business', '/built-for/agencies'], ['/why-cwa', '/compare']] as const) {
+  test(`${from} redirects to ${to}`, async ({ page }) => {
+    await page.goto(from)
+    await expect(page).toHaveURL(new RegExp(`${to}$`))
+  })
+}
 
 test('nav - header links are present', async ({ page }) => {
   await page.goto('/')
   await page.waitForLoadState('networkidle')
-  await expect(page.locator('header')).toBeVisible()
-  await expect(page.locator('header').getByRole('link', { name: /about/i })).toBeVisible()
-  await expect(page.locator('header').getByRole('link', { name: /docs/i })).toBeVisible()
+  const header = page.locator('header').first()
+  await expect(header.getByRole('button', { name: /built for/i })).toBeVisible()
+  for (const name of ['Features', 'Compare', 'Docs']) {
+    await expect(header.getByRole('link', { name, exact: true })).toBeVisible()
+  }
 })
 
 test('docs - getting-started renders content', async ({ page }) => {
@@ -78,8 +92,8 @@ test('docs - installation page renders content', async ({ page }) => {
   await expect(page.locator('h1').filter({ hasText: /install/i })).toBeVisible()
 })
 
-// Visual snapshots — run once on main to create baseline, then compare on migration branch
-for (const route of ROUTES) {
+// Visual snapshots of the docs. The marketing pages move, so they aren't compared.
+for (const route of ROUTES.filter(route => /^\/(getting-started|guides)/.test(route.path))) {
   test(`${route.name} - visual snapshot`, async ({ page }) => {
     await page.goto(route.path)
     await page.waitForLoadState('networkidle')

@@ -252,22 +252,19 @@ const { baseURL } = useRuntimeConfig().app
       />
     </section>
 
-    <section
-      v-for="part in [page.running, page.questions]"
-      :key="part.title"
-    >
+    <section>
       <div class="lead">
         <NightHtml
           as="h2"
-          :html="part.title"
+          :html="page.running.title"
         />
       </div>
       <div class="rows">
         <div
-          v-for="item in part.items"
+          v-for="item in page.running.items"
           :key="item.title"
         >
-          <h3>{{ item.title }}<small v-if="item.label">{{ item.label }}</small></h3>
+          <h3>{{ item.title }}<small>{{ item.label }}</small></h3>
           <div>
             <NightHtml
               as="p"
@@ -279,6 +276,33 @@ const { baseURL } = useRuntimeConfig().app
             />
           </div>
         </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="lead">
+        <NightHtml
+          as="h2"
+          :html="page.questions.title"
+        />
+      </div>
+      <div class="asks">
+        <details
+          v-for="item in page.questions.items"
+          :key="item.title"
+        >
+          <summary><h3>{{ item.title }}</h3></summary>
+          <div>
+            <NightHtml
+              as="p"
+              :html="item.text"
+            />
+            <NightLinks
+              kind="read"
+              :links="item.links"
+            />
+          </div>
+        </details>
       </div>
     </section>
 

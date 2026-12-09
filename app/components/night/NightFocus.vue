@@ -3,7 +3,7 @@ import type { CodeSample } from '#shared/code-samples'
 
 // Pick a feature and its lines light up in the code. Without JavaScript every file and every
 // explanation is shown.
-type Feature = { id: string, title: string, file: string, lines: number[], text: string, link: { label: string, to: string }, images: { src: string, width: number, height: number, alt: string }[] }
+type Feature = { id: string, title: string, lines: Record<string, string>, text: string, link: { label: string, to: string }, images: { src: string, width: number, height: number, alt: string, caption?: string }[] }
 type File = { id: string, name: string, path: string }
 const props = defineProps<{ features: Feature[], files: File[], samples: Record<string, CodeSample> }>()
 
@@ -16,17 +16,20 @@ const root = useTemplateRef('root')
 let query: MediaQueryList | undefined
 
 const feature = computed(() => props.features.find(item => item.id === picked.value))
-const lit = (id: string) => feature.value?.file === id ? feature.value.lines : undefined
+// `lines` gives each file's lines, like `3 4 8-12`
+const lit = (id?: string) => feature.value?.lines[id ?? '']?.split(' ').flatMap((part) => {
+  const [from = 0, to = from] = part.split('-').map(Number)
+  return Array.from({ length: to - from + 1 }, (_, i) => from + i)
+})
+const plain = (item: Feature) => item.images.filter(image => !image.caption)
+const looks = (item: Feature) => item.images.filter(image => image.caption)
 
 // Scrolls the code and the row of buttons, never the page
-async function pick(id: string) {
-  picked.value = id
+const behavior = () => matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'
+async function open(id?: string) {
+  file.value = id
   full.value = false
-  if (feature.value) {
-    file.value = feature.value.file
-  }
   await nextTick()
-  const behavior = matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'
   const pre = root.value?.querySelector<HTMLElement>('.cb.on pre')
   const lines = [...pre?.querySelectorAll<HTMLElement>('.lit') ?? []]
   const first = lines[0]
@@ -34,21 +37,19 @@ async function pick(id: string) {
   if (pre && first && last && !phone.value) {
     const top = first.offsetTop
     const bottom = last.offsetTop + last.offsetHeight
-    pre.scrollTo({ left: 0, top: bottom - top > pre.clientHeight ? top - 24 : (top + bottom - pre.clientHeight) / 2, behavior })
+    pre.scrollTo({ left: 0, top: bottom - top > pre.clientHeight ? top - 24 : (top + bottom - pre.clientHeight) / 2, behavior: behavior() })
   } else {
     pre?.scrollTo(0, 0)
   }
+}
+
+async function pick(id: string) {
+  picked.value = id
+  await open(id && !lit(file.value) ? Object.keys(feature.value?.lines ?? {})[0] : file.value)
   const row = root.value?.querySelector<HTMLElement>('.btns')
   const button = row?.querySelector<HTMLElement>('[aria-pressed=true]')
   if (row && button && row.scrollWidth > row.clientWidth) {
-    row.scrollTo({ left: button.offsetLeft - row.offsetLeft - 22, behavior })
-  }
-}
-
-function tab(id: string) {
-  if (id !== file.value) {
-    pick('')
-    file.value = id
+    row.scrollTo({ left: button.offsetLeft - row.offsetLeft - 22, behavior: behavior() })
   }
 }
 
@@ -114,10 +115,22 @@ onBeforeUnmount(() => query?.removeEventListener('change', resize))
           />
           <div class="crop">
             <NightImage
-              v-for="image in item.images"
+              v-for="image in plain(item)"
               :key="image.src"
               v-bind="image"
             />
+            <div
+              v-if="looks(item).length"
+              class="looks"
+            >
+              <figure
+                v-for="{ caption, ...image } in looks(item)"
+                :key="image.src"
+              >
+                <NightImage v-bind="image" />
+                <figcaption>{{ caption }}</figcaption>
+              </figure>
+            </div>
           </div>
         </div>
       </div>
@@ -133,26 +146,35 @@ onBeforeUnmount(() => query?.removeEventListener('change', resize))
           :key="item.id"
           type="button"
           :aria-pressed="file === item.id"
-          @click="tab(item.id)"
+          @click="open(item.id)"
         >
-          <NightFileIcon :file="item.name" />{{ item.name }}
+          <NightFileIcon :file="item.name" />{{ item.name }}<span
+            v-if="lit(item.id)"
+            class="dot"
+          ><span class="sr">has lit lines</span></span>
         </button>
       </div>
+      <p
+        class="none"
+        role="status"
+      >
+        {{ picked && !lit(file) ? 'Nothing needed here' : '' }}
+      </p>
       <NightCode
         v-for="item in files"
         :key="item.id"
-        :class="{ on: file === item.id }"
+        :class="{ on: file === item.id, picked, empty: picked && !lit(item.id) }"
         :sample="samples[item.name]"
         :path="item.path"
         :lit="lit(item.id)"
       />
       <button
-        v-if="js && phone && picked"
+        v-if="js && phone && picked && !(file === 'css' && lit(file))"
         type="button"
         class="fullfile"
         @click="full = !full"
       >
-        {{ full ? 'Show only these lines' : 'Show the full file' }}
+        {{ full ? (lit(file) ? 'Show only these lines' : 'Hide the file') : 'Show the full file' }}
       </button>
     </div>
   </div>

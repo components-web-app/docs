@@ -15,8 +15,10 @@
     font: .86em var(--mono);
     color: #5eead4;
   }
-  p a {
+  p a,
+  .read a {
     color: #5eead4;
+    text-decoration: underline;
     text-underline-offset: .2em;
   }
   section {
@@ -26,6 +28,7 @@
     margin-bottom: clamp(28px,5vh,60px);
   }
   .read {
+    margin-top: 1em;
     display: flex;
     flex-wrap: wrap;
     gap: .4em 1.8em;
@@ -121,8 +124,8 @@
   .crop img {
     border: 1px solid #37332f;
   }
-  .crop img:not([width="1300"]) {
-    max-width: min(100%,410px);
+  .crop>picture>img[width="680"] {
+    max-width: min(100%,330px);
   }
   .js .btns {
     display: grid;
@@ -196,6 +199,102 @@
       height: min(738px,max(420px,100vh - 230px));
     }
   }
+  .none {
+    display: none;
+  }
+  .js .none:not(:empty) {
+    display: block;
+    max-width: none;
+    margin: 0;
+    padding: 10px 20px;
+    font-size: 15px;
+    line-height: 22px;
+    color: #efeae3;
+    background: #18181b;
+    border: 1px solid #3f3f46;
+    border-bottom: 0;
+  }
+  .tabs .cb-icon,
+  .dot {
+    flex: none;
+  }
+  .dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #5eead4;
+  }
+  .dot[hidden] {
+    display: none;
+  }
+  .sr {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .looks {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    width: 100%;
+  }
+  .looks figure {
+    margin: 0;
+  }
+  .looks img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  .looks figcaption {
+    margin-top: 4px;
+    font-size: 14px;
+    line-height: 20px;
+    color: #cfc8be;
+  }
+  .asks {
+    border-bottom: 1px solid #2b2926;
+  }
+  .asks details {
+    border-top: 1px solid #2b2926;
+  }
+  .asks summary {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 24px;
+    padding: 1em 0;
+    cursor: pointer;
+    list-style: none;
+  }
+  .asks summary::-webkit-details-marker {
+    display: none;
+  }
+  .asks summary:after {
+    content: "+";
+    font-size: 1.5em;
+    line-height: 1;
+    color: #5eead4;
+  }
+  .asks [open] summary:after {
+    content: "–";
+  }
+  .asks summary:hover h3 {
+    color: #5eead4;
+  }
+  .asks summary:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 3px;
+  }
+  .asks details p:first-child {
+    margin-top: 0;
+  }
+  .asks details>div {
+    max-width: 44em;
+    padding-bottom: 1.5em;
+  }
   .fullfile {
     justify-self: start;
     margin-top: 12px;
@@ -260,8 +359,12 @@
   .map .n {
     fill: #b3aca2;
   }
+  .map .cad {
+    fill: #2a2825;
+    stroke: #8f877c;
+  }
   .map .srv {
-    fill: #1a1917;
+    fill: #151412;
     stroke: #8f877c;
   }
   .map .back {
@@ -444,6 +547,7 @@
     margin-top: .15em;
   }
   .rows .read {
+    margin-top: 1em;
     margin-top: .6em;
   }
   .end {
@@ -561,13 +665,17 @@
       margin: 0;
     }
     .tabs button {
-      padding: 10px 13px;
+      gap: 6px;
+      padding: 10px 9px;
     }
     .js:not(.full) .picked code>span:not(.lit) {
       display: none;
     }
     .js:not(.full) .picked .gap {
       margin-top: 14px;
+    }
+    .js:not(.full) .empty pre {
+      display: none;
     }
     .cmd {
       display: flex;
