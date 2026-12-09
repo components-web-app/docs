@@ -170,6 +170,22 @@ export const componentTerminal: TermEvent[] = [
   { do: 'print', lines: ['', ' {g:created}: src/Entity/Component/Sign.php', '', '{ok:                    }', '{ok:  Success!          }', '{ok:                    }', '', ' Next: run {y:php bin/console make:migration} to generate the migration for',
     ' your new component.', ' {y:Always review the generated migration} before running it — adjust column', ' types, lengths, or indexes to match your requirements.', '', PROJECT], wait: 500, caret: 0 }
 ]
+/** Step 4, once Sign.php has its column: the migration, then the API's answer for signs */
+export const migrateTerminal: TermEvent[] = [
+  { do: 'print', lines: [PROJECT], caret: 0, wait: 0 },
+  { do: 'type', text: 'docker compose exec php bin/console make:migration' },
+  { do: 'key', key: 'Enter' },
+  { do: 'print', lines: ['', ' {g:created}: migrations/Version20261209103000.php', '', '{ok:  Success!          }', '', ' Review the new migration then run it with {y:php bin/console doctrine:migrations:migrate}', '', PROJECT], wait: 700, caret: 0 },
+  { do: 'type', text: 'docker compose exec php bin/console doctrine:migrations:migrate' },
+  { do: 'key', key: 'Enter' },
+  { do: 'print', lines: ['', ' {y:WARNING!} You are about to execute a migration in database "app" that could result in schema changes and data loss. Are you sure you wish to continue? (yes/no) [{y:yes}]:', ' > '], wait: 600, caret: 0 },
+  { do: 'key', key: 'Enter', wait: 700 },
+  { do: 'print', lines: ['', '{d:[notice]} Migrating up to DoctrineMigrations\\Version20261209103000', '', ' {g:[OK] Successfully migrated to version: DoctrineMigrations\\Version20261209103000}', '', PROJECT], wait: 600, caret: 0 },
+  { do: 'type', text: 'curl -sk https://localhost/_api/component/signs' },
+  { do: 'key', key: 'Enter' },
+  { do: 'print', lines: ['{d:# The API’s answer: every sign gets an address under /_api/component/signs. None yet.}', '{', '  "@id": "/_api/component/signs",', '  "@type": "Collection",', '  "totalItems": 0,', '  "member": []', '}', '', PROJECT], wait: 600, caret: 0 }
+]
+
 /** Events of `componentTerminal` after which Sign.vue and then Sign.php exist */
 export const VUE_MADE = 16
 export const PHP_MADE = 23
@@ -227,7 +243,7 @@ export function addedLines(before: string[], after: string[]): Set<number> {
 }
 
 /** A folder or file in the screen's file tree. `lit` marks CWA's parts, `ghost` one that comes later. */
-export type TreeRow = { name: string, depth: number, lit?: boolean, dim?: boolean, ghost?: boolean, at?: 'vue' | 'php' }
+export type TreeRow = { name: string, depth: number, lit?: boolean, dim?: boolean, ghost?: boolean, at?: 'vue' | 'php', until?: 'vue' | 'php' }
 
 /** The two folders, opened down to CWA's parts */
 export const apiTreeOpen: TreeRow[] = [
@@ -271,8 +287,10 @@ export const sideTree: TreeRow[] = [
   { name: 'Sign.php', depth: 3, at: 'php', lit: true },
   { name: 'app/', depth: 0 },
   { name: 'app/cwa/', depth: 1 },
-  { name: 'components/Sign/', depth: 2, at: 'vue' },
-  { name: 'Sign.vue', depth: 3, at: 'vue', lit: true },
+  { name: 'components/', depth: 2, ghost: true, until: 'vue' },
+  { name: 'components/', depth: 2, at: 'vue' },
+  { name: 'Sign/', depth: 3, at: 'vue' },
+  { name: 'Sign.vue', depth: 4, at: 'vue', lit: true },
   { name: 'layouts/', depth: 2 },
   { name: 'Simple.vue', depth: 3 },
   { name: 'pages/', depth: 2 },
@@ -302,6 +320,14 @@ export function storyLines(samples: Record<string, { text: string }> | undefined
   return Object.fromEntries(Object.entries(STORY_EDITS).map(([screen, edit]) => {
     const after = lines(edit.to)
     const added = addedLines(lines(edit.base ?? edit.from), after)
-    return [screen, [...added].filter(index => !BOILERPLATE.test(after[index]!)).length]
+    return [screen, [...added].filter(index => !BOILERPLATE.test(after[index]!)).length + groupLines(lines(edit.peek?.to))]
   }))
 }
+
+/** The page template's component group for the Sign: from <CwaComponentGroup to its /> */
+function groupLines(lines: string[]) {
+  const start = lines.findIndex(line => line.trim().startsWith('<CwaComponentGroup'))
+  const end = lines.findIndex((line, index) => index >= start && line.trim().endsWith('/>'))
+  return start < 0 || end < 0 ? 0 : end - start + 1
+}
+

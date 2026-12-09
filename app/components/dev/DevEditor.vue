@@ -28,6 +28,13 @@ const INSTANT = /^\s*(<\/|[})\]]|\/>|$)/
 const KEY = /defineCwaConfig|useCwaComponent|InlineEdit|Column|styles:/
 const SCROLL = 150
 const text = (sample?: CodeSample) => sample?.text.split('\n') ?? []
+// The namespace and imports start folded into one row, as an editor folds them; the reader can open them
+const open = ref(false)
+function shown(sample?: CodeSample) {
+  const lines = text(sample)
+  const fold = open.value ? undefined : codeFold(sample?.text)
+  return fold ? [...lines.slice(0, fold.start), fold.label, ...lines.slice(fold.end + 1)] : lines
+}
 const file = (name: string) => name.split('/').pop()
 
 // How many lines fit, measured on the screen rather than the window, so the window can fit its file.
@@ -47,10 +54,11 @@ function measure() {
   wrap.value = style.whiteSpace === 'pre-wrap'
     ? { width: pre.value.clientWidth - (parseFloat(style.getPropertyValue('--gutter')) || 52) - 16, ch: charWidth(style) }
     : undefined
-  const count = Math.max(rowsOf(text(props.to)), rowsOf(text(props.peek?.to)))
+  const count = Math.max(rowsOf(shown(props.to)), rowsOf(shown(props.peek?.to)))
   const line = parseFloat(style.getPropertyValue('--line')) || 22
-  lineHeight.value = Math.min(line, Math.max(line - 7, Math.floor(room / count)))
-  rows.value = Math.max(3, Math.floor(room / lineHeight.value))
+  // On phones lines stay a readable size and the file scrolls to what's being typed; some lines wrap
+  lineHeight.value = wrap.value ? line : Math.min(line, Math.max(line - 7, Math.floor(room / count)))
+  rows.value = Math.max(3, Math.floor(room / lineHeight.value * (wrap.value ? .7 : 1)))
   chrome.value = bar + padding + 2
   fit()
 }
@@ -79,8 +87,8 @@ function charWidth(style: CSSStyleDeclaration) {
 // The window is as tall as the file in front: the peeked file when it's shown
 const chrome = ref(0)
 function fit() {
-  const shown = rowsOf(text(peeking.value ? props.peek?.to : props.to))
-  emit('fit', Math.ceil(chrome.value + shown * lineHeight.value))
+  const count = rowsOf(shown(peeking.value ? props.peek?.to : props.to))
+  emit('fit', Math.ceil(chrome.value + count * lineHeight.value))
 }
 let observer: ResizeObserver | undefined
 onMounted(() => {
@@ -164,8 +172,12 @@ function go(smooth: boolean) {
   if (!pre.value || !following.value) {
     return
   }
-  const height = lineHeight.value
-  pre.value.scrollTo({ top: peeking.value ? 0 : shift.value * height, behavior: smooth ? 'smooth' : 'instant' })
+  // Scrolled to the line itself, as wrapped lines take more than one row (a folded line scrolls to its fold)
+  const fold = open.value ? undefined : codeFold(props.to?.text)
+  const at = fold && shift.value >= fold.start && shift.value <= fold.end ? fold.start : shift.value
+  const line = pre.value.querySelector<HTMLElement>(`code > span[data-n="${at + 1}"]`)
+  const top = peeking.value || !line ? 0 : line.offsetTop - parseFloat(getComputedStyle(pre.value).paddingTop)
+  pre.value.scrollTo({ top, behavior: smooth ? 'smooth' : 'instant' })
 }
 function readerScrolled() {
   following.value = false
@@ -176,6 +188,7 @@ function latest() {
 }
 watch([shift, peeking], () => go(true))
 watch(peeking, fit)
+watch(open, () => nextTick(measure))
 onMounted(() => go(false))
 
 const lines = computed(() => {
@@ -194,6 +207,16 @@ const lines = computed(() => {
     return { ...line, parts: count >= at[1] ? line.parts : cutParts(line.parts, count), caret: props.t >= at[0] && count < at[1], lit: props.t >= at[0] && !dim && !!source[index]!.trim(), dim }
   })
 })
+// Each line with its number; folded, the namespace and imports are one row numbered by their first line
+const fold = computed(() => codeFold((peeking.value ? props.peek!.to : props.to)?.text))
+const shownRows = computed(() => lines.value.flatMap((line, index) => {
+  const at = fold.value
+  const first = !!at && index === at.start
+  if (!at || open.value || index < at.start || index > at.end) {
+    return [{ line, n: index + 1, first, folded: false }]
+  }
+  return first ? [{ line, n: index + 1, first, folded: true }] : []
+}))
 </script>
 
 <template>
@@ -247,18 +270,24 @@ const lines = computed(() => {
         @touchmove.passive="readerScrolled"
         @keydown="readerScrolled"
       ><code><span
-        v-for="(line, index) in lines"
-        :key="index"
-        :class="{ 'ds-lit': line.lit, 'ds-dim': line.dim }"
-        :style="{ '--i': line.indent }"
-      ><template
-        v-for="(part, n) in line.parts"
+        v-for="row in shownRows"
+        :key="row.n"
+        :data-n="row.n"
+        :class="{ 'ds-lit': row.line.lit && !row.folded, 'ds-dim': row.line.dim, 'ds-folded': row.folded }"
+        :style="{ '--i': row.folded ? 0 : row.line.indent }"
+      ><NightFold
+        v-if="row.first"
+        :open="open"
+        :label="fold!.label"
+        @toggle="open = !open"
+      /><template
+        v-for="(part, n) in row.folded ? [] : row.line.parts"
         :key="n"
       ><i
         v-if="part[1] !== undefined"
         :class="`c${part[1]}`"
       >{{ part[0] }}</i><template v-else>{{ part[0] }}</template></template><b
-        v-if="line.caret"
+        v-if="row.line.caret && !row.folded"
         class="ds-caret"
       /></span></code></pre>
       <button

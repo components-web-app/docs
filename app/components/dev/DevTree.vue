@@ -17,7 +17,7 @@ const isLit = (row: TreeRow) => row.at ? !!props.lit?.includes(row.at) && row.li
 // Each row keyed by its path, so a row that stays is the same element
 const shown = computed(() => {
   const path: string[] = []
-  const rows = props.rows.filter(row => !row.at || props.made?.[row.at])
+  const rows = props.rows.filter(row => (!row.at || props.made?.[row.at]) && !(row.until && props.made?.[row.until]))
   return rows.map((row, index) => {
     path.length = row.depth
     path.push(row.name)

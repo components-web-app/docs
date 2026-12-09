@@ -10,8 +10,9 @@
   .ds {
     --ds-h: min(600px, calc(100svh - var(--bar) - 120px));
     display: grid;
+    --ds-gap: clamp(40px, 5vw, 96px);
     grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
-    column-gap: clamp(40px, 5vw, 96px);
+    column-gap: var(--ds-gap);
     align-items: start;
   }
   .ds-stage {
@@ -38,18 +39,43 @@
   }
 
   /* The steps */
+  /* The list spans the page, for the lines between steps; each step's text keeps to the left column */
   .ds-steps {
-    grid-column: 1;
+    grid-column: 1 / -1;
     grid-row: 1;
     /* Step 1's middle starts level with the screen's, and each step reaches that line as it opens */
     margin-top: calc((var(--ds-h) - 74svh) / 2);
     padding-bottom: calc(var(--ds-h) * .5);
+    pointer-events: none;
   }
-  .ds-steps > li {
+  .ds-body {
     display: flex;
     flex-direction: column;
     justify-content: center;
-    min-height: 74svh;
+    width: calc((100% - var(--ds-gap)) / 3);
+    /* At least the screen's height and a margin each side, so a screen coming back never reaches the next gap */
+    min-height: max(74svh, var(--ds-h) + 14svh);
+    pointer-events: auto;
+  }
+  /*
+   * A line across the page after a step, in a gap taller than the window: the screen leaves before it
+   * and comes back after it (DevStory.vue moves both)
+   */
+  /* Its height and the line's place in it are worked out by the script (DevStory.vue, gaps) */
+  .ds-beat {
+    box-sizing: border-box;
+    height: 200svh;
+  }
+  .ds-steps .ds-beat p {
+    max-width: 22em;
+    margin: 0;
+    font-size: var(--cwa-show-h2);
+    font-weight: 700;
+    line-height: 1.12;
+    letter-spacing: -.02em;
+    color: var(--cwa-text);
+    text-wrap: balance;
+    will-change: transform;
   }
   .ds-num {
     font: 600 14px/1 var(--cwa-mono);
@@ -167,12 +193,6 @@
     color: #fff;
     animation: ds-press .3s ease-out;
   }
-  @keyframes ds-press {
-    from {
-      opacity: 0;
-      translate: 0 4px;
-    }
-  }
   .t-gr {
     color: #71717a;
   }
@@ -221,11 +241,6 @@
     vertical-align: -.2em;
     background: currentColor;
     animation: ds-blink 1s steps(1) infinite;
-  }
-  @keyframes ds-blink {
-    50% {
-      opacity: 0;
-    }
   }
 
   /* File trees */
@@ -319,12 +334,6 @@
     background: color-mix(in srgb, var(--cwa-teal) 12%, transparent);
     animation: ds-glow .5s ease-out calc(var(--delay, 0ms) + 250ms) both;
   }
-  @keyframes ds-glow {
-    from {
-      color: #e4e4e7;
-      background: transparent;
-    }
-  }
   .ds-tree li.ds-lit .ds-tree-icon {
     color: var(--cwa-teal);
   }
@@ -334,19 +343,8 @@
     outline-offset: -1px;
     animation: ds-ghost .4s ease-out calc(var(--delay, 0ms) + 250ms) both;
   }
-  @keyframes ds-ghost {
-    from {
-      outline-color: transparent;
-    }
-  }
   .ds-tree li.ds-new {
     animation: ds-in .4s ease-out both;
-  }
-  @keyframes ds-in {
-    from {
-      opacity: 0;
-      translate: -8px 0;
-    }
   }
 
   /* The tree beside the terminal and the files */
@@ -466,7 +464,6 @@
   .ds .ds-editor code {
     width: max-content;
     min-width: 100%;
-    counter-reset: ln;
   }
   .ds .ds-editor code > span {
     position: relative;
@@ -474,10 +471,10 @@
     text-indent: 0;
     padding-left: calc(52px + var(--i) * 1ch);
     padding-right: 16px;
-    counter-increment: ln;
   }
+  /* Numbered from data-n, so the numbers jump over a fold, as an editor's do */
   .ds .ds-editor code > span::before {
-    content: counter(ln);
+    content: attr(data-n);
     position: absolute;
     left: 0;
     width: 36px;
@@ -513,13 +510,11 @@
   .ds-work {
     --room: 0px;
   }
-  .ds-work:has(> .ds-switch) {
-    --room: 46px;
-  }
+  /* A window that fits its file keeps to the top of the screen, under the count and the switch */
   .ds-fit .ds-win {
-    top: calc(var(--room) + (100% - var(--room) - min(100% - var(--room), var(--fit))) / 2);
+    top: 0;
     bottom: auto;
-    height: min(100% - var(--room), var(--fit));
+    height: min(100%, var(--fit));
   }
   .ds-face {
     position: absolute;
@@ -541,9 +536,6 @@
     box-shadow: none;
   }
   /* The API's answer, as a browser shows JSON */
-  .ds-fit .ds-switch {
-    top: calc((100% - var(--room) - min(100% - var(--room), var(--fit))) / 2);
-  }
   .ds-json {
     flex: 1;
     margin: 0;
@@ -559,6 +551,36 @@
     white-space: pre;
   }
   /* Boilerplate in a file stays dim */
+  /* The fold: a dim row saying what's folded; open, a small marker in the gutter */
+  .ds .ds-editor .cb-fold-button {
+    padding: 0 6px;
+    border-radius: 4px;
+    background: #27272a;
+    font: inherit;
+    color: #8b93a6;
+    cursor: pointer;
+  }
+  .ds .ds-editor .cb-fold-button:hover {
+    color: var(--cwa-text);
+  }
+  .ds .ds-editor .cb-fold-button:focus-visible {
+    outline: 2px solid var(--cwa-teal);
+    outline-offset: 1px;
+  }
+  .ds .ds-editor .cb-fold-button span {
+    margin-right: .6ch;
+  }
+  .ds .ds-editor .cb-fold-button.cb-fold-open {
+    position: absolute;
+    left: 38px;
+    width: 12px;
+    padding: 0;
+    background: none;
+    text-indent: 0;
+  }
+  .ds .ds-editor .cb-fold-button.cb-fold-open span {
+    margin: 0;
+  }
   .ds .ds-editor code > span.ds-dim {
     opacity: .5;
   }
@@ -661,6 +683,10 @@
   }
   .ds-url {
     flex: 0 1 60%;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
     margin-left: 10px;
     padding: 3px 10px;
     border-radius: 6px;
@@ -669,7 +695,9 @@
     color: #57534e;
   }
   .ds-badge {
+    flex: none;
     margin-left: auto;
+    white-space: nowrap;
     padding: 3px 9px;
     border-radius: 99px;
     background: #2563eb;
@@ -1063,14 +1091,26 @@
       padding: 24px 0 30svh;
     }
     .ds-steps > li {
-      min-height: 0;
       margin-bottom: 36svh;
+    }
+    .ds-body {
       scroll-margin-top: var(--ds-below, 60svh);
-      scroll-snap-align: start;
+    }
+    .ds-steps > li:has(.ds-beat) {
+      margin-bottom: 0;
+    }
+    /* A card fades as it reaches the pinned screen (the script sets --ds-under), so the two never overlap */
+    .ds-body {
+      opacity: var(--ds-under, 1);
+      width: auto;
+      min-height: 0;
       padding: 20px;
       border: 1px solid #3f3f46;
       background: var(--cwa-bg);
-      opacity: 1;
+    }
+    /* Then room for the screen, which comes back before the next card */
+    .ds-steps .ds-beat p {
+      font-size: 1.9em;
     }
     .ds-steps h3 {
       font-size: 1.2em;
@@ -1120,8 +1160,8 @@
     }
     /* Smaller, and long lines wrap with their next rows hanging 2ch in, so nothing runs off the screen */
     .ds .ds-editor pre {
-      font-size: 10.5px;
-      --line: 17px;
+      font-size: 12px;
+      --line: 18px;
       --gutter: 30px;
       white-space: pre-wrap;
       overflow-wrap: anywhere;
@@ -1209,12 +1249,6 @@
   .ds-who {
     animation: ds-chrome-in .2s ease-out both;
   }
-  @keyframes ds-chrome-in {
-    from {
-      opacity: 0;
-      translate: 0 -7px;
-    }
-  }
   /* The visitor's tag waits for their window to slide in */
   .ds-who.ds-who-visitor {
     animation: none;
@@ -1239,18 +1273,18 @@
       animation-name: ds-chrome-fade;
     }
   }
-  @keyframes ds-chrome-fade {
-    from {
-      opacity: 0;
-    }
-  }
 
   /* The code and its result: a switch above the screen picks which is big */
+  /* The switch sits on the count's row, just above the screen: both keep the same place on every step */
+  .ds-screen.ds-bare {
+    overflow: visible;
+  }
   .ds-switch {
     position: absolute;
-    top: 0;
-    transition: top .5s ease-in-out;
+    top: calc(-34px - var(--ds-row-gap, 12px));
     right: 0;
+    box-sizing: border-box;
+    height: 34px;
     z-index: 3;
     display: flex;
     padding: 3px;
@@ -1311,6 +1345,24 @@
     position: absolute;
     inset: 0;
   }
+  /* Step 4: the file, then a terminal slides in under it; the file's tab stays in sight */
+  .ds-pane.ds-stack {
+    display: grid;
+    grid-template-rows: minmax(0, 1fr) minmax(0, 0fr);
+    transition: grid-template-rows .6s ease-in-out;
+  }
+  .ds-pane.ds-stack.ds-run {
+    grid-template-rows: minmax(0, .45fr) minmax(0, .55fr);
+  }
+  .ds-stack > * {
+    position: relative;
+    inset: auto;
+    min-height: 0;
+  }
+  .ds-under {
+    overflow: hidden;
+    border-top: 1px solid #3f3f46;
+  }
   .ds-swap-enter-active,
   .ds-swap-leave-active {
     transition: opacity .45s ease-in-out, scale .45s ease-in-out;
@@ -1336,102 +1388,145 @@
   }
 }
 
-/* On phones each step's card settles just below the pinned screen */
-@media (max-width: 700px) {
-  :root:has(.ds-steps) {
-    scroll-snap-type: y proximity;
-  }
-}
-
-/* Lines left: in the gap before each step, how many are left and an aside on the step before */
+/*
+ * The counter (DevStory.vue): it starts as the title's "21 lines of code", travels to just above the
+ * screen and counts down there. The script places it; it's fixed so it can leave the title's flow.
+ */
 :where(.promo) {
-  .ds-steps > li {
-    position: relative;
-  }
-  /* "N lines left" and an aside, in the gap above a step, between short dotted lines */
-  .ds-gap {
-    position: absolute;
-    top: 0;
-    left: 0;
-    display: grid;
-    justify-items: start;
-    gap: 4px;
-    max-width: 100%;
-    translate: 0 -50%;
-    font: 15px/1.4 var(--cwa-font);
-    color: var(--cwa-para);
-    pointer-events: none;
-    opacity: 0;
-    transition: opacity .5s ease-out, translate .5s ease-out;
-  }
-  .ds-gap.ds-in {
-    opacity: 1;
-  }
-  .ds-gap-end {
-    top: auto;
-    bottom: 0;
-    translate: 0 50%;
-  }
-  .ds-gap::before,
-  .ds-gap::after {
-    content: "";
-    height: 5svh;
-    margin-left: 1ch;
-    border-left: 1px dotted var(--cwa-line-bold);
-  }
-  .ds-gap b {
-    font: 600 15px/1.4 var(--cwa-mono);
-    color: var(--cwa-teal);
-    font-variant-numeric: tabular-nums;
-  }
-  .ds-gap small {
-    font-size: 14px;
-    font-style: italic;
-    font-weight: 300;
-    color: var(--cwa-dim);
-  }
-  @media (prefers-reduced-motion: no-preference) {
-    .ds-gap:not(.ds-in) {
-      translate: 0 calc(-50% + 8px);
-    }
-  }
-  /* Steps not being read are dimmed, but not the number in the gap before them */
-  .ds-steps > li > :not(.ds-gap) {
+  .ds-body {
     opacity: .38;
     transition: opacity .3s;
   }
-  .ds-steps > li.ds-on > :not(.ds-gap) {
+  .ds-on > .ds-body {
     opacity: 1;
   }
-  @media (max-width: 700px) {
-    .ds-steps > li:first-child {
-      margin-top: 30svh;
+  .ds-count {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 3;
+    transform-origin: 0 0;
+    font-size: 18px;
+    pointer-events: none;
+    opacity: 0;
+  }
+  .ds-count.ds-live {
+    opacity: 1;
+    transition: opacity .6s ease-in-out;
+  }
+  .ds-count.ds-live.ds-gone {
+    opacity: 0;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .ds-count.ds-live {
+      transition: none;
     }
-    .ds-steps > li > :not(.ds-gap) {
+  }
+  .ds-count p {
+    max-width: none;
+    margin: 0;
+  }
+  .ds-tally {
+    color: var(--cwa-text);
+  }
+  /* Wrapped as the title is: the script gives it the title's width, scaled */
+  .ds-tally {
+    text-wrap: balance;
+  }
+  .ds-tally b {
+    position: relative;
+    display: inline-block;
+    font-weight: inherit;
+    font-variant-numeric: tabular-nums;
+  }
+  .ds-tally-main {
+    color: var(--cwa-teal);
+  }
+  /* Level complete: the 0 pops, and a soft teal glow goes out from behind it, under the words */
+  @media (prefers-reduced-motion: no-preference) {
+    .ds-pop .ds-tally b {
+      z-index: 0;
+      animation: ds-pop .55s cubic-bezier(.3, 1.8, .5, 1);
+    }
+    .ds-pop .ds-tally b::after,
+    .ds-pop .ds-tally b::before {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      inset: -.5em -.7em;
+      border-radius: 50%;
+      background: radial-gradient(closest-side, rgb(94 234 212 / .45), rgb(94 234 212 / .12) 60%, transparent);
+      opacity: 0;
+      animation: ds-ring .7s ease-out forwards;
+    }
+    .ds-pop .ds-tally b::before {
+      background: radial-gradient(closest-side, transparent 55%, rgb(94 234 212 / .35) 75%, transparent);
+      animation-delay: .1s;
+    }
+  }
+  @media (max-width: 700px) {
+    .ds-body {
       opacity: 1;
     }
-    /* Centred in the space between cards */
-    .ds-gap {
-      top: -18svh;
-      left: 50%;
-      justify-items: center;
-      width: max-content;
-      max-width: calc(100vw - 2 * var(--side));
-      translate: -50% -50%;
-      text-align: center;
+    .ds-count {
+      font-size: 14px;
     }
-    .ds-gap:not(.ds-in) {
-      translate: -50% calc(-50% + 8px);
+    /* Room above the pinned screen for the count and the switch */
+    .ds-stage {
+      --ds-row-gap: 8px;
+      padding-top: 72px;
     }
-    .ds-gap-end {
-      top: auto;
-      bottom: -18svh;
-      translate: -50% 50%;
-    }
-    .ds-gap::before,
-    .ds-gap::after {
-      height: 4svh;
-      margin-left: 0;
-    }
+  }
+}
+
+/* The count's level-complete moment */
+@keyframes ds-pop {
+  0% { scale: 1; }
+  40% { scale: 1.6; }
+  100% { scale: 1; }
+}
+@keyframes ds-ring {
+  0% { opacity: 1; scale: .3; }
+  100% { opacity: 0; scale: 1.9; }
+}
+
+/* Keyframes can't be nested in a rule, so they're all here */
+@keyframes ds-press {
+  from {
+    opacity: 0;
+    translate: 0 4px;
+  }
+}
+@keyframes ds-blink {
+  50% {
+    opacity: 0;
+  }
+}
+@keyframes ds-glow {
+  from {
+    color: #e4e4e7;
+    background: transparent;
+  }
+}
+@keyframes ds-ghost {
+  from {
+    outline-color: transparent;
+  }
+}
+@keyframes ds-in {
+  from {
+    opacity: 0;
+    translate: -8px 0;
+  }
+}
+@keyframes ds-chrome-in {
+  from {
+    opacity: 0;
+    translate: 0 -7px;
+  }
+}
+@keyframes ds-chrome-fade {
+  from {
+    opacity: 0;
   }
 }

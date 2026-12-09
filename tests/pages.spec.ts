@@ -205,7 +205,7 @@ test('developers - the screen follows the story as it scrolls past', async ({ pa
     await page.goto('/built-for/developers')
     await page.waitForLoadState('networkidle')
     const story = page.locator('.ds')
-    const reach = (index: number) => page.locator(`[data-step="${index}"]`).evaluate((step) => {
+    const reach = (index: number) => page.locator(`[data-step="${index}"] .ds-body`).evaluate((step) => {
       // On phones a step opens just below the pinned screen, where its card comes to rest
       if (innerWidth < 701) {
         return step.scrollIntoView({ block: 'start' })
@@ -241,7 +241,7 @@ test('developers - each terminal ends with its last line in view', async ({ brow
     await page.goto(`${baseURL}/built-for/developers`)
     await page.waitForLoadState('networkidle')
     for (const index of [0, 2]) {
-      await page.locator(`[data-step="${index}"]`).evaluate((step) => {
+      await page.locator(`[data-step="${index}"] .ds-body`).evaluate((step) => {
         // On phones a step opens just below the pinned screen, where its card comes to rest
         if (innerWidth < 701) {
           return step.scrollIntoView({ block: 'start' })
@@ -269,21 +269,23 @@ test('developers - with reduced motion each step is shown finished', async ({ br
   await page.goto(`${baseURL}/built-for/developers`)
   await page.waitForLoadState('networkidle')
   await expect(page.locator('.ds-term-body')).toContainText('Admin:     admin / admin')
-  await page.locator('[data-step="4"]').evaluate(step => scrollTo(0, scrollY + step.getBoundingClientRect().top - innerHeight / 2 + step.clientHeight / 2))
+  await page.locator('[data-step="4"] .ds-body').evaluate(step => scrollTo(0, scrollY + step.getBoundingClientRect().top - innerHeight / 2 + step.clientHeight / 2))
   await expect(page.locator('.ds')).toHaveAttribute('data-screen', 'vue')
   await expect(page.locator('.ds-editor')).toContainText('useCwaResourceModel')
-  // The lines left to write, counted from the files: the gap before step 1 has them all
-  await expect(page.locator('.ds-gap b').first()).toHaveText(/^[1-9]\d*$/)
+  // The lines left to write, counted from the files, above the screen
+  await expect(page.locator('.ds-count .ds-tally')).toHaveText(/^Only [1-9]\d* lines of code to write\.$/)
   await expect(page.locator('.ds > .sr-only')).toHaveText(/^In total you wrote [1-9]\d* lines\.$/)
   // The switch shows what the code does
   await page.getByRole('button', { name: 'Result' }).click()
   await expect(page.locator('.ds-sign')).toContainText('Cheese, cut to order')
-  await page.locator('[data-step="3"]').evaluate(step => scrollTo(0, scrollY + step.getBoundingClientRect().top - innerHeight / 2 + step.clientHeight / 2))
+  // Step 4 keeps its code in sight: the migration and the API's answer come in under the file
+  await page.locator('[data-step="3"] .ds-body').evaluate(step => scrollTo(0, scrollY + step.getBoundingClientRect().top - innerHeight / 2 + step.clientHeight / 2))
   await expect(page.locator('.ds')).toHaveAttribute('data-screen', 'php')
-  await page.getByRole('button', { name: 'Result' }).click()
-  await expect(page.locator('.ds-json')).toContainText('/_api/component/signs/')
+  await expect(page.locator('.ds-switch')).toHaveCount(0)
+  await expect(page.locator('.ds-editor')).toContainText('Sign.php')
+  await expect(page.locator('.ds-under')).toContainText('/_api/component/signs')
   // Two open files are tabs: a click or the arrow keys show the other one, finished
-  await page.locator('[data-step="5"]').evaluate(step => scrollTo(0, scrollY + step.getBoundingClientRect().top - innerHeight / 2 + step.clientHeight / 2))
+  await page.locator('[data-step="5"] .ds-body').evaluate(step => scrollTo(0, scrollY + step.getBoundingClientRect().top - innerHeight / 2 + step.clientHeight / 2))
   await expect(page.locator('.ds')).toHaveAttribute('data-screen', 'add')
   const tabs = page.getByRole('tablist', { name: 'Open files' })
   await tabs.getByRole('tab', { name: 'ProductPageTemplate.vue' }).click()

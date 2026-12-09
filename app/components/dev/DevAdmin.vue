@@ -3,7 +3,7 @@ import type { CodeSample } from '#shared/code-samples'
 
 /*
  * What a step's code does, in a browser window drawn in HTML. `json` is the API's answer for a sign;
- * `inline` types into a sign on the home page. The last three are one shop page, made from the page
+ * `inline` types into a sign on Cheese & Co's home page. The last three are one shop page, made from the page
  * template, and each starts where the one before ended, so only what's new moves: `add` adds a Sign
  * through the Add dialog and saves it as a draft; `style` picks its style; `publish` changes its text
  * and publishes it, then shows a visitor's window, where the page says it's outdated until they
@@ -40,7 +40,7 @@ type Scene = {
   seen?: { text: string, sign: 'plain' | 'chalk' }
 }
 
-// The home page for the first two; the shop page, from the page template, for the rest
+// One site, Cheese & Co: its home page for the first two; its shop page, from the page template, for the rest
 const shop = computed(() => !['json', 'inline'].includes(props.step))
 
 const scene = computed<Scene>(() => {
@@ -82,7 +82,7 @@ const scene = computed<Scene>(() => {
       text: OLD_TEXT
     }
   }
-  // The client changes the draft's text and publishes it; then a visitor's window, which had no sign
+  // The client changes the draft's text and publishes it; then a visitor's window, showing the old sign
   const published = at(3300)
   const visitor = at(4000)
   return {
@@ -97,7 +97,7 @@ const scene = computed<Scene>(() => {
     selected: at(900) && !at(1300),
     visitor,
     notice: at(4900) && !at(6400),
-    seen: at(6400) ? { text: NEW_TEXT, sign: 'chalk' } : undefined
+    seen: at(6400) ? { text: NEW_TEXT, sign: 'chalk' } : { text: OLD_TEXT, sign: 'plain' }
   }
 })
 
@@ -186,10 +186,10 @@ onBeforeUnmount(() => observer?.disconnect())
                   <b data-c="update">Update</b>
                 </div>
                 <div class="ds-site-head">
-                  {{ shop ? 'Shop' : 'Home' }}
+                  Cheese &amp; Co
                 </div>
                 <div class="ds-page">
-                  <h4>{{ shop ? 'Our cheeses' : 'Welcome to CWA' }}</h4>
+                  <h4>{{ shop ? 'Our cheeses' : 'Welcome to Cheese & Co' }}</h4>
                   <p
                     v-if="who === 'visitor' && scene.seen"
                     class="ds-sign"
