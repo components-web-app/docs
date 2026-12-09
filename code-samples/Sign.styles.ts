@@ -1,12 +1,12 @@
 defineCwaConfig({
   styles: {
-    label: {
-      label: 'Cheese label',
-      classes: 'cheese-label'
+    chalk: {
+      label: 'Chalkboard',
+      classes: 'bg-black text-white'
     },
     ticket: {
       label: 'Price ticket',
-      classes: 'price-ticket'
+      classes: 'mx-auto basis-auto -rotate-2 bg-[#f4c95d] shadow-lg'
     }
   }
 })
