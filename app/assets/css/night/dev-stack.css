@@ -141,9 +141,9 @@
   fill: var(--cwa-text);
 }
 
-/* One fixed place for the words */
+/* One fixed place for the words, tall enough for the longest (Souin's) so nothing jumps */
 .dev-stack-panel {
-  min-height: 228px;
+  min-height: 200px;
   margin-top: var(--s4);
   padding-top: 22px;
   border-top: 1px solid var(--cwa-section-rule);
@@ -162,7 +162,7 @@
   color: var(--cwa-text);
 }
 .dev-stack-panel p {
-  max-width: 44em;
+  max-width: 60em;
   margin: 0;
   font-size: 17px;
   line-height: 1.6;
@@ -182,6 +182,7 @@
 .dev-stack-legend {
   display: flex;
   flex-wrap: wrap;
+  justify-content: center;
   align-items: center;
   gap: 14px 28px;
   margin-top: var(--s3);
@@ -249,6 +250,9 @@
     overflow-y: auto;
     background: var(--cwa-bg);
     box-shadow: 0 -24px 24px -12px var(--cwa-bg);
+  }
+  .dev-stack-legend {
+    justify-content: start;
   }
   .dev-stack-panel h3 {
     font-size: 19px;

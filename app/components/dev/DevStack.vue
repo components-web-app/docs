@@ -425,6 +425,15 @@ const DESKTOP = 'M2.25 5.25a3 3 0 0 1 3-3h13.5a3 3 0 0 1 3 3V15a3 3 0 0 1-3 3h-3
     </div>
 
     <div
+      class="dev-stack-legend"
+      aria-hidden="true"
+    >
+      <span><i class="swatch incl" />{{ labels.included }}</span>
+      <span><i class="swatch yours" />{{ labels.yours }}</span>
+      <span><i class="swatch choice" />{{ labels.choice }}</span>
+    </div>
+
+    <div
       ref="panel"
       class="dev-stack-panel"
       aria-live="polite"
@@ -449,15 +458,6 @@ const DESKTOP = 'M2.25 5.25a3 3 0 0 1 3-3h13.5a3 3 0 0 1 3 3V15a3 3 0 0 1-3 3h-3
         </div>
         <p>{{ labels.prompt }}</p>
       </template>
-    </div>
-
-    <div
-      class="dev-stack-legend"
-      aria-hidden="true"
-    >
-      <span><i class="swatch incl" />{{ labels.included }}</span>
-      <span><i class="swatch yours" />{{ labels.yours }}</span>
-      <span><i class="swatch choice" />{{ labels.choice }}</span>
     </div>
   </div>
 </template>
