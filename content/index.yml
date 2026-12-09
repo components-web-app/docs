@@ -19,9 +19,6 @@ steps:
   component:
     title: Add the <em><span class="_">front-end</span> component.</em>
     description: Your template file, and the styles your client can pick. A few lines of code, a little bit of styling, and that’s all.
-    more:
-      label: See the full files
-      to: /built-for/developers#files
   real:
     title: And it’s <em>real.</em>
     description: From wireframe to working page. Logins, drafts, editing and publishing were already there.
@@ -34,16 +31,10 @@ steps:
     title: They can’t break <em>your design.</em>
     description: They pick from the styles you made. No fonts or colour pickers.
     film: Price ticket is picked from the Style menu and the sign turns yellow.
-    more:
-      label: What your client can do
-      to: /built-for/content-managers
   draft:
     title: <em>It’s a draft</em> until the day they choose.
     description: Set a date and time for unpublished changes to go live.
     film: 12/12/2026 00:00 is typed as the go-live date and Schedule is clicked.
-    more:
-      label: How drafts and scheduling work
-      to: /features#publishing
   midnight:
     title: They can leave the desk. <em>It goes live automatically.</em>
     film: The person at the desk leaves and the lamp goes off. In the dark, the phone reaches 00:00 and the sign on the page changes by itself.

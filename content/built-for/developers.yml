@@ -53,11 +53,6 @@ files:
       path: api/src/Entity/Component/Sign.php
       at: [21.25, 38.788, 57.5, 17.576]
       phone: [24.103, 36.857, 51.795, 17.429]
-  links:
-    - label: Key Ideas
-      to: /getting-started/key-ideas
-    - label: Component Files
-      to: /nuxt-module/building-your-ui/creating-components
 first:
   title: From an empty folder to your own component.
   description: You need Docker with about 4 GiB of memory, Node 22.13 or later, and pnpm 12.
@@ -92,11 +87,6 @@ first:
       text: Add a Sign, type into it and publish. That’s your component, on a real page.
       src: dev-first-sign
       alt: 'The same site with the sign on the page: Christmas cheese, taste it before you buy it.'
-  links:
-    - label: Installation
-      to: /getting-started/installation
-    - label: Your First Component
-      to: /guides/your-first-component
 limits:
   title: Give them the keys. Keep the design.
   description: One sign at the top of the shop, and it has to be a price ticket.
@@ -105,11 +95,6 @@ limits:
   text: That’s all an editor can add here. Default is the plain version, with no style.
   alt: The Add a component window. It offers only Sign, and the Style menu has Default and Price ticket.
   api: The rules are checked by the API, not just the admin.
-  links:
-    - label: Categorise and Restrict
-      to: /nuxt-module/building-your-ui/categorise-and-restrict
-    - label: Component Groups › Limiting a Component’s UI and Styles
-      to: /api/components/component-groups#limiting-a-components-ui-and-styles
 map:
   title: Underneath, it’s Symfony and Nuxt.
   description: Built on API Platform and Nuxt. One container does the lot. Caddy handles HTTPS, with the cache, live updates and PHP built into it. Nuxt runs beside it. The teal parts are yours.
@@ -123,14 +108,7 @@ map:
       text: The API clears the cached pages that used that content, and Mercure tells any open browsers.
   ill: Two figures marked API Platform and Nuxt, holding up a bridge where the CWA logo is being built
   fold: 'Step by step: a request through the stack'
-  note: 'This is how the template sets it up. Busy sites on Kubernetes can move the cache and Mercure out of the container: <a href="/deployment/scaled-mode">Deployment › Scaled Mode</a>.'
-  links:
-    - label: How It All Works
-      to: /core-concepts/architecture
-    - label: Caching
-      to: /core-concepts/caching
-    - label: Real-Time Updates
-      to: /api/real-time
+  note: 'This is how the template sets it up. Busy sites on Kubernetes can move the cache and Mercure out of the container.'
 running:
   title: Your servers. Your code.
   tools: [Caddy, FrankenPHP, Souin, Mercure, Flysystem, Helm, GitLab]
@@ -138,60 +116,28 @@ running:
     - title: On one server
       label: Preview
       text: Docker Compose, with scripts to deploy, back up and restore. They haven’t run a production site yet, so try it on something small first.
-      links:
-        - label: Deploy to One Server
-          to: /deployment/one-server
     - title: On Kubernetes
       label: Supported
       text: A Helm chart, with GitLab or GitHub pipelines that build, test and deploy. You bring the cluster. Nuxt scales by itself. The API runs as one pod until you turn on scaled mode.
-      links:
-        - label: Deploying a CWA Site
-          to: /deployment
-        - label: Scaled Mode
-          to: /deployment/scaled-mode
 questions:
   title: The hard questions
   items:
     - title: Why not something else?
       text: Choose CWA if your team likes Symfony and Nuxt, or if editors need to work on a page together, or draft and schedule one component at a time.
-      links:
-        - label: How CWA Compares
-          to: /compare
     - title: What if the project stops?
       text: 'Your site keeps running, on your servers, with your content in your database. It’s all ordinary Symfony and Nuxt, and it’s all public and MIT licensed. Any developer who knows PHP and Nuxt can pick it up. Have a look at the code and see: the <a href="https://github.com/components-web-app/api-components-bundle">API bundle</a>, the <a href="https://github.com/components-web-app/cwa-nuxt-module">Nuxt module</a> and the <a href="https://github.com/components-web-app/components-web-app">template</a>.'
-      links:
-        - label: How It All Works › What CWA Is Built On
-          to: /core-concepts/architecture#what-cwa-is-built-on
     - title: How do I report a security problem?
       text: Privately, as each repository’s SECURITY.md explains. There’s no warranty or promised response time.
-      links:
-        - label: Releases › Versions and support
-          to: /getting-started/releases#versions-and-support
     - title: Can I move content in?
       text: Yes, with code. Write a PHP scaffold that creates the pages, components, files and redirects, or send it all to the REST API. Loading with <code>--append</code> adds to a site without emptying it.
-      links:
-        - label: Getting Started with Fixtures
-          to: /api/data-fixtures/getting-started
     - title: How do I test it?
       text: PHPUnit for the API and Playwright for the browser. The pipeline runs unit and functional tests. Turn on the browser tests and every deploy waits while they open your pages, sign in and reset a password. Tests for your own components are yours to write.
-      links:
-        - label: Browser Tests
-          to: /deployment/browser-tests
     - title: Is it fast?
       text: Pages are rendered on the server and cached, and a cached page never reaches PHP. Publishing clears only what changed. We won’t quote a score, because it would be for our site, not yours. Your project comes with a Lighthouse job and a k6 load test, so you can measure it.
-      links:
-        - label: Performance Audit
-          to: /deployment/performance-audit
     - title: Does it work with AI assistants?
       text: It’s ordinary PHP, Vue and CSS in predictable places, so an assistant can follow it. Point yours at <a href="/llms-full.txt">llms-full.txt</a>, which is all of these docs as plain text. The create command takes an option for every question, so it can run without prompts.
-      links:
-        - label: Installation › Answering the questions with options
-          to: /getting-started/installation#answering-the-questions-with-options
     - title: Already on Symfony?
       text: You can add CWA to your own app. You’ll need recent versions of PHP, Symfony and API Platform, and you set up the users, security and Mercure by hand.
-      links:
-        - label: Bundle Setup
-          to: /api/bundle-setup
 closing:
   title: Start with <em>one component.</em>
   links:

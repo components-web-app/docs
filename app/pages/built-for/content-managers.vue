@@ -78,11 +78,6 @@ defineOgImage('Docs.satori', {
         </div>
         <div class="act">
           <NightLinks :links="page.closing.links" />
-          <NightHtml
-            as="p"
-            class="small"
-            :html="page.closing.small"
-          />
         </div>
       </div>
     </section>

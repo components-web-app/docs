@@ -69,4 +69,3 @@ closing:
   links:
     - label: Try editing the cheese shop
       to: demo:cheese-shop
-  small: Like it? Send <a href="/built-for/developers">Built for Developers</a> to whoever builds your website.

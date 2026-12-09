@@ -54,7 +54,6 @@ const tile = (name: string) => `tile-${name.toLowerCase().replace('frankenphp', 
           :samples="samples"
           :alt="page.files.alt"
         />
-        <PromoDocs :links="page.files.links" />
       </div>
     </section>
 
@@ -112,7 +111,6 @@ const tile = (name: string) => `tile-${name.toLowerCase().replace('frankenphp', 
             </div>
           </li>
         </ol>
-        <PromoDocs :links="page.first.links" />
       </div>
     </section>
 
@@ -144,7 +142,6 @@ const tile = (name: string) => `tile-${name.toLowerCase().replace('frankenphp', 
           <p>{{ page.limits.text }}</p>
           <p>{{ page.limits.api }}</p>
         </div>
-        <PromoDocs :links="page.limits.links" />
       </div>
     </section>
 
@@ -189,7 +186,6 @@ const tile = (name: string) => `tile-${name.toLowerCase().replace('frankenphp', 
           class="note"
           :html="page.map.note"
         />
-        <PromoDocs :links="page.map.links" />
       </div>
     </section>
 
@@ -226,7 +222,6 @@ const tile = (name: string) => `tile-${name.toLowerCase().replace('frankenphp', 
             >
               <h3>{{ item.title }} <small>{{ item.label }}</small></h3>
               <p>{{ item.text }}</p>
-              <PromoDocs :links="item.links" />
             </div>
           </div>
         </div>

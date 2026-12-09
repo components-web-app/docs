@@ -100,7 +100,6 @@ const products = COMPARISON_CLOSEST.products.map(id => COMPARISON_PRODUCTS.find(
                 as="p"
                 :html="item.text"
               />
-              <PromoDocs :links="item.links" />
             </div>
           </div>
         </div>
@@ -155,7 +154,6 @@ const products = COMPARISON_CLOSEST.products.map(id => COMPARISON_PRODUCTS.find(
                 </tr>
               </tbody>
             </table>
-            <PromoDocs :links="page.fit.links" />
           </div>
         </div>
       </div>

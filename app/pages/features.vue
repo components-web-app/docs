@@ -82,7 +82,6 @@ const area = (id: string) => page.value.areas.find((item: { id: string }) => ite
               >
                 <h4>{{ item.title }}</h4>
                 <p>{{ item.text }}</p>
-                <SiteNavLink :link="item.link" />
               </li>
             </ul>
           </PromoFold>

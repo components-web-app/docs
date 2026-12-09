@@ -27,7 +27,7 @@ sections:
     code:
       sample: Sign.styles.ts
       caption: 'Sign.vue: the two styles'
-    small: Each box on your wireframe becomes a component like this one. Build it once, then restyle it for the next client. <a href="/built-for/developers">Built for Developers</a> has the whole file.
+    small: Each box on your wireframe becomes a component like this one. Build it once, then restyle it for the next client.
     clip:
       wide: styles-desktop
       tall: styles-portrait
@@ -35,7 +35,6 @@ sections:
       name: client picks a style for the sign
   - title: Fewer “can you just change this?” calls.
     text: New opening hours. A new team photo. A page for the summer sale. Your client does them on the page they’re looking at, and you get the calls about new work instead.
-    small: Send them <a href="/built-for/content-managers">Built for Content Managers</a> on handover day. It’s their guide.
     flip: true
     clip:
       wide: new-page-desktop
@@ -65,16 +64,10 @@ questions:
   items:
     - title: What skills do we need?
       text: PHP with Symfony for the back end, Vue with Nuxt for the front end, and someone comfortable with Docker to run it. A new project comes with the hosting setup and pipelines ready to configure. Your clients need no code at all.
-      links:
-        - label: Installation
-          to: /getting-started/installation
     - title: Can we get paid support?
       text: Yes. <a href="https://silverbackwebapps.com/">Silverback Web Apps</a> created CWA and maintain it. They can help with setup, upgrades and building components. Email <a href="mailto:hello@cwa.rocks">hello@cwa.rocks</a>.
     - title: What guarantees are there?
       text: It’s open source, so the code comes as it is, with no warranty or promised response time.
-      links:
-        - label: Releases › Versions and support
-          to: /getting-started/releases#versions-and-support
 fit:
   title: Is it right for you?
   good:
@@ -89,9 +82,6 @@ fit:
       - don’t have a developer
       - want hosting done for you
   caption: Beside the two closest products, as of December 2026
-  links:
-    - label: How CWA Compares
-      to: /compare
 closing:
   title: Show a client <em>tomorrow.</em>
   text: You’re signed in already, it’s private to your browser, and it’s deleted after 15 minutes without use.

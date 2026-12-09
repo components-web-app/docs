@@ -15,7 +15,6 @@ defineProps<{ items: { title: string, text: string, links?: { label: string, to:
           as="p"
           :html="item.text"
         />
-        <PromoDocs :links="item.links" />
       </div>
     </details>
   </div>

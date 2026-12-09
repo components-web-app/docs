@@ -42,407 +42,182 @@ areas:
     items:
       - title: Page editing
         text: "In-context editing: click something on the real page and change it there."
-        link:
-          label: The Admin Panel › Edit Mode
-          to: /core-concepts/admin-panel#edit-mode
       - title: Text editor
         text: A rich text editor that works on the page. It comes with the starter themes, and developers choose its buttons.
-        link:
-          label: Rich-Text Editor
-          to: /nuxt-module/component-helpers/rich-text-editor
       - title: New components
         text: Pick a component from a searchable list, with a description of each one.
-        link:
-          label: The Admin Panel › Adding a Component
-          to: /core-concepts/admin-panel#adding-a-component
       - title: Styles
         text: Choose from the looks your developer made, so the page always fits the design.
-        link:
-          label: Component Files › Style Variants
-          to: /nuxt-module/building-your-ui/creating-components#style-variants
       - title: Reordering
         text: Drag and drop, or use Move up and Move down. A drop can be undone.
-        link:
-          label: The Admin Panel › Reordering
-          to: /core-concepts/admin-panel#reordering
       - title: Moving
         text: Take a component from one page and put it on another.
-        link:
-          label: The Admin Panel › Moving a Component
-          to: /core-concepts/admin-panel#moving-a-component
       - title: Shared content
         text: Show one component in several places, and edit it once. You can see everywhere it’s used.
-        link:
-          label: The Admin Panel › Shared Components
-          to: /core-concepts/admin-panel#shared-components
       - title: See who’s editing
         text: See who else is on the page and what they’re working on.
-        link:
-          label: Real-Time Updates in Components › Co-Editing in the Admin
-          to: /nuxt-module/component-helpers/real-time-updates#co-editing-in-the-admin
       - title: Collaborative editing
         text: Two people can type in the same text at once, with each other’s cursors showing.
-        link:
-          label: Rich-Text Editor › Typing at the Same Time
-          to: /nuxt-module/component-helpers/rich-text-editor#typing-at-the-same-time
       - title: Conflict warnings
         text: If someone else changes the same field, you choose whose version to keep.
-        link:
-          label: Real-Time Updates in Components › When You’re Both Changing the Same Field
-          to: /nuxt-module/component-helpers/real-time-updates#when-youre-both-changing-the-same-field
       - title: Keyboard editing
         text: Tab to any component, then press Enter to select it.
-        link:
-          label: The Admin Panel › Edit Mode
-          to: /core-concepts/admin-panel#edit-mode
       - title: Dashboard
         text: One place for pages, data, routes, layouts, users and settings. It works on a phone too.
-        link:
-          label: Admin Panel Reference › The Dashboard
-          to: /nuxt-module/cwa-layer/admin-panel#the-dashboard
   - id: publishing
     title: Publishing
     description: Get it ready first, then choose when people see it.
     items:
       - title: Drafts
         text: Change part of a live page while visitors still see the published version.
-        link:
-          label: Draft & Publish Workflow
-          to: /core-concepts/draft-and-publish
       - title: Fix a live typo, keep your draft
         text: Turn on Edit published version to change the live words straight away. Your draft stays as it is.
-        link:
-          label: The Admin Panel › Scheduling a Publish
-          to: /core-concepts/admin-panel#scheduling-a-publish
       - title: Scheduling
         text: "Scheduled publishing: pick a date and time, and the change goes live by itself."
-        link:
-          label: The Admin Panel › Scheduling a Publish
-          to: /core-concepts/admin-panel#scheduling-a-publish
       - title: Page launches
         text: Schedule a whole page, and the pages under it wait until it’s live.
-        link:
-          label: The Admin Panel › Visibility
-          to: /core-concepts/admin-panel#visibility
       - title: Taking pages offline
         text: Hide a page without losing its address or its content.
-        link:
-          label: The Admin Panel › Visibility
-          to: /core-concepts/admin-panel#visibility
       - title: Publishing checks
         text: Let a draft be half finished, and ask for the missing parts before it’s published.
-        link:
-          label: Publishable › Publish-Only Validation
-          to: /api/components/annotations/publishable#publish-only-validation
       - title: Live updates
         text: When something is published, pages people already have open offer the new version.
-        link:
-          label: Real-Time Updates in Components
-          to: /nuxt-module/component-helpers/real-time-updates
       - title: Maintenance mode
         text: Close the site to visitors with one switch, while admins carry on working.
-        link:
-          label: Site Config & SEO › Maintenance Mode
-          to: /nuxt-module/configuration/site-config-and-seo#maintenance-mode
   - id: pages
     title: Pages and SEO
     description: Make pages, and help people find them.
     items:
       - title: New pages
         text: Editors make pages from your page templates, without a developer.
-        link:
-          label: Admin Panel Reference › Admin Routes
-          to: /nuxt-module/cwa-layer/admin-panel#admin-routes
       - title: Articles, events and products
         text: Design the page once. Each new record gets its own page.
-        link:
-          label: Dynamic Pages
-          to: /core-concepts/dynamic-pages
       - title: Nested pages
         text: Put pages inside pages, with addresses to match.
-        link:
-          label: Page Data & Nested Pages › Nested Pages
-          to: /api/dynamic-pages#nested-pages
       - title: Friendly URLs
         text: CWA suggests an address from the page’s title, and editors can change it.
-        link:
-          label: The Admin Panel › Editing a path
-          to: /core-concepts/admin-panel#editing-a-path
       - title: Redirects
         text: Change or move a page and its old address sends people to the new one. You can add your own too.
-        link:
-          label: The Admin Panel › Redirects
-          to: /core-concepts/admin-panel#redirects
       - title: Page titles
         text: Set the SEO title and meta description of every page.
-        link:
-          label: Site Config & SEO › Per-Page SEO
-          to: /nuxt-module/configuration/site-config-and-seo#per-page-seo
       - title: Sitemap
         text: An XML sitemap of every live page, kept up to date for you.
-        link:
-          label: Site Config & SEO › Sitemap
-          to: /nuxt-module/configuration/site-config-and-seo#sitemap
       - title: Share images
         text: An Open Graph image for every page, made from its title and description.
-        link:
-          label: Site Config & SEO › Default OG Image
-          to: /nuxt-module/configuration/site-config-and-seo#default-og-image
       - title: Canonical URLs
         text: Tell search engines which address is the real one.
-        link:
-          label: Site Config & SEO › Default Settings
-          to: /nuxt-module/configuration/site-config-and-seo#default-settings
       - title: Robots.txt
         text: Edit it in site settings, and choose whether AI crawlers are allowed.
-        link:
-          label: Site Config & SEO › Default Settings
-          to: /nuxt-module/configuration/site-config-and-seo#default-settings
       - title: Structured data
         text: Basic Schema.org data is on every page. Developers can add more.
-        link:
-          label: Site Config & SEO
-          to: /nuxt-module/configuration/site-config-and-seo
       - title: Server rendering
         text: Search engines and visitors get a finished page.
-        link:
-          label: How It All Works
-          to: /core-concepts/architecture
   - id: people
     title: People and logins
     description: Let the right people in.
     items:
       - title: Logins
         text: Sign in, sign out and stay signed in, with the pages already made.
-        link:
-          label: Auth Pages
-          to: /nuxt-module/cwa-layer/auth-pages
       - title: Password resets
         text: People ask for a link by email and choose a new password.
-        link:
-          label: User Emails › Password Reset Flow
-          to: /api/users/user-emails#password-reset-flow
       - title: Email verification
         text: Check that an address is real when someone joins or changes it.
-        link:
-          label: User Emails › Email Verification Flow
-          to: /api/users/user-emails#email-verification-flow
       - title: User accounts
         text: Add people, change their role or switch off an account.
-        link:
-          label: Admin Panel Reference › Admin Routes
-          to: /nuxt-module/cwa-layer/admin-panel#admin-routes
       - title: User roles
         text: Let someone edit content, manage users, or both.
-        link:
-          label: Admin Roles
-          to: /api/users/admin-roles
       - title: My account
         text: People change their own email address and password.
-        link:
-          label: Front-End Authentication › Changing Your Own Password and Email
-          to: /nuxt-module/authentication#changing-your-own-password-and-email
       - title: Private pages
         text: Keep pages for signed-in people, or for one role.
-        link:
-          label: Access Control › Route Security
-          to: /api/users/access-control#route-security
   - id: media
     title: Media and forms
     description: Pictures, files and messages.
     items:
       - title: Image uploads
         text: Choose a picture and see it on the page.
-        link:
-          label: Images & Media
-          to: /nuxt-module/component-helpers/images-and-uploads
       - title: Image resizing
         text: Each picture is made in several sizes as WebP, so phones don’t load a huge one.
-        link:
-          label: Images & Media › Responsive Images
-          to: /nuxt-module/component-helpers/images-and-uploads#responsive-images
       - title: Big photos
         text: Large photos are made smaller in the browser before they’re sent.
-        link:
-          label: Uploadable › Browser-Side Resizing
-          to: /api/components/annotations/uploadable#browser-side-resizing
       - title: Files and video
         text: Upload PDFs, video and other files, with as many file fields as you need.
-        link:
-          label: Images & Media › Video, PDF, and Other Files
-          to: /nuxt-module/component-helpers/images-and-uploads#video-pdf-and-other-files
       - title: Cloud storage
         text: Keep files on your server, in Google Cloud Storage or in S3.
-        link:
-          label: Uploadable › Flysystem Setup
-          to: /api/components/annotations/uploadable#flysystem-setup
       - title: Forms
         text: Developers build a form once, and editors place it on any page.
-        link:
-          label: Working with Forms
-          to: /nuxt-module/component-helpers/forms
       - title: Form checks
         text: Mistakes show while people fill in the form, using the same rules as the server.
-        link:
-          label: Working with Forms › Validation Internals
-          to: /nuxt-module/component-helpers/forms#validation-internals
       - title: Lists and search
         text: Show a list of articles or products, with pages, sorting and a search box.
-        link:
-          label: Collections & Pagination
-          to: /nuxt-module/component-helpers/collections-and-pagination
   - id: developers
     title: For developers
     description: It’s a Symfony app and a Nuxt app, and both are yours.
     items:
       - title: Your own components
         text: Write a PHP class and a Vue file. The editing tools are already there.
-        link:
-          label: Your First Component
-          to: /guides/your-first-component
       - title: The API
         text: A REST API for your content, with filters, sorting and pagination.
-        link:
-          label: API Bundle Overview
-          to: /api
       - title: API docs
         text: OpenAPI and Hydra docs are made from your classes.
-        link:
-          label: How It All Works
-          to: /core-concepts/architecture
       - title: Content rules
         text: Choose which components, designs and styles go where, and how many. The API enforces them.
-        link:
-          label: Categorise and Restrict
-          to: /nuxt-module/building-your-ui/categorise-and-restrict
       - title: Several designs
         text: Give one component more than one design, and let editors switch.
-        link:
-          label: Alternative UI Variants
-          to: /guides/alternative-ui-variants
       - title: Admin fields
         text: Ready-made inputs, selects, date pickers and uploads for your editing tabs.
-        link:
-          label: Component Files › The Kit Fields
-          to: /nuxt-module/building-your-ui/creating-components#the-kit-fields
       - title: Code generators
         text: Commands that write the first version of a component for you.
-        link:
-          label: CLI Generator
-          to: /nuxt-module/building-your-ui/cwa-cli
       - title: Starter themes
         text: Add ready-made components and a blog to a new project with one command.
-        link:
-          label: CWA template › Themes
-          to: https://github.com/components-web-app/components-web-app#themes
       - title: Extensions
         text: Package components, admin pages and settings to use on your next site.
-        link:
-          label: Extending the CWA
-          to: /extending-the-cwa
       - title: Content as code
         text: Build a site’s first pages in PHP, or write that PHP from a site you already have.
-        link:
-          label: Generating Fixtures
-          to: /api/data-fixtures/generating-fixtures
       - title: Real-time events
         text: Send your own live updates through Mercure.
-        link:
-          label: Real-Time Updates (Mercure) › Publishing your own updates
-          to: /api/real-time#publishing-your-own-updates
       - title: Offline support
         text: Pages you’ve visited keep working if the signal drops while the site is open.
-        link:
-          label: Progressive Web App & Offline
-          to: /nuxt-module/pwa
       - title: Debugging
         text: A CWA panel in Symfony’s profiler shows routes, drafts and cache clearing.
-        link:
-          label: Debugging & Errors
-          to: /api/debugging
   - id: speed
     title: Speed
     description: Quick for visitors, even on a busy day.
     items:
       - title: Seriously fast pages
         text: Pages are served from cache, and publishing clears only the pages that use what changed.
-        link:
-          label: Caching
-          to: /core-concepts/caching
       - title: Scales with your traffic
         text: On Kubernetes, more copies of Nuxt start by themselves when it’s busy. The API does the same once you turn on scaled mode.
-        link:
-          label: Kubernetes & Helm › Autoscaling
-          to: /deployment/kubernetes#autoscaling
       - title: Light on servers
         text: A page served from cache doesn’t touch PHP, Nuxt or the database.
-        link:
-          label: Page Caching
-          to: /nuxt-module/page-caching
       - title: Cloudflare
         text: Keep pages in Cloudflare’s cache too, and publishing clears them there as well.
-        link:
-          label: Cloudflare
-          to: /deployment/cloudflare
       - title: High availability
         text: Run several copies of the API, so losing one doesn’t take the site down.
-        link:
-          label: Scaled Mode
-          to: /deployment/scaled-mode
   - id: running
     title: Running it
     description: On your own servers, with the hard parts set up.
     items:
       - title: Docker
         text: The whole site runs on your laptop with one command.
-        link:
-          label: Installation
-          to: /getting-started/installation
       - title: Deploy pipelines
         text: GitLab and GitHub pipelines that build, test and deploy.
-        link:
-          label: CI/CD
-          to: /deployment/ci-cd
       - title: Review apps
         text: Give a branch its own site, to check before it goes live.
-        link:
-          label: CI/CD
-          to: /deployment/ci-cd
       - title: Kubernetes
         text: A Helm chart you own, ready for your cluster.
-        link:
-          label: Kubernetes & Helm
-          to: /deployment/kubernetes
       - title: One server
         text: Run it with Docker Compose on one server. This is a preview for now.
-        link:
-          label: Deploy to One Server
-          to: /deployment/one-server
       - title: Safe database changes
         text: See the SQL first, take a backup, and migrate before the new version starts.
-        link:
-          label: Migrations and Backups
-          to: /deployment/migrations-and-backups
       - title: Rate limits
         text: Floods of made-up addresses are stopped before they reach your app.
-        link:
-          label: Origin Protection
-          to: /deployment/origin-protection
       - title: Error emails
         text: Get an email when the API fails.
-        link:
-          label: Kubernetes & Helm › Error mail
-          to: /deployment/kubernetes#error-mail
       - title: Clean-up
         text: Find content and files that nothing uses any more, and delete them.
-        link:
-          label: Maintenance
-          to: /nuxt-module/cwa-layer/maintenance
       - title: Test tools
         text: Browser tests, load tests and Lighthouse audits are in the template.
-        link:
-          label: Browser Tests
-          to: /deployment/browser-tests
 closing:
   title: The quickest way to see it is <em>to edit something.</em>
   links:

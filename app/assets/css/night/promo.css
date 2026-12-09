@@ -170,32 +170,17 @@
     background: var(--cwa-bg);
   }
 
-  /* Links: one style, teal with a dark teal underline. Docs links are last in a section, with an arrow */
-  :is(.docs, .small, .more-sites, .srcs) a,
+  /* Links: one style, teal with a dark teal underline */
+  :is(.small, .more-sites, .srcs) a,
   p > a {
     color: var(--cwa-teal);
     text-decoration: underline;
     text-decoration-color: var(--cwa-teal-deep);
     text-underline-offset: .25em;
   }
-  :is(.docs, .small, .more-sites, .srcs) a:hover,
+  :is(.small, .more-sites, .srcs) a:hover,
   p > a:hover {
     color: var(--cwa-text);
-  }
-  .docs {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0 2em;
-    max-width: none;
-    margin-top: var(--s5);
-    font-size: 16px;
-    line-height: 24px;
-  }
-  .docs a {
-    padding: 10px 0;
-  }
-  .docs a::after {
-    content: " →";
   }
   .small {
     margin-top: var(--s3);
@@ -435,6 +420,13 @@
   }
   .seg button:hover {
     color: var(--cwa-text);
+  }
+  .which .seg {
+    position: relative;
+    z-index: 1;
+  }
+  .which :is(.pic, .files) {
+    margin-top: -1px;
   }
   .seg [aria-selected=true] {
     border-bottom-color: var(--cwa-teal);
@@ -839,9 +831,6 @@
     font-size: 16px;
     color: var(--cwa-muted);
   }
-  .under .docs {
-    margin-top: var(--s3);
-  }
 
   /* The illustrations: flat teal figures on a round disc, where there's no clip */
   .ill {
@@ -913,9 +902,6 @@
   }
   :is(.hosts, .facts) p {
     margin-top: 10px;
-  }
-  .ref .docs {
-    margin-top: var(--s2);
   }
   .facts {
     display: grid;
@@ -1047,9 +1033,6 @@
   .fit li::before {
     content: "– ";
     color: var(--cwa-teal);
-  }
-  .ref .fit + .docs {
-    margin-top: var(--s4);
   }
   .cmp {
     width: 100%;
@@ -1757,10 +1740,6 @@
       grid-template-columns: minmax(0, 1fr);
       gap: var(--s3);
       margin-top: var(--s3);
-    }
-    .docs {
-      display: grid;
-      margin-top: var(--s4);
     }
     .feat .wrap,
     .ghead,

@@ -89,10 +89,6 @@ useDottedLine(art, line => root.value && homeLine(root.value, line))
               alt="Nuxt"
             >
           </div>
-          <SiteNavLink
-            class="more"
-            :link="steps.component.more"
-          />
         </div>
         <HomeCode clip="vue">
           <NightCode
@@ -142,10 +138,6 @@ useDottedLine(art, line => root.value && homeLine(root.value, line))
             :html="steps.design.title"
           />
           <p>{{ steps.design.description }}</p>
-          <SiteNavLink
-            class="more"
-            :link="steps.design.more"
-          />
         </div>
         <figure class="sharp">
           <HomeFilm
@@ -162,10 +154,6 @@ useDottedLine(art, line => root.value && homeLine(root.value, line))
             :html="steps.draft.title"
           />
           <p>{{ steps.draft.description }}</p>
-          <SiteNavLink
-            class="more"
-            :link="steps.draft.more"
-          />
         </div>
         <figure class="sharp">
           <HomeFilm

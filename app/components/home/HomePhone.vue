@@ -55,10 +55,6 @@ const features = computed(() => [...props.page.flood.big, ...props.page.flood.la
           path="Sign.vue"
           short
         />
-        <SiteNavLink
-          class="more"
-          :link="steps.component.more"
-        />
       </div>
     </section>
 
