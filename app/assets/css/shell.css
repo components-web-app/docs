@@ -92,9 +92,7 @@ html:is(.dark, .night) .site-footer {
   margin-right: auto;
   font-weight: 500;
 }
-.site-header :is(nav a, nav button, .docs-menu, .icons a, .icons button):hover,
-.site-panel nav > a:hover,
-.site-panel .indent a:hover,
+.site-header :is(nav > a, .menu > button, .docs-menu, .icons a, .icons button):hover,
 .site-panel .more > *:hover,
 .site-footer a:hover {
   color: var(--shell-teal);
@@ -107,17 +105,18 @@ html:is(.dark, .night) .site-footer {
   outline: 2px solid var(--shell-text);
   outline-offset: 3px;
 }
-.built-for {
+/* The header's menus: a button that opens a panel of links in groups */
+.menu {
   position: relative;
 }
-.built-for button {
+.menu > button {
   display: flex;
   align-items: center;
   gap: 8px;
   padding: 8px 0;
   cursor: pointer;
 }
-.built-for svg {
+.menu > button svg {
   width: 11px;
   height: 8px;
   fill: none;
@@ -125,29 +124,90 @@ html:is(.dark, .night) .site-footer {
   stroke-width: 1.6;
   transition: transform .15s;
 }
-.built-for [aria-expanded=true] svg {
+.menu > [aria-expanded=true] svg {
   transform: rotate(180deg);
 }
-#built-for-menu,
-.drop-menu {
+.site-header .menu-panel {
   position: absolute;
-  top: calc(100% + 8px);
-  left: -20px;
-  padding: 8px 0;
-  background: var(--shell-panel);
+  top: calc(100% + 13px);
+  left: -24px;
+  display: grid;
+  gap: 20px;
+  padding: 20px 12px 12px;
   border: 1px solid var(--shell-line);
+  background: var(--shell-panel);
+  box-shadow: 0 24px 48px rgb(0 0 0 / .28);
+  white-space: normal;
+  font-weight: 400;
 }
-#built-for-menu a,
-.drop-menu a {
+.menu-group > b {
   display: block;
-  padding: 10px 20px;
+  margin: 0 12px 6px;
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 500;
+  color: var(--shell-muted);
 }
-.drop-menu small {
+.menu-group + .menu-group {
+  padding-top: 18px;
+  border-top: 1px solid var(--shell-line);
+}
+.menu-items {
+  display: grid;
+  grid-template-columns: 420px;
+}
+.site-header :is(.menu-docs, .menu-site) .menu-items {
+  grid-template-columns: repeat(2, 320px);
+}
+.menu-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 10px 12px;
+}
+.menu-item .tile {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--shell-line);
+  background: var(--shell-bg);
+  color: var(--shell-text);
+}
+.menu-item .tile .iconify {
+  width: 20px;
+  height: 20px;
+}
+.menu-item strong {
   display: block;
+  font-size: 16px;
+  line-height: 22px;
+  font-weight: 600;
+  color: var(--shell-text);
+}
+.menu-item small {
+  display: block;
+  margin-top: 2px;
   font-size: 14px;
   line-height: 20px;
-  font-weight: 400;
   color: var(--shell-muted);
+}
+.site-header .menu-item:hover,
+.site-panel .menu-item:hover {
+  background: color-mix(in srgb, var(--shell-text) 7%, transparent);
+  color: inherit;
+}
+.menu-item:hover .tile {
+  border-color: color-mix(in srgb, var(--shell-text) 40%, transparent);
+}
+.menu-item.router-link-active strong {
+  text-decoration: underline;
+  text-decoration-color: var(--shell-muted);
+  text-underline-offset: .25em;
+}
+:is(.site-header, .site-panel) .menu-item:focus-visible {
+  outline-offset: -2px;
 }
 :is(.site-header, .site-panel) .buttons {
   display: flex;
@@ -246,8 +306,8 @@ html.menu-open body {
   right: 0;
   bottom: 0;
   z-index: 55;
-  width: min(300px, 86vw);
-  padding: 56px 20px 20px;
+  width: min(420px, 100vw);
+  padding: 0 20px 20px;
   overflow: auto;
   overscroll-behavior: contain;
   background: var(--shell-panel);
@@ -264,36 +324,58 @@ html.menu-open body {
   visibility: visible;
   transition: transform .3s ease;
 }
-.site-panel nav > a,
-.site-panel .indent a {
-  display: block;
-  padding: 10px 0;
+.panel-top {
+  position: sticky;
+  z-index: 1;
+  top: 0;
+  height: 64px;
+  margin: 0 -20px -8px;
+  background: var(--shell-panel);
 }
-.site-panel b {
-  display: block;
-  padding: 4px 0;
-  font-size: 12px;
-  line-height: 18px;
-  font-weight: 400;
+/* The phone menu: the same groups, open, each under a heading, and the buttons at the bottom */
+.site-panel .menu-group > b {
+  margin: 0 0 4px;
+  padding-top: 20px;
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 600;
+  letter-spacing: .02em;
   color: var(--shell-muted);
 }
-.site-panel .indent {
-  padding-left: 15px;
-  border-left: 1px solid var(--shell-line);
-}
-.site-panel hr {
-  height: 1px;
-  margin: 9px 0 5px;
+.site-panel .menu-group + .menu-group {
+  padding-top: 0;
   border: 0;
-  background: var(--shell-line);
+}
+.site-panel .menu-panel + .menu-panel {
+  margin-top: 12px;
+  border-top: 1px solid var(--shell-line);
+}
+.site-panel .menu-items {
+  grid-template-columns: minmax(0, 1fr);
+}
+.site-panel .menu-item {
+  margin: 0 -10px;
+  padding: 10px;
+}
+.site-panel .menu-item .tile {
+  width: 36px;
+  height: 36px;
+}
+.panel-foot {
+  position: sticky;
+  bottom: -20px;
+  margin: 24px -20px -20px;
+  padding: 14px 20px 10px;
+  border-top: 1px solid var(--shell-line);
+  background: var(--shell-panel);
 }
 .site-panel .buttons {
   gap: 8px;
-  margin: 14px 0 6px;
+  margin-bottom: 4px;
 }
 .site-panel .buttons a {
   flex: 1;
-  padding: 8px 4px;
+  padding: 10px 4px;
   line-height: 22px;
   text-align: center;
 }
@@ -445,37 +527,6 @@ html.night .site-footer {
 }
 .docs-bar .site-menu button:hover {
   color: var(--shell-teal);
-}
-.docs-bar .drop-menu {
-  left: -12px;
-  min-width: 260px;
-}
-.docs-bar .drop-menu b {
-  display: block;
-  padding: 10px 20px 2px;
-  font-size: 12px;
-  font-weight: 400;
-  color: var(--shell-muted);
-}
-.docs-bar .drop-menu b ~ a:not(.try) {
-  padding-left: 32px;
-}
-.docs-bar .drop-menu b ~ a:not(.try, [href*=built-for]) {
-  padding-left: 20px;
-}
-.docs-bar .drop-menu .try {
-  margin: 10px 20px 8px;
-  padding: 6px 14px;
-  border: 1px solid var(--shell-teal);
-  background: var(--shell-teal);
-  color: var(--shell-on-teal);
-  font-size: 15px;
-  font-weight: 600;
-  text-align: center;
-}
-.docs-bar .drop-menu .try:hover {
-  color: var(--shell-on-teal);
-  opacity: .9;
 }
 .docs-search {
   display: flex;

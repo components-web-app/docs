@@ -8,9 +8,9 @@ export type SiteLink = {
 
 /** The Built for menu: header, phone menu and footer. */
 export const builtForLinks: SiteLink[] = [
-  { label: 'Developers', to: '/built-for/developers', note: 'One PHP class and one Vue file' },
-  { label: 'Agencies', to: '/built-for/agencies', note: 'Sites your clients can edit themselves' },
-  { label: 'Content managers', to: '/built-for/content-managers', note: 'Edit the real page, then publish' }
+  { label: 'Developers', to: '/built-for/developers', note: 'Make the components in PHP and Vue' },
+  { label: 'Agencies', to: '/built-for/agencies', note: 'Hand over a site your clients can edit' },
+  { label: 'Content managers', to: '/built-for/content-managers', note: 'Change your website by clicking on it and typing' }
 ]
 
 /** The rest of the main navigation, the same on every page. */
@@ -19,6 +19,74 @@ export const siteLinks: SiteLink[] = [
   { label: 'Compare', to: '/compare' },
   { label: 'Docs', to: '/getting-started' }
 ]
+
+/** One link in the header's menus: an icon, the page's name and one line from its own copy. */
+export type MenuItem = SiteLink & { icon: string, note: string }
+export type MenuGroup = { heading?: string, items: MenuItem[] }
+export type HeaderMenu = { id: string, label: string, groups: MenuGroup[] }
+
+const BUILT_FOR_ICONS: Record<string, string> = {
+  '/built-for/developers': 'i-heroicons-code-bracket',
+  '/built-for/agencies': 'i-heroicons-briefcase',
+  '/built-for/content-managers': 'i-heroicons-pencil-square'
+}
+
+/** The header's menus, on wide screens and in the phone menu. */
+export const headerMenus: HeaderMenu[] = [
+  {
+    id: 'built-for',
+    label: 'Built for',
+    groups: [{
+      heading: 'By role',
+      items: builtForLinks.map(link => ({ ...link, note: link.note!, icon: BUILT_FOR_ICONS[link.to]! }))
+    }]
+  },
+  {
+    id: 'product',
+    label: 'Product',
+    groups: [{
+      items: [
+        { label: 'Features', to: '/features', icon: 'i-heroicons-squares-2x2', note: 'Editing, drafts, scheduling, SEO, logins and more' },
+        { label: 'Compare', to: '/compare', icon: 'i-heroicons-scale', note: 'CWA side by side with WordPress, Storyblok and others' },
+        { label: 'Try it live', to: 'demo', target: '_blank', icon: 'i-heroicons-cursor-arrow-rays', note: 'Edit a CWA site yourself. No sign-up.' }
+      ]
+    }]
+  },
+  {
+    id: 'docs',
+    label: 'Docs',
+    groups: [
+      {
+        heading: 'Documentation',
+        items: [
+          { label: 'Getting started', to: '/getting-started', icon: 'i-heroicons-rocket-launch', note: 'Install CWA and sign in to your first site' },
+          { label: 'Guides', to: '/guides', icon: 'i-heroicons-map', note: 'Build a small site, from a layout to a dynamic page' },
+          { label: 'Core concepts', to: '/core-concepts', icon: 'i-heroicons-light-bulb', note: 'How a CWA site works, from the request to the admin' },
+          { label: 'API', to: '/api', icon: 'i-heroicons-server-stack', note: 'The Symfony bundle and the resources it registers' },
+          { label: 'Nuxt module', to: '/nuxt-module', icon: 'i-heroicons-puzzle-piece', note: 'What @cwa/nuxt does, part by part' },
+          { label: 'Deployment', to: '/deployment', icon: 'i-heroicons-cloud-arrow-up', note: 'One server with Docker Compose, or Kubernetes' }
+        ]
+      },
+      {
+        heading: 'Keep up',
+        items: [
+          { label: 'Quiz', to: '/quiz', icon: 'i-heroicons-academic-cap', note: 'Up to ten short questions about CWA' },
+          { label: 'Releases', to: '/getting-started/releases', icon: 'i-heroicons-tag', note: 'The latest bundle, module and template releases' }
+        ]
+      }
+    ]
+  }
+]
+
+/** The docs bar's own menu of the site's pages: the docs' sections are already in the bar. */
+export const siteMenu: HeaderMenu = {
+  id: 'site',
+  label: 'cwa.rocks',
+  groups: [
+    { heading: 'Built for', items: headerMenus[0]!.groups[0]!.items },
+    { heading: 'Product', items: headerMenus[1]!.groups[0]!.items }
+  ]
+}
 
 /** Demo sites: the choice of both, the cheese shop, and the playground (which the docs link to). */
 export const TRY_URL = 'https://trycwa.com/'

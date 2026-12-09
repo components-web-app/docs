@@ -62,40 +62,70 @@ const bar = ref<HTMLElement | null>(null)
 const burger = ref<HTMLElement | null>(null)
 const panelElement = ref<HTMLElement | null>(null)
 
-// The Built for menu
-const builtFor = ref<HTMLElement | null>(null)
-const builtForOpen = ref(false)
+/*
+ * The header's menus. A click opens and closes one; on a wide screen a mouse resting on its
+ * name opens it after a moment, and leaving closes it again unless it was clicked. Escape
+ * closes it and puts the focus back on its button; the arrow keys move through its links.
+ */
+const openMenu = ref<string | null>(null)
+let openedByHover = false
+let hoverTimer: ReturnType<typeof setTimeout> | undefined
 
-function builtForLinkElements() {
-  return [...(builtFor.value?.querySelectorAll<HTMLElement>('.drop-menu a') ?? [])]
+function toggleMenu(id: string) {
+  clearTimeout(hoverTimer)
+  if (openMenu.value === id && !openedByHover) openMenu.value = null
+  else openMenu.value = id
+  openedByHover = false
 }
-async function onBuiltForKey(event: KeyboardEvent) {
-  if (event.key === 'Escape' && builtForOpen.value) {
-    builtForOpen.value = false
-    builtFor.value?.querySelector('button')?.focus()
+function hoverIn(id: string, event: PointerEvent) {
+  if (event.pointerType !== 'mouse') return
+  clearTimeout(hoverTimer)
+  if (openMenu.value === id) return
+  hoverTimer = setTimeout(() => {
+    openMenu.value = id
+    openedByHover = true
+  }, openMenu.value ? 0 : 200)
+}
+function hoverOut(event: PointerEvent) {
+  if (event.pointerType !== 'mouse') return
+  clearTimeout(hoverTimer)
+  if (!openedByHover) return
+  hoverTimer = setTimeout(() => openMenu.value = null, 300)
+}
+function closeMenu() {
+  clearTimeout(hoverTimer)
+  openMenu.value = null
+}
+async function onMenuKey(id: string, event: KeyboardEvent) {
+  const holder = event.currentTarget as HTMLElement
+  if (event.key === 'Escape' && openMenu.value === id) {
+    closeMenu()
+    holder.querySelector('button')?.focus()
     return
   }
   const step = event.key === 'ArrowDown' ? 1 : event.key === 'ArrowUp' ? -1 : 0
   if (!step) return
   event.preventDefault()
-  builtForOpen.value = true
+  openMenu.value = id
+  openedByHover = false
   await nextTick()
-  const items = builtForLinkElements()
+  const items = [...holder.querySelectorAll<HTMLElement>('.menu-panel a')]
   const index = items.indexOf(document.activeElement as HTMLElement)
   items[index < 0 ? (step > 0 ? 0 : items.length - 1) : (index + step + items.length) % items.length]?.focus()
 }
-function onBuiltForBlur(event: FocusEvent) {
-  if (event.relatedTarget && !builtFor.value?.contains(event.relatedTarget as Node)) builtForOpen.value = false
+function onMenuBlur(event: FocusEvent) {
+  const holder = event.currentTarget as HTMLElement
+  if (event.relatedTarget && !holder.contains(event.relatedTarget as Node)) closeMenu()
 }
 function onDocumentClick(event: MouseEvent) {
-  if (!builtFor.value?.contains(event.target as Node)) builtForOpen.value = false
+  if (!(event.target as Element).closest?.('.menu')) closeMenu()
 }
 
 // The panel on the right: on docs pages the docs, then the site's links
 const panel = ref<'site' | null>(null)
 let opener: HTMLElement | null = null
 
-const { scrolled, update } = useSlidingHeader([bar, burger], () => builtForOpen.value || !!panel.value)
+const { scrolled, update } = useSlidingHeader([bar, burger], () => !!openMenu.value || !!panel.value)
 
 function openPanel(event: Event) {
   opener = event.currentTarget as HTMLElement
@@ -127,7 +157,7 @@ watch(() => route.fullPath, () => {
   // Following a link puts the focus on the new page, not back on the button
   opener = null
   panel.value = null
-  builtForOpen.value = false
+  closeMenu()
 })
 
 function onKey(event: KeyboardEvent) {
@@ -197,50 +227,29 @@ function askAi() {
     </NuxtLink>
     <template v-if="docsBar">
       <div
-        ref="builtFor"
-        class="built-for site-menu"
-        @keydown="onBuiltForKey"
-        @focusout="onBuiltForBlur"
+        class="menu site-menu"
+        @keydown="onMenuKey('site', $event)"
+        @focusout="onMenuBlur"
+        @pointerenter="hoverIn('site', $event)"
+        @pointerleave="hoverOut"
       >
         <button
           type="button"
-          :aria-expanded="builtForOpen"
-          aria-controls="site-menu"
+          :aria-expanded="openMenu === 'site'"
+          aria-controls="menu-site"
           aria-label="The CWA site"
-          @click="builtForOpen = !builtForOpen"
+          @click="toggleMenu('site')"
         >
           cwa.rocks<svg
             viewBox="0 0 12 8"
             aria-hidden="true"
           ><path d="M1 1.5l5 5 5-5" /></svg>
         </button>
-        <div
-          v-show="builtForOpen"
-          id="site-menu"
-          class="drop-menu"
-        >
-          <NuxtLink to="/">
-            Home
-          </NuxtLink>
-          <b>Built for</b>
-          <SiteNavLink
-            v-for="link in builtForLinks"
-            :key="link.to"
-            :link="link"
-            note
-          />
-          <SiteNavLink
-            v-for="link in siteLinks.filter(item => item.to !== START_PATH)"
-            :key="link.to"
-            :link="link"
-          />
-          <a
-            class="try"
-            :href="TRY_URL"
-            target="_blank"
-            rel="noopener"
-          >Try it live</a>
-        </div>
+        <SiteMenuPanel
+          v-show="openMenu === 'site'"
+          id="menu-site"
+          :menu="siteMenu"
+        />
       </div>
       <DocsVersionSwitcher class="version" />
 
@@ -300,40 +309,31 @@ function askAi() {
 
       <nav aria-label="Main">
         <div
-          ref="builtFor"
-          class="built-for"
-          @keydown="onBuiltForKey"
-          @focusout="onBuiltForBlur"
+          v-for="menu in headerMenus"
+          :key="menu.id"
+          class="menu"
+          @keydown="onMenuKey(menu.id, $event)"
+          @focusout="onMenuBlur"
+          @pointerenter="hoverIn(menu.id, $event)"
+          @pointerleave="hoverOut"
         >
           <button
             type="button"
-            :aria-expanded="builtForOpen"
-            aria-controls="built-for-menu"
-            @click="builtForOpen = !builtForOpen"
+            :aria-expanded="openMenu === menu.id"
+            :aria-controls="`menu-${menu.id}`"
+            @click="toggleMenu(menu.id)"
           >
-            Built for<svg
+            {{ menu.label }}<svg
               viewBox="0 0 12 8"
               aria-hidden="true"
             ><path d="M1 1.5l5 5 5-5" /></svg>
           </button>
-          <div
-            v-show="builtForOpen"
-            id="built-for-menu"
-            class="drop-menu"
-          >
-            <SiteNavLink
-              v-for="link in builtForLinks"
-              :key="link.to"
-              :link="link"
-              note
-            />
-          </div>
+          <SiteMenuPanel
+            v-show="openMenu === menu.id"
+            :id="`menu-${menu.id}`"
+            :menu="menu"
+          />
         </div>
-        <SiteNavLink
-          v-for="link in siteLinks"
-          :key="link.to"
-          :link="link"
-        />
       </nav>
 
       <div class="buttons">
@@ -430,6 +430,8 @@ function askAi() {
     class="site-panel"
     :inert="!panel"
   >
+    <!-- Keeps the menu clear of the close button as it scrolls -->
+    <div class="panel-top" />
     <nav
       v-if="isDocsPage"
       aria-label="Docs"
@@ -443,26 +445,25 @@ function askAi() {
         :default-open="true"
       />
     </nav>
-    <nav aria-label="Menu">
-      <b id="panel-built-for">Built for</b>
-      <div
-        class="indent"
-        role="group"
-        aria-labelledby="panel-built-for"
-      >
-        <SiteNavLink
-          v-for="link in builtForLinks"
-          :key="link.to"
-          :link="link"
-        />
-      </div>
-      <hr>
-      <SiteNavLink
-        v-for="link in siteLinks"
-        :key="link.to"
-        :link="link"
+    <nav
+      aria-label="Menu"
+      class="panel-menus"
+    >
+      <SiteMenuPanel
+        v-for="menu in headerMenus"
+        :key="menu.id"
+        :menu="menu"
+        phone
       />
-      <hr>
+    </nav>
+    <div
+      v-if="isDocsPage"
+      class="settings"
+    >
+      <DocsColour />
+      <DocsVersionSwitcher />
+    </div>
+    <div class="panel-foot">
       <div class="buttons">
         <a
           class="main"
@@ -495,13 +496,6 @@ function askAi() {
           rel="noopener"
         ><UIcon name="i-simple-icons-github" />GitHub</a>
       </div>
-    </nav>
-    <div
-      v-if="isDocsPage"
-      class="settings"
-    >
-      <DocsColour />
-      <DocsVersionSwitcher />
     </div>
   </div>
 </template>

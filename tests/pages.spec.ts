@@ -213,7 +213,7 @@ for (const width of [1440, 390]) {
       await page.goto(path)
       await page.waitForLoadState('networkidle')
       places[path] = await page.evaluate(() => {
-        const items = document.querySelectorAll('.site-header, .site-header :is(a, button):not(.docs-menu, #built-for-menu a), .site-burger')
+        const items = document.querySelectorAll('.site-header, .site-header :is(a, button):not(.docs-menu, .menu-panel a), .site-burger')
         return [...items].map((item) => {
           const { x, y, width, height } = item.getBoundingClientRect()
           const name = item.getAttribute('aria-label') ?? (item.tagName === 'HEADER' ? 'header' : item.textContent?.trim())
@@ -227,14 +227,44 @@ for (const width of [1440, 390]) {
   })
 }
 
-test('nav - header links are present', async ({ page }) => {
+test('nav - the header menus open, close and move with the keyboard', async ({ page }) => {
   await page.goto('/')
   await page.waitForLoadState('networkidle')
   const header = page.locator('header').first()
-  await expect(header.getByRole('button', { name: /built for/i })).toBeVisible()
-  for (const name of ['Features', 'Compare', 'Docs']) {
-    await expect(header.getByRole('link', { name, exact: true })).toBeVisible()
+  for (const name of ['Built for', 'Product', 'Docs']) {
+    const button = header.getByRole('button', { name, exact: true })
+    await expect(button).toHaveAttribute('aria-expanded', 'false')
+    await button.click()
+    await expect(button).toHaveAttribute('aria-expanded', 'true')
+    await expect(header.locator(`#${await button.getAttribute('aria-controls')}`)).toBeVisible()
+    await page.keyboard.press('Escape')
+    await expect(button).toHaveAttribute('aria-expanded', 'false')
+    await expect(button).toBeFocused()
   }
+  const docs = header.getByRole('button', { name: 'Docs', exact: true })
+  await docs.press('ArrowDown')
+  await expect(page.locator('#menu-docs a').first()).toBeFocused()
+  await expect(page.locator('#menu-docs a').first()).toContainText('Getting started')
+  await page.keyboard.press('ArrowUp')
+  await expect(page.locator('#menu-docs a').last()).toContainText('Releases')
+  await expect(page.locator('#menu-docs a').last()).toBeFocused()
+  // A click elsewhere closes it
+  await page.mouse.click(700, 600)
+  await expect(docs).toHaveAttribute('aria-expanded', 'false')
+})
+
+test('nav - the phone menu shows every group open', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 })
+  await page.goto('/features')
+  await page.waitForLoadState('networkidle')
+  await page.locator('.site-burger').click()
+  const panel = page.locator('#site-panel')
+  await expect(panel.locator('.menu-group > b')).toHaveText(['Built for', 'Product', 'Docs', 'Keep up'])
+  await expect(panel.locator('details, [aria-expanded]')).toHaveCount(0)
+  await expect(panel.getByRole('link', { name: /Content managers/ })).toBeVisible()
+  await expect(panel.locator('.panel-foot .main')).toBeVisible()
+  await page.keyboard.press('Escape')
+  await expect(page.locator('.site-burger')).toHaveAttribute('aria-expanded', 'false')
 })
 
 test('docs - getting-started renders content', async ({ page }) => {
