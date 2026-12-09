@@ -8,7 +8,7 @@ use App\Entity\Component\Sign;
 use Doctrine\ORM\Mapping as ORM;
 use Silverback\ApiComponentsBundle\Entity\Core\AbstractPageData;
 
-#[ApiResource]
+#[ApiResource(mercure: true)]
 #[ORM\Entity]
 class ProductData extends AbstractPageData
 {

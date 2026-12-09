@@ -10,7 +10,7 @@ use Silverback\ApiComponentsBundle\Entity\Core\AbstractComponent;
 use Silverback\ApiComponentsBundle\Entity\Utility\PublishableTrait;
 
 #[Silverback\Publishable]
-#[ApiResource]
+#[ApiResource(mercure: true)]
 #[ORM\Entity]
 class Sign extends AbstractComponent
 {
