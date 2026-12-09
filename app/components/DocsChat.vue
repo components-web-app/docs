@@ -1,15 +1,9 @@
 <script setup lang="ts">
 /**
- * The docs chat assistant (docs #1): a floating "Ask AI" button that opens a side panel.
- * It sits bottom right, away from the header's search, colour switch and menu, and moves
- * up when the VIP button is there. It isn't shown on the quiz.
+ * The docs chat assistant (docs #1): a side panel, opened by the header's
+ * "Ask AI" button (AppHeader.vue). It isn't shown on the quiz.
  */
 import { CHAT_QUESTION_MAX, CHAT_QUESTIONS_PER_CONVERSATION, keepKnownLinks } from '~/composables/useDocsChat'
-
-const props = defineProps<{
-  /** The VIP button takes the bottom-right corner; sit above it. */
-  isVip?: boolean
-}>()
 
 const route = useRoute()
 const { open, messages, status, unavailable, atLimit, busy, ask, stop, reset } = useDocsChat()
@@ -71,21 +65,6 @@ watch(() => messages.value.length, () => nextTick(() => {
 
 <template>
   <div v-if="!hidden">
-    <div
-      class="fixed right-4 z-40 sm:right-5"
-      :class="props.isVip ? 'bottom-28' : 'bottom-4 sm:bottom-5'"
-    >
-      <UButton
-        icon="i-heroicons-chat-bubble-left-right"
-        label="Ask AI"
-        size="lg"
-        class="rounded-full shadow-lg"
-        aria-haspopup="dialog"
-        :aria-expanded="open"
-        @click="open = true"
-      />
-    </div>
-
     <USlideover
       v-model:open="open"
       title="Ask the CWA assistant"

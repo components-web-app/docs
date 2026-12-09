@@ -1,0 +1,441 @@
+/* The header, phone menu and footer on every page, and the dark look of the marketing pages. */
+:root {
+  --shell-bg: #fff;
+  --shell-panel: #fff;
+  --shell-text: #27272a;
+  --shell-muted: #5f5f68;
+  --shell-line: #e4e4e7;
+  --shell-teal: #0f766e;
+  --shell-on-teal: #fff;
+  /* The docs container's own gutter, so the logo lines up with the page */
+  --side: max(16px, (100vw - 90rem) / 2 + 2rem);
+}
+@media (min-width: 640px) {
+  :root {
+    --side: max(24px, (100vw - 90rem) / 2 + 2rem);
+  }
+}
+.dark {
+  --shell-bg: #18181b;
+  --shell-panel: #18181b;
+  --shell-text: #f4f4f5;
+  --shell-muted: #a8a8b1;
+  --shell-line: #303035;
+  --shell-teal: #5eead4;
+  --shell-on-teal: #062b27;
+}
+html.night {
+  --shell-bg: #080807;
+  --shell-panel: #0c0c0b;
+  --shell-text: #efeae3;
+  --shell-muted: #a8a29a;
+  --shell-line: #2b2926;
+  --side: max(4.5vw, (100vw - 178vh) * .3);
+  background: #050504;
+  scroll-padding-top: 84px;
+  color-scheme: dark;
+}
+html.night body {
+  background: #050504;
+  color: #efeae3;
+  overflow-x: clip;
+}
+@media (max-width: 900px), (max-aspect-ratio: 6/5) {
+  html.night {
+    --side: max(22px, 7vw);
+  }
+}
+
+.skip-link {
+  position: fixed;
+  z-index: 70;
+  top: 8px;
+  left: 8px;
+  padding: 10px 16px;
+  background: var(--shell-teal);
+  color: var(--shell-on-teal);
+  font-weight: 600;
+  transform: translateY(-80px);
+}
+.skip-link:focus {
+  transform: none;
+}
+#main:focus {
+  outline: none;
+}
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  height: var(--ui-header-height);
+  padding: 0 var(--side);
+  border-bottom: 1px solid var(--shell-line);
+  background: var(--shell-bg);
+  color: var(--shell-text);
+  font-size: 16px;
+  line-height: 24px;
+  white-space: nowrap;
+  transition: background-color .2s;
+}
+html.night .site-header:not(.scrolled) {
+  background: transparent;
+}
+.site-header .logo {
+  flex: none;
+  margin-right: 16px;
+}
+.site-header .logo img {
+  width: 84px;
+  height: 24px;
+}
+.site-header nav {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+  font-weight: 500;
+}
+.site-header :is(nav a, nav button, .icons a, .icons button):hover,
+.site-panel nav > a:hover,
+.site-panel .indent a:hover,
+.site-panel .more > *:hover,
+.site-footer a:hover {
+  color: var(--shell-teal);
+}
+.site-header nav > a.router-link-active {
+  color: var(--shell-teal);
+}
+:is(.site-header, .site-panel, .site-footer, .skip-link) :is(a, button):focus-visible,
+.site-burger:focus-visible {
+  outline: 2px solid var(--shell-text);
+  outline-offset: 3px;
+}
+.built-for {
+  position: relative;
+}
+.built-for button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 0;
+  cursor: pointer;
+}
+.built-for svg {
+  width: 11px;
+  height: 8px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  transition: transform .15s;
+}
+.built-for [aria-expanded=true] svg {
+  transform: rotate(180deg);
+}
+#built-for-menu {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: -20px;
+  padding: 8px 0;
+  background: var(--shell-panel);
+  border: 1px solid var(--shell-line);
+}
+#built-for-menu a {
+  display: block;
+  padding: 10px 20px;
+}
+#built-for-menu small {
+  display: block;
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 400;
+  color: var(--shell-muted);
+}
+:is(.site-header, .site-panel) .buttons {
+  display: flex;
+  gap: 10px;
+}
+.site-header .buttons {
+  margin-left: auto;
+}
+:is(.site-header, .site-panel) .buttons a {
+  padding: 6px 15px;
+  border: 1px solid color-mix(in srgb, var(--shell-text) 35%, transparent);
+  font-size: 15px;
+  line-height: 21px;
+  font-weight: 600;
+}
+:is(.site-header, .site-panel) .buttons .main {
+  border-color: var(--shell-teal);
+  background: var(--shell-teal);
+  color: var(--shell-on-teal);
+}
+.site-header .icons {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  margin-right: -8px;
+}
+.site-header .icons > :where(a, button:not(.colour)) {
+  padding: 8px;
+  color: var(--shell-muted);
+  cursor: pointer;
+}
+.site-header .icons .iconify {
+  display: block;
+  width: 20px;
+  height: 20px;
+}
+.site-header .colour {
+  margin: 0 8px;
+}
+.site-header .icons .docs-menu {
+  display: none;
+}
+
+/* Three bars, 7px apart, that turn into a cross. Outside the header, so it sits above the panel. */
+.site-burger {
+  display: none;
+  position: fixed;
+  z-index: 60;
+  top: 10px;
+  right: calc(var(--side) - 10px + var(--scrollbar, 0px));
+  width: 44px;
+  height: 44px;
+  color: var(--shell-text);
+  cursor: pointer;
+}
+.site-burger i {
+  position: absolute;
+  left: 10px;
+  top: 21px;
+  width: 24px;
+  height: 2px;
+  background: currentColor;
+  transition: transform .3s ease, opacity .3s ease;
+}
+.site-burger i:first-child {
+  transform: translateY(-7px);
+}
+.site-burger i:last-child {
+  transform: translateY(7px);
+}
+.site-burger[aria-expanded=true] i {
+  opacity: 0;
+}
+.site-burger[aria-expanded=true] i:first-child {
+  opacity: 1;
+  transform: rotate(45deg);
+}
+.site-burger[aria-expanded=true] i:last-child {
+  opacity: 1;
+  transform: rotate(-45deg);
+}
+
+html.menu-open {
+  overflow: hidden;
+}
+html.menu-open body {
+  padding-right: var(--scrollbar, 0px);
+}
+.site-shade {
+  position: fixed;
+  inset: 0;
+  z-index: 54;
+  background: rgb(5 5 4 / .6);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .3s;
+}
+.menu-open .site-shade {
+  opacity: 1;
+  pointer-events: auto;
+}
+.site-panel {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 55;
+  width: min(300px, 86vw);
+  padding: 56px 20px 20px;
+  overflow: auto;
+  overscroll-behavior: contain;
+  background: var(--shell-panel);
+  border-left: 1px solid var(--shell-line);
+  color: var(--shell-text);
+  font-size: 16px;
+  line-height: 24px;
+  transform: translateX(100%);
+  visibility: hidden;
+  transition: transform .3s ease, visibility 0s .3s;
+}
+.menu-open .site-panel {
+  transform: none;
+  visibility: visible;
+  transition: transform .3s ease;
+}
+.site-panel nav > a,
+.site-panel .indent a {
+  display: block;
+  padding: 10px 0;
+}
+.site-panel b {
+  display: block;
+  padding: 4px 0;
+  font-size: 12px;
+  line-height: 18px;
+  font-weight: 400;
+  color: var(--shell-muted);
+}
+.site-panel .indent {
+  padding-left: 15px;
+  border-left: 1px solid var(--shell-line);
+}
+.site-panel hr {
+  height: 1px;
+  margin: 9px 0 5px;
+  border: 0;
+  background: var(--shell-line);
+}
+.site-panel .buttons {
+  gap: 8px;
+  margin: 14px 0 6px;
+}
+.site-panel .buttons a {
+  flex: 1;
+  padding: 8px 4px;
+  line-height: 22px;
+  text-align: center;
+}
+.site-panel .more {
+  display: flex;
+  justify-content: space-between;
+  font-size: 14px;
+}
+.site-panel .more > * {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 0;
+  cursor: pointer;
+}
+.site-panel .more .iconify {
+  width: 16px;
+  height: 16px;
+}
+.site-panel .settings {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid var(--shell-line);
+}
+.site-panel .docs-tree {
+  font-size: 15px;
+}
+
+.site-footer {
+  padding: 26px 0;
+  border-top: 1px solid var(--shell-line);
+  color: var(--shell-muted);
+  font-size: 14px;
+  line-height: 20px;
+}
+html.night .site-footer {
+  border-top: 0;
+}
+.site-footer .inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 28px;
+  padding: 0 var(--side);
+}
+.site-footer .owner {
+  white-space: nowrap;
+}
+.site-footer nav,
+.site-footer nav span {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 4px 22px;
+}
+.site-footer nav span {
+  gap: 4px 14px;
+}
+.site-footer b {
+  font-weight: 400;
+}
+.site-footer nav a {
+  padding: 6px 0;
+  white-space: nowrap;
+}
+.site-footer nav span a {
+  color: var(--shell-text);
+}
+.site-footer .social {
+  display: flex;
+  gap: 2px;
+}
+
+@media (max-width: 1439px) {
+  .site-footer .inner {
+    flex-direction: column-reverse;
+  }
+}
+@media (max-width: 400px) {
+  .site-footer .owner {
+    font-size: 13px;
+  }
+}
+@media (max-width: 1119px) {
+  .site-burger {
+    display: block;
+  }
+  .site-header {
+    padding-right: calc(var(--side) + 44px);
+  }
+  .site-header nav {
+    gap: 24px;
+  }
+  .site-header :is(.buttons a + a, .colour, .icons .github),
+  .site-header:not(.docs) .icons .search {
+    display: none;
+  }
+  .site-header .icons {
+    margin-right: 0;
+  }
+}
+/* Where the docs sidebar is hidden */
+@media (max-width: 1023px) {
+  .site-header .icons .docs-menu {
+    display: block;
+  }
+}
+@media (max-width: 900px) {
+  .site-header :is(nav, .buttons, .icons .ask, .version) {
+    display: none;
+  }
+  .site-header .icons {
+    margin-left: auto;
+  }
+}
+@media (min-width: 1120px) {
+  .site-panel,
+  .site-shade {
+    display: none;
+  }
+}
+@media print {
+  .site-header,
+  .site-burger,
+  .site-panel {
+    display: none;
+  }
+}

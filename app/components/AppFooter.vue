@@ -1,60 +1,54 @@
 <script setup lang="ts">
-import type { SiteLink } from '~/utils/site'
-
 const { footer } = useAppConfig()
 
-const props = defineProps<{
+defineProps<{
   isVip?: boolean
-  links?: SiteLink[]
 }>()
-
-// The main navigation plus the project's licence and repository, without icons.
-const footerLinks = computed(() => [
-  ...(props.links || []).map(({ icon: _icon, ...link }) => link),
-  ...(footer?.extraLinks || [])
-])
 </script>
 
 <template>
-  <UFooter>
-    <template #left>
-      <span>
+  <footer class="site-footer">
+    <div class="inner">
+      <span class="owner">
         {{ footer.credits }}
-        <template v-if="footer?.owner">
-          <ULink
-            :to="footer.owner.to"
-            target="_blank"
-            class="underline underline-offset-2 hover:text-primary"
-          >{{ footer.owner.label }}</ULink>
-        </template>
+        <a
+          :href="footer.owner.to"
+          target="_blank"
+          rel="noopener"
+        >{{ footer.owner.label }}</a>
       </span>
-    </template>
 
-    <UNavigationMenu
-      v-if="footerLinks.length"
-      :items="footerLinks"
-      variant="link"
-      class="flex-wrap justify-center"
-      :ui="{ list: 'flex-wrap justify-center gap-x-2' }"
-      aria-label="Footer"
-    />
+      <nav aria-label="Footer">
+        <span
+          role="group"
+          aria-labelledby="footer-built-for"
+        >
+          <b id="footer-built-for">Built for</b>
+          <SiteNavLink
+            v-for="link in builtForLinks"
+            :key="link.to"
+            :link="link"
+          />
+        </span>
+        <SiteNavLink
+          v-for="link in [...siteLinks, ...footer.extraLinks]"
+          :key="link.to"
+          :link="link"
+        />
+      </nav>
 
-    <template #right>
-      <UColorModeButton v-if="footer?.colorMode" />
-
-      <template v-if="footer?.links">
+      <div class="social">
         <UButton
-          v-for="(link, index) of footer?.links"
-          :key="index"
+          v-for="link of footer.links"
+          :key="link.to"
           v-bind="{ color: 'neutral', variant: 'ghost', ...link }"
         />
-      </template>
-    </template>
-  </UFooter>
+      </div>
+    </div>
+  </footer>
+  <!-- Room for the VIP button -->
   <div
     v-if="isVip"
     class="h-28"
-  >
-&nbsp;
-  </div>
+  />
 </template>

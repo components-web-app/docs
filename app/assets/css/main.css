@@ -1,5 +1,6 @@
 @import "tailwindcss";
 @import "@nuxt/ui";
+@import "./shell.css";
 
 @source "../../../content/**/*.yml";
 
@@ -20,6 +21,16 @@ html.dark .shiki span{
   --font-family-source-code: "Source Code Pro", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
   --color-vip: #D3BB75;
   --color-feature: #0A3640;
+}
+
+/* The bright teal is too pale to read on white, so light mode uses a deeper one. */
+:root,
+.light {
+  --ui-primary: var(--ui-color-primary-700);
+}
+
+.dark {
+  --ui-primary: var(--ui-color-primary-400);
 }
 
 /* Respect the visitor's "reduce motion" setting: no animations, transitions or smooth scrolling. */

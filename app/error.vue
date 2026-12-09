@@ -25,17 +25,17 @@ const { data: files } = useLazyFetch('/api/search.json', {
   server: false
 })
 
-// The 404 page keeps the site navigation
-const links = siteLinks
-
 provide('navigation', navigation)
 </script>
 
 <template>
   <UApp>
-    <AppHeader :links="links" />
+    <AppHeader />
 
-    <UMain>
+    <UMain
+      id="main"
+      tabindex="-1"
+    >
       <UContainer>
         <UPage>
           <UError :error="error" />
@@ -43,7 +43,7 @@ provide('navigation', navigation)
       </UContainer>
     </UMain>
 
-    <AppFooter :links="links" />
+    <AppFooter />
 
     <ClientOnly>
       <LazyUContentSearch

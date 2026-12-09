@@ -1,34 +1,39 @@
 export type SiteLink = {
   label: string
-  icon?: string
   to: string
+  /** The line under a Built for page in the header's menu. */
+  note?: string
   target?: string
 }
 
-/** The main site navigation: header, mobile menu, footer and the 404 page all use it. */
-export const siteLinks: SiteLink[] = [
-  {
-    label: 'About',
-    icon: 'i-custom-c-icon',
-    to: '/about'
-  },
-  {
-    label: 'Built for Business',
-    icon: 'i-heroicons-building-office-solid',
-    to: '/built-for-business'
-  },
-  {
-    label: 'Docs',
-    icon: 'i-heroicons-book-open-solid',
-    to: '/getting-started'
-  },
-  {
-    label: 'Try It Out',
-    icon: 'i-ph-play-duotone',
-    to: 'https://trycwa.com/start',
-    target: '_blank'
-  }
+/** The Built for menu: header, phone menu and footer. */
+export const builtForLinks: SiteLink[] = [
+  { label: 'Developers', to: '/built-for/developers', note: 'One PHP class and one Vue file' },
+  { label: 'Agencies', to: '/built-for/agencies', note: 'Sites your clients can edit themselves' },
+  { label: 'Content managers', to: '/built-for/content-managers', note: 'Edit the real page, then publish' }
 ]
+
+/** The rest of the main navigation, the same on every page. */
+export const siteLinks: SiteLink[] = [
+  { label: 'Features', to: '/features' },
+  { label: 'Compare', to: '/compare' },
+  { label: 'Docs', to: '/getting-started' }
+]
+
+export const TRY_URL = 'https://trycwa.com/start'
+export const START_PATH = '/getting-started'
+
+/** Pages with the site's dark look, whatever colour the visitor chose for the docs. */
+export function isNightPath(path: string) {
+  const clean = path.replace(/\/+$/, '') || '/'
+  return clean === '/' || clean === '/features' || clean.startsWith('/built-for/')
+}
+
+/** Docs pages have the docs menu: not the marketing pages, the comparison, privacy or the quiz. */
+export function isDocsPath(path: string) {
+  const clean = path.replace(/\/+$/, '') || '/'
+  return !isNightPath(clean) && !['/compare', '/privacy'].includes(clean) && !/^\/quiz(\/|$)/.test(clean)
+}
 
 /** `<siteUrl><path>` without a trailing slash (except the home page). Pass `useDocsChannel().siteUrl`, which includes the version's path. */
 export function absoluteUrl(path: string, siteUrl: string) {

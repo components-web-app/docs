@@ -32,7 +32,9 @@ useHead({
   ],
   htmlAttrs: {
     'lang': 'en',
-    'data-vip': isVip.value
+    'data-vip': isVip.value,
+    // The dark look of the marketing pages (assets/css/shell.css)
+    'class': computed(() => isNightPath(route.path) ? 'night' : '')
   }
 })
 
@@ -90,8 +92,6 @@ useHead({
     : [])
 })
 
-const links = siteLinks
-
 provide('navigation', navigation)
 </script>
 
@@ -99,28 +99,25 @@ provide('navigation', navigation)
   <UApp>
     <NuxtLoadingIndicator />
 
-    <AppHeader :links="links" />
+    <AppHeader />
 
-    <UMain>
+    <UMain
+      id="main"
+      tabindex="-1"
+    >
       <NuxtLayout>
         <NuxtPage :is-vip="isVip" />
       </NuxtLayout>
     </UMain>
 
-    <AppFooter
-      :is-vip="isVip"
-      :links="links"
-    />
+    <AppFooter :is-vip="isVip" />
 
     <ClientOnly>
       <LazyUContentSearch
         :files="files"
         :navigation="navigation"
       />
-      <LazyDocsChat
-        v-if="chatEnabled"
-        :is-vip="isVip"
-      />
+      <LazyDocsChat v-if="chatEnabled" />
     </ClientOnly>
 
     <VipSlideover v-if="isVip" />

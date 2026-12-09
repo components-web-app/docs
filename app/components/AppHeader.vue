@@ -1,132 +1,359 @@
 <script setup lang="ts">
 import type { ContentNavigationItem } from '@nuxt/content'
-import type { SiteLink } from '~/utils/site'
 
+/**
+ * The header on every page. On the dark marketing pages it's always dark; elsewhere it follows
+ * the colour mode. Below 1120px the links move into a small panel on the right. Docs pages
+ * also keep search and the docs menu in the bar, where the sidebar is hidden.
+ */
 const { data: navigation } = useNuxtData<ContentNavigationItem[]>('navigation')
-
-const props = defineProps<{
-  links?: SiteLink[]
-}>()
 
 const { header } = useAppConfig()
 const route = useRoute()
+const { open: searchOpen } = useContentSearch()
+const { open: chatOpen } = useDocsChat()
+const chatEnabled = useRuntimeConfig().public.chat?.enabled
 
-// The mobile menu lists the docs navigation on docs pages only: not on the marketing pages, the comparison, privacy or the quiz.
-const NON_DOCS_PATHS = ['/', '/about', '/built-for-business', '/compare', '/privacy']
-const isDocsPage = computed(() => !NON_DOCS_PATHS.includes(route.path) && !route.path.startsWith('/quiz'))
+const isDocsPage = computed(() => isDocsPath(route.path))
+const isNight = computed(() => isNightPath(route.path))
+// The assistant isn't shown on the quiz
+const canAsk = computed(() => chatEnabled && !/^\/quiz(\/|$)/.test(route.path))
 
-const linksWithoutIcons = computed(() =>
-  (props.links || []).map(({ icon: _icon, ...link }) => link)
-)
+const bar = ref<HTMLElement | null>(null)
+const burger = ref<HTMLElement | null>(null)
+const panelElement = ref<HTMLElement | null>(null)
+
+// The Built for menu
+const builtFor = ref<HTMLElement | null>(null)
+const builtForOpen = ref(false)
+
+function builtForLinkElements() {
+  return [...(builtFor.value?.querySelectorAll<HTMLElement>('#built-for-menu a') ?? [])]
+}
+async function onBuiltForKey(event: KeyboardEvent) {
+  if (event.key === 'Escape' && builtForOpen.value) {
+    builtForOpen.value = false
+    builtFor.value?.querySelector('button')?.focus()
+    return
+  }
+  const step = event.key === 'ArrowDown' ? 1 : event.key === 'ArrowUp' ? -1 : 0
+  if (!step) return
+  event.preventDefault()
+  builtForOpen.value = true
+  await nextTick()
+  const items = builtForLinkElements()
+  const index = items.indexOf(document.activeElement as HTMLElement)
+  items[index < 0 ? (step > 0 ? 0 : items.length - 1) : (index + step + items.length) % items.length]?.focus()
+}
+function onBuiltForBlur(event: FocusEvent) {
+  if (event.relatedTarget && !builtFor.value?.contains(event.relatedTarget as Node)) builtForOpen.value = false
+}
+function onDocumentClick(event: MouseEvent) {
+  if (!builtFor.value?.contains(event.target as Node)) builtForOpen.value = false
+}
+
+// The panel on the right: the site's links, or the docs menu
+const panel = ref<'site' | 'docs' | null>(null)
+// What it shows while it slides out
+const shown = ref<'site' | 'docs'>('site')
+let opener: HTMLElement | null = null
+
+const { scrolled, update } = useSlidingHeader([bar, burger], () => builtForOpen.value || !!panel.value)
+
+function openPanel(which: 'site' | 'docs', event: Event) {
+  opener = event.currentTarget as HTMLElement
+  shown.value = which
+  panel.value = which
+}
+function closePanel() {
+  panel.value = null
+}
+function toggleSitePanel(event: Event) {
+  if (panel.value) closePanel()
+  else openPanel('site', event)
+}
+
+// While it's open the page behind can't scroll or take focus
+function setPage(open: boolean) {
+  const html = document.documentElement
+  html.style.setProperty('--scrollbar', open ? `${window.innerWidth - html.clientWidth}px` : '0px')
+  html.classList.toggle('menu-open', open)
+  for (const element of document.querySelectorAll<HTMLElement>('.site-header, main, footer')) element.inert = open
+}
+watch(panel, async (now) => {
+  setPage(!!now)
+  update()
+  await nextTick()
+  if (now) burger.value?.focus({ preventScroll: true })
+  else opener?.focus({ preventScroll: true })
+})
+watch(() => route.fullPath, () => {
+  // Following a link puts the focus on the new page, not back on the button
+  opener = null
+  panel.value = null
+  builtForOpen.value = false
+})
+
+function onKey(event: KeyboardEvent) {
+  if (!panel.value) return
+  if (event.key === 'Escape') closePanel()
+  if (event.key !== 'Tab' || !panelElement.value) return
+  const items = [burger.value!, ...panelElement.value.querySelectorAll<HTMLElement>('a, button')]
+    .filter(item => item.offsetParent !== null || item === burger.value)
+  const index = items.indexOf(document.activeElement as HTMLElement)
+  event.preventDefault()
+  items[index < 0 ? 0 : (index + (event.shiftKey ? -1 : 1) + items.length) % items.length]?.focus()
+}
+
+let wide: MediaQueryList | undefined
+onMounted(() => {
+  document.addEventListener('click', onDocumentClick)
+  window.addEventListener('keydown', onKey)
+  wide = window.matchMedia('(min-width: 1120px)')
+  wide.addEventListener('change', closePanel)
+})
+onBeforeUnmount(() => {
+  document.removeEventListener('click', onDocumentClick)
+  window.removeEventListener('keydown', onKey)
+  wide?.removeEventListener('change', closePanel)
+  if (panel.value) setPage(false)
+})
+
+function search() {
+  opener = null
+  closePanel()
+  searchOpen.value = true
+}
+function askAi() {
+  opener = null
+  closePanel()
+  chatOpen.value = true
+}
 </script>
 
 <template>
-  <UHeader title="CWA">
-    <template #title>
+  <a
+    class="skip-link"
+    href="#main"
+  >Skip to content</a>
+
+  <header
+    ref="bar"
+    class="site-header"
+    :class="{ scrolled, docs: isDocsPage }"
+  >
+    <NuxtLink
+      to="/"
+      class="logo"
+      aria-label="CWA home"
+    >
+      <UColorModeImage
+        :light="header.logo.light"
+        :dark="header.logo.dark"
+        alt=""
+        width="84"
+        height="24"
+      />
+    </NuxtLink>
+    <!-- Documentation versions (shared/docs-versions.ts); hidden while only one is live -->
+    <DocsVersionSwitcher class="version" />
+
+    <nav aria-label="Main">
       <div
-        v-if="header?.logo?.dark || header?.logo?.light"
-        class="flex items-center"
+        ref="builtFor"
+        class="built-for"
+        @keydown="onBuiltForKey"
+        @focusout="onBuiltForBlur"
       >
-        <UColorModeImage v-bind="{ class: 'h-6 w-auto', ...header?.logo }" />
+        <button
+          type="button"
+          :aria-expanded="builtForOpen"
+          aria-controls="built-for-menu"
+          @click="builtForOpen = !builtForOpen"
+        >
+          Built for<svg
+            viewBox="0 0 12 8"
+            aria-hidden="true"
+          ><path d="M1 1.5l5 5 5-5" /></svg>
+        </button>
+        <div
+          v-show="builtForOpen"
+          id="built-for-menu"
+        >
+          <SiteNavLink
+            v-for="link in builtForLinks"
+            :key="link.to"
+            :link="link"
+            note
+          />
+        </div>
       </div>
-      <template v-else>
-        CWA <UBadge
-          label="Docs"
-          variant="subtle"
-          class="mb-0.5"
-        />
-      </template>
-    </template>
+      <SiteNavLink
+        v-for="link in siteLinks"
+        :key="link.to"
+        :link="link"
+      />
+    </nav>
 
-    <UNavigationMenu
-      v-if="linksWithoutIcons?.length"
-      :items="linksWithoutIcons"
-      class="hidden lg:flex"
-      :ui="{ link: 'font-semibold hover:text-primary', list: 'gap-x-3' }"
-    />
+    <div class="buttons">
+      <a
+        class="main"
+        :href="TRY_URL"
+        target="_blank"
+        rel="noopener"
+      >Try it live</a>
+      <NuxtLink :to="START_PATH">
+        Get started
+      </NuxtLink>
+    </div>
 
-    <template #right>
-      <!-- Documentation versions (shared/docs-versions.ts); hidden while only one is live -->
-      <DocsVersionSwitcher class="hidden sm:block" />
-
-      <!-- Search on every page, not only in the docs sidebar -->
-      <UContentSearchButton
-        v-if="header?.search"
-        :collapsed="true"
+    <div class="icons">
+      <button
+        v-if="canAsk"
+        type="button"
+        class="ask"
+        aria-label="Ask AI"
+        title="Ask AI"
+        aria-haspopup="dialog"
+        @click="askAi"
+      >
+        <UIcon name="i-heroicons-sparkles" />
+      </button>
+      <button
+        type="button"
+        class="search"
         aria-label="Search the docs"
-      />
-
-      <!-- Below sm, the colour switch and the SWA logo move into the menu -->
-      <UColorModeSwitch
-        v-if="header?.colorMode"
-        size="sm"
-        class="hidden sm:inline-flex"
-      />
-
-      <div
-        v-if="header?.links"
-        class="pl-1.5 md:pl-3 ml-0.5 md:ml-1 border-l border-black/30 dark:border-white/30"
+        title="Search the docs"
+        aria-haspopup="dialog"
+        @click="search"
       >
-        <UButton
-          v-for="(link, index) of header.links"
-          :key="index"
-          v-bind="{ color: 'neutral', variant: 'ghost', ...link }"
-        />
-      </div>
-
-      <div class="hidden sm:block text-center pl-1.5 md:pl-3 py-1.5 md:ml-1 border-l border-black/30 dark:border-white/30">
-        <NuxtLink
-          to="https://silverbackwebapps.com"
-          target="_blank"
-          aria-label="Silverback Web Apps (opens in a new tab)"
-        >
-          <SvgoLogoSwa
-            :font-controlled="false"
-            aria-hidden="true"
-            class="h-5 md:h-6"
-          />
-        </NuxtLink>
-      </div>
-    </template>
-
-    <template #body>
-      <DocsVersionSwitcher
-        size="md"
-        block
-        class="mb-4"
-      />
-      <LazyUContentSearchButton
-        v-if="header?.search"
-        size="md"
-        class="mb-4 w-full"
-      />
-      <UNavigationMenu
-        v-if="links?.length"
-        :items="links"
-        orientation="vertical"
-        class="mb-4"
-      />
-      <LazyUContentNavigation
+        <UIcon name="i-heroicons-magnifying-glass" />
+      </button>
+      <button
         v-if="isDocsPage"
-        :navigation="navigation"
+        type="button"
+        class="docs-menu"
+        aria-label="Docs menu"
+        title="Docs menu"
+        :aria-expanded="panel === 'docs'"
+        aria-controls="site-panel"
+        @click="openPanel('docs', $event)"
+      >
+        <UIcon name="i-heroicons-book-open" />
+      </button>
+      <a
+        class="github"
+        href="https://github.com/components-web-app/components-web-app"
+        target="_blank"
+        rel="noopener"
+        aria-label="CWA on GitHub"
+        title="CWA on GitHub"
+      >
+        <UIcon name="i-simple-icons-github" />
+      </a>
+      <UColorModeSwitch
+        v-if="!isNight"
+        size="sm"
+        class="colour"
       />
-      <div class="sm:hidden mt-6 pt-4 flex items-center justify-between border-t border-default">
-        <UColorModeSwitch
-          v-if="header?.colorMode"
-          size="sm"
+    </div>
+  </header>
+
+  <button
+    ref="burger"
+    type="button"
+    class="site-burger"
+    :aria-label="panel ? 'Close menu' : 'Open menu'"
+    :aria-expanded="!!panel"
+    aria-controls="site-panel"
+    @click="toggleSitePanel"
+  >
+    <i /><i /><i />
+  </button>
+
+  <div
+    class="site-shade"
+    @click="closePanel"
+  />
+
+  <div
+    id="site-panel"
+    ref="panelElement"
+    class="site-panel"
+    :inert="!panel"
+  >
+    <nav
+      v-if="shown === 'site'"
+      aria-label="Menu"
+    >
+      <b id="panel-built-for">Built for</b>
+      <div
+        class="indent"
+        role="group"
+        aria-labelledby="panel-built-for"
+      >
+        <SiteNavLink
+          v-for="link in builtForLinks"
+          :key="link.to"
+          :link="link"
         />
-        <NuxtLink
-          to="https://silverbackwebapps.com"
+      </div>
+      <hr>
+      <SiteNavLink
+        v-for="link in siteLinks"
+        :key="link.to"
+        :link="link"
+      />
+      <hr>
+      <div class="buttons">
+        <a
+          class="main"
+          :href="TRY_URL"
           target="_blank"
-          aria-label="Silverback Web Apps (opens in a new tab)"
-        >
-          <SvgoLogoSwa
-            :font-controlled="false"
-            aria-hidden="true"
-            class="h-5"
-          />
+          rel="noopener"
+        >Try it live</a>
+        <NuxtLink :to="START_PATH">
+          Get started
         </NuxtLink>
       </div>
-    </template>
-  </UHeader>
+      <div class="more">
+        <button
+          v-if="canAsk"
+          type="button"
+          @click="askAi"
+        >
+          <UIcon name="i-heroicons-sparkles" />Ask AI
+        </button>
+        <button
+          type="button"
+          @click="search"
+        >
+          <UIcon name="i-heroicons-magnifying-glass" />Search
+        </button>
+        <a
+          href="https://github.com/components-web-app/components-web-app"
+          target="_blank"
+          rel="noopener"
+        ><UIcon name="i-simple-icons-github" />GitHub</a>
+      </div>
+    </nav>
+    <nav
+      v-else
+      aria-label="Docs menu"
+      class="docs-tree"
+    >
+      <!-- default-open opens only the path to the current page -->
+      <LazyUContentNavigation
+        :navigation="navigation"
+        :default-open="true"
+      />
+    </nav>
+    <div
+      v-if="!isNight"
+      class="settings"
+    >
+      <UColorModeSwitch size="sm" />
+      <DocsVersionSwitcher />
+    </div>
+  </div>
 </template>

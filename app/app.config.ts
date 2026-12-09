@@ -40,10 +40,10 @@ export default defineAppConfig({
         }
       }]
     },
-    footer: {
+    contentToc: {
       slots: {
-        left: 'text-sm text-zinc-500 dark:text-zinc-400',
-        root: 'border-t border-t-zinc-200 dark:border-t-zinc-800'
+        // On a phone the contents bar stays right below the header as it slides (useSlidingHeader)
+        root: 'follow-header'
       }
     }
   },
@@ -55,15 +55,7 @@ export default defineAppConfig({
       alt: 'CWA Logo',
       light: '/logo-light.svg',
       dark: '/logo-dark.svg'
-    },
-    search: true,
-    colorMode: true,
-    links: [{
-      'icon': 'i-simple-icons-github',
-      'to': 'https://github.com/components-web-app/components-web-app',
-      'target': '_blank',
-      'aria-label': 'CWA on GitHub'
-    }]
+    }
   },
   footer: {
     credits: 'Copyright © 2026',
@@ -71,7 +63,6 @@ export default defineAppConfig({
       label: 'Silverback Internet Services Limited',
       to: 'https://silverbackwebapps.com'
     },
-    colorMode: false,
     // Shown after the main navigation in the footer
     extraLinks: [{
       label: 'Privacy',
