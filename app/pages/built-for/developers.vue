@@ -13,12 +13,25 @@ defineOgImage('Docs.satori', {
   title: page.value.title,
   description: page.value.description
 })
+// The smoke that follows the pointer is decoration: its own chunk, only for a mouse, and not for
+// visitors who ask for less motion
+const BackgroundParticles = defineAsyncComponent(() => import('~/components/home/BackgroundParticles.vue'))
+const smoke = ref(false)
+onMounted(() => {
+  smoke.value = !matchMedia('(prefers-reduced-motion: reduce)').matches && !matchMedia('(pointer: coarse)').matches
+})
 const tile = (name: string) => `tile-${name.toLowerCase().replace('frankenphp', 'franken-php')}.svg`
 </script>
 
 <template>
   <div class="night-page promo">
     <section class="top dev-top">
+      <ClientOnly>
+        <BackgroundParticles
+          v-if="smoke"
+          class="dev-smoke"
+        />
+      </ClientOnly>
       <div class="wrap">
         <div class="say">
           <NightHtml

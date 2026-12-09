@@ -223,11 +223,29 @@
 
   /* Developers' hero: the words, then a calm demo. A quiet list of steps on the left, the open one with a
      line or two and its few lines of code; the picture on the right, alone, with room round it for the ring. */
+  .dev-top {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    border-bottom: 1px solid var(--cwa-section-rule);
+    background: var(--cwa-panel);
+  }
   .dev-top .wrap {
-    display: block;
-    min-height: 0;
-    padding-top: var(--s5);
-    padding-bottom: 120px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    min-height: min(76svh, 820px);
+    padding-top: 96px;
+    padding-bottom: 112px;
+  }
+  /* The smoke sits behind the words, faint */
+  .dev-smoke {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    opacity: .2;
+    pointer-events: none;
   }
   .dev-top .say {
     max-width: 760px;
