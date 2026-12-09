@@ -46,7 +46,7 @@ sections:
       src: ill-about-sync.svg
       alt: Three people around a stopwatch, with arrows passing work between them
   # An AI assistant: ask in plain words, and it leaves a draft. `chat` draws PromoAssistant.vue
-  - title: Ask your assistant. <em>Check its draft.</em>
+  - title: Edit content with <em>your AI assistant.</em>
     text: Connect an AI assistant such as Claude to your website, then tell it what you want.
     items:
       - <b>Ask in plain words.</b> “Add a sign saying we’re closed on Monday.” No menus to learn.
