@@ -5,7 +5,8 @@ export function homeLine(page: HTMLElement, { W, em, box, dot }: LinePlan) {
   const list = [...page.querySelectorAll('.hero, .steps > section')]
   const is = (index: number, selector: string) => !!list[index]?.matches(selector)
   // Everything a step says. The line arrives above it and leaves below it.
-  const words = list.map(step => box(step.matches('.flood') ? step : step.firstElementChild))
+  // The brief arrives at its heading and leaves from below its card
+  const words = list.map(step => step.matches('.flood') ? { ...box(step.querySelector('h2')), b: box(step).b } : box(step.firstElementChild))
   const pictures = list.map((step, i) => {
     if (is(i, '.flood')) {
       return box(step)
@@ -42,7 +43,7 @@ export function homeLine(page: HTMLElement, { W, em, box, dot }: LinePlan) {
 
   // The last line splits in three, one for each Built for page
   const y0 = box(page.querySelector('.end h2')).b + em * 1.5
-  page.querySelectorAll('.who > div').forEach((card, i) => {
+  page.querySelectorAll('.steps .who > a').forEach((card, i) => {
     const a = box(card)
     const x = a.l + a.w / 2
     const y1 = a.t - em * 1.5

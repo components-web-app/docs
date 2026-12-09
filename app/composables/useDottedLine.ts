@@ -16,6 +16,12 @@ export function useDottedLine(art: Ref<SVGSVGElement | null>, plan: (line: LineP
   let parts: Part[] = []
   let calm = false
   let size: ResizeObserver | undefined
+  let pending = 0
+  // Once a frame at most, after whatever changed has been laid out
+  const later = () => {
+    cancelAnimationFrame(pending)
+    pending = requestAnimationFrame(lay)
+  }
 
   function lay() {
     const around = art.value?.parentElement
@@ -96,13 +102,25 @@ export function useDottedLine(art: Ref<SVGSVGElement | null>, plan: (line: LineP
       return
     }
     calm = matchMedia('(prefers-reduced-motion: reduce)').matches
-    size = new ResizeObserver(lay)
-    size.observe(art.value.parentElement)
-    document.fonts.ready.then(lay)
+    // Again whenever the page, a step or anything in it changes size: a resize, fonts, pictures
+    const around = art.value.parentElement
+    size = new ResizeObserver(later)
+    for (const element of [around, ...around.querySelectorAll(':scope > *, section, figure, img, video')]) {
+      size.observe(element)
+    }
+    document.fonts.ready.then(later)
+    around.addEventListener('load', later, true)
+    addEventListener('resize', later)
+    // A part of the page that changes by itself says so: the home page's client brief when it ends
+    addEventListener('cwa:relayout', later)
     addEventListener('scroll', draw, { passive: true })
   })
   onBeforeUnmount(() => {
+    cancelAnimationFrame(pending)
     size?.disconnect()
+    art.value?.parentElement?.removeEventListener('load', later, true)
+    removeEventListener('resize', later)
+    removeEventListener('cwa:relayout', later)
     removeEventListener('scroll', draw)
   })
 }
