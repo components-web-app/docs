@@ -16,6 +16,8 @@ useSeoMeta({
 const steps = computed(() => page.value.steps)
 const LOGOS = [['symfony', 'Symfony'], ['api-platform', 'API Platform'], ['nuxt', 'Nuxt']] as const
 const logo = (id: string) => `${baseURL}images/logos/logo-${id}.svg`
+// Wide windows show a few lines of each file (Sign.part.*). Phones show fewer, and can open the whole files.
+const FILES = [['Sign.php', 'api/src/Entity/Component/Sign.php'], ['Sign.vue', 'app/app/cwa/components/Sign/Sign.vue']] as const
 const full = ref(false)
 
 const root = useTemplateRef<HTMLElement>('root')
@@ -51,10 +53,7 @@ useDottedLine(root, art)
       <HomePlayer :label="page.hero.film" />
     </div>
 
-    <div
-      class="steps"
-      :class="{ full }"
-    >
+    <div class="steps">
       <section class="one">
         <div>
           <NightHtml
@@ -80,11 +79,13 @@ useDottedLine(root, art)
           </div>
           <div class="bits ph">
             <NightCode
+              v-show="!full"
               :sample="samples['Sign.short.php']"
               path="Sign.php"
               short
             />
             <NightCode
+              v-show="!full"
               :sample="samples['Sign.short.ts']"
               path="Sign.vue"
               short
@@ -97,12 +98,22 @@ useDottedLine(root, art)
             >
               {{ full ? 'Show only the main lines' : 'See the full files' }}
             </button>
+            <template v-if="full">
+              <NightCode
+                v-for="[name, path] in FILES"
+                :key="name"
+                class="whole"
+                :sample="samples[name]"
+                :path="path"
+              />
+            </template>
           </div>
         </div>
         <HomeDesk>
           <NightCode
-            :sample="samples['Sign.php']"
-            path="api/src/Entity/Sign.php"
+            :sample="samples['Sign.part.php']"
+            :path="FILES[0][1]"
+            short
           />
         </HomeDesk>
       </section>
@@ -123,9 +134,9 @@ useDottedLine(root, art)
         </div>
         <figure class="sharp">
           <NightCode
-            class="long"
-            :sample="samples['Sign.vue']"
-            path="app/app/cwa/components/Sign/Sign.vue"
+            :sample="samples['Sign.part.vue']"
+            :path="FILES[1][1]"
+            short
           />
         </figure>
       </section>

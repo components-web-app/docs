@@ -469,13 +469,6 @@
   .cb.cb code>span {
     min-height: 1.6em;
   }
-  .cb.long pre {
-    font-size: clamp(12.5px,min(1.04vw,1.62vh),25px);
-    line-height: 1.48;
-  }
-  .cb.long code>span {
-    min-height: 1.48em;
-  }
   .line {
     margin-top: 1.5em;
     max-width: 100%;
@@ -725,29 +718,8 @@
       text-decoration: underline;
       text-underline-offset: .25em;
     }
-    .full .one {
-      margin-bottom: 14px;
-    }
-    .full .bits .cb {
-      display: none;
-    }
-    .full .one figure,
-    .full .two {
-      display: block!important;
-    }
-    .full .one,
-    .full .two {
-      display: flex!important;
-      flex-direction: column!important;
-    }
-    .full .two>div {
-      display: none;
-    }
-    .full .one figure.sharp,
-    .full .two figure.sharp {
-      height: auto;
-      aspect-ratio: auto;
-      margin: 12px 0 0;
+    .bits .whole {
+      margin: 12px calc(-1*var(--side)) 0;
     }
     .open .desk {
       display: none!important;
@@ -755,14 +727,14 @@
     .open.playing .cb {
       opacity: 1;
     }
-    .cb:not(.bits .cb) pre {
-      font-size: 13px!important;
+    .bits .whole.whole pre {
+      font-size: 13px;
       white-space: pre;
     }
-    .cb:not(.bits .cb) code {
+    .whole code {
       width: max-content;
     }
-    .cb:not(.bits .cb) code>span {
+    .whole code>span {
       padding-left: calc(13px + var(--i)*1ch);
       text-indent: 0;
     }

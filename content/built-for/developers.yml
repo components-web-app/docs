@@ -16,7 +16,7 @@ example:
   files:
     - id: php
       name: Sign.php
-      path: api/src/Entity/Sign.php
+      path: api/src/Entity/Component/Sign.php
     - id: vue
       name: Sign.vue
       path: app/app/cwa/components/Sign/Sign.vue
