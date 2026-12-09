@@ -3,81 +3,111 @@ description: Hand over a site your clients can edit, with the design still yours
 navigation: false
 hero:
   title: Hand over the site. <em>Keep the design.</em>
-  description: Your client looks after their own words, pictures and pages. They do it with the blocks and styles you made, so the site still looks like your work a year later.
+  description: Your client looks after their own words, pictures and pages, with the blocks and styles you made. A year later it still looks like your work.
   links:
-    - label: Open a demo site
-      to: demo:cheese-shop
+    - label: Try it live
+      to: demo
+    - label: Talk to us
+      to: mailto:hello@cwa.rocks
+  clip:
+    wide: hours-desktop
+    tall: hours-portrait
+    label: A client changing the shop’s opening hours on the page and publishing them
+    name: client changes the opening hours
+# Each feature has a clip or an illustration (ill), and `flip` puts it first
+sections:
+  - title: Not too much freedom. Not too many forms.
+    text: 'Some tools give clients the whole design to play with. Others give them a wall of forms. CWA sits between: your client edits the real page, using only the blocks and styles you made.'
+    flip: true
+    ill:
+      src: ill-home-builders.svg
+      alt: 'A website builder in the middle, linked to the tools around it: layout, text, settings, people, design and media'
+  - title: They pick a style. You made the styles.
+    text: There are no font menus or colour pickers unless you build them. Your client chooses from the looks you designed, and sees each one on the page.
+    code:
+      sample: Sign.styles.ts
+      caption: 'Sign.vue: the two styles'
+    small: Each box on your wireframe becomes a component like this one. Build it once, then restyle it for the next client. <a href="/built-for/developers">Built for Developers</a> has the whole file.
+    clip:
+      wide: styles-desktop
+      tall: styles-portrait
+      label: The Style menu offering only the shop’s own styles, and the sign changing with each one
+      name: client picks a style for the sign
+  - title: Fewer “can you just change this?” calls.
+    text: New opening hours. A new team photo. A page for the summer sale. Your client does them on the page they’re looking at, and you get the calls about new work instead.
+    small: Send them <a href="/built-for/content-managers">Built for Content Managers</a> on handover day. It’s their guide.
+    flip: true
+    clip:
+      wide: new-page-desktop
+      tall: new-page-portrait
+      label: A new Christmas hampers page being made from the shop’s own blocks
+      name: client makes a new page
+sites:
+  title: Real sites, built with CWA.
+  items:
+    - name: Dons Hub
+      url: https://donshub.com
+      src: site-donshub
+    - name: SRNT-E
+      url: https://srnt-e.org
+      src: site-srnte
+  more: And <a href="https://5980bc.com">5980bc</a>, <a href="https://smokinginengland.info">Smoking in England</a> and <a href="https://cymrukitchens.com">Cymru Kitchens</a>.
+costs:
+  title: Nothing extra to pass on.
+  items:
+    - <b>No licence fees.</b> CWA is free and MIT licensed, with every feature included.
+    - <b>No per-seat fees.</b> Give everyone at your client’s office a login.
+    - <b>Your servers.</b> Host it where you or your client choose.
+    - <b>No lock-in.</b> The content is in your own database and the code is in your own repository.
+  note: You pay for hosting, and for the time to build, upgrade and look after the site.
+questions:
+  title: For whoever signs it off.
+  items:
+    - title: What skills do we need?
+      text: PHP with Symfony for the back end, Vue with Nuxt for the front end, and someone comfortable with Docker to run it. A new project comes with the hosting setup and pipelines ready to configure. Your clients need no code at all.
+      links:
+        - label: Installation
+          to: /getting-started/installation
+    - title: Is it finished?
+      text: 'CWA 2 is a prerelease, heading for a beta. It already runs production sites. Until 2.0 is final, allow time for upgrades: each release has notes on what to change.'
+      links:
+        - label: Releases › Versions and support
+          to: /getting-started/releases#versions-and-support
+    - title: Can we get paid support?
+      text: Yes. <a href="https://silverbackwebapps.com/">Silverback Web Apps</a> created CWA and maintain it. They can help with setup, upgrades and building components. Email <a href="mailto:hello@cwa.rocks">hello@cwa.rocks</a>.
+    - title: What guarantees are there?
+      text: It’s open source, so the code comes as it is, with no warranty or promised response time. Only the latest release gets security fixes for now.
+      links:
+        - label: Releases › Versions and support
+          to: /getting-started/releases#versions-and-support
+fit:
+  title: Is it right for you?
+  good:
+    title: A good fit if you
+    items:
+      - design and build custom sites, then hand them over
+      - have PHP and Vue developers, or want to
+      - need to host it yourselves
+  else:
+    title: Choose something else if you
+    items:
+      - don’t have a developer
+      - want hosting done for you
+      - '[[historyChooseElse]]'
+      - can’t plan for upgrade work before version 2.0 is final
+  caption: Beside the two closest products, as of December 2026
+  links:
     - label: How CWA Compares
       to: /compare
-sections:
-  - type: pictures
-    title: They pick a style. <em>You made the styles.</em>
-    body:
-      - There are no font menus or colour pickers unless you build them. You choose which blocks can go where, and how each one can look.
-      - It’s as strict or as relaxed as you make it, client by client.
-    images:
-      - src: label
-        width: 1200
-        height: 318
-        alt: The cheese shop’s sign in its cream label style
-      - src: ticket
-        width: 1200
-        height: 318
-        alt: The same sign in its yellow price ticket style
-    note: One sign, two styles. Both designed by you.
-  - type: text
-    title: Fewer “can you just <em>change this?</em>” calls.
-    body:
-      - New opening hours, a new team photo, a page for the summer sale. Your client can do it themselves, on the page they’re looking at. There’s no separate admin to teach them, and their edits can wait as drafts until you’ve had a look.
-      - You get the calls about new work instead.
-  - type: cards
-    title: Nothing extra <em>to pass on.</em>
-    items:
-      - title: No licence fees
-        text: CWA is free and MIT licensed, with every feature included.
-      - title: No per-seat fees
-        text: Give everyone at your client’s office a login.
-      - title: Your servers
-        text: Host it where you or your client choose. You pay for the hosting and your own time.
-      - title: No lock-in
-        text: The content is in your own database and the code is in your own repository.
-  - type: text
-    title: Every project <em>starts further ahead.</em>
-    body:
-      - Logins, drafts, forms, image uploads, page titles and redirects are there on day one. Each section of your wireframe becomes a component, so designers, developers and clients are all talking about the same thing. Reuse the good ones on the next site.
-  - type: sites
-    title: Real sites, <em>built with CWA.</em>
-  - type: split
-    columns:
-      - title: A good fit <em>if you</em>
-        items:
-          - design and build custom sites, then hand them over
-          - have PHP and Vue developers, or want to
-          - need to host it yourselves
-      - title: Choose something else <em>if you</em>
-        items:
-          - don’t have a developer
-          - want hosting done for you
-          - need version history or several languages built in
-          - can’t plan for upgrade work before version 2.0 is final
-        body:
-          - <a href="/compare">How CWA Compares</a> puts it beside ten other products.
-faq:
-  title: Questions
-  items:
-    - question: What skills do we need?
-      answer: PHP with Symfony for the back end, Vue with Nuxt for the front end, and someone comfortable with Docker and Kubernetes to run it. A new project comes with the hosting setup and pipelines ready to configure. Your clients need no code at all.
-    - question: What does it cost?
-      answer: The software is free. You pay for hosting, and for the time to build and look after the site.
-    - question: Can we get paid support?
-      answer: Yes. <a href="https://silverbackwebapps.com/">Silverback Web Apps</a> created CWA and maintain it. They can help with setup, upgrades and building components. Email <a href="mailto:hello@cwa.rocks">hello@cwa.rocks</a> and tell us about your site.
-    - question: Is it finished?
-      answer: CWA 2 is a prerelease, heading for a beta. It already runs production sites. Until 2.0 is final, allow time for upgrades; each release has notes on what to change.
-    - question: What guarantees are there?
-      answer: It’s open source, so the code comes as it is, with no warranty or promised response time. Only the latest release gets security fixes for now. <a href="/getting-started/releases#versions-and-support">Read Releases › Versions and support</a>
 closing:
   title: Show a client <em>tomorrow.</em>
-  description: Open the demo, hand over the mouse and let them change something. You’re signed in already, it’s private to your browser, and it’s deleted after 15 minutes without use.
+  text: You’re signed in already, it’s private to your browser, and it’s deleted after 15 minutes without use.
+  script:
+    - Open the demo.
+    - Hand over the mouse.
+    - Ask them to change the sign.
   links:
-    - label: See a demo site you can show clients
-      to: demo:cheese-shop
+    - label: Try it live
+      to: demo
+    - label: Talk to us
+      to: mailto:hello@cwa.rocks

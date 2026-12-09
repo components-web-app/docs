@@ -50,7 +50,15 @@ export default defineContentConfig({
         steps: z.record(z.string(), z.any()).optional(),
         flood: z.record(z.string(), z.any()).optional(),
         live: z.record(z.string(), z.any()).optional(),
-        audience: z.record(z.string(), z.any()).optional()
+        audience: z.record(z.string(), z.any()).optional(),
+        sites: z.record(z.string(), z.any()).optional(),
+        costs: z.record(z.string(), z.any()).optional(),
+        fit: z.record(z.string(), z.any()).optional(),
+        groups: z.array(z.any()).optional(),
+        glance: z.record(z.string(), z.any()).optional(),
+        product: z.record(z.string(), z.any()).optional(),
+        approaches: z.record(z.string(), z.any()).optional(),
+        neighbours: z.record(z.string(), z.any()).optional()
       })
     })
   }

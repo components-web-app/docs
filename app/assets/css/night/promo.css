@@ -441,6 +441,9 @@
   .bit pre {
     padding: 14px 0;
   }
+  .bit .cb-icon {
+    display: none;
+  }
 
   /* The first hour: four rows that breathe */
   .steps {
@@ -922,6 +925,9 @@
   }
   .cmp td {
     font-weight: 700;
+  }
+  .cmp td:first-of-type {
+    color: var(--cwa-text);
   }
 
   /* The marks in every table */
