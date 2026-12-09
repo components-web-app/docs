@@ -22,7 +22,7 @@ const tile = (name: string) => `tile-${name.toLowerCase().replace('frankenphp', 
 
 <template>
   <div class="night-page promo">
-    <section class="top">
+    <section class="top dev-top">
       <div class="wrap">
         <div class="say">
           <NightHtml
@@ -37,7 +37,7 @@ const tile = (name: string) => `tile-${name.toLowerCase().replace('frankenphp', 
           </div>
           <NightLinks :links="page.hero.links" />
         </div>
-        <PromoClip v-bind="page.hero.clip" />
+        <PromoLive :samples="samples" />
       </div>
     </section>
 
@@ -134,37 +134,15 @@ const tile = (name: string) => `tile-${name.toLowerCase().replace('frankenphp', 
             :height="768"
           />
         </div>
-        <div class="row two">
-          <div class="rule">
-            <PromoFold :label="page.limits.fold">
-              <NightCode
-                :sample="samples['HomePageTemplate.vue']"
-                :path="page.limits.path"
-              />
-            </PromoFold>
-            <p>{{ page.limits.text }}</p>
-          </div>
-          <div class="api">
-            <h3>{{ page.limits.api.title }}</h3>
-            <p>{{ page.limits.api.text }}</p>
-            <PromoFold :label="page.limits.api.fold">
-              <ul class="nos">
-                <li
-                  v-for="item in page.limits.api.items"
-                  :key="item.title"
-                >
-                  <b>422</b>
-                  <div>
-                    <h3>{{ item.title }}</h3>
-                    <NightHtml
-                      as="p"
-                      :html="item.text"
-                    />
-                  </div>
-                </li>
-              </ul>
-            </PromoFold>
-          </div>
+        <div class="rule">
+          <PromoFold :label="page.limits.fold">
+            <NightCode
+              :sample="samples['HomePageTemplate.vue']"
+              :path="page.limits.path"
+            />
+          </PromoFold>
+          <p>{{ page.limits.text }}</p>
+          <p>{{ page.limits.api }}</p>
         </div>
         <PromoDocs :links="page.limits.links" />
       </div>

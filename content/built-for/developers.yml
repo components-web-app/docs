@@ -2,19 +2,14 @@ title: Built for Developers
 description: You make the components in PHP and Vue. Editors put them on the page, type into them and publish.
 navigation: false
 hero:
-  title: Build the site. <em>The admin’s already there.</em>
-  description: You make the components. Editors put them on the page, type into them and publish.
+  title: Write the component. <em>It’s editable on the live page.</em>
+  description: A PHP class for its data and a Vue file for how it looks. Editors change it on the page, in the styles you allow.
   command: pnpm create cwa my-project
   links:
     - label: Build your first component
       to: /guides/your-first-component
     - label: Try it live
       to: demo
-  clip:
-    wide: editing-page
-    tall: editing-phone
-    label: An editor typing on the cheese shop’s page and choosing a style for the sign
-    name: an editor changes the sign
 # `at` and `phone`: where each part is in the wide and the tall picture, in percent (left, top, width, height).
 # `view` lights it in the picture without the editor.
 files:
@@ -109,17 +104,7 @@ limits:
   fold: See the template’s code
   text: That’s all an editor can add here. Default is the plain version, with no style.
   alt: The Add a component window. It offers only Sign, and the Style menu has Default and Price ticket.
-  api:
-    title: The API says no, too
-    text: We skipped the admin and sent it these. Each came back as a 422.
-    fold: See the three requests
-    items:
-      - title: A second sign
-        text: "“…is full: it holds at most 1 component.”"
-      - title: A different component
-        text: “…is not permitted to be added to the collection…”
-      - title: The Cheese label style
-        text: “The styles <code>style:label</code> are not allowed…”
+  api: The rules are checked by the API, not just the admin.
   links:
     - label: Categorise and Restrict
       to: /nuxt-module/building-your-ui/categorise-and-restrict
