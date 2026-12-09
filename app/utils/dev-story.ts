@@ -170,7 +170,7 @@ export const componentTerminal: TermEvent[] = [
   { do: 'print', lines: ['', ' {g:created}: src/Entity/Component/Sign.php', '', '{ok:                    }', '{ok:  Success!          }', '{ok:                    }', '', ' Next: run {y:php bin/console make:migration} to generate the migration for',
     ' your new component.', ' {y:Always review the generated migration} before running it — adjust column', ' types, lengths, or indexes to match your requirements.', '', PROJECT], wait: 500, caret: 0 }
 ]
-/** Step 4, once Sign.php has its column: the migration, then the API's answer for signs */
+/** Step 4, once Sign.php has its column: the migration, then the API's entry point, which lists the Sign */
 export const migrateTerminal: TermEvent[] = [
   { do: 'print', lines: [PROJECT], caret: 0, wait: 0 },
   { do: 'type', text: 'docker compose exec php bin/console make:migration' },
@@ -181,9 +181,9 @@ export const migrateTerminal: TermEvent[] = [
   { do: 'print', lines: ['', ' {y:WARNING!} You are about to execute a migration in database "app" that could result in schema changes and data loss. Are you sure you wish to continue? (yes/no) [{y:yes}]:', ' > '], wait: 600, caret: 0 },
   { do: 'key', key: 'Enter', wait: 700 },
   { do: 'print', lines: ['', '{d:[notice]} Migrating up to DoctrineMigrations\\Version20261209103000', '', ' {g:[OK] Successfully migrated to version: DoctrineMigrations\\Version20261209103000}', '', PROJECT], wait: 600, caret: 0 },
-  { do: 'type', text: 'curl -sk https://localhost/_api/component/signs' },
+  { do: 'type', text: 'curl -sk https://localhost/_api' },
   { do: 'key', key: 'Enter' },
-  { do: 'print', lines: ['{d:# The API’s answer: every sign gets an address under /_api/component/signs. None yet.}', '{', '  "@id": "/_api/component/signs",', '  "@type": "Collection",', '  "totalItems": 0,', '  "member": []', '}', '', PROJECT], wait: 600, caret: 0 }
+  { do: 'print', lines: ['{d:# The API’s entry point lists the Sign’s new address, beside every other resource}', '{', '  "@context": "/_api/contexts/Entrypoint",', '  "@id": "/_api",', '  "@type": "Entrypoint",', '  …', '  "section": "/_api/component/sections",', '  "sign": "/_api/component/signs",', '  "siteConfigParameter": "/_api/_/site_config_parameters",', '  …', '}', '', PROJECT], wait: 600, caret: 0 }
 ]
 
 /** Events of `componentTerminal` after which Sign.vue and then Sign.php exist */
@@ -333,7 +333,7 @@ function groupLines(lines: string[]) {
 }
 
 /** How long each of DevAdmin.vue's scenes takes to play out, in ms of its `t` */
-export const ADMIN_END = { json: 800, inline: 3200, add: 4800, style: 3600, publish: 7400 } as const
+export const ADMIN_END = { json: 800, inline: 3600, add: 3400, style: 3800, publish: 7400 } as const
 
 /*
  * The story's chapters: the steps that share one pinned screen. A step with an `after` line ends its

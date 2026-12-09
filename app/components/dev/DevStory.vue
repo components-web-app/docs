@@ -361,10 +361,10 @@ function play(index: number) {
     start(index)
   }
 }
-function start(index: number) {
+function start(index: number, from = 0) {
   const name = SCREENS[index] ?? 'term'
   const { typing, total } = script(name)
-  const state = { t: 0 }
+  const state = { t: from }
   const timeline = gsap!.timeline({
     onUpdate: () => {
       clock.value[index] = state.t
@@ -375,14 +375,33 @@ function start(index: number) {
     }
   })
   // Everything runs at twice its script's pace, its rhythm kept; a file types in 2.5s at most
-  if (typing > 0) {
-    timeline.to(state, { t: typing, duration: Math.min(TERMINALS.includes(name) ? Number.POSITIVE_INFINITY : TYPE_MAX, typing / 1000 / SPEED), ease: 'none' })
+  if (typing > from) {
+    const whole = Math.min(TERMINALS.includes(name) ? Number.POSITIVE_INFINITY : TYPE_MAX, typing / 1000 / SPEED)
+    timeline.to(state, { t: typing, duration: whole * (typing - from) / typing, ease: 'none' })
   }
-  if (total > typing) {
-    timeline.to(state, { t: total, duration: (total - typing) / 1000 / SPEED, ease: 'none' })
+  if (total > Math.max(typing, from)) {
+    timeline.to(state, { t: total, duration: (total - Math.max(typing, from)) / 1000 / SPEED, ease: 'none' })
   }
   plays[index] = timeline
 }
+// A step's timeline starts before its editor has measured its file, on a guess at how long the typing
+// takes. Once the editor says, the step carries on from where it is to its true end.
+watch(codeEnd, (end) => {
+  const index = active.value
+  if (end === undefined || !gsap || clock.value[index]! >= 1e9) {
+    return
+  }
+  if (ended.value[index]) {
+    clock.value[index] = script(SCREENS[index] ?? 'term').total
+  } else if (plays[index]) {
+    const wasPaused = paused.value[index]
+    plays[index]!.kill()
+    start(index, clock.value[index] ?? 0)
+    if (wasPaused) {
+      plays[index]!.pause()
+    }
+  }
+})
 function finish(index: number) {
   plays[index]?.progress(1).kill()
   plays[index] = undefined

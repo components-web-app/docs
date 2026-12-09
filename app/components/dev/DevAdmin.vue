@@ -3,14 +3,14 @@ import type { CodeSample } from '#shared/code-samples'
 
 /*
  * What a step's code does, in a browser window drawn in HTML. `json` is the API's answer for a sign.
- * `inline` is Cheese & Co's /cheeses page, made by PrimaryPage.vue: its signs group is empty, the
- * client adds a Sign (it has no defineCwaConfig yet, so the Add dialog shows only its name) and types into
- * it. The last three are the Suluguni page, made by ProductPageTemplate.vue from its ProductData, and each
- * starts where the one before ended, so only what's new moves: `add` adds a Sign through the Add dialog,
- * now with its icon, description and starting text, and saves it as a draft; `style` picks its style;
- * `publish` changes its text and publishes it, then shows a visitor's window, where the page says it's
- * outdated until they update it. Each window's page is one element, so a recording could go in its place.
- * `t` is the ms since this part of the step began.
+ * `inline` is Cheese & Co's /cheeses page, made by PrimaryPage.vue, with an empty Sign in place showing
+ * its placeholder: the client clicks it, types into it and saves it as a draft. The last three are the
+ * Suluguni page, made by ProductPageTemplate.vue from its ProductData, and each starts where the one
+ * before ended, so only what's new moves: `add` adds a Sign through the Add dialog, which offers only
+ * the Sign, with its icon and description, and the new sign arrives with its starting text; `style`
+ * picks its style and saves it as a draft; `publish` changes its text and publishes it, then shows a
+ * visitor's window, where the page says it's outdated until they update it. Each window's page is one
+ * element, so a recording could go in its place. `t` is the ms since this part of the step began.
  */
 const props = defineProps<{
   step: 'json' | 'inline' | 'add' | 'style' | 'publish'
@@ -42,6 +42,7 @@ type Scene = {
   visitor?: boolean
   notice?: boolean
   seen?: { text: string, sign: 'plain' | 'chalk' }
+  placeholder?: string
 }
 
 // One site, Cheese & Co: /cheeses for the first, the Suluguni product page for the rest
@@ -55,45 +56,45 @@ const scene = computed<Scene>(() => {
     return { clicks: [], editing: false, text: OLD_TEXT }
   }
   if (props.step === 'inline') {
-    // The signs group is empty: the client clicks +, adds the Sign, and types into it
-    const added = at(1700)
+    // An empty sign shows its placeholder: the client clicks it, types, and saves the draft
+    const clicked = at(700)
+    const end = 900 + OLD_TEXT.length * 70
     return {
-      clicks: [800, 1300, 1700],
-      cursor: !at(300) ? undefined : !at(900) ? 'plus' : !at(1400) ? 'sign-row' : !at(1800) ? 'add' : at(1900) ? 'text' : undefined,
+      clicks: [700, 2900],
+      cursor: !at(300) ? undefined : !at(900) ? 'text' : !at(end + 100) ? undefined : !at(3100) ? 'draft' : undefined,
       editing: true,
-      dialog: at(800) && !added,
-      picked: at(1300),
-      hint: at(300) && !at(800),
-      sign: added ? 'plain' : undefined,
-      status: added ? 'new' : undefined,
-      text: typed(OLD_TEXT, 1900, 60),
-      typing: added
+      sign: 'plain',
+      status: !clicked ? undefined : at(2900) ? 'Draft' : 'new',
+      text: typed(OLD_TEXT, 900),
+      typing: clicked && !at(end),
+      placeholder: 'Type the sign'
     }
   }
   if (props.step === 'add') {
-    // Already in edit mode: the client clicks +, picks the Sign, adds it, and saves it as a draft
-    const added = at(3000)
+    // Already in edit mode: the client clicks +, picks the Sign and adds it; it arrives with its starting text
+    const added = at(2500)
     return {
-      clicks: [1000, 2100, 3000, 4000],
-      cursor: !at(400) ? undefined : !at(1500) ? 'plus' : !at(2500) ? 'sign-row' : !at(3500) ? 'add' : !at(4400) ? 'draft' : undefined,
+      clicks: [900, 1700, 2500],
+      cursor: !at(300) ? undefined : !at(1000) ? 'plus' : !at(1800) ? 'sign-row' : !at(2600) ? 'add' : undefined,
       editing: true,
-      dialog: at(1000) && !added,
-      picked: at(2100),
-      hint: at(500) && !at(1000),
+      dialog: at(900) && !added,
+      picked: at(1700),
+      hint: at(300) && !at(900),
       sign: added ? 'plain' : undefined,
-      status: !added ? undefined : at(4000) ? 'Draft' : 'new',
+      status: added ? 'new' : undefined,
       text: OLD_TEXT
     }
   }
   if (props.step === 'style') {
+    // The new sign, not saved yet: the client picks Chalkboard, then saves the draft
     return {
-      clicks: [1000, 2000, 3000],
-      cursor: !at(500) ? undefined : !at(1500) ? 'tab-ui' : !at(2500) || at(3000) ? 'select' : 'chalk',
+      clicks: [700, 1400, 2100, 2900],
+      cursor: !at(300) ? undefined : !at(1000) ? 'tab-ui' : !at(1700) || (at(2100) && !at(2300)) ? 'select' : !at(2100) ? 'chalk' : !at(3200) ? 'draft' : undefined,
       editing: true,
-      sign: at(3000) ? 'chalk' : 'plain',
-      status: 'Draft',
-      tab: at(1000) ? 'ui' : undefined,
-      list: at(2000) && !at(3000),
+      sign: at(2100) ? 'chalk' : 'plain',
+      status: at(2900) ? 'Draft' : 'new',
+      tab: at(700) ? 'ui' : undefined,
+      list: at(1400) && !at(2100),
       text: OLD_TEXT
     }
   }
@@ -233,7 +234,13 @@ onBeforeUnmount(() => observer?.disconnect())
                     :class="[`ds-${scene.sign}`, { 'ds-is-live': scene.status === 'Live', 'ds-is-draft': scene.status === 'Draft' || scene.status === 'new', 'ds-blank': !scene.text }]"
                     data-c="text"
                   >
-                    <span :class="{ 'ds-sel': scene.selected }">{{ scene.text }}</span><b
+                    <span
+                      v-if="!scene.text && scene.placeholder"
+                      class="ds-ph"
+                    >{{ scene.placeholder }}</span><span
+                      v-else
+                      :class="{ 'ds-sel': scene.selected }"
+                    >{{ scene.text }}</span><b
                       v-if="scene.typing"
                       class="ds-caret"
                     />
@@ -307,17 +314,10 @@ onBeforeUnmount(() => observer?.disconnect())
                         stroke-width="1.8"
                         stroke-linecap="round"
                         stroke-linejoin="round"
-                      ><path
-                        v-if="product"
-                        d="M12 13v8M12 3v3M18 6a2 2 0 0 1 1.4.6l2.3 2.4-2.3 2.4A2 2 0 0 1 18 12H6a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1z"
-                      /><path
-                        v-else
-                        d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16ZM3.3 7 12 12l8.7-5M12 22V12"
-                      /></svg>
-                      <!-- Before defineCwaConfig the dialog knows only the folder's name; after it, its icon and description too -->
+                      ><path d="M12 13v8M12 3v3M18 6a2 2 0 0 1 1.4.6l2.3 2.4-2.3 2.4A2 2 0 0 1 18 12H6a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1z" /></svg>
                       <div>
                         <b>Sign</b>
-                        <small v-if="product">One line on a shop sign</small>
+                        <small>One line on a shop sign</small>
                       </div>
                     </div>
                     <div class="ds-dialog-foot">
@@ -356,6 +356,9 @@ onBeforeUnmount(() => observer?.disconnect())
 </template>
 
 <style scoped>
+.ds-ph {
+  color: #a8a29e;
+}
 .ds-desc {
   margin-top: 6px;
   font-size: 13px;
@@ -363,7 +366,10 @@ onBeforeUnmount(() => observer?.disconnect())
   color: #57534e;
 }
 @media (max-width: 700px) {
-  .ds-desc {
+  .ds-ph {
+  color: #a8a29e;
+}
+.ds-desc {
     font-size: 11px;
   }
 }
