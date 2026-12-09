@@ -14,7 +14,7 @@ plans:
   title: Three plans, <em>one team.</em>
   description: Every plan is with the people who write CWA. To sign up, email us and we’ll set it up with you.
   usual: The usual choice
-  vat: Prices are in pounds sterling, plus VAT where applicable.
+  vat: Prices are in pounds sterling, plus VAT where applicable. Developer time beyond a plan’s hours is £85 an hour.
   items:
     - name: Studio
       price: £150
@@ -26,26 +26,26 @@ plans:
         - Early security notices
       to: mailto:hello@cwa.rocks?subject=Studio%20support%20plan
     - name: Agency
-      price: £495
+      price: £595
       period: a month
       line: For an agency that builds on CWA every week.
       usual: true
       features:
         - Everything in Studio
-        - 4 hours of developer time a month
+        - 4 hours of developer time a month, worth £340
         - Help with upgrades
         - A named engineer
       to: mailto:hello@cwa.rocks?subject=Agency%20support%20plan
     - name: Enterprise
       from: from
-      price: £1,250
+      price: £1,950
       period: a month, billed yearly
       line: For sites that can’t wait until the morning.
       features:
         - Everything in Agency
         - Critical issues any time, 24/7
         - Everything else in UK business hours
-        - 12 hours of developer time a month
+        - 8 hours of developer time a month, worth £680
         - A procurement pack, with security and accessibility
         - Onboarding training for your team
         - A review every quarter
@@ -83,7 +83,7 @@ covered:
   out:
     title: Not covered
     items:
-      - <b>Your own components and code.</b> We can fix them as billable developer time, or from a plan’s included hours.
+      - <b>Your own components and code.</b> We can fix them at £85 an hour, or from a plan’s included hours.
       - <b>Hosting.</b> Your sites run on your servers. Managed server plans are coming soon.
     links:
       - label: Tell me when
