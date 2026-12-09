@@ -1,4 +1,4 @@
-/* The Developers page below the story: running it, the questions, extending it */
+/* The Developers page below the story: running it and extending it (the questions' cards are in promo.css) */
 :where(.promo) {
   /* Kubernetes: the words on the left, the stack's logos on the right */
   .ops .wrap {
@@ -20,52 +20,6 @@
   .ops .tiles {
     justify-content: end;
     margin-top: 0;
-  }
-
-  /* Four questions: the heading on the left, as in the Kubernetes section, and the cards beside it */
-  .asked .wrap {
-    display: grid;
-    grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
-    align-items: start;
-    gap: var(--s5) clamp(40px, 5vw, 96px);
-  }
-  .cards {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: var(--s2);
-    padding: 0;
-    list-style: none;
-  }
-  .cards li {
-    padding: var(--s3) 28px 28px;
-    border: 1px solid var(--cwa-line);
-    background: var(--cwa-panel);
-  }
-  .card-icon {
-    display: block;
-    width: 22px;
-    height: 22px;
-    color: var(--cwa-teal);
-  }
-  .cards h3 {
-    margin-top: 14px;
-    font-size: 18px;
-    line-height: 1.35;
-  }
-  .cards p {
-    margin-top: 8px;
-    font-size: 16px;
-    line-height: 1.6;
-    color: var(--cwa-para);
-  }
-  .cards a {
-    color: var(--cwa-teal);
-    text-decoration: underline;
-    text-decoration-color: var(--cwa-link-line);
-    text-underline-offset: .2em;
-  }
-  .cards a:hover {
-    text-decoration-color: currentColor;
   }
 
   /* Extending it: the words and the way in on the left, as in the Kubernetes section; what there is on the right */
@@ -159,16 +113,11 @@
 
   @media (max-width: 900px) {
     .ops .wrap,
-    .asked .wrap,
-    .extend .wrap,
-    .cards {
+    .extend .wrap {
       grid-template-columns: minmax(0, 1fr);
     }
     .ops .tiles {
       justify-content: start;
-    }
-    .cards li {
-      padding: 20px 22px 22px;
     }
     .minis li {
       grid-template-columns: 72px minmax(0, 1fr);

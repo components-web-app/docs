@@ -3,15 +3,15 @@ description: Change your website by clicking on it and typing.
 navigation: false
 hero:
   title: Click it. Type. <em>That’s the new website.</em>
-  description: You change your website by changing your website. No forms to hunt through, and no guessing how it’ll look. It works on your phone, too.
+  description: Edit the page you see, right where you see it. No forms to hunt through, and no guessing how it’ll look. It works on your phone, too.
   links:
-    - label: Try editing the cheese shop
+    - label: Try editing Cheese & Co
       to: demo:cheese-shop
-  small: It’s a pretend cheese shop. You can’t upset anyone.
+  small: Cheese & Co is a pretend shop. You can’t upset anyone.
   clip:
     wide: phone-edit-desktop
     tall: phone-edit-portrait
-    label: The cheese shop’s sign being changed and published on a phone
+    label: Cheese & Co’s sign being changed and published on a phone
     name: editing the sign on a phone
 # Each feature has a clip or an illustration (ill), and `flip` puts it first
 sections:
@@ -23,7 +23,7 @@ sections:
       label: The Style menu, with the sign changing as each style is picked
       name: picking a style for the sign
   - title: Need a new page? Make one.
-    text: 'A news story, or a page for the summer campaign. Give it a title, then add what it needs: some words, a picture, a button. You choose from blocks made for your site, so it looks like it belongs.'
+    text: A news story, or a page for the summer campaign. Give it a title, then add blocks (a heading, a picture, a button). They’re made for your site, so the page looks like it belongs.
     small: Moving a page later? Its old address sends people to the new one.
     flip: true
     clip:
@@ -33,7 +33,7 @@ sections:
       name: making a new page
   - title: Write it now. Show it later.
     text: Your changes wait as a draft until you press Publish. Or pick a day and time, and go home. It’ll publish itself.
-    small: Spotted a typo on the live page while a draft waits? Fix it on the published version, and your draft keeps its own wording.
+    small: Spotted a typo on the live page while a draft waits? Fix it on the live page, and your draft stays untouched.
     clip:
       wide: schedule-desktop
       tall: schedule-portrait
@@ -45,27 +45,59 @@ sections:
     ill:
       src: ill-about-sync.svg
       alt: Three people around a stopwatch, with arrows passing work between them
+  # An AI assistant: ask in plain words, and it leaves a draft. `chat` draws PromoAssistant.vue
+  - title: Ask your assistant. <em>Check its draft.</em>
+    text: Connect an AI assistant such as Claude to your website, then tell it what you want.
+    items:
+      - <b>Ask in plain words.</b> “Add a sign saying we’re closed on Monday.” No menus to learn.
+      - <b>It works as a draft.</b> Visitors see nothing until it’s published.
+      - <b>Publishing is your call.</b> It can only publish if you allow it, and it never deletes anything.
+      - <b>Every change is in the history.</b> See who changed what, and put back an earlier version.
+      - <b>It can only change what you’re allowed to change.</b> And it can’t connect until you approve it.
+    small: It’s built in. Your developer switches it on.
+    chat:
+      ask: Add a sign saying we’re closed on Monday.
+      reply: Done. The sign is on your home page as a draft. Have a look, then publish it when you’re happy.
+      sign: Closed on Monday
+      draft: Draft
+      label: A chat with an assistant asking for a sign saying the shop is closed on Monday, and beside it the shop’s home page with the new sign marked as a draft
+# Two cards, side by side: what waits for Publish and what happens straight away
 costs:
-  title: Your words wait. Moving and removing don’t.
-  text: 'Text waits for Publish. Moving or removing a block shows straight away: you can undo a drag for a few seconds, and you’re asked before anything is removed.'
+  title: Some changes wait. <em>Some happen now.</em>
+  text: Words and styles stay a draft until you press Publish. Moving or removing a block changes the live page straight away, so those come with a safety net.
+  wait:
+    title: Waits for Publish
+    items:
+      - Typing and changing words
+      - Picking a style
+      - Adding a new block, which stays hidden until it’s published
+  now:
+    title: Happens now
+    items:
+      - Moving a block. After a drag you can undo it for ten seconds.
+      - Removing a block. You’re asked first.
   items:
     - <b>The design.</b> Fonts, colours and spacing are looked after for you.
     - <b>The live words.</b> They stay as they are while you work on a draft.
     - <b>The layout.</b> Blocks only go where they’re meant to fit.
 questions:
-  title: Questions
+  title: Good <em>questions.</em>
   items:
     - title: Do I need to know any code?
+      icon: i-heroicons-cursor-arrow-rays
       text: No. If you can click and type, you’re ready. Someone builds the site for you first.
     - title: What goes live straight away?
-      text: 'Moving a block: visitors see the new order at once, and after a drag you get a few seconds to undo. Removing a live block: it goes from the site right away, and you’re asked first. Adding a block: its place is saved at once, but visitors won’t see it until you publish it. If there’s a Publish button, it’s a draft until you press it. A few blocks may not have drafts; without a Publish button, your changes are live as you make them.'
+      icon: i-heroicons-bolt
+      text: Moving or removing a block. You get ten seconds to undo a drag, and you’re asked before anything is removed. Everything else waits as a draft until you press Publish. A block with no Publish button has no draft, so its changes show as you make them.
     - title: What if I change my mind?
-      text: Delete the draft and the live version stays as it was. Your developer can keep backups.
+      icon: i-heroicons-arrow-uturn-left
+      text: Delete the draft and the live version stays as it was. Site settings also keeps a history of recent changes, so you can put back an earlier version.
     - title: Can I use the same thing on several pages?
+      icon: i-heroicons-square-2-stack
       text: Yes. Put one block in as many places as you like. Change it once and it changes everywhere.
 closing:
   title: Go on, <em>change something.</em>
-  text: It’s a pretend cheese shop. You can’t upset anyone.
+  text: Cheese & Co is a pretend shop. You can’t upset anyone.
   links:
-    - label: Try editing the cheese shop
+    - label: Try editing Cheese & Co
       to: demo:cheese-shop

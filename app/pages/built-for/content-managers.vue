@@ -15,7 +15,7 @@ defineOgImage('Docs.satori', {
 </script>
 
 <template>
-  <div class="night-page promo tall-clips">
+  <div class="night-page promo tall-clips cm">
     <section class="top">
       <div class="wrap">
         <div class="say">
@@ -44,10 +44,48 @@ defineOgImage('Docs.satori', {
     <section class="plain">
       <div class="wrap">
         <div class="head">
-          <h2>{{ page.costs.title }}</h2>
+          <NightHtml
+            as="h2"
+            :html="page.costs.title"
+          />
           <p>{{ page.costs.text }}</p>
         </div>
-        <ul class="lines">
+        <div class="when">
+          <div
+            v-for="side in (['wait', 'now'] as const)"
+            :key="side"
+            class="when-card"
+            :class="`when-${side}`"
+          >
+            <div
+              class="when-pic"
+              aria-hidden="true"
+            >
+              <template v-if="side === 'wait'">
+                <span class="when-block when-draft"><em>Draft</em>Fresh suluguni today</span>
+                <span class="when-btn">Publish now</span>
+              </template>
+              <template v-else>
+                <span class="when-block">Open every day</span>
+                <UIcon
+                  name="i-heroicons-arrows-up-down-20-solid"
+                  class="when-swap"
+                />
+                <span class="when-block when-moved"><em>Live</em>Cheese, cut to order</span>
+              </template>
+            </div>
+            <h3>{{ page.costs[side].title }}</h3>
+            <ul>
+              <li
+                v-for="item in page.costs[side].items"
+                :key="item"
+              >
+                {{ item }}
+              </li>
+            </ul>
+          </div>
+        </div>
+        <ul class="lines when-lines">
           <NightHtml
             v-for="line in page.costs.items"
             :key="line"
@@ -58,12 +96,28 @@ defineOgImage('Docs.satori', {
       </div>
     </section>
 
-    <section class="ref">
+    <section class="asked">
       <div class="wrap">
-        <div class="pair">
-          <h2>{{ page.questions.title }}</h2>
-          <PromoAsks :items="page.questions.items" />
-        </div>
+        <NightHtml
+          as="h2"
+          :html="page.questions.title"
+        />
+        <ul class="cards">
+          <li
+            v-for="item in page.questions.items"
+            :key="item.title"
+          >
+            <UIcon
+              :name="item.icon"
+              class="card-icon"
+            />
+            <h3>{{ item.title }}</h3>
+            <NightHtml
+              as="p"
+              :html="item.text"
+            />
+          </li>
+        </ul>
       </div>
     </section>
 
