@@ -1299,6 +1299,7 @@
   }
   .mx thead a {
     display: inline-block;
+    overflow-wrap: anywhere;
     padding: 6px 0;
     color: var(--cwa-text);
     text-decoration: underline;
