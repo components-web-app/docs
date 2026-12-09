@@ -57,8 +57,7 @@ export default defineContentConfig({
         groups: z.array(z.any()).optional(),
         glance: z.record(z.string(), z.any()).optional(),
         product: z.record(z.string(), z.any()).optional(),
-        approaches: z.record(z.string(), z.any()).optional(),
-        neighbours: z.record(z.string(), z.any()).optional()
+        approaches: z.record(z.string(), z.any()).optional()
       })
     })
   }
