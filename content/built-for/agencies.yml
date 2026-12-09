@@ -68,15 +68,10 @@ questions:
       links:
         - label: Installation
           to: /getting-started/installation
-    - title: Is it finished?
-      text: 'CWA 2 is a prerelease, heading for a beta. It already runs production sites. Until 2.0 is final, allow time for upgrades: each release has notes on what to change.'
-      links:
-        - label: Releases › Versions and support
-          to: /getting-started/releases#versions-and-support
     - title: Can we get paid support?
       text: Yes. <a href="https://silverbackwebapps.com/">Silverback Web Apps</a> created CWA and maintain it. They can help with setup, upgrades and building components. Email <a href="mailto:hello@cwa.rocks">hello@cwa.rocks</a>.
     - title: What guarantees are there?
-      text: It’s open source, so the code comes as it is, with no warranty or promised response time. Only the latest release gets security fixes for now.
+      text: It’s open source, so the code comes as it is, with no warranty or promised response time.
       links:
         - label: Releases › Versions and support
           to: /getting-started/releases#versions-and-support
@@ -93,8 +88,6 @@ fit:
     items:
       - don’t have a developer
       - want hosting done for you
-      - '[[historyChooseElse]]'
-      - can’t plan for upgrade work before version 2.0 is final
   caption: Beside the two closest products, as of December 2026
   links:
     - label: How CWA Compares

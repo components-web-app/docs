@@ -33,7 +33,7 @@ sections:
       name: making a new page
   - title: Write it now. Show it later.
     text: Your changes wait as a draft until you press Publish. Or pick a day and time, and go home. It’ll publish itself.
-    small: Spotted a typo on the live page while a draft waits? Fix it on the published version, and your draft keeps its own wording. [[historyAfterPublish]]
+    small: Spotted a typo on the live page while a draft waits? Fix it on the published version, and your draft keeps its own wording.
     clip:
       wide: schedule-desktop
       tall: schedule-portrait
@@ -60,7 +60,7 @@ questions:
     - title: What goes live straight away?
       text: 'Moving a block: visitors see the new order at once, and after a drag you get a few seconds to undo. Removing a live block: it goes from the site right away, and you’re asked first. Adding a block: its place is saved at once, but visitors won’t see it until you publish it. If there’s a Publish button, it’s a draft until you press it. A few blocks may not have drafts; without a Publish button, your changes are live as you make them.'
     - title: What if I change my mind?
-      text: Delete the draft and the live version stays as it was. [[historyAfterPublish]] Your developer can keep backups.
+      text: Delete the draft and the live version stays as it was. Your developer can keep backups.
     - title: Can I use the same thing on several pages?
       text: Yes. Put one block in as many places as you like. Change it once and it changes everywhere.
 closing:

@@ -153,27 +153,17 @@ questions:
   title: The hard questions
   items:
     - title: Why not something else?
-      text: '[[historyClosest]] Choose CWA if your team likes Symfony and Nuxt, or if editors need to work on a page together, or draft and schedule one component at a time.'
+      text: Choose CWA if your team likes Symfony and Nuxt, or if editors need to work on a page together, or draft and schedule one component at a time.
       links:
         - label: How CWA Compares
           to: /compare
-    - title: Is it stable?
-      text: CWA 2 is a prerelease, heading for a beta. It runs production sites today, but any release can include a breaking change. From 2.0.0 it follows SemVer.
-      links:
-        - label: Releases › Versions and support
-          to: /getting-started/releases#versions-and-support
     - title: What if the project stops?
       text: 'Your site keeps running, on your servers, with your content in your database. It’s all ordinary Symfony and Nuxt, and it’s all public and MIT licensed. Any developer who knows PHP and Nuxt can pick it up. Have a look at the code and see: the <a href="https://github.com/components-web-app/api-components-bundle">API bundle</a>, the <a href="https://github.com/components-web-app/cwa-nuxt-module">Nuxt module</a> and the <a href="https://github.com/components-web-app/components-web-app">template</a>.'
       links:
         - label: How It All Works › What CWA Is Built On
           to: /core-concepts/architecture#what-cwa-is-built-on
-    - title: What are upgrades like?
-      text: Composer updates the bundle and pnpm updates the module. Every breaking change comes with upgrade notes, so read the notes for each release you skip. The project files are yours from day one, so you bring template changes across yourself.
-      links:
-        - label: Releases
-          to: /getting-started/releases
     - title: How do I report a security problem?
-      text: Privately, as each repository’s SECURITY.md explains. Only the latest prerelease gets fixes, so keep up to date. There’s no warranty or promised response time.
+      text: Privately, as each repository’s SECURITY.md explains. There’s no warranty or promised response time.
       links:
         - label: Releases › Versions and support
           to: /getting-started/releases#versions-and-support

@@ -6,7 +6,7 @@ import { withBase } from 'ufo'
 const props = withDefaults(defineProps<{ html?: string, as?: string }>(), { html: '', as: 'span' })
 const router = useRouter()
 const { baseURL } = useRuntimeConfig().app
-const out = computed(() => withFacts(props.html).replace(/href="(\/[^"]*)"/g, (_, path) => `href="${withBase(path, baseURL)}"`))
+const out = computed(() => props.html.replace(/href="(\/[^"]*)"/g, (_, path) => `href="${withBase(path, baseURL)}"`))
 
 function open(event: MouseEvent) {
   const link = (event.target as Element).closest('a')
