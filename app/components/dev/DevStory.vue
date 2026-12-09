@@ -7,7 +7,7 @@ import type { CodeSample } from '#shared/code-samples'
  * reduced motion it's shown finished.
  */
 type Step = { title: string, text: string }
-type Labels = { visitor: string, editor: string, address: string, screen: string, back: string, front: string, code: string, result: string }
+type Labels = { visitor: string, editor: string, address: string, screen: string, back: string, front: string, code: string, result: string, lines: string }
 const props = defineProps<{ steps: Step[], samples: Record<string, CodeSample>, labels: Labels }>()
 
 const SCREENS = ['term', 'lit', 'gen', 'php', 'vue', 'add', 'style', 'publish'] as const
@@ -29,12 +29,10 @@ const made = computed(() => {
 })
 
 // The file a step types: one file grows, one effect at a time. Step 7 also shows the page template.
-const editor = computed(() => ({
-  php: { from: sample('DevSign.gen.php'), to: sample('DevSign.php'), path: 'src/Entity/Component/Sign.php' },
-  vue: { to: sample('DevSign.vue'), fresh: true, path: 'app/cwa/components/Sign/Sign.vue' },
-  add: { from: sample('DevSign.vue'), to: sample('DevSign.add.vue'), path: 'app/cwa/components/Sign/Sign.vue', peek: { to: sample('DevShopPage.vue'), path: 'app/cwa/pages/ShopPage.vue' } },
-  style: { from: sample('DevSign.add.vue'), to: sample('DevSign.style.vue'), path: 'app/cwa/components/Sign/Sign.vue' }
-} as Record<string, { from?: CodeSample, to?: CodeSample, path: string, fresh?: boolean, peek?: { to?: CodeSample, path: string } }>)[screen.value])
+const editor = computed(() => {
+  const edit = STORY_EDITS[screen.value]
+  return edit && { from: sample(edit.from ?? ''), to: sample(edit.to), path: edit.path, fresh: edit.fresh, peek: edit.peek && { to: sample(edit.peek.to), path: edit.peek.path } }
+})
 
 /*
  * A code step shows its code, then once it's written, what it does. A switch above the screen flips
@@ -60,6 +58,36 @@ function pick(next: Face) {
   }
   chosen.value = next
 }
+/*
+ * Lines you wrote: the code steps' new lines, counted from the same files the editor types. A step's
+ * lines are added once its typing lands; the number counts up and a chip with what was added flies in.
+ */
+const written = computed(() => storyLines(props.samples))
+const lines = computed(() => SCREENS.reduce((total, name, index) => {
+  const landed = index < active.value || (index === active.value && (t.value >= codeEnd.value || face.value === 'result'))
+  return total + (landed ? written.value[name] ?? 0 : 0)
+}, 0))
+const counted = ref(0)
+const added = ref<{ count: number, at: number }>()
+let counting = 0
+watch(lines, (to, from) => {
+  cancelAnimationFrame(counting)
+  if (reduced.value || to < from) {
+    counted.value = to
+    return
+  }
+  const at = performance.now()
+  added.value = { count: to - from, at }
+  setTimeout(() => added.value?.at === at && (added.value = undefined), 1200)
+  const begin = performance.now()
+  const step = (now: number) => {
+    const done = Math.min(1, (now - begin) / 300)
+    counted.value = Math.round(from + (to - from) * done)
+    counting = done < 1 ? requestAnimationFrame(step) : 0
+  }
+  counting = requestAnimationFrame(step)
+})
+
 const result = computed(() => ({ php: 'json', vue: 'inline', add: 'add', style: 'style', publish: 'publish' } as const)[screen.value as 'php'])
 const resultT = computed(() => screen.value === 'publish' ? t.value : t.value - flipAt.value - MORPH)
 const showResult = computed(() => screen.value === 'publish' || (!!result.value && face.value === 'result'))
@@ -138,6 +166,7 @@ onMounted(() => {
 onBeforeUnmount(() => {
   observer?.disconnect()
   cancelAnimationFrame(frame)
+  cancelAnimationFrame(counting)
 })
 </script>
 
@@ -147,6 +176,17 @@ onBeforeUnmount(() => {
     :data-screen="screen"
   >
     <div class="ds-stage">
+      <p
+        class="ds-count"
+        aria-hidden="true"
+      >
+        {{ labels.lines }} <b>{{ counted }}</b>
+        <em
+          v-if="added"
+          :key="added.at"
+          class="ds-added"
+        >+{{ added.count }}</em>
+      </p>
       <figure
         class="ds-screen"
         :class="{ 'ds-bare': !['term', 'lit'].includes(screen) }"

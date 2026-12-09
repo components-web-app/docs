@@ -278,3 +278,30 @@ export const sideTree: TreeRow[] = [
   { name: 'pages/', depth: 2 },
   { name: 'SimplePage.vue', depth: 3 }
 ]
+
+/** Lines in the story's files that appear at once and stay dim: comments, imports, wrappers, blanks. */
+export const BOILERPLATE = /^\s*(<!--|\/\/ |<\?php|import |const props = defineProps|defineExpose|<\/?script|<\/?template>|$)/
+
+/*
+ * The files the story's code steps type, by sample name. `from` is the file before the step; a `fresh`
+ * file is typed from the top, over the generator's `base`. The page template is shown, not typed.
+ */
+export const STORY_EDITS = {
+  php: { from: 'DevSign.gen.php', to: 'DevSign.php', path: 'src/Entity/Component/Sign.php' },
+  vue: { base: 'DevSign.gen.vue', to: 'DevSign.vue', fresh: true, path: 'app/cwa/components/Sign/Sign.vue' },
+  add: { from: 'DevSign.vue', to: 'DevSign.add.vue', path: 'app/cwa/components/Sign/Sign.vue', peek: { to: 'DevShopPage.vue', path: 'app/cwa/pages/ShopPage.vue' } },
+  style: { from: 'DevSign.add.vue', to: 'DevSign.style.vue', path: 'app/cwa/components/Sign/Sign.vue' }
+} as Record<string, { from?: string, base?: string, to: string, fresh?: boolean, path: string, peek?: { to: string, path: string } }>
+
+/**
+ * How many lines each code step has the reader write: lines that aren't in the file before it (or the
+ * generator's file), leaving out blanks, comments and boilerplate.
+ */
+export function storyLines(samples: Record<string, { text: string }> | undefined): Record<string, number> {
+  const lines = (name?: string) => name ? samples?.[name]?.text.split('\n') ?? [] : []
+  return Object.fromEntries(Object.entries(STORY_EDITS).map(([screen, edit]) => {
+    const after = lines(edit.to)
+    const added = addedLines(lines(edit.base ?? edit.from), after)
+    return [screen, [...added].filter(index => !BOILERPLATE.test(after[index]!)).length]
+  }))
+}

@@ -345,3 +345,14 @@
     }
   }
 }
+
+/* The story's payoff: how many lines it took */
+:where(.promo) .zoom .payoff {
+  max-width: 760px;
+  margin-bottom: var(--s6);
+  padding-left: 18px;
+  border-left: 3px solid var(--cwa-teal);
+  font-size: clamp(20px, 2.2vw, 26px);
+  line-height: 1.4;
+  color: var(--cwa-head, #fafafa);
+}

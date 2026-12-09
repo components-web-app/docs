@@ -198,6 +198,8 @@ test('home - readable without JavaScript', async ({ browser, baseURL }) => {
 })
 
 test('developers - the screen follows the story as it scrolls past', async ({ page }) => {
+  // Two screen sizes, each waiting for the publish scene to play out
+  test.setTimeout(60000)
   for (const [width, height] of [[1440, 900], [390, 844]]) {
     await page.setViewportSize({ width, height })
     await page.goto('/built-for/developers')
@@ -270,6 +272,8 @@ test('developers - with reduced motion each step is shown finished', async ({ br
   await page.locator('[data-step="4"]').evaluate(step => scrollTo(0, scrollY + step.getBoundingClientRect().top - innerHeight / 2 + step.clientHeight / 2))
   await expect(page.locator('.ds')).toHaveAttribute('data-screen', 'vue')
   await expect(page.locator('.ds-editor')).toContainText('useCwaResourceModel')
+  // The lines written so far, counted from the files: the entity's and this one's
+  await expect(page.locator('.ds-count b')).not.toHaveText('0')
   // The switch shows what the code does
   await page.getByRole('button', { name: 'Result' }).click()
   await expect(page.locator('.ds-sign')).toContainText('Cheese, cut to order')
@@ -294,6 +298,7 @@ test('developers - zoom out: each file shows its code and the part of the page i
   await page.setViewportSize({ width: 1440, height: 900 })
   await page.goto('/built-for/developers')
   await page.waitForLoadState('networkidle')
+  await expect(page.locator('.zoom .payoff')).toHaveText(/^\d+ lines\. A component/)
   const files = page.getByRole('tablist', { name: 'Files' })
   // It starts on the layout
   await expect(files.getByRole('tab', { name: 'primary.vue' })).toHaveAttribute('aria-selected', 'true')

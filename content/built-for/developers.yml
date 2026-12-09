@@ -21,6 +21,7 @@ story:
   front: Front-end
   code: Code
   result: Result
+  lines: 'Lines you wrote:'
   steps:
     - title: One command, a running site
       text: <code>pnpm create cwa</code> asks five questions. Then <code>bin/up</code> starts the stack in Docker, loads a home page and prints your login.
@@ -41,6 +42,8 @@ story:
 
 # The last beat of the story (DevZoom.vue): a small site, file by file, beside what each file makes
 zoom:
+  # {n} is counted from the story's files: the lines its code steps add
+  payoff: '{n} lines. A component your client can add, type into, style, draft and publish, and visitors on the page are told when there’s a new version.'
   number: 9
   title: Zoom out. <em>The whole site, file by file.</em>
   text: Pick a file to see its code and the part of the page it makes.

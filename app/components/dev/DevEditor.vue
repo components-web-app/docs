@@ -23,7 +23,6 @@ const uid = useId()
 const PER_CHAR = 15
 const PEEK = 2600
 // Lines that are only scaffolding, and the comment saying what a file is: shown at once, and dim
-const BOILERPLATE = /^\s*(<!--|\/\/ |<\?php|import |const props = defineProps|defineExpose|<\/?script|<\/?template>|$)/
 // Closing lines appear at once too; the lines that matter are followed by a pause
 const INSTANT = /^\s*(<\/|[})\]]|\/>|$)/
 const KEY = /defineCwaConfig|useCwaComponent|InlineEdit|Column|styles:/
