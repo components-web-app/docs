@@ -1,20 +1,18 @@
-<!-- A page template: which components a page allows, for plain pages and every product -->
+<!-- The product page template: every product's page (/products/…, from its ProductData) uses it -->
 <script setup lang="ts">
 import type { IriProp } from '#cwa/composables/cwa-resource'
+import { CwaComponentNames, defineCwaConfig, useCwa } from '#imports'
 
-defineCwaConfig({
-  name: 'Product page',
-})
+defineCwaConfig({ name: 'Product page' })
 
 const props = defineProps<IriProp>()
+const $cwa = useCwa()
 </script>
 
 <template>
-  <main class="mx-auto max-w-3xl px-6 py-10">
-    <template v-if="$cwa.resources.pageData.value">
-      <h1>{{ $cwa.resources.pageData.value.data?.name }}</h1>
-      <p>{{ $cwa.resources.pageData.value.data?.description }}</p>
-    </template>
+  <main>
+    <h1>{{ $cwa.resources.pageData.value?.data?.name }}</h1>
+    <p>{{ $cwa.resources.pageData.value?.data?.description }}</p>
     <CwaComponentGroup
       reference="signs"
       :location="props.iri"

@@ -292,9 +292,10 @@ export const sideTree: TreeRow[] = [
   { name: 'Sign/', depth: 3, at: 'vue' },
   { name: 'Sign.vue', depth: 4, at: 'vue', lit: true },
   { name: 'layouts/', depth: 2 },
-  { name: 'Simple.vue', depth: 3 },
+  { name: 'primary.vue', depth: 3 },
   { name: 'pages/', depth: 2 },
-  { name: 'SimplePage.vue', depth: 3 }
+  { name: 'PrimaryPage.vue', depth: 3 },
+  { name: 'ProductPageTemplate.vue', depth: 3 }
 ]
 
 /** Lines in the story's files that appear at once and stay dim: comments, imports, wrappers, blanks. */
@@ -305,10 +306,10 @@ export const BOILERPLATE = /^\s*(<!--|\/\/ |<\?php|import |const props = defineP
  * file is typed from the top, over the generator's `base`. The page template is shown, not typed.
  */
 export const STORY_EDITS = {
-  php: { from: 'DevSign.gen.php', to: 'DevSign.php', path: 'src/Entity/Component/Sign.php' },
-  vue: { base: 'DevSign.gen.vue', to: 'DevSign.vue', fresh: true, path: 'app/cwa/components/Sign/Sign.vue' },
-  add: { from: 'DevSign.vue', to: 'DevSign.add.vue', path: 'app/cwa/components/Sign/Sign.vue', peek: { to: 'DevProductPage.vue', path: 'app/cwa/pages/ProductPageTemplate.vue' } },
-  style: { from: 'DevSign.add.vue', to: 'DevSign.style.vue', path: 'app/cwa/components/Sign/Sign.vue' }
+  php: { from: 'DevSign.gen.php', to: 'DevSign.php', path: 'api/src/Entity/Component/Sign.php' },
+  vue: { base: 'DevSign.gen.vue', to: 'DevSign.vue', fresh: true, path: 'app/app/cwa/components/Sign/Sign.vue' },
+  add: { from: 'DevSign.vue', to: 'DevSign.add.vue', path: 'app/app/cwa/components/Sign/Sign.vue', peek: { to: 'DevProductPage.vue', path: 'app/app/cwa/pages/ProductPageTemplate.vue' } },
+  style: { from: 'DevSign.add.vue', to: 'DevSign.style.vue', path: 'app/app/cwa/components/Sign/Sign.vue' }
 } as Record<string, { from?: string, base?: string, to: string, fresh?: boolean, path: string, peek?: { to: string, path: string } }>
 
 /**

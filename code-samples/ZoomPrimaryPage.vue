@@ -1,7 +1,9 @@
-<!-- A page template for ordinary pages: editors write /cheeses, its text, signs and links -->
+<!-- An ordinary page, not a template: /cheeses ("Our cheeses"). Its title, then a sign and links to the products -->
 <script setup lang="ts">
 import type { IriProp } from '#cwa/composables/cwa-resource'
-import { CwaComponentNames, useCwa } from '#imports'
+import { CwaComponentNames, defineCwaConfig, useCwa } from '#imports'
+
+defineCwaConfig({ name: 'Primary page' })
 
 const props = defineProps<IriProp>()
 const $cwa = useCwa()
@@ -11,18 +13,16 @@ const $cwa = useCwa()
   <main>
     <h1>{{ $cwa.resources.page.value?.data?.title }}</h1>
     <CwaComponentGroup
-      reference="intro"
-      :location="props.iri"
-    />
-    <CwaComponentGroup
       reference="signs"
       :location="props.iri"
       :allowed-components="[CwaComponentNames.Sign]"
     />
-    <CwaComponentGroup
-      reference="links"
-      :location="props.iri"
-      :allowed-components="[CwaComponentNames.NavigationLink]"
-    />
+    <nav>
+      <CwaComponentGroup
+        reference="links"
+        :location="props.iri"
+        :allowed-components="[CwaComponentNames.NavigationLink]"
+      />
+    </nav>
   </main>
 </template>

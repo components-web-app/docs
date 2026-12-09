@@ -21,6 +21,7 @@ defineExpose(exposeMeta)
       v-if="$cwa.admin.isEditing"
       :model="text"
       label="Sign"
+      placeholder="Type the sign"
     />
     <template v-else>{{ resource?.data?.text }}</template>
   </p>

@@ -1,7 +1,9 @@
-<!-- A page template for products: one page for every product's data -->
+<!-- The product page template: every product's page (/products/…, from its ProductData) uses it -->
 <script setup lang="ts">
 import type { IriProp } from '#cwa/composables/cwa-resource'
-import { CwaComponentNames, useCwa } from '#imports'
+import { CwaComponentNames, defineCwaConfig, useCwa } from '#imports'
+
+defineCwaConfig({ name: 'Product page' })
 
 const props = defineProps<IriProp>()
 const $cwa = useCwa()
@@ -11,7 +13,6 @@ const $cwa = useCwa()
   <main>
     <h1>{{ $cwa.resources.pageData.value?.data?.name }}</h1>
     <p>{{ $cwa.resources.pageData.value?.data?.description }}</p>
-    <!-- The product's banner Sign goes here -->
     <CwaComponentGroup
       reference="signs"
       :location="props.iri"

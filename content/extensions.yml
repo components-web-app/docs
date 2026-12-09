@@ -46,10 +46,10 @@ items:
       docs: { label: Installation › Add a theme, to: /getting-started/installation#add-a-theme }
     repo: https://github.com/components-web-app/themes/tree/main/playground
   - slug: cheese-shop
-    name: Cheese shop
+    name: Cheese shop theme
     type: Theme
-    text: A small shop, with its own pages, pictures and order form.
-    summary: A small cheese shop, with its own pages, pictures and order form, on top of the Base theme.
+    text: The theme the Cheese & Co demo is built on, with a small shop’s pages, pictures and order form.
+    summary: A small cheese shop, with its own pages, pictures and order form, on top of the Base theme. The Cheese & Co demo is built on it.
     adds:
       - Its own home page template, layout, Title look, footer text and logo
       - The shop’s pages and cheese pictures, in place of the Base theme’s example pages

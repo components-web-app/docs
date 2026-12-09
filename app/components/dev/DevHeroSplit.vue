@@ -16,12 +16,12 @@ const props = withDefaults(defineProps<{
 }>(), {
   path: 'app/app/cwa/components/Sign/Sign.vue',
   copy: () => ({
-    description: 'An editor clicks the sign on Cheese & Co’s cheeses page, types “Fresh suluguni today” and publishes it. Beside the page, the line of Sign.vue that binds the sign’s text lights up.',
+    description: 'An editor clicks the chalkboard sign on Cheese & Co’s cheeses page, types “Taste it before you buy it” and publishes it. Beside the page, the line of Sign.vue that binds the sign’s text lights up.',
     site: 'Cheese & Co',
     address: 'localhost/cheeses',
     title: 'Our cheeses',
     before: 'Cheese, cut to order',
-    after: 'Fresh suluguni today',
+    after: 'Taste it before you buy it',
     publish: 'Publish now',
     published: 'Published',
     pause: 'Pause the animation',
@@ -57,21 +57,34 @@ const scene = computed(() => {
   }
 })
 
-// The code: the namespace and imports folded, as the story's editor shows them
-const fold = computed(() => codeFold(props.sample?.text))
+// The code: the imports folded, as the story's editor shows them, and defineCwaConfig folded to one line,
+// so the template's lines that the picture lights stay in the frame
 const source = computed(() => props.sample?.text.split('\n') ?? [])
+const folds = computed(() => {
+  const list: { start: number, end: number, label: string }[] = []
+  const imports = codeFold(props.sample?.text)
+  if (imports) {
+    list.push(imports)
+  }
+  const start = source.value.findIndex(line => line.startsWith('defineCwaConfig({'))
+  const end = source.value.findIndex((line, index) => index > start && line.startsWith('})'))
+  if (start >= 0 && end > start) {
+    const style = source.value.slice(start, end).join('\n').match(/label: '([^']+)'/)?.[1]
+    list.push({ start, end, label: `defineCwaConfig: name, icon, starting text${style ? ` and the ${style} style` : ''}` })
+  }
+  return list
+})
 const find = (needle: string) => source.value.findIndex(line => line.includes(needle))
 const marks = computed(() => ({ model: find(':model="text"'), out: find('{{ resource?.data?.text }}'), from: find('<LazyCwaUiInlineEdit'), to: find('{{ resource?.data?.text }}') }))
 const rows = computed(() => (props.sample?.lines ?? []).flatMap((line, index) => {
-  const at = fold.value
-  if (at && index > at.start && index <= at.end) {
+  if (folds.value.some(at => index > at.start && index <= at.end)) {
     return []
   }
-  const folded = !!at && index === at.start
+  const fold = folds.value.find(at => index === at.start)
   const lit = scene.value.lit && marks.value[scene.value.lit] === index
   // On phones only the template's few lines show, as a strip
   const near = index >= marks.value.from && index <= marks.value.to
-  return [{ line, n: index + 1, folded, lit, near }]
+  return [{ line, n: index + 1, folded: !!fold, label: fold?.label, lit, near }]
 }))
 
 // The pointer goes to the sign, then to Publish now, measured on the screen
@@ -280,7 +293,7 @@ const pointer = computed(() => points.value?.[scene.value.cursor])
       ><span
         v-if="row.folded"
         class="dh-fold"
-      >› {{ fold!.label }}</span><template
+      >› {{ row.label }}</span><template
         v-for="(part, n) in row.folded ? [] : row.line.parts"
         :key="n"
       ><i

@@ -3,13 +3,13 @@ import type { CodeSample } from '#shared/code-samples'
 
 /*
  * After the story, an overview: a small site, file by file. The files are tabs; each shows its code and,
- * above it, the page it renders with the part that file makes marked. /cheeses is an ordinary page with
- * its own template; each product's page comes from the product template and that product's data. The
+ * above it, the page it renders with the part that file makes marked. /cheeses is an ordinary page, made by
+ * PrimaryPage.vue; each product's page comes from the product template and that product's data. The
  * page's links work, and the tree follows. Nothing plays by itself: it starts on the layout.
  */
 type ZoomFile = { id: string, path: string, sample: string, part: string, tag: string }
 type Product = { name: string, path: string, description: string, banner: string }
-type Shop = { path: string, title: string, intro: string, sign: string, nav: string }
+type Shop = { path: string, title: string, sign: string, nav: string }
 const props = withDefaults(defineProps<{
   files: ZoomFile[]
   products: Product[]
@@ -20,7 +20,6 @@ const props = withDefaults(defineProps<{
   shop: () => ({
     path: '/cheeses',
     title: 'Our cheeses',
-    intro: 'Cut to order, from Georgia and beyond.',
     sign: 'Cheese, cut to order',
     nav: 'Cheeses'
   })
@@ -49,6 +48,12 @@ function go(to: 'shop' | number) {
   } else if (file.value.part !== 'data') {
     chosen.value = idOf('template') ?? chosen.value
   }
+}
+
+// On phones the files are a menu: a short side marker, then the path inside that side's own folder
+function optionLabel(path: string) {
+  const side = path.startsWith('api/') ? 'API' : 'Front end'
+  return `${side} · ${path.replace(/^(app\/app\/cwa|api\/src)\//, '')}`
 }
 
 // The tree: folders as plain rows, files as tabs, in the order they're listed
@@ -99,7 +104,8 @@ onMounted(() => {
   observer.observe(root.value!)
 })
 const on = (part: string) => file.value.part === part
-// The header's links: the shop's page and the first product, each marked on its own page
+// The header's links, as Cheese & Co's layout has them: /cheeses and the first product, each marked on its own
+// page. Every product is linked from /cheeses
 const nav = computed(() => [
   { label: props.shop.nav, to: 'shop' as const, path: props.shop.path },
   ...props.products.slice(0, 1).map((item, index) => ({ label: item.name, to: index, path: item.path }))
@@ -122,7 +128,7 @@ const nav = computed(() => [
           v-for="item in files"
           :key="item.id"
           :value="item.id"
-        >{{ item.path.replace(/^(app\/app|api\/src)\//, '') }}</option>
+        >{{ optionLabel(item.path) }}</option>
       </select>
     </label>
     <div
@@ -231,9 +237,6 @@ const nav = computed(() => [
                   aria-hidden="true"
                 >{{ file.tag }}</em>
                 <h4>{{ shop.title }}</h4>
-                <p class="dz-body">
-                  {{ shop.intro }}
-                </p>
                 <div class="dz-group">
                   <p
                     class="dz-sign"

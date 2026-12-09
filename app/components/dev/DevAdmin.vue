@@ -2,12 +2,14 @@
 import type { CodeSample } from '#shared/code-samples'
 
 /*
- * What a step's code does, in a browser window drawn in HTML. `json` is the API's answer for a sign;
- * `inline` types into a sign on Cheese & Co's home page. The last three are one shop page, made from the page
- * template, and each starts where the one before ended, so only what's new moves: `add` adds a Sign
- * through the Add dialog and saves it as a draft; `style` picks its style; `publish` changes its text
- * and publishes it, then shows a visitor's window, where the page says it's outdated until they
- * update it. Each window's page is one element, so a recording could go in its place.
+ * What a step's code does, in a browser window drawn in HTML. `json` is the API's answer for a sign.
+ * `inline` is Cheese & Co's /cheeses page, made by PrimaryPage.vue: its signs group is empty, the
+ * client adds a Sign (it has no defineCwaConfig yet, so the Add dialog shows only its name) and types into
+ * it. The last three are the Suluguni page, made by ProductPageTemplate.vue from its ProductData, and each
+ * starts where the one before ended, so only what's new moves: `add` adds a Sign through the Add dialog,
+ * now with its icon, description and starting text, and saves it as a draft; `style` picks its style;
+ * `publish` changes its text and publishes it, then shows a visitor's window, where the page says it's
+ * outdated until they update it. Each window's page is one element, so a recording could go in its place.
  * `t` is the ms since this part of the step began.
  */
 const props = defineProps<{
@@ -17,9 +19,11 @@ const props = defineProps<{
   json?: CodeSample
 }>()
 const at = (ms: number) => props.t >= ms
+// The Sign's starting text (its defaultData), on /cheeses and as it's added to a product's page
 const OLD_TEXT = 'Cheese, cut to order'
-const NEW_TEXT = 'Fresh brie today'
-const typed = (text: string, from: number) => text.slice(0, Math.max(0, Math.floor((props.t - from) / 70)))
+// The Suluguni page's banner
+const NEW_TEXT = 'Fresh suluguni today'
+const typed = (text: string, from: number, per = 70) => text.slice(0, Math.max(0, Math.floor((props.t - from) / per)))
 
 type Scene = {
   cursor?: string
@@ -40,19 +44,30 @@ type Scene = {
   seen?: { text: string, sign: 'plain' | 'chalk' }
 }
 
-// One site, Cheese & Co: its home page for the first two; its shop page, from the page template, for the rest
-const shop = computed(() => !['json', 'inline'].includes(props.step))
+// One site, Cheese & Co: /cheeses for the first, the Suluguni product page for the rest
+const product = computed(() => !['json', 'inline'].includes(props.step))
+const page = computed(() => product.value
+  ? { path: '/products/suluguni', title: 'Suluguni', description: 'Mild, salty and stretchy. The cheese that melts into khachapuri.' }
+  : { path: '/cheeses', title: 'Our cheeses' })
 
 const scene = computed<Scene>(() => {
-  if (props.step === 'json' || props.step === 'inline') {
+  if (props.step === 'json') {
+    return { clicks: [], editing: false, text: OLD_TEXT }
+  }
+  if (props.step === 'inline') {
+    // The signs group is empty: the client clicks +, adds the Sign, and types into it
+    const added = at(1700)
     return {
-      clicks: [900],
-      cursor: props.step === 'inline' && at(400) && !at(1500) ? 'text' : undefined,
+      clicks: [800, 1300, 1700],
+      cursor: !at(300) ? undefined : !at(900) ? 'plus' : !at(1400) ? 'sign-row' : !at(1800) ? 'add' : at(1900) ? 'text' : undefined,
       editing: true,
-      sign: 'plain',
-      status: props.step === 'inline' && at(900) ? 'Live' : undefined,
-      text: typed(OLD_TEXT, 1300),
-      typing: at(900)
+      dialog: at(800) && !added,
+      picked: at(1300),
+      hint: at(300) && !at(800),
+      sign: added ? 'plain' : undefined,
+      status: added ? 'new' : undefined,
+      text: typed(OLD_TEXT, 1900, 60),
+      typing: added
     }
   }
   if (props.step === 'add') {
@@ -82,7 +97,7 @@ const scene = computed<Scene>(() => {
       text: OLD_TEXT
     }
   }
-  // The client changes the draft's text and publishes it; then a visitor's window, showing the old sign
+  // The client changes the draft's text and publishes it; then a visitor's window, without the sign
   const published = at(3300)
   const visitor = at(4000)
   return {
@@ -97,7 +112,8 @@ const scene = computed<Scene>(() => {
     selected: at(900) && !at(1300),
     visitor,
     notice: at(4900) && !at(6400),
-    seen: at(6400) ? { text: NEW_TEXT, sign: 'chalk' } : { text: OLD_TEXT, sign: 'plain' }
+    // The sign was never published, so the visitor's page has none until they update it
+    seen: at(6400) ? { text: NEW_TEXT, sign: 'chalk' } : undefined
   }
 })
 
@@ -147,11 +163,7 @@ onBeforeUnmount(() => observer?.disconnect())
           <div class="ds-window">
             <div class="ds-browser">
               <i /><i /><i />
-              <span class="ds-url">{{ step === 'json' ? `${labels.address}/_api/component/signs/0193b7e2…` : shop ? `${labels.address}/shop` : labels.address }}</span>
-              <em
-                v-if="step !== 'json' && who === 'editor' && scene.editing"
-                class="ds-badge"
-              >Edit mode</em>
+              <span class="ds-url">{{ step === 'json' ? `${labels.address}/_api/component/signs/0193b7e2…` : `${labels.address}${page.path}` }}</span>
             </div>
             <pre
               v-if="step === 'json'"
@@ -189,13 +201,19 @@ onBeforeUnmount(() => observer?.disconnect())
                   Cheese &amp; Co
                 </div>
                 <div class="ds-page">
-                  <h4>{{ shop ? 'Our cheeses' : 'Welcome to Cheese & Co' }}</h4>
+                  <h4>{{ page.title }}</h4>
+                  <p
+                    v-if="page.description"
+                    class="ds-desc"
+                  >
+                    {{ page.description }}
+                  </p>
                   <p
                     v-if="who === 'visitor' && scene.seen"
                     class="ds-sign"
-                    :class="[`ds-${scene.seen?.sign}`, { 'ds-fresh': scene.seen?.text === NEW_TEXT }]"
+                    :class="[`ds-${scene.seen.sign}`, 'ds-fresh']"
                   >
-                    {{ scene.seen?.text }}
+                    {{ scene.seen.text }}
                   </p>
                   <template v-else-if="who === 'visitor'" />
                   <div
@@ -289,10 +307,17 @@ onBeforeUnmount(() => observer?.disconnect())
                         stroke-width="1.8"
                         stroke-linecap="round"
                         stroke-linejoin="round"
-                      ><path d="M12 13v8M12 3v3M18 6a2 2 0 0 1 1.4.6l2.3 2.4-2.3 2.4A2 2 0 0 1 18 12H6a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1z" /></svg>
+                      ><path
+                        v-if="product"
+                        d="M12 13v8M12 3v3M18 6a2 2 0 0 1 1.4.6l2.3 2.4-2.3 2.4A2 2 0 0 1 18 12H6a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1z"
+                      /><path
+                        v-else
+                        d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16ZM3.3 7 12 12l8.7-5M12 22V12"
+                      /></svg>
+                      <!-- Before defineCwaConfig the dialog knows only the folder's name; after it, its icon and description too -->
                       <div>
                         <b>Sign</b>
-                        <small>One line on a shop sign</small>
+                        <small v-if="product">One line on a shop sign</small>
                       </div>
                     </div>
                     <div class="ds-dialog-foot">
@@ -329,3 +354,17 @@ onBeforeUnmount(() => observer?.disconnect())
     /></svg>
   </div>
 </template>
+
+<style scoped>
+.ds-desc {
+  margin-top: 6px;
+  font-size: 13px;
+  line-height: 1.4;
+  color: #57534e;
+}
+@media (max-width: 700px) {
+  .ds-desc {
+    font-size: 11px;
+  }
+}
+</style>

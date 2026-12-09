@@ -41,16 +41,16 @@ story:
       text: The generator asks what kind of component you want, writes <code>Sign.vue</code> and prints the command that makes <code>Sign.php</code>.
       after: Two files, and <em>none of it typed by you.</em>
     - title: Create the back-end
-      text: The entity is a Doctrine class. Give it a column for the sign’s text, migrate the database, and API Platform gives every sign its own address in the API.
+      text: The entity is a Doctrine class. Give it a column for the sign’s text and switch on live updates. Migrate the database, and API Platform gives every sign its own address in the API.
       after: '<em>{n} lines</em>, and it has an API.'
     - title: Create the front-end
-      text: <code>useCwaComponent</code> loads the sign’s data. In edit mode, the template lets your client type straight into it.
+      text: <code>useCwaComponent</code> loads the sign’s data. On <code>/cheeses</code>, your client adds a Sign with <b>+</b>, and in edit mode the template lets them type straight into it.
       after: Now your client can <em>type in it.</em>
-    - title: Your client can add it
-      text: <code>defineCwaConfig</code> gives the Sign its name and icon in the Add dialog, and the text a new one starts with. The page template’s component group allows only a Sign.
-      after: Now your client can <em>add one.</em>
+    - title: Ready for every product
+      text: <code>defineCwaConfig</code> gives the Sign an icon and description in the Add dialog, and the text a new one starts with. On product pages, the page template’s component group allows only a Sign.
+      after: Now every product can <em>have a sign.</em>
     - title: Add a style
-      text: Add a line to <code>styles</code> and it’s in the Style menu. Your client picks it, and the sign changes.
+      text: Add a line to <code>styles</code> and it’s in the Style menu. Your client picks it, and the Suluguni page’s sign changes.
       after: Your client just <em>restyled it.</em>
     - title: Draft, then publish
       text: You wrote none of this. Your client’s changes stay a draft until they press Publish now. Visitors already on the page are told there’s a new version.
@@ -71,10 +71,10 @@ zoom:
       part: layout
       tag: The layout
     - id: page
-      path: app/app/cwa/pages/PrimaryPageTemplate.vue
+      path: app/app/cwa/pages/PrimaryPage.vue
       sample: ZoomPrimaryPage.vue
       part: static
-      tag: An ordinary page, made by editors
+      tag: An ordinary page
     - id: shop
       path: app/app/cwa/pages/ProductPageTemplate.vue
       sample: ZoomProductPage.vue
@@ -193,7 +193,7 @@ running:
   title: Kubernetes or a single server. <em>Sorted.</em>
   text: 'One server: Docker Compose runs the template''s compose.prod.yaml, and its scripts deploy, back up and restore the site, by hand or from your pipeline over SSH.'
   single: 'Kubernetes: a Helm chart, with GitLab or GitHub pipelines that build, test and deploy. You bring the cluster. Nuxt scales by itself, and the API scales too once you turn on scaled mode.'
-  tools: [Docker, Caddy, FrankenPHP, Souin, Mercure, Flysystem, Helm, GitLab]
+  tools: [Docker, Caddy, FrankenPHP, Souin, Mercure, Flysystem, Helm, GitLab, GitHub]
 questions:
   title: Good <em>questions.</em>
   items:

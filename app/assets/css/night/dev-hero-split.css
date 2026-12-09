@@ -380,9 +380,17 @@
     .dh-editor code > span:not(.dh-near) {
       display: none;
     }
+    /* Long lines wrap under their own indent rather than running off the edge */
     .dh-editor pre {
-      overflow-x: auto;
+      overflow-x: hidden;
       font-size: 12px;
+      white-space: pre-wrap;
+    }
+    .dh-editor code {
+      width: auto;
+    }
+    .dh-editor code > span {
+      overflow-wrap: anywhere;
     }
     .dh-page {
       padding: 16px 18px;

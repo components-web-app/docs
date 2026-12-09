@@ -227,7 +227,7 @@ test('developers - the screen follows the story as it scrolls past', async ({ pa
     expect(top).toBeLessThan(height / 2)
     // The client publishes, then the visitor's window gets the notice and updates, without scrolling
     await expect(page.locator('.ds-at-visitor')).toBeAttached({ timeout: 10000 })
-    await expect(page.locator('.ds-device').nth(1).locator('.ds-sign')).toHaveText('Fresh brie today', { timeout: 10000 })
+    await expect(page.locator('.ds-device').nth(1).locator('.ds-sign')).toHaveText('Fresh suluguni today', { timeout: 10000 })
     await expect(page.locator('.ds-device').nth(1).locator('.ds-sign')).toHaveClass(/ds-chalk/)
     // Every line written by then: the count says 0
     await expect(page.locator('.ds-count .ds-tally')).toHaveText('0 lines of code to write.')
@@ -333,7 +333,7 @@ test('developers - zoom out: each file shows its code and the part of the page i
   // The arrow keys move between the files
   await files.getByRole('tab', { name: 'primary.vue' }).focus()
   await page.keyboard.press('ArrowDown')
-  await expect(files.getByRole('tab', { name: 'PrimaryPageTemplate.vue' })).toBeFocused()
+  await expect(files.getByRole('tab', { name: 'PrimaryPage.vue' })).toBeFocused()
   await expect(page.locator('.dz').getByRole('tabpanel')).toContainText('CwaComponentGroup')
   // /cheeses is an ordinary page, with its own template
   await expect(page.locator('.dz-bar')).toContainText('localhost/cheeses')
@@ -347,7 +347,7 @@ test('developers - zoom out: each file shows its code and the part of the page i
   await expect(page.locator('.dz-main h4')).toContainText('Suluguni')
   // The page's links open the template that makes the page: /cheeses its own, a product its data's while that's open
   await page.locator('.dz-nav').getByRole('button', { name: 'Cheeses' }).click()
-  await expect(files.getByRole('tab', { name: 'PrimaryPageTemplate.vue' })).toHaveAttribute('aria-selected', 'true')
+  await expect(files.getByRole('tab', { name: 'PrimaryPage.vue' })).toHaveAttribute('aria-selected', 'true')
   await page.locator('.dz-links').getByRole('button', { name: 'Imeretian' }).click()
   await expect(files.getByRole('tab', { name: 'ProductPageTemplate.vue' })).toHaveAttribute('aria-selected', 'true')
   await expect(page.locator('.dz-bar')).toContainText('localhost/products/imeretian')
