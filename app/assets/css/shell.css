@@ -1,13 +1,13 @@
 /* The header, phone menu and footer on every page, and the dark look of the marketing pages. */
 :root {
-  --shell-bg: #fff;
-  --shell-panel: #fff;
+  --shell-bg: var(--cwa-bg);
+  --shell-panel: var(--cwa-bg);
   --shell-logo: #000;
-  --shell-text: #27272a;
-  --shell-muted: #5f5f68;
-  --shell-line: #e4e4e7;
-  --shell-teal: #0f766e;
-  --shell-on-teal: #fff;
+  --shell-text: var(--cwa-text);
+  --shell-muted: var(--cwa-muted);
+  --shell-line: var(--cwa-line);
+  --shell-teal: var(--cwa-teal);
+  --shell-on-teal: var(--cwa-on-teal);
   /* The gutter at each side of every page: header, content and footer */
   --side: max(4.5vw, (100vw - 178vh) * .3);
 }
@@ -19,13 +19,8 @@
 .dark,
 html.night {
   --shell-bg: #080807;
-  --shell-panel: #0c0c0b;
+  --shell-panel: var(--cwa-panel);
   --shell-logo: #fff;
-  --shell-text: #efeae3;
-  --shell-muted: #a8a29a;
-  --shell-line: #2b2926;
-  --shell-teal: #5eead4;
-  --shell-on-teal: #062b27;
 }
 html.night {
   background: #050504;
@@ -133,7 +128,8 @@ html:is(.dark, .night) .site-footer {
 .built-for [aria-expanded=true] svg {
   transform: rotate(180deg);
 }
-#built-for-menu {
+#built-for-menu,
+.drop-menu {
   position: absolute;
   top: calc(100% + 8px);
   left: -20px;
@@ -141,11 +137,12 @@ html:is(.dark, .night) .site-footer {
   background: var(--shell-panel);
   border: 1px solid var(--shell-line);
 }
-#built-for-menu a {
+#built-for-menu a,
+.drop-menu a {
   display: block;
   padding: 10px 20px;
 }
-#built-for-menu small {
+.drop-menu small {
   display: block;
   font-size: 14px;
   line-height: 20px;
@@ -183,9 +180,6 @@ html:is(.dark, .night) .site-footer {
   display: block;
   width: 20px;
   height: 20px;
-}
-html .site-header .docs-menu {
-  display: none;
 }
 
 /* Three bars, 7px apart, that turn into a cross. Outside the header, so it sits above the panel. */
@@ -328,6 +322,9 @@ html.menu-open body {
   border-top: 1px solid var(--shell-line);
 }
 .site-panel .docs-tree {
+  margin-bottom: 14px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--shell-line);
   font-size: 15px;
 }
 
@@ -406,10 +403,10 @@ html.night .site-footer {
     margin-right: 0;
   }
 }
-/* Where the docs sidebar is hidden */
-@media (max-width: 1023px) {
-  html .site-header .docs-menu {
-    display: block;
+/* The docs' menu is in the panel only where the docs sidebar is hidden */
+@media (min-width: 1024px) {
+  .site-panel .docs-tree {
+    display: none;
   }
 }
 @media (max-width: 900px) {
@@ -428,6 +425,199 @@ html.night .site-footer {
   .site-shade {
     display: none;
   }
+}
+/*
+ * The docs bar (trial, header option B): the same logo, height, colours and type, built for
+ * reading. Search is wide and first, the docs' sections are the links, and the site's own pages
+ * sit in the small cwa.rocks menu.
+ */
+.site-header.docs-bar {
+  gap: 18px;
+}
+.docs-bar .logo {
+  margin-right: 0;
+}
+.docs-bar .site-menu button {
+  gap: 6px;
+  padding: 8px 2px;
+  font-size: 14px;
+  color: var(--shell-muted);
+}
+.docs-bar .site-menu button:hover {
+  color: var(--shell-teal);
+}
+.docs-bar .drop-menu {
+  left: -12px;
+  min-width: 260px;
+}
+.docs-bar .drop-menu b {
+  display: block;
+  padding: 10px 20px 2px;
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--shell-muted);
+}
+.docs-bar .drop-menu b ~ a:not(.try) {
+  padding-left: 32px;
+}
+.docs-bar .drop-menu b ~ a:not(.try, [href*=built-for]) {
+  padding-left: 20px;
+}
+.docs-bar .drop-menu .try {
+  margin: 10px 20px 8px;
+  padding: 6px 14px;
+  border: 1px solid var(--shell-teal);
+  background: var(--shell-teal);
+  color: var(--shell-on-teal);
+  font-size: 15px;
+  font-weight: 600;
+  text-align: center;
+}
+.docs-bar .drop-menu .try:hover {
+  color: var(--shell-on-teal);
+  opacity: .9;
+}
+.docs-search {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 1 1 300px;
+  min-width: 180px;
+  max-width: 460px;
+  height: 40px;
+  margin: 0 auto;
+  padding: 0 10px 0 12px;
+  border: 1px solid color-mix(in srgb, var(--shell-text) 22%, transparent);
+  background: var(--shell-bg);
+  color: var(--shell-muted);
+  font-size: 15px;
+  cursor: pointer;
+}
+.docs-search:hover {
+  border-color: color-mix(in srgb, var(--shell-text) 45%, transparent);
+  color: var(--shell-text);
+}
+.docs-search .iconify {
+  flex: none;
+  width: 18px;
+  height: 18px;
+}
+.docs-search kbd {
+  margin-left: auto;
+  padding: 0 6px;
+  border: 1px solid var(--shell-line);
+  font: 12px/20px var(--cwa-font);
+  color: var(--shell-muted);
+}
+.docs-bar .sections {
+  gap: 22px;
+  margin-right: 0;
+  font-size: 15px;
+}
+.docs-bar .sections a {
+  position: relative;
+  padding: 8px 0;
+  color: var(--shell-muted);
+}
+.docs-bar .sections a:hover,
+.docs-bar .sections a.here {
+  color: var(--shell-text);
+}
+.docs-bar .sections a.here::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -14px;
+  height: 2px;
+  background: var(--shell-teal);
+}
+.docs-bar .icons {
+  gap: 4px;
+}
+.docs-bar .icons .ask {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 15px;
+  color: var(--shell-muted);
+}
+.site-header.docs-bar :is(.docs-search, .site-menu button):focus-visible {
+  outline: 2px solid var(--shell-text);
+  outline-offset: 3px;
+}
+@media (max-width: 1359px) {
+  .docs-bar .sections {
+    display: none;
+  }
+}
+@media (min-width: 1024px) {
+  .site-header.docs-bar ~ .site-burger {
+    display: none;
+  }
+  .site-header.docs-bar {
+    padding-right: var(--side);
+  }
+  .site-header.docs-bar .icons .github {
+    display: block;
+  }
+}
+@media (max-width: 1023px) {
+  .docs-bar .icons .ask span {
+    display: none;
+  }
+}
+@media (max-width: 900px) {
+  .docs-bar .site-menu {
+    display: none;
+  }
+  .docs-search {
+    flex: none;
+    min-width: 0;
+    height: auto;
+    margin: 0 0 0 auto;
+    padding: 8px;
+    border: 0;
+    background: none;
+  }
+  .docs-search :is(.label, kbd) {
+    display: none;
+  }
+  .docs-search .iconify {
+    width: 20px;
+    height: 20px;
+  }
+  .docs-bar .icons {
+    display: none;
+  }
+}
+
+/* The trial's switch between the two headers */
+.bar-trial {
+  position: fixed;
+  z-index: 45;
+  left: 50%;
+  bottom: 12px;
+  display: flex;
+  transform: translateX(-50%);
+  border: 1px solid var(--shell-line);
+  background: var(--shell-panel);
+  font-size: 12px;
+  line-height: 16px;
+}
+.bar-trial button {
+  padding: 6px 10px;
+  color: var(--shell-muted);
+  cursor: pointer;
+}
+.bar-trial [aria-pressed=true] {
+  background: var(--shell-teal);
+  color: var(--shell-on-teal);
+  font-weight: 600;
+}
+.bar-trial button:focus-visible {
+  outline: 2px solid var(--shell-text);
+  outline-offset: 2px;
 }
 @media print {
   .site-header,

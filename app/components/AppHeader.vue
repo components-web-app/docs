@@ -4,8 +4,8 @@ import type { ContentNavigationItem } from '@nuxt/content'
 /**
  * The header on every page, with everything in the same place on all of them (there's a test).
  * On the dark marketing pages it's always dark; elsewhere it follows the colour mode. Below
- * 1120px the links move into a small panel on the right. Docs pages also have the docs menu
- * in the bar, where the sidebar is hidden.
+ * 1120px the links move into a small panel on the right, which on docs pages starts with the
+ * docs' own menu where the sidebar is hidden.
  */
 const { data: navigation } = useNuxtData<ContentNavigationItem[]>('navigation')
 
@@ -15,6 +15,46 @@ const { open: chatOpen } = useDocsChat()
 const chatEnabled = useRuntimeConfig().public.chat?.enabled
 
 const isDocsPage = computed(() => isDocsPath(route.path))
+const isQuiz = computed(() => /^\/quiz(\/|$)/.test(route.path))
+
+/*
+ * Trial: two headers for the docs, to choose between. `?bar=docs` shows the docs bar (search,
+ * the docs' sections, the site's pages in one small menu), `?bar=site` the site's bar. The
+ * choice is kept in this browser, and the switch at the bottom left changes it.
+ */
+const BAR_KEY = 'cwa-header-trial'
+const barChoice = useState<'site' | 'docs'>('header-trial', () => route.query.bar === 'docs' ? 'docs' : 'site')
+onMounted(() => {
+  const asked = route.query.bar
+  try {
+    if (asked === 'docs' || asked === 'site') localStorage.setItem(BAR_KEY, asked)
+    else if (localStorage.getItem(BAR_KEY) === 'docs') barChoice.value = 'docs'
+  } catch {
+    // storage unavailable: the query decides
+  }
+})
+function chooseBar(choice: 'site' | 'docs') {
+  barChoice.value = choice
+  try {
+    localStorage.setItem(BAR_KEY, choice)
+  } catch {
+    // storage unavailable
+  }
+}
+const docsBar = computed(() => barChoice.value === 'docs' && (isDocsPage.value || isQuiz.value))
+
+/** The docs' main sections, for the docs bar */
+const docsSections = [
+  { label: 'Getting started', to: '/getting-started' },
+  { label: 'Guides', to: '/guides' },
+  { label: 'Core concepts', to: '/core-concepts' },
+  { label: 'API', to: '/api' },
+  { label: 'Nuxt module', to: '/nuxt-module' },
+  { label: 'Deployment', to: '/deployment' }
+]
+// The docs bar has the search, so the sidebar's goes
+useHead({ htmlAttrs: { class: computed(() => docsBar.value ? 'with-docs-bar' : '') } })
+const inSection = (to: string) => route.path === to || route.path.startsWith(`${to}/`)
 // The assistant isn't shown on the quiz, but its place is kept so nothing moves
 const canAsk = computed(() => chatEnabled && !/^\/quiz(\/|$)/.test(route.path))
 
@@ -27,7 +67,7 @@ const builtFor = ref<HTMLElement | null>(null)
 const builtForOpen = ref(false)
 
 function builtForLinkElements() {
-  return [...(builtFor.value?.querySelectorAll<HTMLElement>('#built-for-menu a') ?? [])]
+  return [...(builtFor.value?.querySelectorAll<HTMLElement>('.drop-menu a') ?? [])]
 }
 async function onBuiltForKey(event: KeyboardEvent) {
   if (event.key === 'Escape' && builtForOpen.value) {
@@ -51,25 +91,22 @@ function onDocumentClick(event: MouseEvent) {
   if (!builtFor.value?.contains(event.target as Node)) builtForOpen.value = false
 }
 
-// The panel on the right: the site's links, or the docs menu
-const panel = ref<'site' | 'docs' | null>(null)
-// What it shows while it slides out
-const shown = ref<'site' | 'docs'>('site')
+// The panel on the right: on docs pages the docs, then the site's links
+const panel = ref<'site' | null>(null)
 let opener: HTMLElement | null = null
 
 const { scrolled, update } = useSlidingHeader([bar, burger], () => builtForOpen.value || !!panel.value)
 
-function openPanel(which: 'site' | 'docs', event: Event) {
+function openPanel(event: Event) {
   opener = event.currentTarget as HTMLElement
-  shown.value = which
-  panel.value = which
+  panel.value = 'site'
 }
 function closePanel() {
   panel.value = null
 }
 function toggleSitePanel(event: Event) {
   if (panel.value) closePanel()
-  else openPanel('site', event)
+  else openPanel(event)
 }
 
 // While it's open the page behind can't scroll or take focus
@@ -139,7 +176,7 @@ function askAi() {
   <header
     ref="bar"
     class="site-header"
-    :class="{ scrolled }"
+    :class="{ scrolled, 'docs-bar': docsBar }"
   >
     <NuxtLink
       to="/"
@@ -158,106 +195,194 @@ function askAi() {
         d="M411,232.558892 L311.990506,315.54434 L395.186608,414.582148 C395.083121,414.669432 394.979462,414.756587 394.875631,414.843614 C340.020479,460.820814 258.000365,453.391191 211.678578,398.249085 C165.356791,343.10698 172.27445,261.133586 227.129601,215.156386 C281.984753,169.179186 364.004868,176.608809 410.326654,231.750915 C410.552367,232.019606 410.776815,232.288934 411,232.558892 Z M731,444.98882 L606.047047,318.63887 L482,444.072786 L482,186 L731,186 L731,444.98882 Z M784,445 L935,186 L1087,445 L784,445 Z"
       /></svg>
     </NuxtLink>
-    <!-- Documentation versions (shared/docs-versions.ts); hidden while only one is live -->
-    <DocsVersionSwitcher class="version" />
-
-    <nav aria-label="Main">
+    <template v-if="docsBar">
       <div
         ref="builtFor"
-        class="built-for"
+        class="built-for site-menu"
         @keydown="onBuiltForKey"
         @focusout="onBuiltForBlur"
       >
         <button
           type="button"
           :aria-expanded="builtForOpen"
-          aria-controls="built-for-menu"
+          aria-controls="site-menu"
+          aria-label="The CWA site"
           @click="builtForOpen = !builtForOpen"
         >
-          Built for<svg
+          cwa.rocks<svg
             viewBox="0 0 12 8"
             aria-hidden="true"
           ><path d="M1 1.5l5 5 5-5" /></svg>
         </button>
         <div
           v-show="builtForOpen"
-          id="built-for-menu"
+          id="site-menu"
+          class="drop-menu"
         >
+          <NuxtLink to="/">
+            Home
+          </NuxtLink>
+          <b>Built for</b>
           <SiteNavLink
             v-for="link in builtForLinks"
             :key="link.to"
             :link="link"
             note
           />
+          <SiteNavLink
+            v-for="link in siteLinks.filter(item => item.to !== START_PATH)"
+            :key="link.to"
+            :link="link"
+          />
+          <a
+            class="try"
+            :href="TRY_URL"
+            target="_blank"
+            rel="noopener"
+          >Try it live</a>
         </div>
       </div>
-      <SiteNavLink
-        v-for="link in siteLinks"
-        :key="link.to"
-        :link="link"
-      />
-    </nav>
+      <DocsVersionSwitcher class="version" />
 
-    <!-- Left of everything else on the right, so nothing moves on pages without it -->
-    <button
-      v-if="isDocsPage"
-      type="button"
-      class="docs-menu"
-      aria-label="Docs menu"
-      title="Docs menu"
-      :aria-expanded="panel === 'docs'"
-      aria-controls="site-panel"
-      @click="openPanel('docs', $event)"
-    >
-      <UIcon name="i-heroicons-book-open" />
-    </button>
-
-    <div class="buttons">
-      <a
-        class="main"
-        :href="TRY_URL"
-        target="_blank"
-        rel="noopener"
-      >Try it live</a>
-      <NuxtLink :to="START_PATH">
-        Get started
-      </NuxtLink>
-    </div>
-
-    <div class="icons">
-      <button
-        v-if="chatEnabled"
-        type="button"
-        class="ask"
-        :class="{ 'keep-space': !canAsk }"
-        aria-label="Ask AI"
-        title="Ask AI"
-        aria-haspopup="dialog"
-        @click="askAi"
-      >
-        <UIcon name="i-heroicons-sparkles" />
-      </button>
       <button
         type="button"
-        class="search"
+        class="docs-search"
         aria-label="Search the docs"
-        title="Search the docs"
         aria-haspopup="dialog"
         @click="search"
       >
         <UIcon name="i-heroicons-magnifying-glass" />
+        <span class="label">Search the docs</span>
+        <kbd>⌘K</kbd>
       </button>
-      <a
-        class="github"
-        href="https://github.com/components-web-app/components-web-app"
-        target="_blank"
-        rel="noopener"
-        aria-label="CWA on GitHub"
-        title="CWA on GitHub"
+
+      <nav
+        aria-label="Docs sections"
+        class="sections"
       >
-        <UIcon name="i-simple-icons-github" />
-      </a>
-    </div>
+        <NuxtLink
+          v-for="section in docsSections"
+          :key="section.to"
+          :to="section.to"
+          :class="{ here: inSection(section.to) }"
+          :aria-current="inSection(section.to) ? 'true' : undefined"
+        >
+          {{ section.label }}
+        </NuxtLink>
+      </nav>
+
+      <div class="icons">
+        <button
+          v-if="chatEnabled"
+          type="button"
+          class="ask"
+          :class="{ 'keep-space': !canAsk }"
+          aria-haspopup="dialog"
+          @click="askAi"
+        >
+          <UIcon name="i-heroicons-sparkles" /><span>Ask AI</span>
+        </button>
+        <a
+          class="github"
+          href="https://github.com/components-web-app/components-web-app"
+          target="_blank"
+          rel="noopener"
+          aria-label="CWA on GitHub"
+          title="CWA on GitHub"
+        >
+          <UIcon name="i-simple-icons-github" />
+        </a>
+      </div>
+    </template>
+    <template v-else>
+      <!-- Documentation versions (shared/docs-versions.ts); hidden while only one is live -->
+      <DocsVersionSwitcher class="version" />
+
+      <nav aria-label="Main">
+        <div
+          ref="builtFor"
+          class="built-for"
+          @keydown="onBuiltForKey"
+          @focusout="onBuiltForBlur"
+        >
+          <button
+            type="button"
+            :aria-expanded="builtForOpen"
+            aria-controls="built-for-menu"
+            @click="builtForOpen = !builtForOpen"
+          >
+            Built for<svg
+              viewBox="0 0 12 8"
+              aria-hidden="true"
+            ><path d="M1 1.5l5 5 5-5" /></svg>
+          </button>
+          <div
+            v-show="builtForOpen"
+            id="built-for-menu"
+            class="drop-menu"
+          >
+            <SiteNavLink
+              v-for="link in builtForLinks"
+              :key="link.to"
+              :link="link"
+              note
+            />
+          </div>
+        </div>
+        <SiteNavLink
+          v-for="link in siteLinks"
+          :key="link.to"
+          :link="link"
+        />
+      </nav>
+
+      <div class="buttons">
+        <a
+          class="main"
+          :href="TRY_URL"
+          target="_blank"
+          rel="noopener"
+        >Try it live</a>
+        <NuxtLink :to="START_PATH">
+          Get started
+        </NuxtLink>
+      </div>
+
+      <div class="icons">
+        <button
+          v-if="chatEnabled"
+          type="button"
+          class="ask"
+          :class="{ 'keep-space': !canAsk }"
+          aria-label="Ask AI"
+          title="Ask AI"
+          aria-haspopup="dialog"
+          @click="askAi"
+        >
+          <UIcon name="i-heroicons-sparkles" />
+        </button>
+        <button
+          type="button"
+          class="search"
+          aria-label="Search the docs"
+          title="Search the docs"
+          aria-haspopup="dialog"
+          @click="search"
+        >
+          <UIcon name="i-heroicons-magnifying-glass" />
+        </button>
+        <a
+          class="github"
+          href="https://github.com/components-web-app/components-web-app"
+          target="_blank"
+          rel="noopener"
+          aria-label="CWA on GitHub"
+          title="CWA on GitHub"
+        >
+          <UIcon name="i-simple-icons-github" />
+        </a>
+      </div>
+    </template>
   </header>
 
   <button
@@ -273,6 +398,28 @@ function askAi() {
   </button>
 
   <div
+    v-if="isDocsPage || isQuiz"
+    class="bar-trial"
+    role="group"
+    aria-label="Header to try"
+  >
+    <button
+      type="button"
+      :aria-pressed="barChoice === 'site'"
+      @click="chooseBar('site')"
+    >
+      A: site bar
+    </button>
+    <button
+      type="button"
+      :aria-pressed="barChoice === 'docs'"
+      @click="chooseBar('docs')"
+    >
+      B: docs bar
+    </button>
+  </div>
+
+  <div
     class="site-shade"
     @click="closePanel"
   />
@@ -284,9 +431,19 @@ function askAi() {
     :inert="!panel"
   >
     <nav
-      v-if="shown === 'site'"
-      aria-label="Menu"
+      v-if="isDocsPage"
+      aria-label="Docs"
+      class="docs-tree"
     >
+      <!-- default-open opens only the path to the current page -->
+      <LazyUContentNavigation
+        variant="link"
+        highlight
+        :navigation="navigation"
+        :default-open="true"
+      />
+    </nav>
+    <nav aria-label="Menu">
       <b id="panel-built-for">Built for</b>
       <div
         class="indent"
@@ -339,19 +496,8 @@ function askAi() {
         ><UIcon name="i-simple-icons-github" />GitHub</a>
       </div>
     </nav>
-    <nav
-      v-else
-      aria-label="Docs menu"
-      class="docs-tree"
-    >
-      <!-- default-open opens only the path to the current page -->
-      <LazyUContentNavigation
-        :navigation="navigation"
-        :default-open="true"
-      />
-    </nav>
     <div
-      v-if="shown === 'docs'"
+      v-if="isDocsPage"
       class="settings"
     >
       <DocsColour />
