@@ -62,7 +62,7 @@ test('home - the feature words are measured properly with reduced motion', async
 
 test('home - the dotted line keeps clear of the words, buttons and code', async ({ page }) => {
   const near = () => page.evaluate(() => {
-    const things = [...document.querySelectorAll('.home-page :is(h1, h2, p, .go a, button, .line, .who > div, .cb, .more)')]
+    const things = [...document.querySelectorAll('.home-page :is(h1, h2, p, .go a, button, .who > div, .cb, .more)')]
       .map(thing => ({ name: `${thing.tagName} ${thing.textContent?.trim().slice(0, 30)}`, ...thing.getBoundingClientRect().toJSON() }))
       .filter(thing => thing.width)
     const marks = [...document.querySelectorAll('.line-art > *')].map(mark => mark.getBoundingClientRect())

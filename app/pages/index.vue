@@ -142,10 +142,6 @@ useDottedLine(art, line => root.value && homeLine(root.value, line))
             :html="steps.design.title"
           />
           <p>{{ steps.design.description }}</p>
-          <div class="line">
-            <b>Sign.vue</b>
-            <code>ticket: { label: <i>'Price ticket'</i>, <span class="_">classes: <i>'price-ticket'</i> }</span></code>
-          </div>
           <SiteNavLink
             class="more"
             :link="steps.design.more"
