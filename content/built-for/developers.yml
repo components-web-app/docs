@@ -70,6 +70,11 @@ zoom:
       sample: ZoomLayout.vue
       part: layout
       tag: The layout
+    - id: page
+      path: app/app/cwa/pages/PrimaryPageTemplate.vue
+      sample: ZoomPrimaryPage.vue
+      part: static
+      tag: An ordinary page, made by editors
     - id: shop
       path: app/app/cwa/pages/ProductPageTemplate.vue
       sample: ZoomProductPage.vue

@@ -3,13 +3,13 @@ import type { CodeSample } from '#shared/code-samples'
 
 /*
  * After the story, an overview: a small site, file by file. The files are tabs; each shows its code and,
- * above it, the page it renders with the part that file makes marked. The page's links work: a product
- * opens its page, made from the same template and that product's data, and the tree follows. Nothing
- * plays by itself: it starts on the layout.
+ * above it, the page it renders with the part that file makes marked. /cheeses is an ordinary page with
+ * its own template; each product's page comes from the product template and that product's data. The
+ * page's links work, and the tree follows. Nothing plays by itself: it starts on the layout.
  */
 type ZoomFile = { id: string, path: string, sample: string, part: string, tag: string }
 type Product = { name: string, path: string, description: string, banner: string }
-type Shop = { path: string, title: string, intro: string, sign: string, nav: string, back: string }
+type Shop = { path: string, title: string, intro: string, sign: string, nav: string }
 const props = withDefaults(defineProps<{
   files: ZoomFile[]
   products: Product[]
@@ -22,8 +22,7 @@ const props = withDefaults(defineProps<{
     title: 'Our cheeses',
     intro: 'Cut to order, from Georgia and beyond.',
     sign: 'Cheese, cut to order',
-    nav: 'Cheeses',
-    back: '← Our cheeses'
+    nav: 'Cheeses'
   })
 })
 
@@ -36,17 +35,18 @@ const view = ref<'shop' | number>('shop')
 const product = computed(() => typeof view.value === 'number' ? props.products[view.value] : undefined)
 const address = computed(() => product.value?.path ?? props.shop.path)
 
-// A file from the tree: the product page data opens the first product; every other file, the shop's page
+// A file from the tree: the product template and its data open the first product's page; every other file, /cheeses
 function pick(id: string) {
   chosen.value = id
-  view.value = partOf(id) === 'data' ? 0 : 'shop'
+  view.value = ['template', 'data'].includes(partOf(id) ?? '') ? 0 : 'shop'
 }
-// A link in the page: a product opens its page and its data's file; the shop's page goes back to its template
+// A link in the page opens it and the template that makes it: /cheeses its own, a product the product
+// template (or its data, if that's the file open)
 function go(to: 'shop' | number) {
   view.value = to
-  if (to !== 'shop') {
-    chosen.value = idOf('data') ?? chosen.value
-  } else if (file.value.part === 'data') {
+  if (to === 'shop') {
+    chosen.value = idOf('static') ?? chosen.value
+  } else if (file.value.part !== 'data') {
     chosen.value = idOf('template') ?? chosen.value
   }
 }
@@ -223,10 +223,10 @@ const nav = computed(() => [
                 v-if="!product"
                 key="shop"
                 class="dz-main"
-                :class="{ 'dz-mark': on('template') }"
+                :class="{ 'dz-mark': on('static') }"
               >
                 <em
-                  v-if="on('template')"
+                  v-if="on('static')"
                   class="dz-tag"
                   aria-hidden="true"
                 >{{ file.tag }}</em>
@@ -310,17 +310,6 @@ const nav = computed(() => [
                     {{ product.banner }}
                   </p>
                 </div>
-                <ul class="dz-links">
-                  <li>
-                    <button
-                      type="button"
-                      class="dz-link"
-                      @click="go('shop')"
-                    >
-                      {{ shop.back }}
-                    </button>
-                  </li>
-                </ul>
               </main>
             </Transition>
             <footer :class="{ 'dz-mark': on('layout') }">

@@ -333,13 +333,24 @@ test('developers - zoom out: each file shows its code and the part of the page i
   // The arrow keys move between the files
   await files.getByRole('tab', { name: 'primary.vue' }).focus()
   await page.keyboard.press('ArrowDown')
-  await expect(files.getByRole('tab', { name: 'ProductPageTemplate.vue' })).toBeFocused()
+  await expect(files.getByRole('tab', { name: 'PrimaryPageTemplate.vue' })).toBeFocused()
   await expect(page.locator('.dz').getByRole('tabpanel')).toContainText('CwaComponentGroup')
+  // /cheeses is an ordinary page, with its own template
+  await expect(page.locator('.dz-bar')).toContainText('localhost/cheeses')
+  await expect(page.locator('.dz-main.dz-mark h4')).toHaveText('Our cheeses')
   // One page template, a page for every product
+  await page.keyboard.press('ArrowDown')
+  await expect(files.getByRole('tab', { name: 'ProductPageTemplate.vue' })).toBeFocused()
+  await expect(page.locator('.dz-bar')).toContainText('localhost/products/suluguni')
   await files.getByRole('tab', { name: 'ProductData.php' }).click()
   await expect(page.locator('.dz').getByRole('tabpanel')).toContainText('AbstractPageData')
   await expect(page.locator('.dz-main h4')).toContainText('Suluguni')
-  await expect(page.locator('.dz-bar')).toContainText('localhost/products/suluguni')
+  // The page's links open the template that makes the page: /cheeses its own, a product its data's while that's open
+  await page.locator('.dz-nav').getByRole('button', { name: 'Cheeses' }).click()
+  await expect(files.getByRole('tab', { name: 'PrimaryPageTemplate.vue' })).toHaveAttribute('aria-selected', 'true')
+  await page.locator('.dz-links').getByRole('button', { name: 'Imeretian' }).click()
+  await expect(files.getByRole('tab', { name: 'ProductPageTemplate.vue' })).toHaveAttribute('aria-selected', 'true')
+  await expect(page.locator('.dz-bar')).toContainText('localhost/products/imeretian')
 })
 
 for (const [from, to] of [['/about', '/built-for/developers'], ['/built-for-business', '/built-for/agencies'], ['/why-cwa', '/compare']] as const) {
