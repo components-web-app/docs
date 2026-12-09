@@ -1,0 +1,65 @@
+title: Extensions & Themes
+description: Extensions add a feature to any CWA site, such as a shop. Themes bring the components, page templates and look, and your project changes any file it wants.
+navigation: false
+hero:
+  title: Add a feature. <em>Change the look.</em>
+  description: Build something once and use it on every site you make.
+  kinds:
+    - name: Extensions
+      text: Add a feature to any site, such as a shop, with its own components, admin pages and page data tabs.
+    - name: Themes
+      text: Bring components, page templates, layouts and styles. Your project replaces any file it wants to change.
+  links:
+    - label: See what’s available
+      to: '#available'
+    - label: Extending the CWA
+      to: /extending-the-cwa
+how:
+  title: Three files <em>to know.</em>
+  description: An extension is a package you install. A theme is a folder of Vue files your site builds on.
+  items:
+    - title: An extension registers once
+      text: One hook gives CWA its name, its prefix and the folder its components, layouts and page templates are in. Editors add them like the site’s own.
+      sample: Extension.register.ts
+      path: cwa-shop/module.ts
+    - title: Its admin pages get their own area
+      text: Each page is a tab in the extension’s area of the admin, with a role if you want one, and listed on the Dashboard.
+      sample: Extension.admin.ts
+      path: cwa-shop/module.ts
+    - title: A theme is one line
+      text: Put it in extends. A file in your own project with the same name wins, and the theme’s styles and settings fill in the rest.
+      sample: Theme.nuxt.ts
+      path: app/nuxt.config.ts
+available:
+  title: Available <em>today.</em>
+  description: All public and MIT licensed. Each one is in the themes or extensions repository on GitHub.
+build:
+  title: Build <em>your own.</em>
+  description: Make an extension for a feature you want on more than one site, and a theme for a design.
+  links:
+    - label: Extending the CWA
+      to: /extending-the-cwa
+      text: What an extension can add, and how its files are laid out.
+    - label: Extending the CWA › Registering an Extension
+      to: /extending-the-cwa/registering-an-extension
+      text: The hook, the prefix, and how a site replaces an extension’s file.
+    - label: Extending the CWA › Admin Pages
+      to: /extending-the-cwa/admin-pages
+      text: An area of the admin with lists and dialogs, built from the admin’s own parts.
+    - label: Extending the CWA › Page Data Tabs and Lists
+      to: /extending-the-cwa/page-data-tabs-and-lists
+      text: A tab in the page data dialog, and lists of page data.
+    - label: Extending the CWA › Sign-In and Sign-Out Events
+      to: /extending-the-cwa/auth-events
+      text: Load or forget what belongs to the visitor.
+    - label: Themes
+      to: /nuxt-module/building-your-ui/themes
+      text: Which file is used, what is combined, and keeping themes interchangeable.
+closing:
+  title: Try one <em>on your project.</em>
+  command: npx -p create-cwa cwa add playground
+  links:
+    - label: Installation › Add a theme
+      to: /getting-started/installation#add-a-theme
+    - label: CWA on GitHub
+      to: https://github.com/components-web-app

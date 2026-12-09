@@ -31,8 +31,8 @@ export default defineContentConfig({
       type: 'page',
       source: {
         include: '**/*.yml',
-        // Section titles for the docs sidebar
-        exclude: ['**/_dir.yml']
+        // Section titles for the docs sidebar, and the list of themes and extensions (its own collection)
+        exclude: ['**/_dir.yml', 'extensions.yml']
       },
       schema: z.object({
         hero: z.record(z.string(), z.any()).optional(),
@@ -69,7 +69,25 @@ export default defineContentConfig({
         groups: z.array(z.any()).optional(),
         glance: z.record(z.string(), z.any()).optional(),
         product: z.record(z.string(), z.any()).optional(),
-        approaches: z.record(z.string(), z.any()).optional()
+        approaches: z.record(z.string(), z.any()).optional(),
+        // content/extensions-and-themes.yml
+        how: z.record(z.string(), z.any()).optional(),
+        available: z.record(z.string(), z.any()).optional(),
+        build: z.record(z.string(), z.any()).optional()
+      })
+    }),
+    // content/extensions.yml: the themes and extensions on /extensions-and-themes. Add one here.
+    extensions: defineCollection({
+      type: 'data',
+      source: 'extensions.yml',
+      schema: z.object({
+        items: z.array(z.object({
+          name: z.string(),
+          type: z.enum(['Theme', 'Extension']),
+          text: z.string(),
+          needs: z.string(),
+          repo: z.string().url()
+        }))
       })
     })
   }

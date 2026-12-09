@@ -1,0 +1,28 @@
+# The themes and extensions listed on /extensions-and-themes. Only public, released ones: each links to its
+# own folder in the themes or extensions repository. `needs` is what a project must have first.
+items:
+  - name: Base
+    type: Theme
+    text: Every component, page template and example page, with a simple look. The other themes build on it.
+    needs: '@cwa/nuxt 2.0.0-alpha.45 or later'
+    repo: https://github.com/components-web-app/themes/tree/main/base
+  - name: Playground
+    type: Theme
+    text: The dark look of the CWA playground.
+    needs: The Base theme
+    repo: https://github.com/components-web-app/themes/tree/main/playground
+  - name: Cheese shop
+    type: Theme
+    text: A small shop, with its own pages, pictures and order form.
+    needs: The Base theme
+    repo: https://github.com/components-web-app/themes/tree/main/cheese-shop
+  - name: E-commerce
+    type: Extension
+    text: 'A shop for digital goods: catalogue, basket, coupons, checkout, orders, downloads, receipts and sales reports.'
+    needs: '@cwa/nuxt 2.0.0-alpha.45 and the API bundle 2.0.0-alpha.48 or later'
+    repo: https://github.com/components-web-app/extensions/tree/main/ecommerce
+  - name: Opayo payments
+    type: Extension
+    text: Card payments with 3-D Secure, PayPal, Apple Pay and Google Pay, for the E-commerce extension.
+    needs: The E-commerce extension and an Opayo account
+    repo: https://github.com/components-web-app/extensions/tree/main/ecommerce-opayo
