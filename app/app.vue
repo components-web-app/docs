@@ -1,6 +1,4 @@
 <script setup lang="ts">
-import VipSlideover from '~/components/VipSlideover.vue'
-
 const { seo } = useAppConfig()
 const route = useRoute()
 // Each documentation version is its own build, served under its own path on the one origin
@@ -15,7 +13,6 @@ const { data: files } = useLazyFetch('/api/search.json', {
   server: false
 })
 
-const { isVip } = useVip()
 // The docs chat assistant only ships when the build had an Anthropic key (nuxt.config.ts)
 const chatEnabled = useRuntimeConfig().public.chat?.enabled
 useHead({
@@ -31,10 +28,9 @@ useHead({
     { rel: 'canonical', href: canonicalUrl }
   ],
   htmlAttrs: {
-    'lang': 'en',
-    'data-vip': isVip.value,
+    lang: 'en',
     // The dark look of the marketing pages (assets/css/shell.css)
-    'class': computed(() => isNightPath(route.path) ? 'night' : '')
+    class: computed(() => isNightPath(route.path) ? 'night' : '')
   }
 })
 
@@ -43,8 +39,8 @@ useSeoMeta({
   ogSiteName: seo?.siteName,
   ogUrl: canonicalUrl,
   ogType: 'website',
-  ogImage: `${SITE_URL}/social-card-2026-11.png`,
-  twitterImage: `${SITE_URL}/social-card-2026-11.png`,
+  ogImage: `${SITE_URL}/social-card-2026-12.png`,
+  twitterImage: `${SITE_URL}/social-card-2026-12.png`,
   twitterCard: 'summary_large_image',
   twitterSite: '@cwa_rocks',
   themeColor: '#000000',
@@ -106,11 +102,11 @@ provide('navigation', navigation)
       tabindex="-1"
     >
       <NuxtLayout>
-        <NuxtPage :is-vip="isVip" />
+        <NuxtPage />
       </NuxtLayout>
     </UMain>
 
-    <AppFooter :is-vip="isVip" />
+    <AppFooter />
 
     <ClientOnly>
       <LazyUContentSearch
@@ -119,7 +115,5 @@ provide('navigation', navigation)
       />
       <LazyDocsChat v-if="chatEnabled" />
     </ClientOnly>
-
-    <VipSlideover v-if="isVip" />
   </UApp>
 </template>

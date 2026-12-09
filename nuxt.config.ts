@@ -1,5 +1,6 @@
 import { fileURLToPath } from 'node:url'
 import { SITE_ORIGIN, channelPrefix, findChannel, resolveChannelId, versionRewrites } from './shared/docs-versions'
+import { vipRoute } from './shared/vip'
 
 // Which documentation version this build is, and the path it's served under: '' for the
 // current version, `/edge` or `/2.0` for the others (shared/docs-versions.ts, VERSIONS.md)
@@ -38,6 +39,8 @@ function vercelRedirects(rules: RouteRulesMap) {
 
 const routeRules = withVersionPrefix({
   '/api/search.json': { prerender: true },
+  // On printed cards: see shared/vip.ts, which Vercel uses
+  '/vip': { redirect: { to: '/', statusCode: 302 } },
   // About and Built for Business became the Built for pages
   '/about': { redirect: { to: '/built-for/developers', statusCode: 301 } },
   '/built-for-business': { redirect: { to: '/built-for/agencies', statusCode: 301 } },
@@ -115,10 +118,6 @@ export default defineNuxtConfig({
   },
 
   runtimeConfig: {
-    campaignMonitor: {
-      apiKey: '',
-      clientId: ''
-    },
     public: {
       // The documentation version this build documents (shared/docs-versions.ts). Not named
       // docsChannel: NUXT_PUBLIC_DOCS_CHANNEL would override it at run time, and "2.0" would
@@ -156,7 +155,7 @@ export default defineNuxtConfig({
     // come before Vercel's filesystem check.
     vercel: {
       config: {
-        routes: [...versionRewrites(docsChannelId), ...vercelRedirects(routeRules)]
+        routes: [vipRoute, ...versionRewrites(docsChannelId), ...vercelRedirects(routeRules)]
       }
     },
     // The quiz bank (quiz/config.yml and quiz/bank/**) for the /api/quiz/* routes (server/utils/quiz-bank.ts)

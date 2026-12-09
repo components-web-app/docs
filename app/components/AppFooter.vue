@@ -1,9 +1,5 @@
 <script setup lang="ts">
 const { footer } = useAppConfig()
-
-defineProps<{
-  isVip?: boolean
-}>()
 </script>
 
 <template>
@@ -46,9 +42,4 @@ defineProps<{
       </div>
     </div>
   </footer>
-  <!-- Room for the VIP button -->
-  <div
-    v-if="isVip"
-    class="h-28"
-  />
 </template>
