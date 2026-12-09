@@ -5,10 +5,10 @@ import { withBase } from 'ufo'
  * A clip that loads when it gets near, plays once when most of it is in view, then keeps its last
  * frame. Its still picture is in the HTML, so there's something to see without JavaScript. Only the
  * shape the window needs is downloaded: `<clip>-page`, `<clip>-phone`, or `<tall>-tall` on phones.
- * `desk` is the one HomeDesk.vue plays over the code: no button, and nothing to announce.
+ * `quiet` is for the ones HomeCode.vue plays over the code: there's nothing to announce.
  */
-const props = defineProps<{ clip: string, tall?: string, label?: string, tallLabel?: string, desk?: boolean }>()
-const emit = defineEmits<{ ending: [], ended: [] }>()
+const props = defineProps<{ clip: string, tall?: string, label?: string, tallLabel?: string, quiet?: boolean }>()
+const emit = defineEmits<{ playing: [], ending: [], ended: [] }>()
 
 const film = useTemplateRef('film')
 const video = useTemplateRef('video')
@@ -133,8 +133,16 @@ onBeforeUnmount(() => {
 
 defineExpose({
   paused: () => video.value?.paused ?? true,
+  // Back to the start, without playing by itself again
   stop: () => {
     held = true
+    clearTimeout(timer)
+    if (video.value && !video.value.ended) {
+      video.value.pause()
+      if (video.value.currentTime) {
+        video.value.currentTime = 0
+      }
+    }
   }
 })
 </script>
@@ -143,10 +151,9 @@ defineExpose({
   <div
     ref="film"
     class="film"
-    :class="{ desk }"
-    :role="desk ? undefined : 'img'"
+    :role="quiet ? undefined : 'img'"
     :aria-label="text"
-    :aria-hidden="desk || undefined"
+    :aria-hidden="quiet || undefined"
   >
     <HomeStill
       :name="clip"
@@ -164,13 +171,14 @@ defineExpose({
       aria-hidden="true"
       @loadeddata="ready = true"
       @play="update"
+      @playing="emit('playing')"
+      @error="emit('ended')"
       @pause="update"
       @ended="end"
       @timeupdate="time"
     />
   </div>
   <HomePlayButton
-    v-if="!desk"
     :state="state"
     @click="toggle"
   />

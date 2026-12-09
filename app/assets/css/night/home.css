@@ -428,15 +428,14 @@
     width: min(58vw,130vh);
     height: auto;
   }
-  .sharp .film:not(.desk) {
+  .sharp .film {
     height: auto;
     aspect-ratio: 16/9;
     -webkit-mask: none;
     mask: none;
     border: 1px solid #2c2926;
   }
-  .sharp:not(.open)>button.button,
-  .sharp:not(.open)>button {
+  .sharp>button {
     bottom: -50px!important;
     right: -12px!important;
     left: auto!important;
@@ -509,24 +508,30 @@
     font-style: normal;
     color: #9ecbff;
   }
-  .open .desk {
+  /* a clip, then the code in the same frame */
+  .swap {
+    container-type: inline-size;
+  }
+  .swap .cb {
     position: absolute;
-    top: 50%;
-    left: calc(-1*var(--side));
-    width: var(--pic);
-    height: var(--h);
-    transform: translateY(-50%);
-    pointer-events: none;
-    opacity: 0;
-    transition: opacity .9s;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    transition: opacity .7s;
   }
-  .open .cb {
-    transition: opacity .9s;
+  .swap .cb.cb pre {
+    display: grid;
+    flex: 1;
+    align-content: center;
+    min-height: 0;
+    padding: 0;
+    font-size: max(11.5px, 2.15cqw);
+    line-height: 1.4;
   }
-  .open.playing .desk {
-    opacity: 1;
+  .swap .cb.cb code>span {
+    min-height: 1.4em;
   }
-  .open.playing .cb {
+  .swap.playing .cb {
     opacity: 0;
   }
   @media(max-width:900px),(max-aspect-ratio:6/5) {
@@ -609,19 +614,14 @@
       margin: 0 var(--side);
       aspect-ratio: auto;
     }
-    .sharp .film:not(.desk) {
+    .sharp .film {
       aspect-ratio: 4/3;
     }
-    .sharp:not(.open)>button {
+    .sharp>button {
       bottom: -46px!important;
     }
     .cb.cb pre {
       font-size: clamp(12.5px,1.75vw,22px);
-    }
-    .open .desk {
-      width: 100vw;
-      height: auto;
-      aspect-ratio: 4/3;
     }
     .line {
       font-size: clamp(12.5px,1.75vw,22px);
@@ -692,7 +692,7 @@
       width: 100%;
     }
     figure .film,
-    .sharp .film:not(.desk) {
+    .sharp .film {
       display: block;
       width: 100%;
       height: 100%;
@@ -701,7 +701,7 @@
     }
     figure>button,
     section:nth-of-type(odd) figure>button,
-    .sharp:not(.open)>button {
+    .sharp>button {
       left: auto!important;
       right: 10px!important;
       bottom: 10px!important;
@@ -734,12 +734,6 @@
     }
     .bits .whole {
       margin: 12px calc(-1*var(--side)) 0;
-    }
-    .open .desk {
-      display: none!important;
-    }
-    .open.playing .cb {
-      opacity: 1;
     }
     .bits .whole.whole pre {
       font-size: 13px;
@@ -972,7 +966,7 @@
   }
   @media(prefers-reduced-motion:reduce) {
     .live *,
-    .open *,
+    .swap *,
     .line-art * {
       transition: none;
     }

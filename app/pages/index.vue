@@ -109,13 +109,13 @@ useDottedLine(root, art)
             </template>
           </div>
         </div>
-        <HomeDesk>
+        <HomeCode clip="desk">
           <NightCode
             :sample="samples['Sign.part.php']"
             :path="FILES[0][1]"
             short
           />
-        </HomeDesk>
+        </HomeCode>
       </section>
 
       <section class="two">
@@ -136,13 +136,13 @@ useDottedLine(root, art)
             :link="steps.component.more"
           />
         </div>
-        <figure class="sharp">
+        <HomeCode clip="vue">
           <NightCode
             :sample="samples['Sign.part.vue']"
             :path="FILES[1][1]"
             short
           />
-        </figure>
+        </HomeCode>
       </section>
 
       <section class="made">
