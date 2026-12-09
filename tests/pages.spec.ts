@@ -48,7 +48,7 @@ test('home - a real site can be picked', async ({ page }) => {
   await expect(page.getByRole('link', { name: 'Visit SRNT-E' })).toBeVisible()
 })
 
-test('home - the client brief plays once, and comes from the Features page', async ({ browser, baseURL }) => {
+test('home - the client brief plays once', async ({ browser, baseURL }) => {
   // With less motion it's finished from the start
   const calm = await browser.newPage({ baseURL, reducedMotion: 'reduce' })
   await calm.goto('/')
@@ -56,15 +56,13 @@ test('home - the client brief plays once, and comes from the Features page', asy
   const finished = calm.locator('.steps .flood')
   await expect(finished.locator('.brief.ended')).toHaveCount(1)
   await expect(finished.getByRole('button', { name: /client brief/ })).toHaveCount(0)
-  await calm.goto('/features')
-  const total = await calm.locator('.fl li').count()
   await calm.close()
 
   const page = await browser.newPage({ baseURL })
   await page.goto('/')
   await page.waitForLoadState('networkidle')
   const flood = page.locator('.steps .flood')
-  await expect(flood.locator('h2')).toHaveText(`You make the components. ${total} things off your plate.`)
+  await expect(flood.locator('h2')).toHaveText('You make the components. The rest is done.')
   await expect(flood.locator('.brief.ended')).toHaveCount(0)
   // Every line is in the list from the start, for screen readers
   expect(await flood.locator('.brief-lines li').count()).toBeGreaterThanOrEqual(20)
@@ -72,10 +70,9 @@ test('home - the client brief plays once, and comes from the Features page', asy
   const button = flood.getByRole('button', { name: 'Pause: the client brief' })
   await expect(button).toBeVisible()
   await expect(flood.locator('.brief.ended')).toHaveCount(1, { timeout: 15000 })
-  await expect(flood.locator('.count')).toHaveText(String(total))
   await expect(flood.getByRole('button', { name: 'Replay: the client brief' })).toBeVisible()
   // Then the list scrolls, from the keyboard too, and the developer's part is still in view
-  const list = flood.getByRole('region', { name: /client brief/ })
+  const list = flood.getByRole('region', { name: /client requirements/ })
   await expect(list).toHaveAttribute('tabindex', '0')
   expect(await list.evaluate(element => element.scrollHeight > element.clientHeight && element.scrollTop > 0)).toBe(true)
   // The developer's two lines came in last, unticked, and are in view in the list
@@ -174,7 +171,7 @@ test('home - phones get their own order, and one clip plays at a time', async ({
     'They can’t break your design.',
     'It’s a draft until the day they choose.',
     'One PHP class. One Vue file.',
-    'You make the components. 75 things off your plate.',
+    'You make the components. The rest is done.',
     'All built with CWA. No two alike.',
     'Built for'
   ])

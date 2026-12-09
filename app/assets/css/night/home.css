@@ -594,10 +594,6 @@
     text-transform: uppercase;
     color: var(--cwa-muted);
   }
-  .brief-head .count {
-    font-variant-numeric: tabular-nums;
-    color: var(--cwa-text);
-  }
   .brief-lines {
     height: calc(var(--row) * 7);
     overflow: hidden;

@@ -1,26 +1,24 @@
 <script setup lang="ts">
 /*
- * A client's brief for the cheese shop, worked through once when it scrolls into view: each line
- * comes in at the bottom and is ticked, slowly at first, then quicker, while the list moves up and
- * the counter runs up to every feature CWA has. The developer's two lines come in last, the same
+ * A client's requirements for a new website, worked through once when it scrolls into view: each
+ * line comes in at the bottom and is ticked, slowly at first, then quicker, while the list moves
+ * up. The developer's two lines come in last, the same
  * way but unticked, and a line draws across above them. Then the list scrolls, so every line can
  * be read. The lines are the `brief` lines in
  * content/features.yml, so the Features page and this list stay one list. Without JavaScript,
  * or with less motion, it's finished from the start.
  */
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
-const props = defineProps<{ flood: any, brief: { total: number, lines: { text: string, dev?: string }[] } }>()
+const props = defineProps<{ flood: any, brief: { lines: { text: string, dev?: string }[] } }>()
 
 // Rows the card shows
 const ROWS = 7
-const total = computed(() => props.brief.total)
 const lines = computed(() => props.brief.lines)
 // The client's lines, then the developer's
 const items = computed(() => [
   ...lines.value.map(line => ({ ...line, yours: false })),
   ...(props.flood.yours as string[]).map(text => ({ text, dev: undefined, yours: true }))
 ])
-const words = (text: string) => text.replaceAll('{N}', String(total.value))
 
 // When each line starts (ms) and how long it takes to write: half a second each for the first
 // two, then quicker line by line; the developer's two at the first lines' pace
@@ -42,7 +40,6 @@ const done = computed(() => plan.value.filter((line, i) => !items.value[i]!.your
 // The line above the developer's part draws once both are in
 const split = computed(() => shown.value === items.value.length)
 const ended = computed(() => elapsed.value >= end.value)
-const count = computed(() => ended.value ? total.value : Math.round(total.value * done.value / Math.max(1, lines.value.length)))
 // The newest line sits on the bottom row
 const shift = computed(() => ROWS - shown.value)
 
@@ -116,7 +113,7 @@ onBeforeUnmount(() => {
   >
     <NightHtml
       as="h2"
-      :html="words(flood.title)"
+      :html="flood.title"
     />
     <div
       class="brief"
@@ -128,7 +125,6 @@ onBeforeUnmount(() => {
         aria-hidden="true"
       >
         <span>{{ flood.brief }}</span>
-        <span class="count">{{ count }}</span>
       </div>
       <div
         ref="scroller"

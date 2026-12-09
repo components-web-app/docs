@@ -46,9 +46,9 @@ steps:
     title: One PHP class. <em>One Vue file.</em>
     description: A few lines of code, a little bit of styling, and that’s all.
 flood:
-  # {N} is the number of features in content/features.yml; the brief's lines are their `brief` lines
-  title: You make the components. <em>{N} things off your plate.</em>
-  brief: Cheese shop website · client brief
+  # The brief's lines are the `brief` lines in content/features.yml
+  title: You make the components. <em>The rest is done.</em>
+  brief: New website project · client requirements
   yours:
     - Design the components
     - Make it look like their brand
