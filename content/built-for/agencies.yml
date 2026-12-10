@@ -76,7 +76,7 @@ costs:
       text: Give everyone at your client’s office a login.
     - title: Your servers
       text: Host it where you or your client choose.
-    - title: No lock-in
+    - title: Your data, your code
       text: The content is in your own database and the code is in your own repository.
   note: You pay for hosting, and for the time to build, upgrade and look after the site.
 # What's in the box: the diagram and its words come from content/built-for/developers.yml (stack), so the two pages match
