@@ -612,7 +612,7 @@ questions:
         Clicking a component selects it and opens the manager panel. Its tabs are the component type's admin
         tabs, so content is edited on the page itself.
     sources:
-      - { kind: docs, page: /core-concepts/admin-panel, anchor: edit-mode, sectionHash: 'sha256:e810c1a45f363c92', title: 'The Admin Panel › Edit Mode' }
+      - { kind: docs, page: /core-concepts/admin-panel, anchor: edit-mode, sectionHash: 'sha256:9b44ccb169207a58', title: 'The Admin Panel › Edit Mode' }
       - { kind: docs, page: /getting-started/key-ideas, anchor: editing, sectionHash: 'sha256:15120813e4e935ca', title: 'Key Ideas › Editing' }
     author: llm-draft
 
