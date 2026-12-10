@@ -403,6 +403,19 @@ test('/about is its own page, not a redirect', async ({ page }) => {
   await expect(page.locator('h1')).toHaveText('Who’s behind CWA.')
 })
 
+test('contact links go to the form, never to an email address', async ({ page }) => {
+  for (const path of ['/', '/about', '/support', '/built-for/agencies', '/built-for/content-managers', '/built-for/developers', '/features', '/compare', '/privacy', '/accessibility']) {
+    await page.goto(path)
+    expect(await page.locator('a[href^="mailto:"]').count(), path).toBe(0)
+  }
+  // A link can choose the topic
+  await page.goto('/contact?topic=website')
+  await expect(page.locator('h1')).toHaveText('Talk to us.')
+  await expect(page.getByLabel('What it’s about')).toHaveValue('A website built for you')
+  await page.goto('/built-for/content-managers')
+  await expect(page.getByRole('link', { name: 'Talk to us' })).toHaveAttribute('href', '/contact?topic=website')
+})
+
 test('/vip goes to the home page, without its query, and sets no cookies', async ({ page, context }) => {
   expect(vipRoute).toMatchObject({ status: 302, headers: { Location: '/' } })
   for (const path of ['/vip', '/vip/', '/VIP', '/Vip', '/vip/card', '/api/vip']) {

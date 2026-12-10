@@ -5,7 +5,7 @@ description: The standard CWA's editing screens are built to, the report we're p
 
 This page covers the screens that come with the CWA software: the admin pages and edit mode, which your clients use to change their site. It doesn't cover the public pages of a site built with CWA. Those are made from the developer's own components and theme, so checking them is part of building the site.
 
-The CWA software is made by **Silverback Web Apps**. Contact us about anything on this page at [hello@cwa.rocks](mailto:hello@cwa.rocks).
+The CWA software is made by **Silverback Web Apps**. Ask us about anything on this page through [Contact Us](/contact).
 
 ## The standard
 
@@ -15,13 +15,13 @@ On every admin page, the first Tab stop is a **Skip to content** link, which mov
 
 ## The conformance report
 
-We're preparing an Accessibility Conformance Report for the admin pages and edit mode, in the VPAT 2.5 format (WCAG edition). It says, criterion by criterion, what supports the standard and what doesn't yet, with a workaround where there is one. We'll publish it on this page. Until then, ask us for its progress at [hello@cwa.rocks](mailto:hello@cwa.rocks).
+We're preparing an Accessibility Conformance Report for the admin pages and edit mode, in the VPAT 2.5 format (WCAG edition). It says, criterion by criterion, what supports the standard and what doesn't yet, with a workaround where there is one. We'll publish it on this page. Until then, ask us for its progress through [Contact Us](/contact).
 
 ## Report a problem
 
 If something in the admin or edit mode is hard or impossible to use with your keyboard, screen reader or other assistive technology, tell us:
 
-- by email at [hello@cwa.rocks](mailto:hello@cwa.rocks), or
+- through [Contact Us](/contact), or
 - as an issue on [the Nuxt module's GitHub repository](https://github.com/components-web-app/cwa-nuxt-module/issues).
 
 Say which page you were on, what you were trying to do, and which browser and assistive technology you used. The same goes for this website, cwa.rocks.

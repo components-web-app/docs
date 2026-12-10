@@ -4,9 +4,9 @@
  * It posts to /api/contact (shared/contact/handler.ts), which emails the message to us
  * through Amazon SES. Its styles are in assets/css/night/contact.css.
  *
- * Shown only when the build has the SES key (runtimeConfig.public.contact.enabled), like the
- * chat button: the page checks that flag and keeps its mailto links otherwise. If the
- * endpoint says it's unavailable at run time, the form gives way to an email link.
+ * Shown only when the build has the SES key and Turnstile (runtimeConfig.public.contact.enabled).
+ * Every contact link on the site goes to a form, never to an email address. Only if the endpoint
+ * says it's unavailable at run time does the form give way to an email link.
  */
 import { CONTACT_LIMITS, CONTACT_TOPICS, emptyContact, normaliseContact, validateContact, type ContactErrors, type ContactField } from '#shared/contact/fields'
 
@@ -160,9 +160,6 @@ async function again() {
         tabindex="-1"
       />
       <p>{{ intro }}</p>
-      <p class="cf-alt">
-        Or email <a :href="`mailto:${email}`">{{ email }}</a>.
-      </p>
     </div>
 
     <div class="cf-body">
@@ -368,7 +365,7 @@ async function again() {
             :id="fieldId('message-hint')"
             class="cf-hint"
           >
-            Your sites, your clients and what you need. Please don’t include passwords or other secrets.
+            What you’re working on and what you need. Please don’t include passwords or other secrets.
           </p>
           <p
             v-if="errors.message"

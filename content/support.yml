@@ -8,7 +8,7 @@ hero:
   description: CWA is free and open source, with every feature included. Support plans are for agencies and teams that want a guaranteed response from the people who build it.
   links:
     - label: Talk to us about a plan
-      to: mailto:hello@cwa.rocks?subject=Support%20plan
+      to: /contact
       form: Talk to us about a plan
     - label: Read the docs
       to: /getting-started
@@ -27,7 +27,7 @@ plans:
         - UK business hours
         - Email support
         - Early security notices
-      to: mailto:hello@cwa.rocks?subject=Studio%20support%20plan
+      to: /contact?topic=studio
     - name: Agency
       price: £595
       period: a month
@@ -39,7 +39,7 @@ plans:
         - 4 hours of developer time a month
         - Help with upgrades
         - A named engineer
-      to: mailto:hello@cwa.rocks?subject=Agency%20support%20plan
+      to: /contact?topic=agency
     - name: Enterprise
       from: from
       price: £1,950
@@ -53,12 +53,12 @@ plans:
         - A procurement pack, with security and accessibility
         - Onboarding training for your team
         - A review every quarter
-      to: mailto:hello@cwa.rocks?subject=Enterprise%20support%20plan
+      to: /contact?topic=enterprise
   button: Talk to us
 steps:
   title: How signing up works
   items:
-    - <b>Email us about your sites.</b> Tell us what you run on CWA and which plan you’re thinking of, at <a href="mailto:hello@cwa.rocks?subject=Support%20plan">hello@cwa.rocks</a>.
+    - <b>Tell us about your sites.</b> Send us a message with what you run on CWA and which plan you’re thinking of, using <a href="/support#contact">the form below</a>.
     - <b>A call within two working days,</b> to go through your sites and the plan that fits.
     - <b>We send the agreement.</b> Your cover starts when it’s signed.
 # The contact form (components/night/NightContact.vue), shown after the steps when the site has the SES key
@@ -101,7 +101,7 @@ covered:
       - <b>Hosting.</b> Your sites run on your servers. Managed server plans are coming soon.
     links:
       - label: Tell me when
-        to: mailto:hello@cwa.rocks?subject=Managed%20server%20plans
+        to: /contact?topic=servers
 questions:
   title: Good <em>questions.</em>
   items:
@@ -125,5 +125,5 @@ closing:
   text: Tell us about your sites and your clients, and we’ll suggest the plan that fits.
   links:
     - label: Email hello@cwa.rocks
-      to: mailto:hello@cwa.rocks?subject=Which%20support%20plan
+      to: /contact
       form: Send us a message

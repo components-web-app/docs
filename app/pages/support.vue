@@ -1,7 +1,7 @@
 <script setup lang="ts">
 // The words are in content/support.yml. Signing up is by email. When the site can send email, the
 // contact form (NightContact) sits under the plans and the Talk to us links go to it: a plan's as
-// ?plan=<name>#contact, which chooses that plan in the form. Without the form they stay mailto links.
+// ?plan=<name>#contact, which chooses that plan in the form. Without the form they go to /contact.
 import '~/assets/css/night/all'
 import { CONTACT_TOPICS } from '#shared/contact/fields'
 

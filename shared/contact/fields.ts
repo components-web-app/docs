@@ -5,8 +5,18 @@
  */
 
 /** The plan names are the ones on /support (content/support.yml › plans). */
-export const CONTACT_TOPICS = ['Studio plan', 'Agency plan', 'Enterprise plan', 'Something else'] as const
+export const CONTACT_TOPICS = ['A website built for you', 'Studio plan', 'Agency plan', 'Enterprise plan', 'Managed server plans', 'Something else'] as const
 export type ContactTopic = typeof CONTACT_TOPICS[number]
+
+/** A link to /contact chooses a topic with ?topic=<name>, such as /contact?topic=website. */
+export const CONTACT_TOPIC_NAMES: Record<string, ContactTopic> = {
+  website: 'A website built for you',
+  studio: 'Studio plan',
+  agency: 'Agency plan',
+  enterprise: 'Enterprise plan',
+  servers: 'Managed server plans',
+  other: 'Something else'
+}
 
 export const CONTACT_LIMITS = {
   name: 100,

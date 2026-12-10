@@ -8,7 +8,7 @@ hero:
     - label: Try it live
       to: demo
     - label: Talk to us
-      to: mailto:hello@cwa.rocks
+      to: /contact
   clip:
     wide: hours-desktop
     tall: hours-portrait
@@ -157,4 +157,4 @@ closing:
     - label: Try it live
       to: demo
     - label: Talk to us
-      to: mailto:hello@cwa.rocks
+      to: /contact

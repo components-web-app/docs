@@ -112,7 +112,7 @@ hire:
   text: Silverback Web Apps make CWA, and build websites with it.
   links:
     - label: Talk to us
-      to: mailto:hello@cwa.rocks
+      to: /contact?topic=website
     - label: Who’s behind CWA
       to: /about
     - label: Silverback Web Apps

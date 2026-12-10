@@ -7,8 +7,7 @@ hero:
   description: CWA is made by Silverback Web Apps, a web design and development agency in London.
   links:
     - label: Talk to us
-      to: mailto:hello@cwa.rocks?subject=Hello
-      form: Talk to us
+      to: /contact
     - label: Support plans
       to: /support
 story:
@@ -42,6 +41,5 @@ closing:
   title: Talk to <em>us.</em>
   text: Tell us about your website, your sites on CWA or your clients, and we’ll get back to you.
   links:
-    - label: Email hello@cwa.rocks
-      to: mailto:hello@cwa.rocks?subject=Hello
-      form: Send us a message
+    - label: Send us a message
+      to: /contact

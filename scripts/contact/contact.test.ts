@@ -78,7 +78,9 @@ describe('contactEnvFrom', () => {
   it('needs both halves of the key, or mock mode', () => {
     assert.equal(contactAvailable(contactEnvFrom({})), false)
     assert.equal(contactAvailable(contactEnvFrom({ NUXT_CONTACT_AWS_ACCESS_KEY_ID: 'AKID' })), false)
-    assert.equal(contactAvailable(contactEnvFrom({ NUXT_CONTACT_AWS_ACCESS_KEY_ID: 'AKID', NUXT_CONTACT_AWS_SECRET_ACCESS_KEY: 's' })), true)
+    // The key alone isn't enough: live sending also needs Turnstile
+    assert.equal(contactAvailable(contactEnvFrom({ NUXT_CONTACT_AWS_ACCESS_KEY_ID: 'AKID', NUXT_CONTACT_AWS_SECRET_ACCESS_KEY: 's' })), false)
+    assert.equal(contactAvailable(contactEnvFrom({ NUXT_CONTACT_AWS_ACCESS_KEY_ID: 'AKID', NUXT_CONTACT_AWS_SECRET_ACCESS_KEY: 's', NUXT_TURNSTILE_SECRET_KEY: 't' })), true)
     assert.equal(contactAvailable(contactEnvFrom({ NUXT_CONTACT_MOCK: 'true' })), true)
   })
   it('defaults to London and hello@cwa.rocks', () => {
@@ -127,7 +129,10 @@ interface Received {
 }
 
 describe('handleContactRequest', () => {
+  /** Requests to fake SES */
   const received: Received[] = []
+  /** Bodies sent to fake Turnstile siteverify */
+  const verifies: string[] = []
   let sesStatus = 200
   let turnstileOk = true
   let base = ''
@@ -137,12 +142,13 @@ describe('handleContactRequest', () => {
       body += chunk
     })
     request.on('end', () => {
-      received.push({ path: request.url ?? '', headers: request.headers, body })
       if (request.url === '/siteverify') {
+        verifies.push(body)
         response.setHeader('content-type', 'application/json')
         response.end(JSON.stringify({ success: turnstileOk }))
         return
       }
+      received.push({ path: request.url ?? '', headers: request.headers, body })
       response.statusCode = sesStatus
       response.setHeader('content-type', 'application/json')
       response.end(sesStatus === 200 ? '{"MessageId":"m1"}' : '{"message":"Access denied"}')
@@ -158,6 +164,7 @@ describe('handleContactRequest', () => {
   })
   beforeEach(() => {
     received.length = 0
+    verifies.length = 0
     sesStatus = 200
     turnstileOk = true
     resetContactRateLimits()
@@ -168,13 +175,16 @@ describe('handleContactRequest', () => {
     secretAccessKey: 'test-secret',
     region: 'eu-west-2',
     to: 'hello@cwa.rocks',
-    sesUrl: `${base}/v2/email/outbound-emails`
+    sesUrl: `${base}/v2/email/outbound-emails`,
+    turnstileSecret: 'ts-secret',
+    turnstileVerifyUrl: `${base}/siteverify`
   })
   const oldTicket = (env: ContactEnv) => issueTicket(env, Date.now() - 10_000)
   const post = (body: unknown, headers: Record<string, string> = {}) => new Request('https://cwa.rocks/api/contact', {
     method: 'POST',
     headers: { 'content-type': 'application/json', 'origin': 'https://cwa.rocks', 'x-real-ip': '9.9.9.9', ...headers },
-    body: typeof body === 'string' ? body : JSON.stringify(body)
+    // A Turnstile token unless the test sets its own (the fake siteverify decides if it passes)
+    body: typeof body === 'string' ? body : JSON.stringify({ turnstileToken: 'good', ...(body as object) })
   })
 
   it('says whether it\'s available, with a ticket', async () => {
@@ -258,15 +268,22 @@ describe('handleContactRequest', () => {
     assert.equal((await handleContactRequest(post({ ...GOOD, ticket }), env)).status, 429)
   })
 
-  it('checks Turnstile when it has a secret', async () => {
-    const env = { ...liveEnv(), turnstileSecret: 'ts-secret', turnstileVerifyUrl: `${base}/siteverify` }
+  it('is unavailable without Turnstile, even with the key', async () => {
+    const env = { ...liveEnv(), turnstileSecret: undefined }
+    assert.deepEqual(await (await handleContactRequest(new Request('https://cwa.rocks/api/contact'), env)).json(), { available: false })
+    assert.equal((await handleContactRequest(post({ ...GOOD, ticket: await oldTicket(env) }), env)).status, 503)
+    assert.equal(received.length, 0)
+  })
+
+  it('checks Turnstile', async () => {
+    const env = liveEnv()
     const ticket = await oldTicket(env)
-    assert.equal((await handleContactRequest(post({ ...GOOD, ticket }), env)).status, 403)
+    assert.equal((await handleContactRequest(post({ ...GOOD, ticket, turnstileToken: '' }), env)).status, 403)
     turnstileOk = false
     assert.equal((await handleContactRequest(post({ ...GOOD, ticket, turnstileToken: 'bad' }), env)).status, 403)
     turnstileOk = true
     assert.equal((await handleContactRequest(post({ ...GOOD, ticket, turnstileToken: 'good' }), env)).status, 200)
-    assert.match(received.find(request => request.path === '/siteverify')!.body, /remoteip=9\.9\.9\.9/)
+    assert.match(verifies.at(-1)!, /remoteip=9\.9\.9\.9/)
   })
 
   it('says so when SES refuses', async () => {

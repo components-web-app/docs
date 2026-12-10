@@ -106,7 +106,7 @@ export const START_PATH = '/getting-started'
 /** Pages with the site's dark look, whatever colour the visitor chose for the docs. */
 export function isNightPath(path: string) {
   const clean = path.replace(/\/+$/, '') || '/'
-  return clean === '/' || clean === '/features' || clean === '/compare' || clean === '/support' || clean === '/about' || clean === '/extensions-and-themes' || clean.startsWith('/extensions-and-themes/') || clean.startsWith('/built-for/')
+  return clean === '/' || clean === '/features' || clean === '/compare' || clean === '/support' || clean === '/about' || clean === '/contact' || clean === '/extensions-and-themes' || clean.startsWith('/extensions-and-themes/') || clean.startsWith('/built-for/')
 }
 
 /** Docs pages have the docs menu: not the marketing pages, privacy, accessibility or the quiz. */
@@ -168,6 +168,7 @@ export const footerColumns: FooterColumn[] = [
     heading: 'Project',
     links: [
       { label: 'About', to: '/about' },
+      { label: 'Contact us', to: '/contact' },
       { label: 'CWA on GitHub', to: GITHUB },
       { label: 'Security policy', to: `${GITHUB}/components-web-app/blob/main/SECURITY.md` },
       { label: 'Contributing', to: `${GITHUB}/components-web-app/blob/main/CONTRIBUTING.md` },

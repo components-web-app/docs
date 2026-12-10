@@ -5,7 +5,7 @@ description: What cwa.rocks collects when you visit, who it is shared with, and 
 
 This page covers the cwa.rocks website, its documentation and the demo sites at trycwa.com. It doesn't cover the CWA software you install: a site you build with CWA has its own privacy policy, and what it collects is up to you.
 
-The site is run by **Silverback Web Apps**. Contact us about anything on this page at [hello@cwa.rocks](mailto:hello@cwa.rocks).
+The site is run by **Silverback Web Apps**. Ask us about anything on this page through [Contact Us](/contact).
 
 ## What we collect
 
@@ -21,7 +21,7 @@ The site is hosted on Vercel. Like any web server, Vercel receives your IP addre
 
 This site no longer has a sign-up form. If you joined before, your email address is on our list at [Campaign Monitor](https://www.campaignmonitor.com/), our email provider, and we use it only to send you CWA news. Campaign Monitor records opens and clicks only if you agreed to that when you joined.
 
-Every email has an unsubscribe link. To have your address removed completely, email [hello@cwa.rocks](mailto:hello@cwa.rocks).
+Every email has an unsubscribe link. To have your address removed completely, ask us through [Contact Us](/contact).
 
 ### The docs chat assistant
 
@@ -43,9 +43,9 @@ Please don't put personal or confidential details in your questions.
 
 ### The contact form
 
-The contact form on [Support Plans](/support) sends us what you type in it: your name, your email address, your company if you give it, what it's about and your message. Our server function on Vercel emails it to us at hello@cwa.rocks through [Amazon SES](https://aws.amazon.com/ses/), Amazon Web Services' email service, in its London region. Your email address is set as the one to reply to, so we can answer you. Amazon handles the email to deliver it, under the [AWS Privacy Notice](https://aws.amazon.com/privacy/).
+The contact form on [Contact Us](/contact) and [Support Plans](/support) sends us what you type in it: your name, your email address, your company if you give it, what it's about and your message. Our server function on Vercel emails it to us at hello@cwa.rocks through [Amazon SES](https://aws.amazon.com/ses/), Amazon Web Services' email service, in its London region. Your email address is set as the one to reply to, so we can answer you. Amazon handles the email to deliver it, under the [AWS Privacy Notice](https://aws.amazon.com/privacy/).
 
-The site doesn't store your message. It's kept in our inbox like any other email you send us, and we use it only to reply to you. To have it deleted, email [hello@cwa.rocks](mailto:hello@cwa.rocks).
+The site doesn't store your message. It's kept in our inbox like any other email you send us, and we use it only to reply to you. To have it deleted, ask us through [Contact Us](/contact).
 
 To stop one address sending too many messages, the server function counts your IP address's messages in memory for up to a day, and doesn't write it anywhere. The form also uses Cloudflare Turnstile to keep bots out, as described under [The docs chat assistant](#the-docs-chat-assistant).
 

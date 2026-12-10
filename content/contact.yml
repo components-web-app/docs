@@ -1,0 +1,14 @@
+title: Contact Us
+description: Send Silverback Web Apps, the makers of CWA, a message about a website built with CWA, a support plan, managed servers or anything else. We reply by email.
+navigation: false
+hero:
+  title: Talk to <em>us.</em>
+  description: A website built with CWA, a support plan, or a question about CWA. Tell us what you need, and we’ll reply by email.
+  links:
+    - label: Support plans
+      to: /support
+    - label: Who’s behind CWA
+      to: /about
+contact:
+  title: Send us <em>a message.</em>
+  intro: Tell us about your website or your sites on CWA, and what you need.

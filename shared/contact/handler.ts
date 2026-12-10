@@ -58,8 +58,12 @@ export function contactEnvFrom(env: Record<string, string | undefined>): Contact
   }
 }
 
+/**
+ * Live sending needs the SES key and the Turnstile secret: the form never takes messages without
+ * the bot check. Mock mode (local testing) needs neither, and checks Turnstile only if it has a secret.
+ */
 export function contactAvailable(env: ContactEnv): boolean {
-  return Boolean((env.accessKeyId && env.secretAccessKey) || env.mock)
+  return Boolean((env.accessKeyId && env.secretAccessKey && env.turnstileSecret) || env.mock)
 }
 
 // ---------------------------------------------------------------------------

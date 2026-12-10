@@ -128,10 +128,11 @@ export default defineNuxtConfig({
         enabled: Boolean(process.env.NUXT_ANTHROPIC_API_KEY || process.env.ANTHROPIC_API_KEY)
           || ['1', 'true'].includes(process.env.NUXT_CHAT_MOCK ?? '')
       },
-      // The contact form (shared/contact/handler.ts). Like the chat, decided at build time: a
-      // deploy without the SES key keeps the mailto links. The key is only read by /api/contact.
+      // The contact form (shared/contact/handler.ts). Like the chat, decided at build time: it needs
+      // the SES key and Turnstile (the site key here, the secret in /api/contact), so it never takes
+      // messages without the bot check. Mock mode (local testing) needs neither.
       contact: {
-        enabled: Boolean(process.env.NUXT_CONTACT_AWS_ACCESS_KEY_ID && process.env.NUXT_CONTACT_AWS_SECRET_ACCESS_KEY)
+        enabled: Boolean(process.env.NUXT_CONTACT_AWS_ACCESS_KEY_ID && process.env.NUXT_CONTACT_AWS_SECRET_ACCESS_KEY && process.env.NUXT_PUBLIC_TURNSTILE_SITE_KEY)
           || ['1', 'true'].includes(process.env.NUXT_CONTACT_MOCK ?? '')
       },
       scripts: {
