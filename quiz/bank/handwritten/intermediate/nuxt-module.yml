@@ -214,7 +214,7 @@ questions:
       optionNotes:
         b: 'The module doesn''t read `cwa.resources`.'
     sources:
-      - { kind: docs, page: /nuxt-module/building-your-ui/creating-components, anchor: configuring-a-component, sectionHash: 'sha256:7bc9348a52adb85a', title: 'Component Files › Configuring a Component' }
+      - { kind: docs, page: /nuxt-module/building-your-ui/creating-components, anchor: configuring-a-component, sectionHash: 'sha256:f3193c6b036cf60d', title: 'Component Files › Configuring a Component' }
       - { kind: docs, page: /nuxt-module/composables/component/use-cwa-component, anchor: style-variants, sectionHash: 'sha256:56a62308d341ff56', title: 'useCwaComponent › Style Variants' }
     author: llm-draft
 
@@ -269,7 +269,7 @@ questions:
         `undefined` means the store has no entry. An object without `data` means the fetch is in progress or
         failed; `apiState.status` says which. With `data`, it's ready.
     sources:
-      - { kind: docs, page: /nuxt-module/composables/component/use-cwa-component, anchor: example, sectionHash: 'sha256:df121ccdabd91158', title: 'useCwaComponent › Example' }
+      - { kind: docs, page: /nuxt-module/composables/component/use-cwa-component, anchor: example, sectionHash: 'sha256:83a77d1bdb6b6dbd', title: 'useCwaComponent › Example' }
     author: llm-draft
 
   - id: nuxt.admin.instant-add
@@ -564,7 +564,7 @@ questions:
         middleware, call `useCwa()`.
       optionNotes:
         b: There's no global `$cwa` in a TypeScript file. Templates get it from Nuxt's provided helpers.
-        c: The package exports its root entry alone, so `@cwa/nuxt/runtime/*` doesn't resolve. Use `#cwa/…` for types.
+        c: The package exports only its root entry and `@cwa/nuxt/layer`, so `@cwa/nuxt/runtime/*` doesn't resolve. Use `#cwa/…` for types.
     sources:
       - { kind: docs, page: /core-concepts/dynamic-pages, anchor: reading-pagedata-in-your-vue-component, sectionHash: 'sha256:5c1a511a3c93396f', title: 'Dynamic Pages › Reading PageData in Your Vue Component' }
     author: llm-draft

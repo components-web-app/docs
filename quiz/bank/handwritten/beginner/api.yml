@@ -75,7 +75,7 @@ questions:
         the class name, plural and in snake_case. So `Title` is at `/component/titles`, and `HtmlContent` at
         `/component/html_contents`. You don't set a route prefix yourself.
     sources:
-      - { kind: docs, page: /api/components/creating-components, anchor: url-prefix-convention, sectionHash: 'sha256:743ed3871d0aada5', title: 'Creating Components › URL Prefix Convention' }
+      - { kind: docs, page: /api/components/creating-components, anchor: url-prefix-convention, sectionHash: 'sha256:bad5be6265e11d4c', title: 'Creating Components › URL Prefix Convention' }
     author: llm-draft
 
   - id: api.components.migrations

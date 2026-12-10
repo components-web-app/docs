@@ -64,7 +64,7 @@ questions:
       name: pick-the-line
       ref: define-expose
   - id: gen.target.define-expose.9
-    version: 1
+    version: 2
     status: live
     level: beginner
     area: nuxt-module
@@ -92,7 +92,7 @@ questions:
         })
 
         const props = defineProps<IriProp>()
-        const { resource, exposeMeta, styleKeys } = useCwaComponent(props)
+        const { resource, exposeMeta } = useCwaComponent(props)
         defineExpose(exposeMeta)
         </script>
     answer:
@@ -109,15 +109,15 @@ questions:
       - kind: docs
         page: /nuxt-module/building-your-ui/creating-components
         anchor: configuring-a-component
-        sectionHash: sha256:7bc9348a52adb85a
+        sectionHash: sha256:f3193c6b036cf60d
         title: Component Files › Configuring a Component
         block: 0
-        blockHash: sha256:b8d4ba4b20cfafa6
+        blockHash: sha256:723ab8855110e5bc
     generator:
       name: pick-the-line
       ref: define-expose
   - id: gen.target.define-expose.12
-    version: 1
+    version: 2
     status: live
     level: beginner
     area: nuxt-module
@@ -131,9 +131,7 @@ questions:
       lang: vue
       text: |-
         <template>
-          <div v-if="resource?.data">
-            <h2>{{ resource.data.title }}</h2>
-          </div>
+          <h2>{{ resource?.data?.title }}</h2>
         </template>
 
         <script setup lang="ts">
@@ -146,7 +144,7 @@ questions:
         </script>
     answer:
       lines:
-        - 13
+        - 11
       explanation: "`defineExpose(exposeMeta)` hands the component's metadata to the admin manager. Without it, the
         admin can't select the component."
     sources:
@@ -158,10 +156,10 @@ questions:
       - kind: docs
         page: /nuxt-module/composables/component/use-cwa-component
         anchor: example
-        sectionHash: sha256:df121ccdabd91158
+        sectionHash: sha256:83a77d1bdb6b6dbd
         title: useCwaComponent › Example
         block: 0
-        blockHash: sha256:0eb850e42ebd4efc
+        blockHash: sha256:93016c1a363146c5
     generator:
       name: pick-the-line
       ref: define-expose

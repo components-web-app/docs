@@ -371,7 +371,7 @@ questions:
         snake_case path from the class name.
     sources:
       - { kind: docs, page: /core-concepts/architecture, anchor: naming-conventions, sectionHash: 'sha256:4113309f698e5431', title: 'How It All Works › Naming Conventions' }
-      - { kind: docs, page: /api/components/creating-components, anchor: url-prefix-convention, sectionHash: 'sha256:743ed3871d0aada5', title: 'Creating Components › URL Prefix Convention' }
+      - { kind: docs, page: /api/components/creating-components, anchor: url-prefix-convention, sectionHash: 'sha256:bad5be6265e11d4c', title: 'Creating Components › URL Prefix Convention' }
     author: llm-draft
 
   - id: core.naming.ui-variant-folder

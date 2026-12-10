@@ -67,7 +67,7 @@ questions:
     author: llm-draft
 
   - id: nuxt.layout.slot
-    version: 2
+    version: 3
     status: live
     level: beginner
     area: nuxt-module
@@ -96,17 +96,13 @@ questions:
                 </footer>
             </div>
         </template>
-
-        <script setup lang="ts">
-        useCwaLayout()
-        </script>
     answer:
       lines: [9]
       explanation: >-
         The module passes the page into the layout's default slot, so `<slot />` is where the page renders.
         Without it, the page passed in is never shown. A layout needs no special props.
     sources:
-      - { kind: docs, page: /nuxt-module/building-your-ui/creating-layouts, anchor: minimal-layout, sectionHash: 'sha256:2b8dc7ad2252926d', title: 'Layouts › Minimal Layout', block: 0, blockHash: 'sha256:184da2bd305e9d07' }
+      - { kind: docs, page: /nuxt-module/building-your-ui/creating-layouts, anchor: minimal-layout, sectionHash: 'sha256:b6112bff317f991b', title: 'Layouts › Minimal Layout', block: 0, blockHash: 'sha256:f4de6a5a27acf3b2' }
     author: llm-draft
 
   - id: nuxt.layout.where-files-go
@@ -238,7 +234,8 @@ questions:
 
   - id: nuxt.component.resource-before-data
     version: 1
-    status: live
+    status: retired
+    retired: { reason: "wrong: the module mounts a component only once its data has loaded, so resource.data.title doesn't throw there (review panel, 2026-12-10)", replacedBy: nuxt.component.mounted-with-data }
     level: beginner
     area: nuxt-module
     tags: [components, composables]
@@ -262,4 +259,32 @@ questions:
         a: An empty title is `null` inside `data`. It doesn't remove `data` itself.
     sources:
       - { kind: docs, page: /nuxt-module/composables/component/use-cwa-component, anchor: example, sectionHash: 'sha256:df121ccdabd91158', title: 'useCwaComponent › Example' }
+    author: llm-draft
+
+  - id: nuxt.component.mounted-with-data
+    version: 1
+    status: live
+    level: beginner
+    area: nuxt-module
+    tags: [components, composables]
+    type: multiple-choice
+    difficulty: 2
+    prompt: >-
+      A component in a component group reads `resource?.data?.title`, with `resource` from
+      `useCwaComponent(props)`. When does the module mount it?
+    options:
+      - { id: a, text: 'Once its resource''s data has loaded' }
+      - { id: b, text: 'As soon as the page''s route resolves, before its data arrives' }
+      - { id: c, text: 'When an admin selects it' }
+      - { id: d, text: 'Once the whole page''s data has loaded' }
+    answer:
+      correct: a
+      explanation: >-
+        The module shows a loading spinner in the component's place and mounts the component once its data
+        has loaded. The optional chaining is for TypeScript, which still types the data as possibly
+        `undefined`.
+      optionNotes:
+        d: Each component waits for its own data, not the rest of the page's.
+    sources:
+      - { kind: docs, page: /nuxt-module/building-your-ui/creating-components, anchor: when-the-data-is-there, sectionHash: 'sha256:efa1653a7c4c3806', title: 'Component Files › When the Data Is There' }
     author: llm-draft

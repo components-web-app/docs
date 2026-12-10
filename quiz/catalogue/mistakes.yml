@@ -130,8 +130,8 @@ mistakes:
     match: "from '#cwa/"
     replace: "from '@cwa/nuxt/runtime/"
     explanation: >-
-      Import the module's types and helpers through the `#cwa` alias. The `@cwa/nuxt` package only exports
-      its root entry, so a `@cwa/nuxt/...` subpath doesn't resolve.
+      Import the module's types and helpers through the `#cwa` alias. The `@cwa/nuxt` package exports only
+      its root entry and `@cwa/nuxt/layer`, so a `@cwa/nuxt/runtime/...` path doesn't resolve.
     why: >-
       A package path doesn't resolve, so code copied with one fails the build or the type check. Change any
       `@cwa/nuxt/...` import you paste in to `#cwa/...`.

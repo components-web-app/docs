@@ -248,7 +248,7 @@ questions:
         e: It's stored as a paragraph with the link's text and no `href`.
     sources:
       - { kind: docs, page: /api/components/creating-components, anchor: values-that-are-refused, sectionHash: 'sha256:18cd9c1dc278e92c', title: 'Creating Components › Values That Are Refused' }
-      - { kind: docs, page: /api/components/creating-components, anchor: text-is-cleaned-when-its-written, sectionHash: 'sha256:57b4ff079e86cf0f', title: 'Creating Components › Text Is Cleaned When It''s Written' }
+      - { kind: docs, page: /api/components/creating-components, anchor: text-is-cleaned-when-its-written, sectionHash: 'sha256:b1b37bd151b2a8db', title: 'Creating Components › Text Is Cleaned When It''s Written' }
     author: llm-draft
 
   - id: api.components.text-not-cleaned
@@ -278,5 +278,5 @@ questions:
         Only writes through the API's serializer are cleaned. Data your own PHP code or a fixture writes is
         stored as given.
     sources:
-      - { kind: docs, page: /api/components/creating-components, anchor: what-isnt-cleaned, sectionHash: 'sha256:d65b880f46135dba', title: 'Creating Components › What Isn''t Cleaned' }
+      - { kind: docs, page: /api/components/creating-components, anchor: what-isnt-cleaned, sectionHash: 'sha256:b11f2b5e9f4bcab9', title: 'Creating Components › What Isn''t Cleaned' }
     author: llm-draft

@@ -471,13 +471,13 @@ questions:
     answer:
       line: 7
       fix: import type { IriProp } from '#cwa/composables/cwa-resource'
-      explanation: Import the module's types and helpers through the `#cwa` alias. The `@cwa/nuxt` package only
-        exports its root entry, so a `@cwa/nuxt/...` subpath doesn't resolve.
+      explanation: Import the module's types and helpers through the `#cwa` alias. The `@cwa/nuxt` package exports
+        only its root entry and `@cwa/nuxt/layer`, so a `@cwa/nuxt/runtime/...` path doesn't resolve.
     sources:
       - kind: docs
         page: /nuxt-module/module-setup
         anchor: typescript-support
-        sectionHash: sha256:7ba383c3c56ea423
+        sectionHash: sha256:c73f4bfc00cba9b6
         title: Module Setup › TypeScript Support
       - kind: docs
         page: /core-concepts/components
@@ -534,13 +534,13 @@ questions:
     answer:
       line: 19
       fix: import type { IriProp } from '#cwa/composables/cwa-resource'
-      explanation: Import the module's types and helpers through the `#cwa` alias. The `@cwa/nuxt` package only
-        exports its root entry, so a `@cwa/nuxt/...` subpath doesn't resolve.
+      explanation: Import the module's types and helpers through the `#cwa` alias. The `@cwa/nuxt` package exports
+        only its root entry and `@cwa/nuxt/layer`, so a `@cwa/nuxt/runtime/...` path doesn't resolve.
     sources:
       - kind: docs
         page: /nuxt-module/module-setup
         anchor: typescript-support
-        sectionHash: sha256:7ba383c3c56ea423
+        sectionHash: sha256:c73f4bfc00cba9b6
         title: Module Setup › TypeScript Support
       - kind: docs
         page: /guides/your-first-page-template
@@ -599,13 +599,13 @@ questions:
     answer:
       line: 16
       fix: import type { IriProp } from '#cwa/composables/cwa-resource'
-      explanation: Import the module's types and helpers through the `#cwa` alias. The `@cwa/nuxt` package only
-        exports its root entry, so a `@cwa/nuxt/...` subpath doesn't resolve.
+      explanation: Import the module's types and helpers through the `#cwa` alias. The `@cwa/nuxt` package exports
+        only its root entry and `@cwa/nuxt/layer`, so a `@cwa/nuxt/runtime/...` path doesn't resolve.
     sources:
       - kind: docs
         page: /nuxt-module/module-setup
         anchor: typescript-support
-        sectionHash: sha256:7ba383c3c56ea423
+        sectionHash: sha256:c73f4bfc00cba9b6
         title: Module Setup › TypeScript Support
       - kind: docs
         page: /guides/your-first-component

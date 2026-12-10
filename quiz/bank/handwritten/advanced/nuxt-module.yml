@@ -389,7 +389,7 @@ questions:
       optionNotes:
         b: 'The module sends no `Vary: Cookie` on purpose, because it would ruin the hit rate.'
     sources:
-      - { kind: docs, page: /nuxt-module/page-caching, anchor: deployment-requirements, sectionHash: 'sha256:534b41949291678a', title: 'Page Caching › Deployment Requirements' }
+      - { kind: docs, page: /nuxt-module/page-caching, anchor: deployment-requirements, sectionHash: 'sha256:0cb8d50ea477f803', title: 'Page Caching › Deployment Requirements' }
     author: llm-draft
 
   - id: nuxt.page-cache.redirect-response

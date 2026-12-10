@@ -242,7 +242,7 @@ questions:
         isn't a leak. The module sends no `Vary: Cookie`, so the cache serves that anonymous copy to the admin,
         who sees no admin controls or draft content.
     sources:
-      - { kind: docs, page: /nuxt-module/page-caching, anchor: deployment-requirements, sectionHash: 'sha256:534b41949291678a', title: 'Page Caching › Deployment Requirements' }
+      - { kind: docs, page: /nuxt-module/page-caching, anchor: deployment-requirements, sectionHash: 'sha256:0cb8d50ea477f803', title: 'Page Caching › Deployment Requirements' }
     author: llm-draft
 
   - id: nuxt.page-cache.accept-key
@@ -269,7 +269,7 @@ questions:
         browser, and a page cached for one browser misses for the next. API responses do depend on it, and
         Swagger UI's response sends no `Vary: Accept`, so without it a hit could serve HTML to a JSON-LD client.
     sources:
-      - { kind: docs, page: /nuxt-module/page-caching, anchor: deployment-requirements, sectionHash: 'sha256:534b41949291678a', title: 'Page Caching › Deployment Requirements' }
+      - { kind: docs, page: /nuxt-module/page-caching, anchor: deployment-requirements, sectionHash: 'sha256:0cb8d50ea477f803', title: 'Page Caching › Deployment Requirements' }
     author: llm-draft
 
   - id: nuxt.page-cache.nitro-route-rules
@@ -297,7 +297,7 @@ questions:
         The API purges Souin by tag. Nitro's own cache isn't purged by the API, so edits don't appear until the
         route rule expires. The module warns at build time when both are on.
     sources:
-      - { kind: docs, page: /nuxt-module/page-caching, anchor: deployment-requirements, sectionHash: 'sha256:534b41949291678a', title: 'Page Caching › Deployment Requirements' }
+      - { kind: docs, page: /nuxt-module/page-caching, anchor: deployment-requirements, sectionHash: 'sha256:0cb8d50ea477f803', title: 'Page Caching › Deployment Requirements' }
     author: llm-draft
 
   - id: nuxt.page-cache.warm-on-server
