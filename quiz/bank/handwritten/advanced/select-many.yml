@@ -79,7 +79,7 @@ questions:
     author: llm-draft
 
   - id: deploy.secrets.kept
-    version: 1
+    version: 2
     status: live
     family: kept-secrets
     level: advanced
@@ -98,22 +98,24 @@ questions:
       - { id: b, text: '`ADMIN_PASSWORD`' }
       - { id: c, text: '`MERCURE_JWT_SECRET`' }
       - { id: d, text: '`CORS_ALLOW_ORIGIN`' }
-      - { id: e, text: '`NUXT_APP_SECRET`' }
+      - { id: e, text: '`MAILER_DSN`' }
       - { id: f, text: '`JWT_SECRET_KEY` and `JWT_PASSPHRASE`' }
     answer:
-      correct: [a, c, e, f]
+      correct: [a, b, c, f]
       explanation: >-
         For each secret that isn't a CI variable, `deploy_secrets` reads the value from the release's live
         Secret, and generates one only when the release has none yet. That covers `APP_SECRET`,
-        `MERCURE_JWT_SECRET`, `NUXT_APP_SECRET` and the JWT key, which is kept together with its passphrase.
+        `ADMIN_PASSWORD`, `MERCURE_JWT_SECRET` and the JWT key, which is kept together with
+        its passphrase.
         The other settings come from their CI variable or their default.
       optionNotes:
-        b: '`ADMIN_PASSWORD` is an application setting with a default of `admin`, not one of the kept secrets.'
+        b: 'The admin password is kept too, so the super admin''s login survives a deploy and a fixture load.'
+        e: '`MAILER_DSN` comes from its CI variable each deploy; it isn''t read back from the Secret.'
         d: '`CORS_ALLOW_ORIGIN` is derived from the release''s hosts unless you set it.'
         f: The JWT key is kept with its own passphrase, and the public key is derived from the pair.
     sources:
       - { kind: docs, page: /deployment/variables, anchor: secrets, sectionHash: 'sha256:ad0c8c15c28e4ba1', title: 'CI/CD Variables › Secrets' }
-      - { kind: docs, page: /deployment/variables, anchor: application, sectionHash: 'sha256:d6ae3ebc75cdc8c2', title: 'CI/CD Variables › Application' }
+      - { kind: docs, page: /deployment/variables, anchor: application, sectionHash: 'sha256:f2b27a3bfe27eb4e', title: 'CI/CD Variables › Application' }
     author: llm-draft
 
   - id: api.cache.manifest-purge-writes

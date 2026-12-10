@@ -59,7 +59,7 @@ questions:
         The loading bar test navigates from the first sitemap page to the second, so the sitemap needs at least
         two pages. The tests don't use the template's sample content.
     sources:
-      - { kind: docs, page: /deployment/browser-tests, anchor: what-they-check, sectionHash: 'sha256:1c739bb0ae75dbdd', title: 'Browser Tests › What they check' }
+      - { kind: docs, page: /deployment/browser-tests, anchor: what-they-check, sectionHash: 'sha256:2604bbab10c2a8b2', title: 'Browser Tests › What they check' }
     author: llm-draft
 
   - id: deploy.cicd.warm-after-fixtures
@@ -89,5 +89,5 @@ questions:
         runs after any full flush. Pages aren't warmed, and a failed pass only warns.
         Staging and review apps warm only when `CWA_CI_API_WARM_HTTP_CACHE_MAX_TIME_<TRACK>` is set.
     sources:
-      - { kind: docs, page: /deployment/ci-cd, anchor: fixtures-on-a-deploy, sectionHash: 'sha256:2e394ccbc54fc565', title: 'CI/CD › Fixtures on a deploy' }
+      - { kind: docs, page: /deployment/ci-cd, anchor: fixtures-on-a-deploy, sectionHash: 'sha256:862c98d37539d178', title: 'CI/CD › Fixtures on a deploy' }
     author: llm-draft

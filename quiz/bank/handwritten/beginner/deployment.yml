@@ -45,7 +45,7 @@ questions:
         The `app` container already runs the Nuxt dev server, and Caddy proxies it at `https://localhost`.
         Running `pnpm dev` on your machine starts a second Nuxt that `https://localhost` never reaches.
     sources:
-      - { kind: docs, page: /getting-started/installation, anchor: _3-open-the-site, sectionHash: 'sha256:8bf32351a5372e46', title: 'Installation › 3. Open the site' }
+      - { kind: docs, page: /getting-started/installation, anchor: _3-open-the-site, sectionHash: 'sha256:a8c2590cda952478', title: 'Installation › 3. Open the site' }
     author: llm-draft
 
   - id: deploy.install.admin-role
@@ -70,7 +70,7 @@ questions:
         `--admin` gives `ROLE_ADMIN`, which includes `ROLE_CMS_ADMIN`, the content admin role the admin panel
         needs. Without the flag the account gets only `ROLE_USER` and can't open the admin panel.
     sources:
-      - { kind: docs, page: /getting-started/installation, anchor: _2-let-binup-start-the-site, sectionHash: 'sha256:8995b3d185058097', title: 'Installation › 2. Let bin/up start the site' }
+      - { kind: docs, page: /getting-started/installation, anchor: _2-let-binup-start-the-site, sectionHash: 'sha256:5bc52d9826f1e284', title: 'Installation › 2. Let bin/up start the site' }
       - { kind: docs, page: /getting-started/key-ideas, anchor: editing, sectionHash: 'sha256:15120813e4e935ca', title: 'Key Ideas › Editing' }
     author: llm-draft
 
@@ -93,7 +93,7 @@ questions:
       explanation: >-
         The admin panel is at `/_cwa` on the site's own host. The API is at `/_api`, and you sign in at `/login`.
     sources:
-      - { kind: docs, page: /getting-started/installation, anchor: _3-open-the-site, sectionHash: 'sha256:8bf32351a5372e46', title: 'Installation › 3. Open the site' }
+      - { kind: docs, page: /getting-started/installation, anchor: _3-open-the-site, sectionHash: 'sha256:a8c2590cda952478', title: 'Installation › 3. Open the site' }
     author: llm-draft
 
   - id: deploy.install.empty-home
@@ -116,7 +116,7 @@ questions:
         It's expected. The database starts empty, so nothing answers at `/` until you build a page with that
         route. Sign in and start with your first layout.
     sources:
-      - { kind: docs, page: /getting-started/installation, anchor: _2-let-binup-start-the-site, sectionHash: 'sha256:8995b3d185058097', title: 'Installation › 2. Let bin/up start the site' }
+      - { kind: docs, page: /getting-started/installation, anchor: _2-let-binup-start-the-site, sectionHash: 'sha256:5bc52d9826f1e284', title: 'Installation › 2. Let bin/up start the site' }
     author: llm-draft
 
   - id: deploy.install.console-commands

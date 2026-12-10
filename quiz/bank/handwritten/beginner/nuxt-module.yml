@@ -152,7 +152,7 @@ questions:
         Editing happens on the site itself. Click **Edit** to enter edit mode, then click a component to select
         it and change it.
     sources:
-      - { kind: docs, page: /getting-started/installation, anchor: _3-open-the-site, sectionHash: 'sha256:8bf32351a5372e46', title: 'Installation › 3. Open the site' }
+      - { kind: docs, page: /getting-started/installation, anchor: _3-open-the-site, sectionHash: 'sha256:a8c2590cda952478', title: 'Installation › 3. Open the site' }
     author: llm-draft
 
   - id: nuxt.component.style-variants-beginner

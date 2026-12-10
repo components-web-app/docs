@@ -4,7 +4,7 @@
 
 questions:
   - id: deploy.admin.password-warning
-    version: 1
+    version: 2
     status: live
     level: intermediate
     area: deployment
@@ -14,24 +14,25 @@ questions:
     prompt: >-
       A Kubernetes deploy runs with `ADMIN_PASSWORD` unset. What does the template's deploy do about it?
     why: >-
-      Every fixture load resets the super admin's password to `ADMIN_PASSWORD`, so leaving it at the
-      development default lets anyone sign in to a public site.
-    since: [{ repo: components-web-app, version: '2.0.0-alpha.44' }]
+      Every fixture load resets the super admin's password to `ADMIN_PASSWORD`, so a deployed site must never
+      fall back to the development login `admin`.
+    since: [{ repo: components-web-app, version: '2.0.0-alpha.64', unreleased: true }]
     options:
       - { id: a, text: 'It warns that anyone can sign in as super admin, and deploys anyway' }
       - { id: b, text: 'It refuses to deploy until the variable is set' }
       - { id: c, text: 'It generates a random password and keeps it in the release''s Secret' }
       - { id: d, text: 'Nothing: the check only runs in `compose.prod.yaml`' }
     answer:
-      correct: a
+      correct: c
       explanation: >-
-        Unset or `admin`, the deploy and each fixture load it runs print a warning and carry on. The default
-        stays `admin`. `compose.prod.yaml` is stricter: it won't start without `ADMIN_PASSWORD`.
+        Unset, the deploy keeps the password already in the release's Secret, or generates a random one on the
+        first deploy (or when the stored one is `admin`), and prints the command to read it. Only a site that sets
+        `ADMIN_PASSWORD=admin` on purpose, such as a demo, keeps `admin`, with a warning.
       optionNotes:
-        b: 'Refusing is what `compose.prod.yaml` does, not the Kubernetes deploy.'
-        c: '`ADMIN_PASSWORD` isn''t one of the secrets a deploy generates and keeps.'
+        a: 'Warning and deploying anyway is what happens when `ADMIN_PASSWORD` is set to `admin` on purpose.'
+        b: 'Refusing to start without it is what `compose.prod.yaml` does, not the Kubernetes deploy.'
     sources:
-      - { kind: docs, page: /deployment/variables, anchor: the-admin-password, sectionHash: 'sha256:91c03cc79cfe20ee', title: 'CI/CD Variables › The admin password' }
+      - { kind: docs, page: /deployment/variables, anchor: the-admin-password, sectionHash: 'sha256:1392c5cf513242bb', title: 'CI/CD Variables › The admin password' }
     author: llm-draft
 
   - id: deploy.docker.wait-ready
