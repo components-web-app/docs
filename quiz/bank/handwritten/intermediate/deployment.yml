@@ -124,7 +124,7 @@ questions:
     author: llm-draft
 
   - id: deploy.oncall.rollout-did-not-finish
-    version: 1
+    version: 2
     status: live
     level: intermediate
     area: deployment
@@ -132,8 +132,8 @@ questions:
     type: multiple-choice
     difficulty: 3
     prompt: >-
-      A staging deploy fails after 15 minutes with `THE cwa ROLLOUT DID NOT FINISH`. What is staging serving,
-      and what do you check first?
+      A staging deploy fails after 15 minutes because the `cwa` rollout ran out of time. What is staging
+      serving, and what do you check first?
     why: >-
       A failed rollout leaves the site up, so find out why the new pods never became ready before you change
       anything.

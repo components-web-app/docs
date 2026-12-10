@@ -240,7 +240,7 @@ questions:
     author: llm-draft
 
   - id: deploy.oncall.redis-not-shared-visitors
-    version: 1
+    version: 2
     status: live
     level: advanced
     area: deployment
@@ -249,8 +249,8 @@ questions:
     difficulty: 4
     family: scaled-deploy-cache-check
     prompt: >-
-      A scaled production deploy succeeds, but its log shows `!!!! SCALED MODE: THE API CACHE IS NOT SHARED IN
-      REDIS !!!!`. What may visitors notice, and what fixes it?
+      A scaled production deploy succeeds, but its log shows a `SCALED MODE` banner: the API pods are keeping
+      separate caches instead of sharing one in Redis. What may visitors notice, and what fixes it?
     why: >-
       The deploy carries on because the release is already live, so the banner is the only sign that purges may
       miss pods.
