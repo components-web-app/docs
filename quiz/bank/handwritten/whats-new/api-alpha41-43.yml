@@ -84,7 +84,7 @@ questions:
         Only a caller granted the publishable permission gets `_metadata.pageDataCount`. For anyone else, the key
         isn't there. It's a single total, with no count per class.
     sources:
-      - { kind: docs, page: /api/dynamic-pages, anchor: how-many-records-use-a-template-page, sectionHash: 'sha256:0c689bc200fb6c32', title: 'Page Data & Nested Pages › How Many Records Use a Template Page' }
+      - { kind: docs, page: /api/dynamic-pages, anchor: how-many-records-use-a-template-page, sectionHash: 'sha256:f0279e2eb36ccb69', title: 'Page Data & Nested Pages › How Many Records Use a Template Page' }
     author: llm-draft
 
   - id: api.routes.embedded-route-name
