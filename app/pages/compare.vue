@@ -1,5 +1,7 @@
 <script setup lang="ts">
 // The words are in content/compare.yml, and every product, row, mark and source in utils/comparison.ts.
+import '~/assets/css/night/all'
+
 definePageMeta({ colorMode: 'dark' })
 const page = await useNightPage('/compare')
 useSeoMeta({
@@ -119,9 +121,3 @@ const rows = COMPARISON_ROWS.map(row => row.id)
     </section>
   </div>
 </template>
-
-<style src="~/assets/css/night/code.css"></style>
-
-<style src="~/assets/css/night/promo.css"></style>
-
-<style src="~/assets/css/night/dev-hero-split.css"></style>

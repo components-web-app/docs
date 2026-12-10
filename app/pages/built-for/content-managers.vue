@@ -1,5 +1,7 @@
 <script setup lang="ts">
 // The copy is in content/built-for/content-managers.yml.
+import '~/assets/css/night/all'
+
 definePageMeta({ colorMode: 'dark' })
 const page = await useNightPage('/built-for/content-managers')
 useSeoMeta({
@@ -137,9 +139,3 @@ defineOgImage('Docs.satori', {
     </section>
   </div>
 </template>
-
-<style src="~/assets/css/night/code.css"></style>
-
-<style src="~/assets/css/night/promo.css"></style>
-
-<style src="~/assets/css/night/term.css"></style>

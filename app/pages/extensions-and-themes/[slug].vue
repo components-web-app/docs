@@ -1,5 +1,7 @@
 <script setup lang="ts">
 // One theme or extension, from its entry in content/extensions.yml.
+import '~/assets/css/night/all'
+
 definePageMeta({ colorMode: 'dark' })
 const route = useRoute()
 const { data: items } = await useExtensions()
@@ -106,10 +108,6 @@ defineOgImage('Docs.satori', {
     </ExtShell>
   </div>
 </template>
-
-<style src="~/assets/css/night/code.css"></style>
-
-<style src="~/assets/css/night/promo.css"></style>
 
 <style scoped>
 .xitem {

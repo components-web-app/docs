@@ -7,7 +7,7 @@
  * text is sticky in its own body, pinned level with the screen, and the spacer after it (--run windows
  * long) is how far the step scrolls while its code is typed. The two pin and let go together.
  */
-:where(.promo) {
+:where(.promo.developers) {
   /* Clear space between the hero's rule and the first step */
   .top + section.story {
     padding-top: clamp(64px, 8vw, 120px);
@@ -1153,7 +1153,7 @@
   }
 }
 
-:where(.promo) {
+:where(.promo.developers) {
   /* Chrome that comes with a step (the switch, a file's tab and path, a window's tag) settles in from above
      and leaves upwards */
   .ds-chrome-enter-active {
@@ -1354,7 +1354,7 @@
   }
 }
 
-:where(.promo) {
+:where(.promo.developers) {
   /* The terminal and the file it made swap in one place: the file grows out of its row in the tree */
   .ds-pane {
     position: relative;
@@ -1412,7 +1412,7 @@
  * screen and counts down there. It rides in the screen's stage, its bottom a row-gap above the screen;
  * the script moves it from the title and pops it at 0.
  */
-:where(.promo) {
+:where(.promo.developers) {
   .ds-text {
     opacity: .38;
     transition: opacity .3s;

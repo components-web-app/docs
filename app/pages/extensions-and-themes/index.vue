@@ -1,5 +1,7 @@
 <script setup lang="ts">
 // The copy is in content/extensions-and-themes.yml, the list in content/extensions.yml and the code in code-samples/.
+import '~/assets/css/night/all'
+
 definePageMeta({ colorMode: 'dark' })
 const page = await useNightPage('/extensions-and-themes')
 const { data: samples } = await useCodeSamples()
@@ -137,10 +139,6 @@ const groups = computed(() => [
     </ExtShell>
   </div>
 </template>
-
-<style src="~/assets/css/night/code.css"></style>
-
-<style src="~/assets/css/night/promo.css"></style>
 
 <style scoped>
 /* Extensions & Themes: the shared look is promo.css; these are this page's own parts. */

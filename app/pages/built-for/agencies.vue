@@ -1,5 +1,7 @@
 <script setup lang="ts">
 // The copy is in content/built-for/agencies.yml, and the comparison's marks in utils/comparison.ts.
+import '~/assets/css/night/all'
+
 definePageMeta({ colorMode: 'dark' })
 const page = await useNightPage('/built-for/agencies')
 const { data: samples } = await useCodeSamples()
@@ -281,11 +283,3 @@ onMounted(edges)
     </section>
   </div>
 </template>
-
-<style src="~/assets/css/night/code.css"></style>
-
-<style src="~/assets/css/night/promo.css"></style>
-
-<style src="~/assets/css/night/dev-stack.css"></style>
-
-<style src="~/assets/css/night/agencies.css"></style>

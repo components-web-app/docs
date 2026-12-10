@@ -1,5 +1,7 @@
 <script setup lang="ts">
 // The copy is in content/features.yml.
+import '~/assets/css/night/all'
+
 definePageMeta({ colorMode: 'dark' })
 const page = await useNightPage('/features')
 useSeoMeta({
@@ -102,7 +104,3 @@ const area = (id: string) => page.value.areas.find((item: { id: string }) => ite
     </section>
   </div>
 </template>
-
-<style src="~/assets/css/night/code.css"></style>
-
-<style src="~/assets/css/night/promo.css"></style>

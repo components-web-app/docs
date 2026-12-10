@@ -1,5 +1,5 @@
 /* After the story, an overview (DevZoom.vue): a file tree, the page each file makes, and its code */
-:where(.promo) {
+:where(.promo.developers) {
   .zoom .head {
     max-width: 760px;
   }

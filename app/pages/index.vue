@@ -1,5 +1,7 @@
 <script setup lang="ts">
 // The copy is in content/index.yml and the code in code-samples/. Phones get the .hero, then HomePhone.vue in place of the .steps.
+import '~/assets/css/night/all'
+
 definePageMeta({ colorMode: 'dark', scrollToTop: true })
 const page = await useNightPage('/')
 // The client brief and its count come from the Features page's list
@@ -221,9 +223,3 @@ useDottedLine(art, line => root.value && homeLine(root.value, line))
     />
   </div>
 </template>
-
-<style src="~/assets/css/night/base.css"></style>
-
-<style src="~/assets/css/night/code.css"></style>
-
-<style src="~/assets/css/night/home.css"></style>

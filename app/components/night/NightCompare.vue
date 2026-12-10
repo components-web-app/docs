@@ -232,5 +232,3 @@ onBeforeUnmount(() => {
     </div>
   </div>
 </template>
-
-<style src="~/assets/css/night/night-compare.css"></style>

@@ -1,5 +1,7 @@
 <script setup lang="ts">
 // The words are in content/support.yml. Signing up is by email: every button is a mailto.
+import '~/assets/css/night/all'
+
 definePageMeta({ colorMode: 'dark' })
 const page = await useNightPage('/support')
 useSeoMeta({
@@ -240,7 +242,3 @@ defineOgImage('Docs.satori', {
     </section>
   </div>
 </template>
-
-<style src="~/assets/css/night/promo.css"></style>
-
-<style src="~/assets/css/night/support.css"></style>

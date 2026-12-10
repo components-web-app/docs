@@ -1,5 +1,5 @@
 /* The Developers page below the story: running it and extending it (the questions' cards are in promo.css) */
-:where(.promo) {
+:where(.promo.developers) {
   /* Kubernetes: the words on the left, the stack's logos on the right */
   .ops .wrap {
     display: grid;

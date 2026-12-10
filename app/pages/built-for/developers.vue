@@ -1,5 +1,7 @@
 <script setup lang="ts">
 // The copy is in content/built-for/developers.yml and the code in code-samples/.
+import '~/assets/css/night/all'
+
 definePageMeta({ colorMode: 'dark' })
 const page = await useNightPage('/built-for/developers')
 const { data: samples } = await useCodeSamples()
@@ -27,7 +29,7 @@ const tile = (name: string) => `tile-${name.toLowerCase().replace('frankenphp', 
 </script>
 
 <template>
-  <div class="night-page promo">
+  <div class="night-page promo developers">
     <NightTop>
       <div class="say">
         <NightHtml
@@ -246,19 +248,3 @@ const tile = (name: string) => `tile-${name.toLowerCase().replace('frankenphp', 
     </section>
   </div>
 </template>
-
-<style src="~/assets/css/night/code.css"></style>
-
-<style src="~/assets/css/night/promo.css"></style>
-
-<style src="~/assets/css/night/term.css"></style>
-
-<style src="~/assets/css/night/dev-story.css"></style>
-
-<style src="~/assets/css/night/dev-hero-split.css"></style>
-
-<style src="~/assets/css/night/dev-page.css"></style>
-
-<style src="~/assets/css/night/dev-zoom.css"></style>
-
-<style src="~/assets/css/night/dev-stack.css"></style>
