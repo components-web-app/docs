@@ -186,6 +186,14 @@ onMounted(edges)
             </p>
             <p class="perf-note">
               {{ page.performance.note }}
+              <template v-if="page.performance.link">
+                <NuxtLink
+                  :to="page.performance.link.to"
+                  class="perf-link"
+                >
+                  {{ page.performance.link.label }}
+                </NuxtLink>
+              </template>
             </p>
             <p class="perf-spec">
               {{ page.performance.spec }}

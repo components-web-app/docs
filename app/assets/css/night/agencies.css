@@ -166,6 +166,14 @@
     font-size: 14px;
     color: var(--cwa-muted);
   }
+  .perf-link {
+    color: var(--cwa-teal);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .perf-link:hover {
+    color: var(--cwa-text);
+  }
   .perf-spec {
     margin-top: var(--s2);
     font-size: 16px;

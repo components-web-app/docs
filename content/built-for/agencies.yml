@@ -81,8 +81,11 @@ costs:
   note: You pay for hosting, and for the time to build, upgrade and look after the site.
 # What's in the box: the diagram and its words come from content/built-for/developers.yml (stack), so the two pages match
 performance:
-  text: Around 3,500 cached requests a second, 35 ms for the slowest 5%, while the site’s PHP and Nuxt containers together used under one CPU core and under 1 GB of memory. Measured across nine live CWA sites on Cloudflare’s free plan.
-  note: 'October 2026: 50 visitors at once, each loading a page and its data. At rest, a whole site uses about 0.6 GB and a fiftieth of a core.'
+  text: Around 3,500 requests a second for each site, and the slowest 5% of pages start arriving within 35 ms. Meanwhile the site’s PHP and Nuxt containers together peaked under one CPU core and under 1 GB of memory. Measured on nine live CWA sites behind Cloudflare’s free plan.
+  note: 'October 2026: k6 on a server in London sent 50 visitors at once to each site, each loading a page and its data with no pause, through Cloudflare with pages cached.'
+  link:
+    label: Load Testing
+    to: /deployment/load-testing
   spec: 'Runs on a small server: 1 CPU and 1 GB of memory.'
 # What a procurement or compliance checklist asks: a bold label and one line each, a docs link where a reader wants detail
 compliance:
