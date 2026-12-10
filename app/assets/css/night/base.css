@@ -1,5 +1,9 @@
-/* What the dark marketing pages share. Sizes follow the window, so a page looks the same on a laptop and a big monitor. */
-:where(.night-page) {
+/*
+ * What the dark marketing pages share. Sizes follow the window, so a page looks the same on a laptop and a big monitor.
+ * Not on the .promo pages: promo.css sets their type at the same specificity, so whichever file loaded last won, and a
+ * promo page's heading and text changed size as the page took over, or after a visit to the home page.
+ */
+:where(.night-page:not(.promo)) {
   font: clamp(17px, min(1.45vw, 2.5vh), 31px)/1.55 'DM Sans', system-ui, sans-serif;
   color: #efeae3;
   -webkit-font-smoothing: antialiased;

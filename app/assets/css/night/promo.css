@@ -486,12 +486,27 @@
   .clip {
     position: relative;
   }
+  /* Its still, under the video, until the video has a frame */
+  .clip picture {
+    position: absolute;
+    inset: 0;
+    background: var(--cwa-panel);
+  }
+  .clip picture img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
   .clip video {
+    position: relative;
     display: block;
     width: 100%;
     aspect-ratio: 8 / 5;
     object-fit: cover;
-    background: var(--cwa-panel);
+  }
+  .clip video:not(.ready) {
+    opacity: 0;
   }
   /* The clip's button (HomePlayButton): 8px under it at the right, in room kept below the clip */
   .clip {
