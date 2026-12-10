@@ -178,8 +178,7 @@ export const footerColumns: FooterColumn[] = [
     heading: 'Legal',
     links: [
       { label: 'Privacy', to: '/privacy' },
-      { label: 'Accessibility', to: '/accessibility' },
-      { label: 'Silverback Web Apps', to: 'https://silverbackwebapps.com' }
+      { label: 'Accessibility', to: '/accessibility' }
     ]
   }
 ]
