@@ -3,8 +3,9 @@ import { withBase } from 'ufo'
 import type { Clip } from '~/utils/clips'
 
 // The clip at the top of the page: it plays by itself while it's in view, over and over, with a pause
-// button and a slider. `name` names the button after the clip.
-defineProps<{ label: string, name?: string }>()
+// button and a slider. `name` names the button after the clip. `recorded` is the page's note that its
+// recordings are real, under the slider, or opposite the button on phones, where there's no slider.
+defineProps<{ label: string, name?: string, recorded?: string }>()
 const video = useTemplateRef('video')
 const film = useTemplateRef('film')
 const { baseURL } = useRuntimeConfig().app
@@ -140,6 +141,11 @@ onBeforeUnmount(() => {
       </div>
     </div>
     <div class="bar">
+      <NightRecorded
+        v-if="recorded"
+        class="rec"
+        :text="recorded"
+      />
       <input
         type="range"
         min="0"

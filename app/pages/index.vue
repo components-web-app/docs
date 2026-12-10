@@ -53,6 +53,7 @@ useDottedLine(art, line => root.value && homeLine(root.value, line))
       <HomePlayer
         :label="page.hero.film"
         :name="page.hero.filmName"
+        :recorded="page.hero.recorded"
       />
     </div>
 

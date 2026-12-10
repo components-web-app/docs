@@ -10,6 +10,8 @@ hero:
       to: /getting-started/installation
     - label: Try it live
       to: demo
+  # Under the hero's recording. The story's screens are partly drawn and its code and terminals redrawn, so it speaks only of the recordings
+  recorded: 'The screen recordings on this page are real: CWA’s admin, on a demo shop.'
 
 # The story beside the screen (DevStory.vue). The screen's terminals and files are in app/utils/dev-story.ts and code-samples/DevSign.*
 story:

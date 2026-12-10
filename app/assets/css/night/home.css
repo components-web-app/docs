@@ -173,6 +173,18 @@
     height: 24px;
     cursor: pointer;
   }
+  /* The note that the recordings are real (NightRecorded): under the slider, taking no room */
+  .bar {
+    position: relative;
+  }
+  .bar .rec {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 58px;
+    min-height: 0;
+    padding-top: 4px;
+  }
   .steps {
     position: relative;
   }
@@ -460,6 +472,10 @@
     }
     .bar {
       padding: 0 var(--side);
+    }
+    .bar .rec {
+      left: var(--side);
+      right: calc(var(--side) + 58px);
     }
     section:nth-of-type(3)>div {
       width: auto!important;
@@ -767,6 +783,13 @@
       justify-content: flex-end;
       margin: 8px 0 0;
       padding: 0 var(--side);
+    }
+    /* no slider: the note takes its place, opposite the button */
+    .bar .rec {
+      position: static;
+      min-height: 44px;
+      margin-right: auto;
+      padding: 0 16px 0 0;
     }
     .bar input {
       display: none;

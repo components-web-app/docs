@@ -13,6 +13,8 @@ hero:
     tall: phone-edit-portrait
     label: Cheese & Co’s sign being changed and published on a phone
     name: editing the sign on a phone
+    # Under the clip. The assistant's terminal is redrawn and the scheduling clip ends on a staged desk scene, so it speaks only of the recordings
+    recorded: 'The screen recordings on this page are real: CWA’s admin, on a demo shop.'
 # Each feature has a clip or an illustration (ill), and `flip` puts it first
 sections:
   - title: Give it <em>a different look.</em>

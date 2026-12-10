@@ -7,8 +7,9 @@ import { withBase } from 'ufo'
  * shows the last frame and waits for the button, which is named after the clip.
  * The still is a picture under the video, not its poster: the HTML can choose the shape by media query, so a phone
  * never shows the wide still first and swaps it once the page takes over. The video shows once it has a frame.
+ * `recorded` is a page's note that its clips are real recordings, under the clip opposite the button.
  */
-const props = defineProps<{ wide: string, tall: string, label: string, name: string }>()
+const props = defineProps<{ wide: string, tall: string, label: string, name: string, recorded?: string }>()
 const PHONE = '(max-width: 700px)'
 const CALM = '(prefers-reduced-motion: reduce)'
 const { baseURL } = useRuntimeConfig().app
@@ -118,6 +119,11 @@ onBeforeUnmount(() => stop?.())
       :state="state"
       :name="name"
       @click="toggle"
+    />
+    <NightRecorded
+      v-if="recorded"
+      class="rec"
+      :text="recorded"
     />
   </figure>
 </template>

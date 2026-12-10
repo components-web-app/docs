@@ -8,12 +8,14 @@ import type { CodeSample } from '#shared/code-samples'
  * view, and stops while the pointer or focus is on it. With less motion asked for it's the last frame.
  * Give `video` and the browser half plays that recording instead (`wide`, or `tall` on phones), recorded on the
  * same beats: the lit lines follow the video's own clock, and pausing pauses it. Or give the default slot,
- * and the frame holds that alone, with none of the above.
+ * and the frame holds that alone, with none of the above. `recorded` is the page's note that its recordings are
+ * real, under the frame opposite the button.
  */
 const props = withDefaults(defineProps<{
   sample?: CodeSample
   path?: string
   video?: Record<'wide' | 'tall', { src: string, poster: string }>
+  recorded?: string
   copy?: { description: string, site: string, address: string, title: string, before: string, after: string, publish: string, published: string, pause: string, play: string }
 }>(), {
   path: 'app/app/cwa/components/Sign/Sign.vue',
@@ -420,10 +422,16 @@ const pointer = computed(() => points.value?.[scene.value.cursor])
   </figure>
   <!-- Play and pause: the site's one control for every preview, under it at the right, as in the story -->
   <div
-    v-if="!still && !custom"
+    v-if="(!still || recorded) && !custom"
     class="dh-controls"
   >
+    <NightRecorded
+      v-if="recorded"
+      class="dh-recorded"
+      :text="recorded"
+    />
     <HomePlayButton
+      v-if="!still"
       class="dh-pause"
       :state="paused ? 'play' : 'pause'"
       name="the Sign component being edited"

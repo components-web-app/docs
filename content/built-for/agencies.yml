@@ -14,6 +14,8 @@ hero:
     tall: hours-portrait
     label: A client changing the shop’s opening hours on the page and publishing them
     name: client changes the opening hours
+    # Under the clip. True while every clip on the page is a plain recording of the admin
+    recorded: 'Every video on this page is a real screen recording of CWA’s admin, on a demo shop.'
 # Each feature has a clip or an illustration (ill), and `flip` puts it first
 sections:
   - title: Not too much freedom. <em>Not too many forms.</em>

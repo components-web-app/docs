@@ -45,6 +45,7 @@ const tile = (name: string) => `tile-${name.toLowerCase().replace('frankenphp', 
       <DevHeroSplit
         :sample="samples?.['DevSign.style.vue']"
         :video="heroVideo"
+        :recorded="page.hero.recorded"
       />
     </NightTop>
 
