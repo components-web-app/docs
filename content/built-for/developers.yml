@@ -53,10 +53,10 @@ story:
       after: Now your component is <em>ready for your client to add.</em>
     - title: Add a style
       text: Add a line to <code>styles</code> and it’s in the Style menu. Your client picks it, the Suluguni page’s sign changes, and they save it as a draft.
-      after: Adding preset styles is <em>that easy.</em>
+      after: One line, <em>one new style.</em>
     - title: Draft, then publish
-      text: You wrote none of this. Your client edits the component as a draft, and when they’re ready they publish it. Visitors already on the page are told straight away, and can load the new version.
-      after: Your component, <em>supercharged.</em>
+      text: Your client edits the component as a draft, and when they’re ready they publish it. Visitors already on the page are told straight away, and can load the new version.
+      after: 'Drafts, publishing and live updates: <em>you wrote none of it.</em>'
 
 # After the story, an overview (DevZoom.vue): a small site, file by file, beside what each file makes
 zoom:
@@ -201,13 +201,13 @@ questions:
   items:
     - title: Is testing built in?
       icon: i-heroicons-beaker
-      text: Yes. PHPUnit for the API and Playwright for the browser. The pipeline runs unit and functional tests. Turn on the browser tests and every deploy waits while they open your pages, sign in and reset a password.
+      text: Yes. PHPUnit for the API and Playwright for the browser. The pipeline runs unit and functional tests. Turn on the browser tests and every deploy waits while they open your pages, sign in and reset a password. There’s no unit test runner for your Vue components yet; add Vitest with <code>@nuxt/test-utils</code> (see <a href="/nuxt-module/building-your-ui/testing-your-components">Testing Your Components</a>).
     - title: Why is it so fast?
       icon: i-heroicons-bolt
       text: Pages are rendered on the server and cached, and a cached page never reaches PHP. Publishing clears only what changed. Your project comes with a Lighthouse job and a k6 load test, so you can measure your own site.
-    - title: Free and open-source
+    - title: Is it really free?
       icon: i-heroicons-lock-open
-      text: 'The API bundle, the Nuxt module and the template are public on GitHub, under the <a href="https://github.com/components-web-app/components-web-app/blob/main/LICENSE">MIT licence</a>. Your site runs on your servers, with your content in your database.'
+      text: 'Yes. The API bundle, the Nuxt module and the template are public on GitHub, under the <a href="https://github.com/components-web-app/components-web-app/blob/main/LICENSE">MIT licence</a>. Your site runs on your servers, with your content in your database.'
     - title: Can AI build this for me?
       icon: i-heroicons-sparkles
       text: 'It can help. CWA is ordinary PHP, Vue and CSS in predictable places, so an assistant can follow it. Point yours at <a href="/llms.txt"><code>llms.txt</code></a>, or <a href="/llms-full.txt"><code>llms-full.txt</code></a> for all of these docs as plain text. <code>pnpm create cwa</code> takes an option for every question, so it runs without prompts.'

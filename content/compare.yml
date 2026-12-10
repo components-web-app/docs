@@ -32,7 +32,7 @@ approaches:
   examples: 'Examples of each approach: hosted visual CMSs such as Storyblok; headless CMSs such as Strapi, Payload and Directus; Git-based editors such as Nuxt Studio; PHP CMSs such as Sulu, Statamic and Craft.'
 closing:
   title: Is CWA <em>right for you?</em>
-  text: The comparison shows what CWA does. Whether it fits depends on your team and your clients, so open the playground and edit a CWA site yourself.
+  text: The comparison shows what CWA does. Whether it fits depends on your team and your clients, so try the demo and edit a CWA site yourself.
   links:
     - label: Try it live
       to: demo

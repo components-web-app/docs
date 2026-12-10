@@ -3,14 +3,14 @@ description: The open source CMS for custom-built websites. Your clients edit th
 navigation: false
 hero:
   title: Clients edit their content. <em>Not your design.</em>
-  description: The <em>open source CMS</em> for custom-built websites. Your clients edit the real page and create new ones, all with the design you built.
+  description: The open source <em>website builder</em> for custom-built websites. Your clients edit the real page and create new ones, all with the design you built.
   links:
     - label: Try it live
       to: demo
     - label: Get started
       to: /getting-started
-  film: Two people edit a cheese shop’s page together, then change the headline’s style and publish it.
-  filmName: two people editing the cheese shop page
+  film: Two people edit Cheese & Co’s page together, then change the headline’s style and publish it.
+  filmName: two people editing Cheese & Co’s page
 # Phones show edit, design, phoneDraft and phoneCode.
 # The films are described for people who can't see them; filmName names each one's play button.
 steps:
@@ -25,7 +25,7 @@ steps:
   real:
     title: And it’s <em>real.</em>
     description: From wireframe to working page. Logins, drafts, editing and publishing were already there.
-    film: On the monitor, a wireframe turns piece by piece into the finished cheese shop page.
+    film: On the monitor, a wireframe turns piece by piece into the finished Cheese & Co page.
     filmName: the wireframe becoming the page
   edit:
     title: Your client <em>edits the content.</em>
@@ -70,8 +70,9 @@ live:
   title: All built with CWA. <em>No two alike.</em>
   description: Free and MIT licensed. Nine years in the making.
   alt: A dark room with a monitor on the desk, showing a real site built with CWA.
+# Each tile's line is its note in builtForLinks (app/utils/site.ts)
 audience:
-  title: Built for
+  title: Who it’s <em>for.</em>
   items:
     - label: Developers
       to: /built-for/developers

@@ -3,7 +3,7 @@ description: Hand over a site your clients can edit, with the design still yours
 navigation: false
 hero:
   title: Hand over the site. <em>Keep the design.</em>
-  description: Your client looks after their own words, pictures and pages. Clients can only use the blocks and styles you built, so the design can’t drift.
+  description: Hand over a website builder that only builds your design. Your client looks after their own words, pictures and pages, using the blocks and styles you built.
   links:
     - label: Try it live
       to: demo
