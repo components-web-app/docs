@@ -96,7 +96,7 @@ questions:
       - kind: docs
         page: /nuxt-module/building-your-ui/creating-components
         anchor: part-3-editing-on-the-page
-        sectionHash: sha256:7730cb8edb68e0ef
+        sectionHash: sha256:9b399760797fca74
         title: "Component Files › Part 3: Editing on the Page"
         block: 0
         blockHash: sha256:014ee6e4c176d5a9

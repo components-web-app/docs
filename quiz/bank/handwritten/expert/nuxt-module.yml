@@ -339,8 +339,8 @@ questions:
         dialog opens: **Keep editing** stops the navigation, and **Discard** drops the unsaved component and
         carries on.
     sources:
-      - { kind: code, repo: cwa-nuxt-module, path: src/runtime/route-middleware.ts, lines: [27, 30], commit: d89974d29d0925b03856b0bf2fb181592691e413, linesHash: 'sha256:41d40238906ac0f0' }
-      - { kind: code, repo: cwa-nuxt-module, path: src/runtime/resources/resources-manager.ts, lines: [554, 563], commit: d89974d29d0925b03856b0bf2fb181592691e413, linesHash: 'sha256:0c7c8d823040a6a1' }
+      - { kind: code, repo: cwa-nuxt-module, path: src/runtime/route-middleware.ts, lines: [27, 30], commit: d0bd673b30664e4058613c3c81bcc0b4a869f4cc, linesHash: 'sha256:41d40238906ac0f0' }
+      - { kind: code, repo: cwa-nuxt-module, path: src/runtime/resources/resources-manager.ts, lines: [549, 558], commit: d0bd673b30664e4058613c3c81bcc0b4a869f4cc, linesHash: 'sha256:0c7c8d823040a6a1' }
     author: llm-draft
 
   - id: nuxt.internals.page-cache-fallback

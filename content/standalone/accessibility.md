@@ -11,7 +11,7 @@ The CWA software is made by **Silverback Web Apps**. Ask us about anything on th
 
 We build CWA's admin pages and edit mode to [WCAG 2.2](https://www.w3.org/TR/WCAG22/) level AA.
 
-On every admin page, the first Tab stop is a **Skip to content** link, which moves focus past the header to the page's main content (see [Admin Panel Reference › Admin Routes](/nuxt-module/cwa-layer/admin-panel#admin-routes)).
+For a signed-in admin, the first Tab stop on every page is a **Skip to content** link. On an admin page it moves focus past the header to the page's main content. On a site page, in edit mode or not, it moves focus past the admin header to the page itself. There, the admin header is a region named **Site editor**, and in edit mode the manager panel is a region named for what's selected, such as **Title settings** (see [Admin Panel Reference › The Menu and the Bottom Bar](/nuxt-module/cwa-layer/admin-panel#the-menu-and-the-bottom-bar)).
 
 ## The conformance report
 

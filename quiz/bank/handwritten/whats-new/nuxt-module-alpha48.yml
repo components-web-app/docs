@@ -257,7 +257,7 @@ questions:
         so nothing is saved under their name that they didn't do. Only signing in again as the same admin sends
         them.
     sources:
-      - { kind: docs, page: /nuxt-module/cwa-layer/account-security, anchor: idle-sign-out, sectionHash: 'sha256:d66b321bf4180401', title: 'Accounts and Security › Idle Sign-Out' }
+      - { kind: docs, page: /nuxt-module/cwa-layer/account-security, anchor: idle-sign-out, sectionHash: 'sha256:94406a52f99bc66e', title: 'Accounts and Security › Idle Sign-Out' }
     author: llm-draft
 
   - id: nuxt.account.idle-own-time

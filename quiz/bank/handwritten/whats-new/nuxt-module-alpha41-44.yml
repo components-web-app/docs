@@ -204,7 +204,7 @@ questions:
         b: 'Lists aren''t merged. The first one set is used as it is.'
         c: 'The built-in default applies only when neither the admin nor the site has set a list.'
     sources:
-      - { kind: docs, page: /nuxt-module/cwa-layer/admin-panel, anchor: the-admin-top-bar, sectionHash: 'sha256:c94794ffc1af3465', title: 'Admin Panel Reference › The Admin Top Bar' }
+      - { kind: docs, page: /nuxt-module/cwa-layer/admin-panel, anchor: the-admin-top-bar, sectionHash: 'sha256:ec839f7694b7bbec', title: 'Admin Panel Reference › The Admin Top Bar' }
     author: llm-draft
 
   - id: nuxt.admin.top-bar-roles
@@ -237,7 +237,7 @@ questions:
       optionNotes:
         d: 'The site''s list is complete, so the built-in default isn''t used, and it doesn''t name Data or Layouts.'
     sources:
-      - { kind: docs, page: /nuxt-module/cwa-layer/admin-panel, anchor: the-admin-top-bar, sectionHash: 'sha256:c94794ffc1af3465', title: 'Admin Panel Reference › The Admin Top Bar' }
+      - { kind: docs, page: /nuxt-module/cwa-layer/admin-panel, anchor: the-admin-top-bar, sectionHash: 'sha256:ec839f7694b7bbec', title: 'Admin Panel Reference › The Admin Top Bar' }
     author: llm-draft
 
   - id: nuxt.admin.top-bar-new-extension
@@ -272,6 +272,6 @@ questions:
         c: 'That''s where `topBar: true` places it in the built-in default, which the site''s list replaces.'
         d: 'That''s the built-in default, used only when neither the admin nor the site has a list.'
     sources:
-      - { kind: docs, page: /nuxt-module/cwa-layer/admin-panel, anchor: the-admin-top-bar, sectionHash: 'sha256:c94794ffc1af3465', title: 'Admin Panel Reference › The Admin Top Bar' }
+      - { kind: docs, page: /nuxt-module/cwa-layer/admin-panel, anchor: the-admin-top-bar, sectionHash: 'sha256:ec839f7694b7bbec', title: 'Admin Panel Reference › The Admin Top Bar' }
     author: llm-draft
 
