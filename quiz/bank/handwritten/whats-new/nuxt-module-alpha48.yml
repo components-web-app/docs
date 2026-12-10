@@ -162,3 +162,425 @@ questions:
     sources:
       - { kind: docs, page: /nuxt-module/authentication, anchor: reading-auth-state, sectionHash: 'sha256:08c1de53139e7ef3', title: 'Front-End Authentication › Reading Auth State' }
     author: llm-draft
+
+  - id: nuxt.account.two-factor-becomes-required
+    version: 1
+    status: live
+    level: intermediate
+    area: nuxt-module
+    tags: [auth, admin]
+    type: multiple-choice
+    difficulty: 3
+    prompt: >-
+      An admin is signed in without two-factor sign-in, with an unsaved edit on the page. The API starts
+      requiring two-factor sign-in of their account, because a user admin has just given them an admin role.
+      What happens when the admin's page makes its next request?
+    why: >-
+      A newly promoted admin isn't thrown out mid-edit: they set up the second step on the spot and carry on with
+      nothing lost.
+    since:
+      - { repo: cwa-nuxt-module, version: 2.0.0-alpha.48 }
+      - { repo: api-components-bundle, version: 2.0.0-alpha.54 }
+    options:
+      - { id: a, text: 'They''re signed out at once, and the edit not saved yet is lost' }
+      - { id: b, text: 'Nothing changes until their next sign-in, which asks for the setup' }
+      - { id: c, text: 'A notice links to My profile, to set it up when they''re ready' }
+      - { id: d, text: 'The setup covers the page, and the edit is saved after they sign in again' }
+    answer:
+      correct: d
+      explanation: >-
+        The request is refused and **Set up two-factor sign-in** covers the page, which stays as it was while
+        saves wait. After the password and the authenticator code, turning it on ends the old session, so they
+        sign in again with a code, and the saves that waited are sent.
+    sources:
+      - { kind: docs, page: /nuxt-module/cwa-layer/account-security, anchor: when-two-factor-sign-in-becomes-required, sectionHash: 'sha256:e078fbfc77dba68a', title: 'Accounts and Security › When Two-Factor Sign-In Becomes Required' }
+    author: llm-draft
+
+  - id: nuxt.account.two-factor-required-linked-only
+    version: 1
+    status: live
+    level: advanced
+    area: nuxt-module
+    tags: [auth]
+    type: multiple-choice
+    difficulty: 4
+    prompt: >-
+      A signed-in admin who signs in only with their Google account, and has no password, now has to use
+      two-factor sign-in. The setup screen covers their page. What does it offer them?
+    why: >-
+      Someone with no password can't confirm the setup on the spot, so it's done at their next sign-in with the
+      provider, and anything not saved yet is lost.
+    since:
+      - { repo: cwa-nuxt-module, version: 2.0.0-alpha.48 }
+      - { repo: api-components-bundle, version: 2.0.0-alpha.54 }
+    options:
+      - { id: a, text: 'A password field, then the QR code, as for anyone else' }
+      - { id: b, text: '**Sign out and sign in again**, with the setup at their Google sign-in' }
+      - { id: c, text: 'The QR code at once, since Google has already confirmed them' }
+      - { id: d, text: 'Only a message to ask a user admin to set it up for them' }
+    answer:
+      correct: b
+      explanation: >-
+        Their screen says "Sign out, then sign in again with your linked account to set it up." **Sign out and sign
+        in again** opens the sign-in page, which brings them back to the same page, and signing in with their
+        provider asks for the setup first. Changes not saved yet are lost.
+    sources:
+      - { kind: docs, page: /nuxt-module/cwa-layer/account-security, anchor: when-two-factor-sign-in-becomes-required, sectionHash: 'sha256:e078fbfc77dba68a', title: 'Accounts and Security › When Two-Factor Sign-In Becomes Required' }
+    author: llm-draft
+
+  - id: nuxt.account.idle-sign-in-as-someone-else
+    version: 1
+    status: live
+    level: advanced
+    area: nuxt-module
+    tags: [auth, admin]
+    type: multiple-choice
+    difficulty: 4
+    prompt: >-
+      An admin leaves their desk with changes waiting to save. **Still there?** counts down for two minutes, then
+      **Sign in again to carry on** covers the page. A colleague signs in on that screen with their own account.
+      What happens to the waiting saves?
+    why: >-
+      The waiting changes were someone else's work, so they must never be saved under the colleague's name.
+    since:
+      - { repo: cwa-nuxt-module, version: 2.0.0-alpha.48 }
+      - { repo: api-components-bundle, version: 2.0.0-alpha.53 }
+    options:
+      - { id: a, text: 'They''re sent, saved under the colleague''s name' }
+      - { id: b, text: 'They''re offered to the colleague in a notice with **Retry**' }
+      - { id: c, text: 'They''re never sent, and the page has to reload' }
+      - { id: d, text: 'They''re kept as a draft until the first admin is back' }
+    answer:
+      correct: c
+      explanation: >-
+        Signing in as someone else never sends the waiting saves. The page has to reload, with **Reload the page**,
+        so nothing is saved under their name that they didn't do. Only signing in again as the same admin sends
+        them.
+    sources:
+      - { kind: docs, page: /nuxt-module/cwa-layer/account-security, anchor: idle-sign-out, sectionHash: 'sha256:d66b321bf4180401', title: 'Accounts and Security › Idle Sign-Out' }
+    author: llm-draft
+
+  - id: nuxt.account.idle-own-time
+    version: 1
+    status: live
+    level: intermediate
+    area: nuxt-module
+    tags: [admin]
+    type: multiple-choice
+    difficulty: 2
+    prompt: >-
+      The site's idle sign-out time is 30 minutes. An admin would like 2 hours for themselves, and opens
+      **Inactivity** in My profile's Account settings. What can they choose there?
+    why: >-
+      The site's time is a ceiling the user admins set, and each admin can only make their own time stricter.
+    since:
+      - { repo: cwa-nuxt-module, version: 2.0.0-alpha.48 }
+      - { repo: api-components-bundle, version: 2.0.0-alpha.53 }
+    options:
+      - { id: a, text: 'A time up to 30 minutes, the site''s time' }
+      - { id: b, text: '2 hours, since their own time wins over the site''s' }
+      - { id: c, text: '**Never**, which turns idle sign-out off for them' }
+      - { id: d, text: 'Nothing: only a user admin sets anyone''s time' }
+    answer:
+      correct: a
+      explanation: >-
+        On **Inactivity** (**Ask me to sign in again after**), an admin can choose a shorter time than the site's,
+        never a longer one. A user admin sets anyone else's time, from 5 to 1440 minutes, in the user dialog's
+        **Sessions** section.
+    sources:
+      - { kind: docs, page: /nuxt-module/cwa-layer/account-security, anchor: choosing-the-time, sectionHash: 'sha256:1cac463a6059d40c', title: 'Accounts and Security › Choosing the Time' }
+    author: llm-draft
+
+  - id: nuxt.account.sign-out-everywhere
+    version: 1
+    status: live
+    level: intermediate
+    area: nuxt-module
+    tags: [auth]
+    type: select-many
+    difficulty: 3
+    prompt: >-
+      An admin presses **Sign out everywhere** on My profile and confirms. Which of these happen? Choose every
+      one.
+    why: >-
+      It's the answer to a lost laptop, and it also cuts off connected assistants, which then have to be allowed
+      again.
+    since:
+      - { repo: cwa-nuxt-module, version: 2.0.0-alpha.48 }
+      - { repo: api-components-bundle, version: 2.0.0-alpha.53 }
+    options:
+      - { id: a, text: 'Every session they have ends, this browser''s included' }
+      - { id: b, text: 'Every assistant connected to their account is disconnected' }
+      - { id: c, text: 'They''re sent to the login page' }
+      - { id: d, text: 'Their other open tabs show the sign-in screen straight away' }
+      - { id: e, text: 'Changes not saved yet in their other tabs are saved first' }
+      - { id: f, text: 'Their password is reset, and a new one is emailed to them' }
+    answer:
+      correct: [a, b, c]
+      explanation: >-
+        It ends every session on every device and browser, this one included, disconnects every connected
+        assistant, and sends the admin to the login page. Changes not saved yet in their other tabs and windows
+        are lost.
+      optionNotes:
+        d: Other tabs aren't told straight away. They find out at their next request, and then show "You were signed out."
+        e: Those changes are lost; the confirmation says so before you go ahead.
+        f: Their password stays the same. Only the sessions end.
+    sources:
+      - { kind: docs, page: /nuxt-module/cwa-layer/account-security, anchor: signing-out-everywhere, sectionHash: 'sha256:f865cb3b409552dc', title: 'Accounts and Security › Signing Out Everywhere' }
+    author: llm-draft
+
+  - id: nuxt.account.security-log-user-admin
+    version: 1
+    status: live
+    level: intermediate
+    area: nuxt-module
+    tags: [admin, security]
+    type: multiple-choice
+    difficulty: 3
+    prompt: >-
+      A user has `ROLE_USER_ADMIN` and no content admin role. Where in the admin do they read the **Security
+      log** of sign-ins and account changes?
+    why: >-
+      Someone who looks after accounts but not content gets the log without the site's content settings.
+    since:
+      - { repo: cwa-nuxt-module, version: 2.0.0-alpha.48 }
+      - { repo: api-components-bundle, version: 2.0.0-alpha.53 }
+    options:
+      - { id: a, text: 'In Site settings, beside the General and SEO tabs' }
+      - { id: b, text: 'In My profile, on a Security log tab of its own' }
+      - { id: c, text: 'Nowhere: the log is only for content admins' }
+      - { id: d, text: 'On the Dashboard, as a page with only the log' }
+    answer:
+      correct: d
+      explanation: >-
+        The Security log is a tab of Site settings for user admins. A user admin who isn't a content admin gets
+        the log alone: the Dashboard and the menu call it **Security log**, and the page has no other tabs.
+    sources:
+      - { kind: docs, page: /nuxt-module/cwa-layer/account-security, anchor: the-security-log, sectionHash: 'sha256:ed310fae95b4ab7a', title: 'Accounts and Security › The Security Log' }
+    author: llm-draft
+
+  - id: nuxt.account.download-their-data
+    version: 1
+    status: live
+    level: advanced
+    area: nuxt-module
+    tags: [admin, security]
+    type: multiple-choice
+    difficulty: 3
+    prompt: >-
+      A user admin with two-factor sign-in presses **Download their data** on another user's Info tab. **Confirm
+      it's you** opens. Whose password and code does it ask for?
+    why: >-
+      The download proves the person at the keyboard is the admin, so it never needs the other user's
+      details.
+    since:
+      - { repo: cwa-nuxt-module, version: 2.0.0-alpha.48 }
+      - { repo: api-components-bundle, version: 2.0.0-alpha.53 }
+    options:
+      - { id: a, text: 'The other user''s password, and a code emailed to them' }
+      - { id: b, text: 'The user admin''s own password and code' }
+      - { id: c, text: 'None: a user admin downloads without confirming' }
+      - { id: d, text: 'The other user''s password and their authenticator code' }
+    answer:
+      correct: b
+      explanation: >-
+        Both **Download my data** and **Download their data** ask you to confirm it's you: your own password and
+        code, even for another user's data. A user admin can't download their own data from the user dialog; they
+        use My profile.
+    sources:
+      - { kind: docs, page: /nuxt-module/cwa-layer/account-security, anchor: downloading-account-data, sectionHash: 'sha256:71e86bb6a637c1cc', title: 'Accounts and Security › Downloading Account Data' }
+    author: llm-draft
+
+  - id: nuxt.account.delete-my-account
+    version: 1
+    status: live
+    level: intermediate
+    area: nuxt-module
+    tags: [admin, security]
+    type: multiple-choice
+    difficulty: 2
+    prompt: >-
+      An editor uses **Delete my account** at the end of My profile's Account settings. What happens to the
+      content edits they made on the site?
+    why: >-
+      Someone can leave and remove their account without taking the site's content with them.
+    since:
+      - { repo: cwa-nuxt-module, version: 2.0.0-alpha.48 }
+      - { repo: api-components-bundle, version: 2.0.0-alpha.53 }
+    options:
+      - { id: a, text: 'They''re deleted with the account' }
+      - { id: b, text: 'They stay, still named as theirs in the change history' }
+      - { id: c, text: 'They stay, with their name removed from the change history' }
+      - { id: d, text: 'Their drafts are deleted, and only published edits stay' }
+    answer:
+      correct: c
+      explanation: >-
+        The account, sessions, two-factor sign-in, passkeys, linked accounts and assistant connections are
+        deleted. Content edits stay, and the person's name is removed from the change history and the security
+        log.
+    sources:
+      - { kind: docs, page: /nuxt-module/cwa-layer/account-security, anchor: deleting-an-account, sectionHash: 'sha256:50f832baa3eb92ae', title: 'Accounts and Security › Deleting an Account' }
+    author: llm-draft
+
+  - id: nuxt.auth.password-rules-field
+    version: 1
+    status: live
+    level: intermediate
+    area: nuxt-module
+    tags: [auth, admin]
+    type: multiple-choice
+    difficulty: 2
+    prompt: >-
+      An admin screen of your own has a field that sets a password:
+      `<CwaUiInput field="plainPassword" label="New password" type="password" revealable />`. How do you list the
+      API's password rules under it, as the layer's own password fields do?
+    why: >-
+      Showing the rules while someone types saves a round trip to a refused save, such as a password that's
+      too short.
+    since:
+      - { repo: cwa-nuxt-module, version: 2.0.0-alpha.48 }
+      - { repo: api-components-bundle, version: 2.0.0-alpha.53 }
+    options:
+      - { id: a, text: 'Nothing: every `type="password"` input lists them already' }
+      - { id: b, text: 'Fetch `/_/password_policy` and pass it as `:rules`' }
+      - { id: c, text: 'Add `validate-password` to read them from the API docs' }
+      - { id: d, text: 'Add `password-rules` to the `<CwaUiInput>`' }
+    answer:
+      correct: d
+      explanation: >-
+        `password-rules` lists the rules from the API's `GET /_/password_policy` under the field, ticked off as you
+        type. To place the list yourself, use `<CwaUiPasswordRules :password="value" />`.
+    sources:
+      - { kind: docs, page: /nuxt-module/authentication, anchor: password-rules, sectionHash: 'sha256:09c03c2276fe276f', title: 'Front-End Authentication › Password Rules' }
+    author: llm-draft
+
+  - id: nuxt.html.directive-attributes
+    version: 1
+    status: live
+    level: advanced
+    area: nuxt-module
+    tags: [components]
+    type: select-many
+    difficulty: 3
+    prompt: >-
+      A rich-text component renders HTML from the API with `v-cwa-html`. Which of these attributes in that HTML
+      reach the page? Choose every one.
+    why: >-
+      Styling that leans on an `id` or inline `style` in the stored HTML silently stops working, so style rich
+      text with classes or element selectors.
+    since:
+      - { repo: cwa-nuxt-module, version: 2.0.0-alpha.48 }
+    options:
+      - { id: a, text: '`class="lead"` on a `<p>`' }
+      - { id: b, text: '`href="https://example.com"` on an `<a>`' }
+      - { id: c, text: '`title="Opening hours"` on a `<span>`' }
+      - { id: d, text: '`id="intro"` on a `<p>`' }
+      - { id: e, text: '`style="color: red"` on a `<span>`' }
+      - { id: f, text: '`href="javascript:run()"` on an `<a>`' }
+    answer:
+      correct: [a, b, c]
+      explanation: >-
+        `v-cwa-html` keeps only rich-text elements and their listed attributes. Every kept element may have
+        `class` and `title`, and an `<a>` keeps an `href` that is `http:`, `https:`, `mailto:`, `tel:` or
+        relative. Any other attribute, such as `id`, `style` or `data-*`, is left out.
+      optionNotes:
+        d: '`id` isn''t on the allow-list, so it never reaches the page.'
+        e: '`style` is left out. Use a class instead.'
+        f: A `javascript:` URL drops the `href`, so the link keeps only its text.
+    sources:
+      - { kind: docs, page: /nuxt-module/component-helpers/html-content, anchor: what-the-directive-keeps, sectionHash: 'sha256:129d74d3b996225a', title: 'HTML Content › What the Directive Keeps' }
+    author: llm-draft
+
+  - id: nuxt.html.directive-cleans-again
+    version: 1
+    status: live
+    level: intermediate
+    area: nuxt-module
+    tags: [components]
+    type: multiple-choice
+    difficulty: 3
+    prompt: >-
+      The API already cleans text with markup when it's written. Why does `v-cwa-html` clean the HTML again
+      when it displays it?
+    why: >-
+      HTML can reach the database without going through the API's write, and it must still be safe to show.
+    since:
+      - { repo: cwa-nuxt-module, version: 2.0.0-alpha.48 }
+    options:
+      - { id: a, text: 'The API''s cleaning is off unless a project turns it on' }
+      - { id: b, text: 'HTML can arrive another way, such as fixtures or a database restore' }
+      - { id: c, text: 'The server renders the HTML as stored, so only the browser cleans it' }
+      - { id: d, text: 'Cleaning is how it turns each `<a>` into a `<CwaLink>`' }
+    answer:
+      correct: b
+      explanation: >-
+        The directive cleans the HTML on display, the same way on the server and in the browser, so HTML that
+        reaches the page another way, such as your own fixtures or a database restore, is cleaned too.
+      optionNotes:
+        c: The directive cleans on the server as well as in the browser, so the first HTML a visitor gets is already clean.
+        d: '`useCwaHtmlContent` converts the links. Cleaning only decides which elements and attributes stay.'
+    sources:
+      - { kind: docs, page: /nuxt-module/component-helpers/html-content, anchor: what-the-directive-keeps, sectionHash: 'sha256:129d74d3b996225a', title: 'HTML Content › What the Directive Keeps' }
+    author: llm-draft
+
+  - id: nuxt.html.link-text-cleaned
+    version: 1
+    status: live
+    level: advanced
+    area: nuxt-module
+    tags: [components]
+    type: multiple-choice
+    difficulty: 3
+    prompt: >-
+      A rich-text component uses `useCwaHtmlContent(container, content)`, which turns each `<a>` in the HTML into
+      a `<CwaLink>` in the browser. What happens to the markup inside each link, such as `<b>Read</b> more`?
+    why: >-
+      The links are rebuilt after the directive has rendered, so their text needs the same cleaning, or it would
+      be a way round the allow-list.
+    since:
+      - { repo: cwa-nuxt-module, version: 2.0.0-alpha.48 }
+    options:
+      - { id: a, text: 'It''s copied as it is, since the directive cleaned it already' }
+      - { id: b, text: 'It''s replaced by the plain text of the link''s address' }
+      - { id: c, text: 'Its tags are escaped, so they show on the page as text' }
+      - { id: d, text: 'It''s cleaned to the same allow-list as `v-cwa-html`' }
+    answer:
+      correct: d
+      explanation: >-
+        `useCwaHtmlContent` cleans the text of each link to the same allow-list as `v-cwa-html` when it makes the
+        link a `<CwaLink>`, so `<b>Read</b> more` keeps its `<b>`.
+    sources:
+      - { kind: docs, page: /nuxt-module/composables/utilities/use-html-content, anchor: how-links-are-converted, sectionHash: 'sha256:25168f85f80a7e90', title: 'useCwaHtmlContent › How Links Are Converted' }
+    author: llm-draft
+
+  - id: nuxt.admin.editor-assistant-live-changes
+    version: 1
+    status: live
+    level: intermediate
+    area: nuxt-module
+    tags: [admin, auth]
+    type: multiple-choice
+    difficulty: 2
+    prompt: >-
+      A content editor, who can't publish, connects an AI assistant to their account. On the page where they
+      allow it, what do they see for **Let it make live changes**?
+    why: >-
+      Someone who can't publish can't hand publishing to an assistant either, so nothing an editor connects goes
+      live without a publisher.
+    since:
+      - { repo: cwa-nuxt-module, version: 2.0.0-alpha.48 }
+      - { repo: api-components-bundle, version: 2.0.0-alpha.53 }
+    options:
+      - { id: a, text: 'It''s on, and the API refuses each publish the assistant tries' }
+      - { id: b, text: 'It''s off and greyed out: someone who can publish needs to do this' }
+      - { id: c, text: 'It asks for a content admin''s password before it turns on' }
+      - { id: d, text: 'It''s on, and its changes wait for a content admin to approve' }
+    answer:
+      correct: b
+      explanation: >-
+        Someone who can't publish can't let an assistant make live changes. On the page that connects an assistant,
+        **Let it make live changes** is off and greyed out with the reason *Someone who can publish needs to do
+        this.*, and so is an assistant's **Live changes** switch in **My profile**.
+    sources:
+      - { kind: docs, page: /core-concepts/admin-panel, anchor: content-editors, sectionHash: 'sha256:fd3c446e47d6df69', title: 'The Admin Panel › Content Editors' }
+    author: llm-draft

@@ -1,0 +1,281 @@
+# Hand-written What's new questions about the bundle 2.0.0-alpha.54: the 15-character password minimum,
+# two-factor sign-in required of admin-type accounts, `oldPassword` for your own password, how downloads are
+# served, and text cleaned when it's written.
+# Format: quiz/README.md. Run `pnpm quiz:stamp <id>` to fill in or refresh the hashes.
+
+questions:
+  - id: api.passwords.minimum-length
+    version: 1
+    status: live
+    level: beginner
+    area: api
+    tags: [auth, security]
+    type: multiple-choice
+    difficulty: 2
+    prompt: >-
+      A site uses the bundle's default password policy. Ana's stored password is 12 characters long. What
+      happens when she signs in with it, and when she tries to change it to another 12-character password?
+    why: >-
+      Raising the minimum doesn't lock anyone out, but every new password a form sends must meet it, so the
+      form should say how long a password must be.
+    since:
+      - { repo: api-components-bundle, version: 2.0.0-alpha.54 }
+    options:
+      - { id: a, text: 'She is refused at sign-in until she resets her password' }
+      - { id: b, text: 'She signs in, and the new password is saved' }
+      - { id: c, text: 'She signs in, and the new password is a `422` on `plainPassword`' }
+      - { id: d, text: 'She signs in once, then every request asks for a new password' }
+    answer:
+      correct: c
+      explanation: >-
+        A new password needs at least 15 characters by default (`Use at least 15 characters.`). Only a password
+        being set is checked, so a shorter stored password still signs in until it's changed.
+    sources:
+      - { kind: docs, page: /api/users/passwords-and-sign-in-limits, anchor: the-password-policy, sectionHash: 'sha256:f24f80f56c5fb953', title: 'Passwords and Sign-In Limits › The Password Policy' }
+    author: llm-draft
+
+  - id: api.two-factor.required-roles
+    version: 1
+    status: live
+    level: intermediate
+    area: api
+    tags: [auth, security]
+    type: select-many
+    difficulty: 3
+    prompt: >-
+      A site keeps the bundle's default two-factor settings. Which of these users must set up two-factor
+      sign-in before they can use their account? Choose every one.
+    why: >-
+      Every editor and admin is stopped until they set up an authenticator app, so plan their first sign-in
+      around it, or change `required_roles` if the site needs otherwise.
+    since:
+      - { repo: api-components-bundle, version: 2.0.0-alpha.54 }
+    options:
+      - { id: a, text: 'A user whose only admin role is `ROLE_CMS_EDITOR`' }
+      - { id: b, text: 'A shop customer with only `ROLE_USER`' }
+      - { id: c, text: 'A user with `ROLE_USER_ADMIN`' }
+      - { id: d, text: 'A user with `ROLE_SUPER_ADMIN`' }
+      - { id: e, text: 'A user with `ROLE_USER` and a project role, `ROLE_MEMBER`, that reaches no admin role' }
+    answer:
+      correct: [a, c, d]
+      explanation: >-
+        `two_factor.required_roles` defaults to `[ROLE_CMS_EDITOR, ROLE_USER_ADMIN]`, checked through the role
+        hierarchy, so it covers every admin-type account: editors, CMS admins, user admins, admins and super
+        admins. A user who reaches neither role signs in with a password alone.
+      optionNotes:
+        d: A super admin reaches both required roles through the role hierarchy.
+        e: Only the roles a user reaches through the hierarchy count, and `ROLE_MEMBER` reaches no admin role.
+    sources:
+      - { kind: docs, page: /api/users/two-factor-sign-in, anchor: roles-that-must-use-it, sectionHash: 'sha256:52a484ef79878698', title: 'Two-Factor Sign-In › Roles That Must Use It' }
+    author: llm-draft
+
+  - id: api.two-factor.enforce-switch
+    version: 1
+    status: live
+    level: advanced
+    area: api
+    tags: [auth, security]
+    type: multiple-choice
+    difficulty: 3
+    prompt: >-
+      One API image serves a public demo site and a live site. On the demo, admins must sign in with a
+      password alone. On the live site, two-factor sign-in stays compulsory for them. What does the
+      configuration use?
+    why: >-
+      A demo site whose shared admin login needs a second factor is unusable, and one image for both sites
+      means the difference has to come from the environment.
+    since:
+      - { repo: api-components-bundle, version: 2.0.0-alpha.54 }
+    options:
+      - { id: a, text: 'A `two_factor.enabled` switch set from an environment variable' }
+      - { id: b, text: '`two_factor.trusted_device.required_roles: true` on the demo' }
+      - { id: c, text: 'An `access_control` rule that lets anyone `POST` to `/2fa/`' }
+      - { id: d, text: '`two_factor.enforce_required_roles` set from a boolean environment variable' }
+    answer:
+      correct: d
+      explanation: >-
+        `enforce_required_roles: false` requires two-factor sign-in of nobody, whatever `required_roles` says. It's
+        read at run time, so `'%env(bool:TWO_FACTOR_ENFORCED)%'` lets each site set it.
+      optionNotes:
+        a: There's no switch for the feature itself. Every user can set it up.
+        b: That lets those users trust a browser, but they still need a second factor first.
+        c: Every site needs that rule, so a sign-in that has no session yet can send its code.
+    sources:
+      - { kind: docs, page: /api/users/two-factor-sign-in, anchor: roles-that-must-use-it, sectionHash: 'sha256:52a484ef79878698', title: 'Two-Factor Sign-In › Roles That Must Use It' }
+    author: llm-draft
+
+  - id: api.two-factor.enrolment-in-session
+    version: 1
+    status: live
+    level: intermediate
+    area: api
+    tags: [auth, security]
+    type: multiple-choice
+    difficulty: 3
+    prompt: >-
+      Priya is signed in with only `ROLE_USER` and has never set up two-factor sign-in. Under the default
+      settings, a user admin gives her `ROLE_CMS_EDITOR`. Her browser then asks the API for a page's data. What
+      does it get?
+    why: >-
+      A front end must handle this `403` on any request, because a role change mid-session sends the user
+      straight to setting up two-factor sign-in.
+    since:
+      - { repo: api-components-bundle, version: 2.0.0-alpha.54 }
+    options:
+      - { id: a, text: 'A `401` with `session_revoked`, and she must sign in again' }
+      - { id: b, text: 'A `403` with `two_factor_enrolment_required`; she enrols in this session' }
+      - { id: c, text: 'The data, as before, until she next signs in with her password' }
+      - { id: d, text: 'A `401` that tells her to sign in again with her second factor' }
+    answer:
+      correct: b
+      explanation: >-
+        A session signed in before two-factor sign-in was required of its user gets that `403` on every request
+        except `GET /2fa`, `POST /2fa/totp` and `POST /2fa/totp/confirm`. The session isn't ended: she sets it up
+        with the session she has.
+      optionNotes:
+        a: A role change doesn't end a session.
+        d: That's for a session signed in without a second factor by a user who already has two-factor sign-in on.
+    sources:
+      - { kind: docs, page: /api/users/two-factor-sign-in, anchor: roles-that-must-use-it, sectionHash: 'sha256:52a484ef79878698', title: 'Two-Factor Sign-In › Roles That Must Use It' }
+    author: llm-draft
+
+  - id: api.passwords.old-password
+    version: 1
+    status: live
+    level: intermediate
+    area: api
+    tags: [auth, security]
+    type: select-many
+    difficulty: 3
+    prompt: >-
+      `oldPassword` carries the current password of the person signed in. Which of these writes to a user must
+      include it? Choose every one.
+    why: >-
+      A change-password form of your own that sends only the new password gets a `422`, and someone who walks
+      up to a signed-in browser can't take over the account by changing its password.
+    since:
+      - { repo: api-components-bundle, version: 2.0.0-alpha.54 }
+    options:
+      - { id: a, text: 'A user admin sets a new `plainPassword` on Sam''s account for him' }
+      - { id: b, text: 'Sam, signed in, sends a new `plainPassword` for his own account' }
+      - { id: c, text: 'Sam sets a new password from a reset link in his email' }
+      - { id: d, text: 'Sam, signed in, sets `newEmailAddress` on his own account' }
+      - { id: e, text: 'A user admin, signed in, changes the `roles` on Sam''s account' }
+    answer:
+      correct: [b, d]
+      explanation: >-
+        Changing your own `plainPassword` with `PATCH` or `PUT` needs `oldPassword`, with or without two-factor
+        sign-in, and so does setting `newEmailAddress`. A user admin setting another user's password, and a
+        password reset, don't send it. A user who signs in only with a provider uses a recent provider sign-in
+        instead.
+      optionNotes:
+        a: A user admin setting another user's password doesn't send `oldPassword`.
+        c: The reset link proves who it is, so a reset needs no current password.
+    sources:
+      - { kind: docs, page: /api/users/authentication, anchor: changing-your-own-password, sectionHash: 'sha256:33a3b2562545aa78', title: 'API Authentication › Changing your own password' }
+      - { kind: docs, page: /api/users/user-emails, anchor: the-current-password, sectionHash: 'sha256:e5dba15ee3134df8', title: 'User Emails › The Current Password' }
+    author: llm-draft
+
+  - id: api.uploads.download-inline
+    version: 1
+    status: live
+    level: intermediate
+    area: api
+    tags: [uploads, security]
+    type: select-many
+    difficulty: 3
+    prompt: >-
+      An editor uploads several files to components. A visitor opens each file's
+      `{iri}/download/{property}` URL on its own in the browser. Which files does the browser show, rather
+      than download? Choose every one.
+    why: >-
+      A file that runs in the browser, such as an SVG or HTML with a script, can't act as your site when it's
+      opened from the API, while photos still display.
+    since:
+      - { repo: api-components-bundle, version: 2.0.0-alpha.54 }
+    options:
+      - { id: a, text: A PNG photo }
+      - { id: b, text: An SVG logo }
+      - { id: c, text: A PDF brochure }
+      - { id: d, text: A WebP image }
+      - { id: e, text: An HTML page }
+      - { id: f, text: A HEIC photo from a phone }
+    answer:
+      correct: [a, d, f]
+      explanation: >-
+        The download route shows only raster images inline: PNG, JPEG, GIF, WebP, AVIF, HEIC and HEIF. Every
+        other file is an attachment, and every file gets `Content-Security-Policy: sandbox; frame-ancestors
+        'none'` and `X-Content-Type-Options: nosniff`.
+      optionNotes:
+        b: An SVG is an attachment when its URL is opened, though an `<img>` pointing at it still shows it.
+    sources:
+      - { kind: docs, page: /api/components/annotations/uploadable, anchor: how-a-downloaded-file-is-served, sectionHash: 'sha256:80ec75059b2bc584', title: 'Uploadable › How a Downloaded File Is Served' }
+    author: llm-draft
+
+  - id: api.components.text-refused
+    version: 1
+    status: live
+    level: intermediate
+    area: api
+    tags: [components, security]
+    type: select-many
+    difficulty: 3
+    prompt: >-
+      An editor saves each of these values, through the API, as a component's `title`. Which saves are
+      refused with a `422`? Choose every one.
+    why: >-
+      Most unsafe text is cleaned and saved, but a few values are refused, so an admin form must show the
+      violation instead of assuming every save goes through.
+    since:
+      - { repo: api-components-bundle, version: 2.0.0-alpha.54 }
+    options:
+      - { id: a, text: '`Fish & chips, 1 < 2`' }
+      - { id: b, text: '`JavaScript: the good parts`' }
+      - { id: c, text: '`<p>Hi</p><script>alert(1)</script>`' }
+      - { id: d, text: Text holding a null character }
+      - { id: e, text: '`<p><a href="javascript:alert(1)">Offer</a></p>`' }
+    answer:
+      correct: [b, d]
+      explanation: >-
+        A value that starts with `javascript:`, `vbscript:` or `data:`, ignoring case and spaces, is refused, and
+        so is a null character. Markup is cleaned instead: a `script` goes with its content, and a link with a
+        `javascript:` address keeps its text and loses its `href`. Text with no markup is stored as sent.
+      optionNotes:
+        a: A `<` counts as markup only when a letter, `/`, `!` or `?` follows it, so this is stored as sent.
+        b: The check can't tell a sentence from a link, so reword it.
+        c: It's stored as `<p>Hi</p>`.
+        e: It's stored as a paragraph with the link's text and no `href`.
+    sources:
+      - { kind: docs, page: /api/components/creating-components, anchor: values-that-are-refused, sectionHash: 'sha256:18cd9c1dc278e92c', title: 'Creating Components › Values That Are Refused' }
+      - { kind: docs, page: /api/components/creating-components, anchor: text-is-cleaned-when-its-written, sectionHash: 'sha256:57b4ff079e86cf0f', title: 'Creating Components › Text Is Cleaned When It''s Written' }
+    author: llm-draft
+
+  - id: api.components.text-not-cleaned
+    version: 1
+    status: live
+    level: advanced
+    area: api
+    tags: [components, security]
+    type: multiple-choice
+    difficulty: 3
+    prompt: >-
+      A project's own Symfony command sets a component's `html` to `<p>Hi</p><script>track()</script>` and
+      saves it with Doctrine. What's stored?
+    why: >-
+      An import or command that writes content itself skips the cleaning, so what it writes reaches the page
+      as it is.
+    since:
+      - { repo: api-components-bundle, version: 2.0.0-alpha.54 }
+    options:
+      - { id: a, text: '`<p>Hi</p>`, as the bundle cleans every write' }
+      - { id: b, text: 'Nothing: the flush fails with a validation error' }
+      - { id: c, text: 'The whole value, script included' }
+      - { id: d, text: '`<p>Hi</p>`, with a warning in the log' }
+    answer:
+      correct: c
+      explanation: >-
+        Only writes through the API's serializer are cleaned. Data your own PHP code or a fixture writes is
+        stored as given.
+    sources:
+      - { kind: docs, page: /api/components/creating-components, anchor: what-isnt-cleaned, sectionHash: 'sha256:d65b880f46135dba', title: 'Creating Components › What Isn''t Cleaned' }
+    author: llm-draft

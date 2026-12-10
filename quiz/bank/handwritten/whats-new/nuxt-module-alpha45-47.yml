@@ -1,0 +1,193 @@
+# Hand-written What's new questions about the Nuxt module 2.0.0-alpha.45 to alpha.47: the move handle, the
+# draft dot, `data-cwa-editing`, marked page fields, `cwa.auth.loginPath` and `hide-component-search`.
+# Format: quiz/README.md. Run `pnpm quiz:stamp <id>` to fill in or refresh the hashes.
+
+questions:
+  - id: nuxt.admin.move-handle-missing
+    version: 1
+    status: live
+    level: advanced
+    area: nuxt-module
+    tags: [admin]
+    type: select-many
+    difficulty: 3
+    prompt: >-
+      In edit mode, an admin with a mouse points at a component to drag it by its move handle. In which of these
+      cases does no handle appear? Choose every one.
+    why: >-
+      An editor who finds no handle on a component needs to know whether it can't move there at all or has to be
+      moved from somewhere else, such as its template page or the layout.
+    since:
+      - { repo: cwa-nuxt-module, version: 2.0.0-alpha.45 }
+    options:
+      - { id: a, text: 'A component that fills a page data property, on a page data page' }
+      - { id: b, text: 'A layout component, while the admin is editing the page' }
+      - { id: c, text: 'The only component shown in its component group' }
+      - { id: d, text: 'A component that is a draft and has never been published' }
+      - { id: e, text: 'A layout component, while the admin is editing the layout' }
+    answer:
+      correct: [a, b, c]
+      explanation: >-
+        A component that fills a page data property takes its place from the template page, so it has no handle.
+        Nor does a component in a group showing only one, or the layout's components while you edit the page (and
+        the page's while you edit the layout). A draft moves like any other component.
+      optionNotes:
+        d: A draft component gets the handle; being a draft only adds the orange dot.
+        e: The handle is missing only on the part you aren't editing. While you edit the layout, its components can be moved.
+    sources:
+      - { kind: docs, page: /core-concepts/admin-panel, anchor: reordering, sectionHash: 'sha256:3af2d32904d5fbce', title: 'The Admin Panel › Reordering' }
+    author: llm-draft
+
+  - id: nuxt.admin.draft-dot
+    version: 1
+    status: live
+    level: intermediate
+    area: nuxt-module
+    tags: [admin, draft-and-publish]
+    type: multiple-choice
+    difficulty: 2
+    prompt: >-
+      In edit mode, an admin sees a small orange dot on some of the page's components. What does the dot
+      mean?
+    why: >-
+      Editors can see at a glance which parts of the page visitors don't see yet, so nothing is left unpublished
+      by mistake.
+    since:
+      - { repo: cwa-nuxt-module, version: 2.0.0-alpha.45 }
+    options:
+      - { id: a, text: 'Another admin has that component selected right now' }
+      - { id: b, text: 'The component has a change still waiting to be saved' }
+      - { id: c, text: 'The component''s group is full, so nothing can be added beside it' }
+      - { id: d, text: 'The admin is seeing a draft, a version visitors don''t see' }
+    answer:
+      correct: d
+      explanation: >-
+        The orange dot marks each component you're seeing as a draft. Hovering it says *Draft. Visitors don't see
+        this version.*, or when it's scheduled to go live. The selected component has no dot, because the manager
+        panel already shows its status.
+    sources:
+      - { kind: docs, page: /core-concepts/admin-panel, anchor: edit-mode, sectionHash: 'sha256:d9dc23a8363c89f3', title: 'The Admin Panel › Edit Mode' }
+    author: llm-draft
+
+  - id: nuxt.admin.editing-attribute
+    version: 1
+    status: live
+    level: intermediate
+    area: nuxt-module
+    tags: [admin]
+    type: multiple-choice
+    difficulty: 2
+    prompt: >-
+      A site has a chat widget fixed in the bottom corner, and it covers the manager panel while editors work.
+      How can the site's own CSS hide the widget only while edit mode is on?
+    why: >-
+      The module hides nothing of the site's for you, so anything fixed over the page can get in an editor's way
+      until the site hides it.
+    since:
+      - { repo: cwa-nuxt-module, version: 2.0.0-alpha.45 }
+    options:
+      - { id: a, text: 'Nothing is needed: edit mode hides fixed elements by itself' }
+      - { id: b, text: 'Add `.cwa-editing .chat-widget { display: none; }` for the class on `<body>`' }
+      - { id: c, text: 'Add `[data-cwa-editing] .chat-widget { display: none; }`' }
+      - { id: d, text: 'Add `@media (cwa-editing) { .chat-widget { display: none; } }`' }
+    answer:
+      correct: c
+      explanation: >-
+        While edit mode is on, admin pages included, `<html>` has a `data-cwa-editing` attribute, so a selector on
+        it hides the widget. In a component, use `v-if="!$cwa.admin.isEditing"` instead.
+    sources:
+      - { kind: docs, page: /nuxt-module/cwa-layer/admin-panel, anchor: edit-mode, sectionHash: 'sha256:7f049620c201866b', title: 'Admin Panel Reference › Edit Mode' }
+    author: llm-draft
+
+  - id: nuxt.admin.page-field-parent
+    version: 1
+    status: live
+    level: advanced
+    area: nuxt-module
+    tags: [admin, layouts-and-pages]
+    type: multiple-choice
+    difficulty: 4
+    prompt: >-
+      A parent page's template shows the parent's title in `<h1 data-cwa-page-field="title">`, with no
+      `data-cwa-page` on it or around it. An editor in edit mode is on a page nested under that parent, and clicks
+      the heading. Which page's settings open?
+    why: >-
+      Without `data-cwa-page`, an editor who means to fix the parent's title changes the child page's title
+      instead.
+    since:
+      - { repo: cwa-nuxt-module, version: 2.0.0-alpha.45 }
+    options:
+      - { id: a, text: 'The parent page''s, because its template holds the heading' }
+      - { id: b, text: 'None: a marked heading in a parent''s template is ignored' }
+      - { id: c, text: 'The layout''s, because the parent is shared like a layout' }
+      - { id: d, text: 'The nested page''s, the page at the current URL' }
+    answer:
+      correct: d
+      explanation: >-
+        Without `data-cwa-page`, the settings are those of the page at the current URL. In a parent page's
+        template, put `:data-cwa-page="ownPageIri"` (from `cwa.resources.pageIriAtDepth()`) on the element or
+        around it, so the click opens the parent's settings.
+    sources:
+      - { kind: docs, page: /nuxt-module/building-your-ui/creating-page-templates, anchor: opening-page-settings-from-the-page, sectionHash: 'sha256:8af66b7bb2af15ff', title: 'Page Templates › Opening Page Settings From the Page' }
+    author: llm-draft
+
+  - id: nuxt.auth.login-path-other-pages
+    version: 1
+    status: live
+    level: advanced
+    area: nuxt-module
+    tags: [auth]
+    type: multiple-choice
+    difficulty: 4
+    prompt: >-
+      A site sets `cwa.auth.loginPath: '/sign-in'`, and also has its own Welsh login page at `/cy/sign-in`.
+      Someone already signed in opens `/cy/sign-in`. What does that page need so it sends them on, as
+      `/sign-in` does?
+    why: >-
+      Without it, a signed-in person can land on a second login page and sign in again, instead of going to the
+      page they asked for.
+    since:
+      - { repo: cwa-nuxt-module, version: 2.0.0-alpha.45 }
+    options:
+      - { id: a, text: '`loginPath` as a list, `[''/sign-in'', ''/cy/sign-in'']`' }
+      - { id: b, text: 'Nothing: any path ending in `sign-in` is handled the same way' }
+      - { id: c, text: 'The route rule `{ appMiddleware: { ''cwa-login'': true } }`' }
+      - { id: d, text: '`definePageMeta({ cwa: { disabled: true } })` on that page' }
+    answer:
+      correct: c
+      explanation: >-
+        `loginPath` is one path. If a site has more login pages, add the route rule
+        `{ appMiddleware: { 'cwa-login': true } }` to each of the others.
+    sources:
+      - { kind: docs, page: /nuxt-module/authentication, anchor: moving-the-login-page, sectionHash: 'sha256:c503f9db0ae37ff0', title: 'Front-End Authentication › Moving the Login Page' }
+    author: llm-draft
+
+  - id: nuxt.group.hide-component-search
+    version: 1
+    status: live
+    level: intermediate
+    area: nuxt-module
+    tags: [components]
+    type: multiple-choice
+    difficulty: 2
+    prompt: >-
+      A component group (a named list of components, such as `main`) allows only three components, so its
+      `<CwaComponentGroup>` sets `hide-component-search`. What does that change?
+    why: >-
+      A search field is clutter when there are only a few components to choose from, and editors can still jump
+      to one by typing.
+    since:
+      - { repo: cwa-nuxt-module, version: 2.0.0-alpha.45 }
+    options:
+      - { id: a, text: 'The group is saved with a flag that hides search for every site' }
+      - { id: b, text: 'This group''s add component dialog has no search field' }
+      - { id: c, text: 'Its components are left out of the search in other groups'' dialogs' }
+      - { id: d, text: 'Typing a name in the group''s dialog does nothing any more' }
+    answer:
+      correct: b
+      explanation: >-
+        `hide-component-search` hides the search in this group's add component dialog. With the list focused,
+        typing a name still jumps to that component. It's front end only: nothing is saved to the API.
+    sources:
+      - { kind: docs, page: /nuxt-module/cwa-components/cwa-component-group, anchor: props, sectionHash: 'sha256:343b7de635e4164b', title: '<CwaComponentGroup /> › Props' }
+    author: llm-draft

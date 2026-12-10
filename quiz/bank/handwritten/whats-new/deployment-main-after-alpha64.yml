@@ -1,0 +1,311 @@
+# Hand-written What's new questions about deployment: template changes on `main` after 2.0.0-alpha.64.
+# Each one has a `since` naming the release that brought the change in.
+# Format: quiz/README.md. Run `pnpm quiz:stamp <id>` to fill in or refresh the hashes.
+
+questions:
+  - id: deploy.admin.read-generated-password
+    version: 1
+    status: live
+    level: beginner
+    area: deployment
+    tags: [deployment, kubernetes]
+    type: multiple-choice
+    difficulty: 2
+    prompt: >-
+      You deploy a new site to Kubernetes without setting `ADMIN_PASSWORD`, then load the fixtures. How do you
+      find the password to sign in as the admin?
+    since: [{ repo: components-web-app, version: '2.0.0-alpha.64', unreleased: true }]
+    options:
+      - { id: a, text: 'Run the `kubectl` command that the deploy log printed' }
+      - { id: b, text: 'Copy it from the deploy log, which prints it in full' }
+      - { id: c, text: 'Sign in with `admin`, then change it in the admin' }
+      - { id: d, text: 'Open the email the deploy sends to `ADMIN_EMAIL`' }
+    answer:
+      correct: a
+      explanation: >-
+        The deploy never prints the password. When it generates one, it prints a `kubectl get secret` command
+        that reads the `admin-password` key from the release's Secret. Later deploys keep that password.
+      optionNotes:
+        c: '`admin` is the development login only. A deploy with `ADMIN_PASSWORD` unset keeps or generates a long random password.'
+    sources:
+      - { kind: docs, page: /deployment/variables, anchor: the-admin-password, sectionHash: 'sha256:cd2a76e4750cdd97', title: 'CI/CD Variables › The admin password' }
+    author: llm-draft
+
+  - id: deploy.admin.demo-login
+    version: 1
+    status: live
+    level: intermediate
+    area: deployment
+    tags: [deployment, auth]
+    type: multiple-choice
+    difficulty: 3
+    prompt: >-
+      A demo site on Kubernetes should let anyone sign in as `admin` / `admin`. You set `ADMIN_PASSWORD=admin`,
+      but the sign-in page still asks the admin to set up an authenticator app. What else do you set?
+    why: >-
+      The template asks every admin-type account for two-factor sign-in, so a public demo login needs that
+      requirement lifted as well as the known password.
+    since: [{ repo: components-web-app, version: '2.0.0-alpha.64', unreleased: true }]
+    options:
+      - { id: a, text: '`CWA_API_TWO_FACTOR_ENFORCED=false`' }
+      - { id: b, text: '`ADMIN_USERNAME=admin`' }
+      - { id: c, text: '`CWA_CI_FIXTURES_PURGE=true`' }
+      - { id: d, text: '`TWO_FACTOR_ENFORCED=false` in the root `.env`' }
+    answer:
+      correct: a
+      explanation: >-
+        `CWA_API_TWO_FACTOR_ENFORCED=false` reaches the API as `TWO_FACTOR_ENFORCED`, so the admin signs in with
+        the password alone. Because anyone can then sign in as super admin, the deploy and each fixture load print
+        a warning banner, and still run.
+      optionNotes:
+        d: 'The root `.env` feeds Docker Compose on your machine. A Kubernetes deploy takes the API''s settings as `CWA_API_<NAME>` CI variables.'
+    sources:
+      - { kind: docs, page: /deployment/variables, anchor: the-admin-password, sectionHash: 'sha256:cd2a76e4750cdd97', title: 'CI/CD Variables › The admin password' }
+      - { kind: docs, page: /deployment/variables, anchor: two-factor-sign-in, sectionHash: 'sha256:df631b121a57ce65', title: 'CI/CD Variables › Two-factor sign-in' }
+    author: llm-draft
+
+  - id: deploy.postgres.default-password
+    version: 1
+    status: live
+    level: advanced
+    area: deployment
+    tags: [deployment, kubernetes]
+    type: multiple-choice
+    difficulty: 3
+    prompt: >-
+      A site's in-cluster PostgreSQL still uses the public password `!ChangeMe!`, and `POSTGRES_PASSWORD` isn't set
+      as a CI variable. What does a deploy do?
+    why: >-
+      A new password restarts the database pod, and without persistence that empties it, so the change is left
+      for you to make on purpose.
+    since: [{ repo: components-web-app, version: '2.0.0-alpha.64', unreleased: true }]
+    options:
+      - { id: a, text: 'Keeps the password and warns on every deploy' }
+      - { id: b, text: 'Replaces it with a random 32-character password' }
+      - { id: c, text: 'Refuses to deploy until `POSTGRES_PASSWORD` is set' }
+      - { id: d, text: 'Keeps the password without any message' }
+    answer:
+      correct: a
+      explanation: >-
+        The deploy keeps the live password, because replacing it would restart the pod, and prints a warning
+        each time. Change it with `ALTER USER` in psql, then set the same value as `POSTGRES_PASSWORD` and deploy.
+      optionNotes:
+        b: 'A random password is generated only for a new database, one with no live Secret yet.'
+        c: 'The deploy stops only when the database exists but its password can''t be read from the Secret.'
+    sources:
+      - { kind: docs, page: /deployment/variables, anchor: the-database-password, sectionHash: 'sha256:2fcba559f423681d', title: 'CI/CD Variables › The database password' }
+    author: llm-draft
+
+  - id: deploy.two-factor.enforced-where
+    version: 1
+    status: live
+    level: intermediate
+    area: deployment
+    tags: [deployment, auth]
+    type: select-many
+    difficulty: 3
+    prompt: >-
+      The template asks every admin-type account to sign in with an authenticator app, through
+      `TWO_FACTOR_ENFORCED`. Which of these run with that requirement off by default? Tick every one.
+    why: >-
+      It explains why `admin` / `admin` signs straight in on your machine but a deployed site asks the admin to set
+      up an authenticator on the first sign-in.
+    since: [{ repo: components-web-app, version: '2.0.0-alpha.64', unreleased: true }]
+    options:
+      - { id: a, text: 'The local development stack' }
+      - { id: b, text: 'The PHP tests, with `api/.env.test`' }
+      - { id: c, text: 'A production deploy on Kubernetes' }
+      - { id: d, text: 'A review app on Kubernetes' }
+      - { id: e, text: 'The browser tests' }
+    answer:
+      correct: [a, b]
+      explanation: >-
+        `compose.override.yaml` sets it to `false` for development, and so does `api/.env.test`. Every Kubernetes
+        deploy keeps the `true` from `api/.env`, and the browser tests run the production configuration, so they
+        set up an authenticator and enter a code.
+      optionNotes:
+        e: 'The browser tests run on the production configuration, where admins must use two-factor sign-in.'
+    sources:
+      - { kind: docs, page: /deployment/variables, anchor: two-factor-sign-in, sectionHash: 'sha256:df631b121a57ce65', title: 'CI/CD Variables › Two-factor sign-in' }
+      - { kind: docs, page: /deployment/browser-tests, anchor: the-test-stack, sectionHash: 'sha256:ab0eaa890ef5b817', title: 'Browser Tests › The test stack' }
+    author: llm-draft
+
+  - id: deploy.docker.php-user
+    version: 1
+    status: live
+    level: intermediate
+    area: deployment
+    tags: [deployment]
+    type: multiple-choice
+    difficulty: 3
+    prompt: >-
+      Code you add to the API writes a file at run time in the production php image. Which of these folders can
+      it write to?
+    why: >-
+      The production image runs as `www-data`, not root, so a write anywhere else fails with `Permission denied`.
+    since: [{ repo: components-web-app, version: '2.0.0-alpha.64', unreleased: true }]
+    options:
+      - { id: a, text: '`var/`' }
+      - { id: b, text: '`src/`' }
+      - { id: c, text: '`vendor/`' }
+      - { id: d, text: '`/etc/caddy`' }
+    answer:
+      correct: a
+      explanation: >-
+        `www-data` owns only what the API writes: `var/` (Symfony's cache and logs), `public/uploads`, and Caddy's
+        `/data` and `/config`. `/tmp` is writable too.
+    sources:
+      - { kind: docs, page: /deployment/docker, anchor: the-api-image-runs-as-www-data, sectionHash: 'sha256:92495c8f15e36c53', title: 'Docker › The API image runs as www-data' }
+    author: llm-draft
+
+  - id: deploy.k8s.nuxt-filesystem
+    version: 1
+    status: live
+    level: intermediate
+    area: deployment
+    tags: [deployment, kubernetes]
+    type: multiple-choice
+    difficulty: 3
+    prompt: >-
+      A Nuxt server route that saves a file works on your machine, but on Kubernetes it fails with
+      `EROFS: read-only file system`. Where can it write?
+    why: >-
+      The Nuxt pod's root filesystem is read-only, so any file a server route writes must go to the one writable
+      folder, which is small and held in memory.
+    since: [{ repo: components-web-app, version: '2.0.0-alpha.64', unreleased: true }]
+    options:
+      - { id: a, text: '`/tmp`, a 64Mi in-memory volume' }
+      - { id: b, text: '`.output/public`, beside the built files' }
+      - { id: c, text: 'Any folder the `nuxtjs` user owns' }
+      - { id: d, text: '`/data`, which the chart mounts for Nuxt' }
+    answer:
+      correct: a
+      explanation: >-
+        The chart runs Nuxt with a read-only root filesystem. Only `/tmp` is writable: a 64Mi in-memory volume that
+        server-side rendering, the sitemap and OG images use too.
+    sources:
+      - { kind: docs, page: /deployment/kubernetes, anchor: pod-security, sectionHash: 'sha256:dc5aaa97b5e7e610', title: 'Kubernetes & Helm › Pod Security' }
+    author: llm-draft
+
+  - id: deploy.cicd.patch-run
+    version: 1
+    status: live
+    level: advanced
+    area: deployment
+    tags: [deployment]
+    type: select-many
+    difficulty: 4
+    prompt: >-
+      You start a GitLab patch run with `CWA_CI_PATCH_RUN=true` and `CWA_CI_PATCH_EXPECTED_SHA`. Which of these
+      happen in it? Tick every one.
+    why: >-
+      A patch run takes in operating system and runtime fixes without a code change, and its commit check stops it
+      deploying code someone pushed after it started.
+    since: [{ repo: components-web-app, version: '2.0.0-alpha.64', unreleased: true }]
+    options:
+      - { id: a, text: 'Every image is built again, with no cache' }
+      - { id: b, text: 'Production deploys without the manual click, once builds and tests pass' }
+      - { id: c, text: 'Every job stops if the pipeline''s commit isn''t the expected one' }
+      - { id: d, text: 'Images are reused when their inputs haven''t changed' }
+      - { id: e, text: 'The tests are skipped, since the code is unchanged' }
+      - { id: f, text: 'It deploys the newest commit on `main`' }
+    answer:
+      correct: [a, b, c]
+      explanation: >-
+        A patch run rebuilds the commit production already runs, every image with `--pull --no-cache`, and the
+        tests still gate the deploy. When the pipeline's commit isn't `CWA_CI_PATCH_EXPECTED_SHA`, `setup.sh` stops
+        every job before anything builds.
+      optionNotes:
+        f: 'It only builds the commit named in `CWA_CI_PATCH_EXPECTED_SHA`, so a push to `main` after it started can''t be deployed by it.'
+    sources:
+      - { kind: docs, page: /deployment/ci-cd, anchor: patch-runs, sectionHash: 'sha256:833bccf07ba06b85', title: 'CI/CD › Patch runs' }
+    author: llm-draft
+
+  - id: deploy.media.workload-identity-backups
+    version: 1
+    status: live
+    level: advanced
+    area: deployment
+    tags: [deployment, kubernetes]
+    type: multiple-choice
+    difficulty: 3
+    prompt: >-
+      You switch a site's media bucket access from a `GCLOUD_JSON` key to Workload Identity with
+      `CWA_CI_GCLOUD_SERVICE_ACCOUNT`. How do the database backups reach their bucket now?
+    why: >-
+      Backups must never be able to reach the media bucket, so they don't share the identity the API uses for
+      media.
+    since: [{ repo: components-web-app, version: '2.0.0-alpha.64', unreleased: true }]
+    options:
+      - { id: a, text: 'With their own key, `CWA_CI_DATABASE_BACKUP_GCLOUD_JSON`, as before' }
+      - { id: b, text: 'Through the same Workload Identity account as media' }
+      - { id: c, text: 'With `GCLOUD_JSON`, which you keep for the backups' }
+      - { id: d, text: 'They stop: backups need a media key' }
+    answer:
+      correct: a
+      explanation: >-
+        Database backups keep their own key, `CWA_CI_DATABASE_BACKUP_GCLOUD_JSON`: on the media identity they could
+        reach the media bucket. `GCLOUD_JSON` must go, since the deploy fails when it's set beside
+        `CWA_CI_GCLOUD_SERVICE_ACCOUNT`.
+    sources:
+      - { kind: docs, page: /deployment/variables, anchor: workload-identity, sectionHash: 'sha256:9d2bb0bed7f73975', title: 'CI/CD Variables › Workload Identity' }
+    author: llm-draft
+
+  - id: deploy.media.own-domain-headers
+    version: 1
+    status: live
+    level: advanced
+    area: deployment
+    tags: [deployment, uploads, cloudflare]
+    type: multiple-choice
+    difficulty: 4
+    prompt: >-
+      Your media is stored in Google Cloud Storage and served from `GCLOUD_PUBLIC_URL`, `https://cdn.example.com`,
+      beside your site at `www.example.com`. What do you add for that host?
+    why: >-
+      Files from the bucket skip Caddy, so a stored HTML or SVG file could otherwise run as a page of your own site.
+    since: [{ repo: components-web-app, version: '2.0.0-alpha.64', unreleased: true }]
+    options:
+      - { id: a, text: 'An edge rule adding `Content-Security-Policy: sandbox` and `nosniff`' }
+      - { id: b, text: 'Nothing, because Caddy adds the headers to every stored file' }
+      - { id: c, text: 'An edge rule that sends `Cache-Control: no-store` with every file' }
+      - { id: d, text: 'Nothing, because only `storage.googleapis.com` needs such a rule' }
+    answer:
+      correct: a
+      explanation: >-
+        Caddy adds `Content-Security-Policy: sandbox` and `X-Content-Type-Options: nosniff` only to `/uploads/`. A media host on your own site needs a rule at your CDN or load
+        balancer, such as a Cloudflare response header transform rule. Files on `storage.googleapis.com` need none,
+        because that isn't your site.
+    sources:
+      - { kind: docs, page: /deployment/variables, anchor: the-two-storages, sectionHash: 'sha256:fe217dffe2eae5ae', title: 'CI/CD Variables › The two storages' }
+      - { kind: docs, page: /deployment/cloudflare, anchor: a-media-host-on-your-own-site, sectionHash: 'sha256:053ca83367f3f524', title: 'Cloudflare › A media host on your own site' }
+    author: llm-draft
+
+  - id: deploy.browser-tests.admin-code
+    version: 1
+    status: live
+    level: intermediate
+    area: deployment
+    tags: [deployment, auth]
+    type: multiple-choice
+    difficulty: 3
+    prompt: >-
+      In your own browser test, you call `logIn(page)` twice in a row. The second call takes up to about 30 seconds.
+      Why?
+    why: >-
+      Knowing the wait is by design stops you chasing a slow page or raising a test timeout for the wrong reason.
+    since: [{ repo: components-web-app, version: '2.0.0-alpha.64', unreleased: true }]
+    options:
+      - { id: a, text: 'Each 30-second code works once, so it waits for the next' }
+      - { id: b, text: 'The fixtures load again before each sign-in' }
+      - { id: c, text: 'The login page rate limits a second sign-in from one address' }
+      - { id: d, text: 'It waits for the page cache to warm after the first sign-in' }
+    answer:
+      correct: a
+      explanation: >-
+        After the password, `logIn` fills **Authentication code** with a code from the admin's authenticator key and
+        presses **Verify**. A code can't be used twice, so a second sign-in in the same 30-second step waits for
+        the next one.
+    sources:
+      - { kind: docs, page: /deployment/browser-tests, anchor: writing-your-own-tests, sectionHash: 'sha256:560d5db875e198fe', title: 'Browser Tests › Writing your own tests' }
+    author: llm-draft

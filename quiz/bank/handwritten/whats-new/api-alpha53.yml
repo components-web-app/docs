@@ -1,5 +1,6 @@
 # Hand-written What's new questions about the bundle 2.0.0-alpha.53: two-factor sign-in, the 401 when a
-# session has ended, drafts-only editors and `canPublish`.
+# session has ended, drafts-only editors, `canPublish`, single sign-on, the security audit log, sign-in limits,
+# the idle timeout, personal data export and deleted users.
 # Format: quiz/README.md. Run `pnpm quiz:stamp <id>` to fill in or refresh the hashes.
 
 questions:
@@ -170,4 +171,319 @@ questions:
         b: The expression is the project's own, so a role name doesn't tell you whether the user passes it.
     sources:
       - { kind: docs, page: /api/users/admin-roles, anchor: telling-the-front-end-canpublish, sectionHash: 'sha256:18581b45ff24e416', title: 'Admin Roles › Telling the Front End: canPublish' }
+    author: llm-draft
+
+  - id: api.sso.no-account
+    version: 1
+    status: live
+    level: beginner
+    area: api
+    tags: [auth, security]
+    type: multiple-choice
+    difficulty: 2
+    prompt: >-
+      A site turns on sign-in with Google. A visitor who has no account on the site signs in with their Google
+      account. What happens?
+    why: >-
+      Turning on a provider never opens registration, so a site that wants new users still needs its own way
+      to create accounts.
+    since:
+      - { repo: api-components-bundle, version: 2.0.0-alpha.53 }
+    options:
+      - { id: a, text: 'An account is created for them with `ROLE_USER`' }
+      - { id: b, text: 'An account is created, disabled until a user admin enables it' }
+      - { id: c, text: 'They are asked to choose a password to finish their account' }
+      - { id: d, text: 'They land on the login page with `sso_error=unknown_account`' }
+    answer:
+      correct: d
+      explanation: >-
+        Single sign-on never creates an account. A provider account signs in only once it's linked to a user who
+        already exists.
+    sources:
+      - { kind: docs, page: /api/users/single-sign-on, anchor: signing-in, sectionHash: 'sha256:6b63ebf3622f5c90', title: 'Single Sign-On › Signing In' }
+    author: llm-draft
+
+  - id: api.sso.first-sign-in-link
+    version: 1
+    status: live
+    level: intermediate
+    area: api
+    tags: [auth, security]
+    type: multiple-choice
+    difficulty: 3
+    prompt: >-
+      Google sign-in has `allowed_domains: [example.com]`. Each user below has an account whose email address
+      belongs to a Google Workspace account on `example.com`. Whose Google account links itself on their first
+      Google sign-in?
+    why: >-
+      Linking by email is limited so that a provider account can't take over an admin, or an account whose
+      address nobody has proved.
+    since:
+      - { repo: api-components-bundle, version: 2.0.0-alpha.53 }
+    options:
+      - { id: a, text: 'Cal''s: enabled, only `ROLE_USER`, address never verified' }
+      - { id: b, text: 'Dee''s: enabled, address verified, `ROLE_CMS_ADMIN`' }
+      - { id: c, text: 'Bea''s: enabled, address verified, only `ROLE_USER`' }
+      - { id: d, text: 'Eve''s: address verified, only `ROLE_USER`, disabled' }
+    answer:
+      correct: c
+      explanation: >-
+        A first sign-in links only when the provider vouches for an address in `allowed_domains`, it's the
+        verified address of an enabled user, and that user reaches neither `ROLE_CMS_ADMIN` nor
+        `ROLE_USER_ADMIN`.
+      optionNotes:
+        b: An admin's provider account lands on `link_required`. Dee links it herself while signed in.
+    sources:
+      - { kind: docs, page: /api/users/single-sign-on, anchor: linking-on-a-first-sign-in, sectionHash: 'sha256:517d8b5cfc166e69', title: 'Single Sign-On › Linking on a First Sign-In' }
+    author: llm-draft
+
+  - id: api.sso.sso-only
+    version: 1
+    status: live
+    level: intermediate
+    area: api
+    tags: [auth, security]
+    type: select-many
+    difficulty: 3
+    prompt: >-
+      A user admin sets `ssoOnly: true` on Raj, who has a linked Microsoft account. Which of these happen?
+      Choose every one.
+    why: >-
+      Turning it on can't be undone by turning it off: Raj needs a password reset before he can use a password
+      again.
+    since:
+      - { repo: api-components-bundle, version: 2.0.0-alpha.53 }
+    options:
+      - { id: a, text: His password is replaced with one that can never match }
+      - { id: b, text: His linked Microsoft account is removed }
+      - { id: c, text: Every one of his sessions ends }
+      - { id: d, text: 'A password reset request for him sends an email that turns `ssoOnly` off' }
+      - { id: e, text: A password sign-in for him fails like a wrong password }
+    answer:
+      correct: [a, c, e]
+      explanation: >-
+        Turning it on replaces the password, signs him out everywhere and makes a password sign-in fail like a
+        wrong password. A password reset request answers as usual while sending nothing.
+      optionNotes:
+        b: He keeps it, and must have one linked before `ssoOnly` can be turned on.
+    sources:
+      - { kind: docs, page: /api/users/single-sign-on, anchor: accounts-that-sign-in-only-with-a-provider, sectionHash: 'sha256:97a654bc319f4c3b', title: 'Single Sign-On › Accounts That Sign In Only With a Provider' }
+    author: llm-draft
+
+  - id: api.audit-log.readers
+    version: 1
+    status: live
+    level: intermediate
+    area: api
+    tags: [security]
+    type: multiple-choice
+    difficulty: 2
+    prompt: >-
+      Under the default role hierarchy, which signed-in users can read the security audit log at
+      `GET /_/audit_log_entries`?
+    why: >-
+      A content admin who must check sign-ins needs a user admin role too, or the log answers them with a
+      `403`.
+    since:
+      - { repo: api-components-bundle, version: 2.0.0-alpha.53 }
+    options:
+      - { id: a, text: 'Users who reach `ROLE_USER_ADMIN`' }
+      - { id: b, text: 'Users who reach `ROLE_CMS_ADMIN`' }
+      - { id: c, text: 'Every signed-in user, for entries about themselves' }
+      - { id: d, text: 'Nobody: the log is read only from the console' }
+    answer:
+      correct: a
+      explanation: >-
+        Only a user who reaches `ROLE_USER_ADMIN` can read it. An anonymous request gets a `401` and any other
+        user a `403`, and no route writes to the log.
+    sources:
+      - { kind: docs, page: /api/users/security-audit-log, anchor: reading-the-log, sectionHash: 'sha256:468dedf0ab3b0ec7', title: 'Security Audit Log › Reading the Log' }
+    author: llm-draft
+
+  - id: api.audit-log.purge
+    version: 1
+    status: live
+    level: intermediate
+    area: api
+    tags: [security]
+    type: multiple-choice
+    difficulty: 3
+    prompt: >-
+      A site has kept the default audit log settings for two years, and `purge-audit-log` has never run. What
+      does its security audit log hold?
+    why: >-
+      The retention settings do nothing on their own, so a site that promises to keep addresses for 90 days
+      must make sure the purge runs.
+    since:
+      - { repo: api-components-bundle, version: 2.0.0-alpha.53 }
+    options:
+      - { id: a, text: 'The last 365 days, with client addresses for the last 90' }
+      - { id: b, text: 'Only the last 90 days of entries' }
+      - { id: c, text: 'The last 365 days, as old entries go when new ones are written' }
+      - { id: d, text: 'Every entry from the two years, with every client address' }
+    answer:
+      correct: d
+      explanation: >-
+        `audit_log.max_age_days` (365) and `client_address_max_age_days` (90) apply only when
+        `purge-audit-log` runs. The bundle never runs it on its own: the template schedules it on production, and
+        anywhere else you run it daily yourself.
+      optionNotes:
+        a: That's what the defaults give once `purge-audit-log` runs every day.
+    sources:
+      - { kind: docs, page: /api/users/security-audit-log, anchor: keeping-and-purging-entries, sectionHash: 'sha256:f0e39644707eaf24', title: 'Security Audit Log › Keeping and Purging Entries' }
+    author: llm-draft
+
+  - id: api.passwords.sign-in-throttle
+    version: 1
+    status: live
+    level: intermediate
+    area: api
+    tags: [auth, security]
+    type: multiple-choice
+    difficulty: 3
+    prompt: >-
+      With default settings, Alice types a wrong password 5 times in 10 minutes from her office. On her sixth
+      try she types the right one. What does the API answer?
+    why: >-
+      A sign-in form must show the wait from `Retry-After` on a `429`, or a user who finally types the right
+      password thinks it's still wrong.
+    since:
+      - { repo: api-components-bundle, version: 2.0.0-alpha.53 }
+    options:
+      - { id: a, text: 'A `204` with the session cookies' }
+      - { id: b, text: 'A `429` with the reason `too_many_attempts`' }
+      - { id: c, text: 'A `401`, as for a wrong password' }
+      - { id: d, text: 'A `403` until a user admin enables her account' }
+    answer:
+      correct: b
+      explanation: >-
+        One user can have 5 wrong passwords from one network in 15 minutes. Past that, a sign-in is a
+        `private, no-store` `429` with `Retry-After`, until the window allows another.
+    sources:
+      - { kind: docs, page: /api/users/passwords-and-sign-in-limits, anchor: limits-on-wrong-passwords, sectionHash: 'sha256:1d0e2c22a3c9ac51', title: 'Passwords and Sign-In Limits › Limits on Wrong Passwords' }
+    author: llm-draft
+
+  - id: api.passwords.breach-check
+    version: 1
+    status: live
+    level: advanced
+    area: api
+    tags: [auth, security]
+    type: multiple-choice
+    difficulty: 3
+    prompt: >-
+      A user sets a new password while Have I Been Pwned can't be reached. The password is long enough. What
+      does the API do?
+    why: >-
+      An outage of the breach service never stops a password change or reset, and the warnings in the log show
+      when passwords went through unchecked.
+    since:
+      - { repo: api-components-bundle, version: 2.0.0-alpha.53 }
+    options:
+      - { id: a, text: 'Refuses it with a `422` until the check can be made' }
+      - { id: b, text: 'Answers `503`, so the form can try again' }
+      - { id: c, text: 'Accepts it, and checks it again at the next sign-in' }
+      - { id: d, text: 'Accepts it, and logs a warning' }
+    answer:
+      correct: d
+      explanation: >-
+        If the service can't be reached, answers with an error or is too slow, the password is accepted and a
+        warning is logged. Only the first five characters of the password's SHA-1 hash ever leave the server.
+    sources:
+      - { kind: docs, page: /api/users/passwords-and-sign-in-limits, anchor: the-breached-password-check, sectionHash: 'sha256:242b94746f2baa9d', title: 'Passwords and Sign-In Limits › The breached password check' }
+    author: llm-draft
+
+  - id: api.sessions.idle-heartbeat
+    version: 1
+    status: live
+    level: intermediate
+    area: api
+    tags: [auth, security]
+    type: multiple-choice
+    difficulty: 3
+    prompt: >-
+      With default settings, an editor leaves the admin open in a tab for 45 minutes. All that time, the Nuxt
+      module sends heartbeats with the header `X-CWA-Background: 1`. Then the editor clicks Save. What happens?
+    why: >-
+      An admin tab left open no longer keeps a session alive with nobody there, so an editor back from a break
+      signs in again.
+    since:
+      - { repo: api-components-bundle, version: 2.0.0-alpha.53 }
+    options:
+      - { id: a, text: 'The save works, as the heartbeats kept the session alive' }
+      - { id: b, text: 'The save works, and the session ends when its JWT expires' }
+      - { id: c, text: 'A `401` with the reason `session_revoked`' }
+      - { id: d, text: 'A `401` with the reason `idle_timeout`' }
+    answer:
+      correct: d
+      explanation: >-
+        Editors are in `user.idle_timeout.roles`, with a 30-minute default. A request with
+        `X-CWA-Background: 1` doesn't count as activity, so the session ended after 30 idle minutes.
+      optionNotes:
+        c: '`session_revoked` is for a session ended any other way, such as signing out everywhere.'
+    sources:
+      - { kind: docs, page: /api/users/sessions, anchor: what-counts-as-activity, sectionHash: 'sha256:0cdc199d1c7144b2', title: 'Sessions › What counts as activity' }
+      - { kind: docs, page: /api/users/sessions, anchor: the-idle-timeout, sectionHash: 'sha256:867e55aea7656780', title: 'Sessions › The Idle Timeout' }
+    author: llm-draft
+
+  - id: api.privacy.export-another-user
+    version: 1
+    status: live
+    level: intermediate
+    area: api
+    tags: [security]
+    type: multiple-choice
+    difficulty: 3
+    prompt: >-
+      A user admin downloads Sam's personal data with `POST /users/{id}/export`. Whose password goes in the
+      request body?
+    why: >-
+      An export holds everything the bundle knows about a person, so even a user admin confirms it's them
+      before downloading one.
+    since:
+      - { repo: api-components-bundle, version: 2.0.0-alpha.53 }
+    options:
+      - { id: a, text: 'Sam''s own password, with Sam''s second factor' }
+      - { id: b, text: 'The user admin''s own, with their second factor' }
+      - { id: c, text: 'None: being a user admin who can manage Sam is enough' }
+      - { id: d, text: 'None: Sam approves the export from a link in an email' }
+    answer:
+      correct: b
+      explanation: >-
+        The caller must reach `ROLE_USER_ADMIN`, be able to manage Sam, and confirm with their own password and
+        second factor. Each export is recorded in the security audit log as `personal_data_exported`.
+    sources:
+      - { kind: docs, page: /api/users/personal-data-export, anchor: exporting-another-users-data, sectionHash: 'sha256:186c6338ec4b4961', title: 'Personal Data Export › Exporting Another User''s Data' }
+    author: llm-draft
+
+  - id: api.privacy.deleted-user-entries
+    version: 1
+    status: live
+    level: intermediate
+    area: api
+    tags: [security]
+    type: multiple-choice
+    difficulty: 3
+    prompt: >-
+      Sam's account is deleted. Some security audit log entries name Sam as the actor. What do those entries
+      show afterwards?
+    why: >-
+      The log still shows what happened on the site after an account goes, without naming the person, and one
+      person's entries still read together.
+    since:
+      - { repo: api-components-bundle, version: 2.0.0-alpha.53 }
+    options:
+      - { id: a, text: 'Nothing: they are deleted with the account' }
+      - { id: b, text: 'Sam''s username, until the audit log purge removes them' }
+      - { id: c, text: 'A `deleted-user-…` pseudonym, with no client address' }
+      - { id: d, text: '`forgotten-user`, the same for every deleted account' }
+    answer:
+      correct: c
+      explanation: >-
+        Deleting a user pseudonymises the entries about them, as `deleted-user-` and a keyed hash of their id,
+        and clears the client address, browser and failed sign-in fingerprint. One person gets the same
+        pseudonym on every entry.
+    sources:
+      - { kind: docs, page: /api/users/deleting-and-forgetting-users, anchor: what-deleting-a-user-does, sectionHash: 'sha256:7dd56d79a7017384', title: 'Deleting and Forgetting Users › What Deleting a User Does' }
+      - { kind: docs, page: /api/users/deleting-and-forgetting-users, anchor: the-pseudonym, sectionHash: 'sha256:bada60ae09176bbb', title: 'Deleting and Forgetting Users › The Pseudonym' }
     author: llm-draft
