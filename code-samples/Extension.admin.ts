@@ -1,3 +1,4 @@
+// In the same register({ … }), beside dir
 adminPages: [
   {
     path: 'orders',

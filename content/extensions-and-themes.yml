@@ -32,7 +32,7 @@ how:
       path: app/nuxt.config.ts
 available:
   title: Available <em>today.</em>
-  description: All public and MIT licensed. A project has one theme and any number of extensions, each added with one command in the project’s root.
+  description: 'All public and MIT licensed. Each is one cwa add in the project’s root: one theme per project (a theme can build on other themes), and any number of extensions.'
 build:
   title: Build <em>your own.</em>
   description: Make an extension for a feature you want on more than one site, and a theme for a design.
