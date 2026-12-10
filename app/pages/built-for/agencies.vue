@@ -18,7 +18,7 @@ defineOgImage('Docs.satori', {
   title: page.value.title,
   description: page.value.description
 })
-// The comparison: CWA vs one product at a time, ApostropheCMS first, on the shortlist's rows
+// The comparison: CWA vs one product at a time, WordPress first, on the shortlist's rows
 const others = COMPARISON_PRODUCTS.filter(product => product.id !== 'cwa').map(product => product.id)
 const shortlist = COMPARISON_CLOSEST.rows.map(row => row.id)
 
@@ -249,7 +249,7 @@ onMounted(edges)
           <NightCompare
             :products="others"
             :rows="shortlist"
-            first="apostrophe"
+            first="wordpress"
             :caption="page.fit.caption"
             short
           />
