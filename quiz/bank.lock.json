@@ -6288,11 +6288,15 @@
     },
     "gen.target.define-expose.12": {
       "status": "live",
-      "version": 1,
+      "version": 2,
       "versions": {
         "1": {
           "fingerprint": "sha256:c7ed24f69a05878e",
           "docsCommit": "4c68300f806cdbfb95252f13224b64d3ec3f49af"
+        },
+        "2": {
+          "fingerprint": "sha256:f9b8f029966a476f",
+          "docsCommit": "c7b58d4b5efbb746e744ae3713162f3b31d9a808+dirty"
         }
       }
     },
@@ -6406,11 +6410,15 @@
     },
     "gen.target.define-expose.9": {
       "status": "live",
-      "version": 1,
+      "version": 2,
       "versions": {
         "1": {
           "fingerprint": "sha256:f3f50aa4326ff8a4",
           "docsCommit": "f8bdc022309052ac78bb01dc594311f3c8f96a43"
+        },
+        "2": {
+          "fingerprint": "sha256:325f5e8b8aec84bf",
+          "docsCommit": "c7b58d4b5efbb746e744ae3713162f3b31d9a808+dirty"
         }
       }
     },
@@ -7882,6 +7890,16 @@
         }
       }
     },
+    "nuxt.component.mounted-with-data": {
+      "status": "live",
+      "version": 1,
+      "versions": {
+        "1": {
+          "fingerprint": "sha256:eaf679373453e8e7",
+          "docsCommit": "c7b58d4b5efbb746e744ae3713162f3b31d9a808+dirty"
+        }
+      }
+    },
     "nuxt.component.multiple-tabs": {
       "status": "live",
       "version": 1,
@@ -7921,7 +7939,7 @@
       }
     },
     "nuxt.component.resource-before-data": {
-      "status": "live",
+      "status": "retired",
       "version": 1,
       "versions": {
         "1": {
@@ -8642,7 +8660,7 @@
     },
     "nuxt.layout.slot": {
       "status": "live",
-      "version": 2,
+      "version": 3,
       "versions": {
         "1": {
           "fingerprint": "sha256:f7458bf9859b93a6",
@@ -8651,6 +8669,10 @@
         "2": {
           "fingerprint": "sha256:e7a85ee54ca62284",
           "docsCommit": "f65104ac0970aedb4cebc20251242458be940444+dirty"
+        },
+        "3": {
+          "fingerprint": "sha256:ac6c9ccb176cc4ed",
+          "docsCommit": "c7b58d4b5efbb746e744ae3713162f3b31d9a808+dirty"
         }
       }
     },
