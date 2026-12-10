@@ -97,7 +97,7 @@ compliance:
     - title: Every change on record
       text: See who changed what and when, and put back an earlier version.
     - title: Strong passwords
-      text: At least 12 characters, and a password known from a data breach is turned away.
+      text: Follows the NCSC’s password guidance. At least 12 characters, checked against known data breaches, and never a forced change.
     - title: Guarded sign-in
       text: After five wrong passwords, sign-in has to wait, and the sign-in cookie is never sent from another site.
     - title: Data where you put it
