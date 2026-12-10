@@ -3,7 +3,7 @@ import { withBase } from 'ufo'
 
 /**
  * A clip from public/clips: `wide`, or `tall` on phones. It plays once when all
- * of it is in view (whenSeen), then keeps its last frame, which is also its poster. With reduced motion it
+ * of it is in view (whenSeen), then keeps its last frame. Its poster is its first frame until then. With reduced motion it
  * shows the last frame and waits for the button, which is named after the clip.
  */
 const props = defineProps<{ wide: string, tall: string, label: string, name: string }>()
@@ -12,7 +12,10 @@ const { baseURL } = useRuntimeConfig().app
 const video = useTemplateRef('video')
 const file = ref(props.wide)
 const state = ref<'play' | 'pause' | 'replay'>('play')
-const poster = computed(() => withBase(`/clips/${file.value}-end.webp`, baseURL))
+// Its first frame until it has played to the end, so starting doesn't jump back from the last frame; after
+// that, and with reduced motion, its last frame
+const played = ref(false)
+const poster = computed(() => withBase(`/clips/${file.value}-${played.value ? 'end' : 'start'}.webp`, baseURL))
 let held = false
 let done = false
 let stop: (() => void) | undefined
@@ -49,12 +52,14 @@ function toggle() {
 
 function end() {
   done = true
+  played.value = true
   show()
 }
 
 onMounted(() => {
   file.value = matchMedia(PHONE).matches ? props.tall : props.wide
   held = prefersStill()
+  played.value = held
   const element = video.value
   if (!element) {
     return
