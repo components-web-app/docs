@@ -129,10 +129,10 @@ questions:
       text: PHP with Symfony for the back end, Vue with Nuxt for the front end, and someone comfortable with Docker to run it. A new project comes with the hosting setup and pipelines ready to configure. Your clients need no code at all.
     - title: Can we get paid support?
       icon: i-heroicons-lifebuoy
-      text: Yes. <a href="https://silverbackwebapps.com/">Silverback Web Apps</a> created CWA and maintain it. They can help with setup, upgrades and building components. Email <a href="mailto:hello@cwa.rocks">hello@cwa.rocks</a>.
+      text: Yes. <a href="https://silverbackwebapps.com/">Silverback Web Apps</a> created CWA and maintain it. A <a href="/support">support plan</a> gives you a guaranteed response time, and help with setup, upgrades and building components.
     - title: What guarantees are there?
       icon: i-heroicons-scale
-      text: It’s open source, so the code comes as it is, with no warranty or promised response time.
+      text: It’s open source under the MIT licence, so the code comes as it is, with no warranty or promised response time. <a href="/support">Paid support</a> is available if you need one.
     - title: What if the CWA project stops?
       icon: i-heroicons-arrow-path
       text: Your sites keep running. CWA is free and open source under the MIT licence, and each site is ordinary Symfony and Nuxt code in your own repository. Any Symfony or Nuxt developer can pick it up and keep it going. Nothing switches off.
