@@ -215,7 +215,7 @@ questions:
       optionNotes:
         d: Until the fixtures load, the admin user doesn't exist, so that sign-in fails.
     sources:
-      - { kind: docs, page: /deployment/variables, anchor: the-admin-password, sectionHash: 'sha256:cd2a76e4750cdd97', title: 'CI/CD Variables › The admin password' }
+      - { kind: docs, page: /deployment/variables, anchor: the-admin-password, sectionHash: 'sha256:42a07eae33e86669', title: 'CI/CD Variables › The admin password' }
       - { kind: docs, page: /deployment/troubleshooting, anchor: i-dont-know-the-admin-password, sectionHash: 'sha256:31da179d14627c8d', title: 'Troubleshooting › I don''t know the admin password' }
       - { kind: docs, page: /deployment/variables, anchor: two-factor-sign-in, sectionHash: 'sha256:a72cd80e8eec262f', title: 'CI/CD Variables › Two-factor sign-in' }
     author: llm-draft

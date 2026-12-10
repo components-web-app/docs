@@ -32,7 +32,7 @@ questions:
         a: 'Warning and deploying anyway is what happens when `ADMIN_PASSWORD` is set to `admin` on purpose.'
         b: 'Refusing to start without it is what `compose.prod.yaml` does, not the Kubernetes deploy.'
     sources:
-      - { kind: docs, page: /deployment/variables, anchor: the-admin-password, sectionHash: 'sha256:cd2a76e4750cdd97', title: 'CI/CD Variables › The admin password' }
+      - { kind: docs, page: /deployment/variables, anchor: the-admin-password, sectionHash: 'sha256:42a07eae33e86669', title: 'CI/CD Variables › The admin password' }
     author: llm-draft
 
   - id: deploy.docker.wait-ready

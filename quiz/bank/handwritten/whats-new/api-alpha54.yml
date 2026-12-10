@@ -210,7 +210,7 @@ questions:
       optionNotes:
         b: An SVG is an attachment when its URL is opened, though an `<img>` pointing at it still shows it.
     sources:
-      - { kind: docs, page: /api/components/annotations/uploadable, anchor: how-a-downloaded-file-is-served, sectionHash: 'sha256:80ec75059b2bc584', title: 'Uploadable › How a Downloaded File Is Served' }
+      - { kind: docs, page: /api/components/annotations/uploadable, anchor: how-a-downloaded-file-is-served, sectionHash: 'sha256:c4818f9fa0cf4cc4', title: 'Uploadable › How a Downloaded File Is Served' }
     author: llm-draft
 
   - id: api.components.text-refused

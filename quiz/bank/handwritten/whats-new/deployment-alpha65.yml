@@ -32,7 +32,7 @@ questions:
       optionNotes:
         d: '`admin` is the development login only. A deploy with `ADMIN_PASSWORD` unset keeps or generates a long random password.'
     sources:
-      - { kind: docs, page: /deployment/variables, anchor: the-admin-password, sectionHash: 'sha256:cd2a76e4750cdd97', title: 'CI/CD Variables › The admin password' }
+      - { kind: docs, page: /deployment/variables, anchor: the-admin-password, sectionHash: 'sha256:42a07eae33e86669', title: 'CI/CD Variables › The admin password' }
       - { kind: docs, page: /deployment/variables, anchor: two-factor-sign-in, sectionHash: 'sha256:a72cd80e8eec262f', title: 'CI/CD Variables › Two-factor sign-in' }
     author: llm-draft
 
@@ -65,7 +65,7 @@ questions:
       optionNotes:
         d: 'The root `.env` feeds Docker Compose on your machine. A Kubernetes deploy takes the API''s settings as `CWA_API_<NAME>` CI variables.'
     sources:
-      - { kind: docs, page: /deployment/variables, anchor: the-admin-password, sectionHash: 'sha256:cd2a76e4750cdd97', title: 'CI/CD Variables › The admin password' }
+      - { kind: docs, page: /deployment/variables, anchor: the-admin-password, sectionHash: 'sha256:42a07eae33e86669', title: 'CI/CD Variables › The admin password' }
       - { kind: docs, page: /deployment/variables, anchor: two-factor-sign-in, sectionHash: 'sha256:a72cd80e8eec262f', title: 'CI/CD Variables › Two-factor sign-in' }
     author: llm-draft
 
@@ -285,7 +285,7 @@ questions:
         balancer, such as a Cloudflare response header transform rule. Files on `storage.googleapis.com` need none,
         because that isn't your site.
     sources:
-      - { kind: docs, page: /deployment/variables, anchor: the-two-storages, sectionHash: 'sha256:fe217dffe2eae5ae', title: 'CI/CD Variables › The two storages' }
+      - { kind: docs, page: /deployment/variables, anchor: the-two-storages, sectionHash: 'sha256:87e3dcf8755e86c3', title: 'CI/CD Variables › The two storages' }
       - { kind: docs, page: /deployment/cloudflare, anchor: a-media-host-on-your-own-site, sectionHash: 'sha256:053ca83367f3f524', title: 'Cloudflare › A media host on your own site' }
     author: llm-draft
 
