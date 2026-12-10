@@ -11,7 +11,7 @@ type Box = { l: number, t: number, b: number, w: number }
 export interface LinePlan { W: number, em: number, box: (element?: Element | null) => Box, dot: (d: string) => void }
 
 export interface DottedLineOptions {
-  /** On load, the first stretch is drawn and ends in an arrowhead that goes on the first scroll (default true) */
+  /** On load, the first stretch is drawn, and an arrowhead leads the line wherever it's being drawn (default true) */
   cue?: boolean
   /** How far down the window the line is drawn to, as a fraction of its height (default 0.72) */
   at?: number
@@ -58,9 +58,12 @@ export function useDottedLine(art: Ref<SVGSVGElement | null>, plan?: (line: Line
   let pending = 0
   // Where the line is drawn to, in the svg's own coordinates
   const state = { y: 0 }
-  // The first stretch, drawn from the start, and the arrowhead at its end
+  // The first stretch, drawn from the start: the line stays that far ahead of the scroll, so it grows
+  // from the first pixel scrolled. The arrowhead leads it, at the last dot drawn.
   let first = Number.NEGATIVE_INFINITY
+  let lead = 0
   let cue: SVGPathElement | undefined
+  let aim: ((part: Part) => void) | undefined
   let media: ReturnType<typeof import('gsap').gsap.matchMedia> | undefined
   let unwatch: (() => void) | undefined
   let unmounted = false
@@ -84,7 +87,9 @@ export function useDottedLine(art: Ref<SVGSVGElement | null>, plan?: (line: Line
       art.value.replaceChildren()
       parts = []
       cue = undefined
+      aim = undefined
       first = Number.NEGATIVE_INFINITY
+      lead = 0
       laid = ''
       return
     }
@@ -101,11 +106,14 @@ export function useDottedLine(art: Ref<SVGSVGElement | null>, plan?: (line: Line
     // The same wobble every time
     let seed = 7
     const wobble = () => (seed = seed * 16807 % 2147483647) / 2147483647 - 0.5
-    const arrow = (end: DOMPoint, before: DOMPoint) => {
+    const pointer = (end: DOMPoint, before: DOMPoint) => {
       const angle = Math.atan2(end.y - before.y, end.x - before.x)
       const barb = (turn: number, far: number) => `${end.x - Math.cos(angle + turn) * em * far} ${end.y - Math.sin(angle + turn) * em * far}`
+      return `M${barb(0.62, 0.78)}L${end.x + Math.cos(angle) * R * 2} ${end.y + Math.sin(angle) * R * 2}L${barb(-0.55, 0.86)}`
+    }
+    const arrow = (end: DOMPoint, before: DOMPoint) => {
       const head = document.createElementNS(SVG, 'path')
-      head.setAttribute('d', `M${barb(0.62, 0.78)}L${end.x + Math.cos(angle) * R * 2} ${end.y + Math.sin(angle) * R * 2}L${barb(-0.55, 0.86)}`)
+      head.setAttribute('d', pointer(end, before))
       head.setAttribute('stroke-width', String(R * 1.7))
       return head
     }
@@ -121,7 +129,9 @@ export function useDottedLine(art: Ref<SVGSVGElement | null>, plan?: (line: Line
     laid = key
     parts = []
     cue = undefined
+    aim = undefined
     first = Number.NEGATIVE_INFINITY
+    lead = 0
     // Built off the page and drawn before it goes in, so the dots already showing don't fade in again
     const built = document.createDocumentFragment()
 
@@ -178,8 +188,13 @@ export function useDottedLine(art: Ref<SVGSVGElement | null>, plan?: (line: Line
       const tip = start.along[Math.max(0, shownOf(start, first) - 1)]!
       cue = arrow(start.guide.getPointAtLength(tip + gap * 0.8), start.guide.getPointAtLength(tip - em))
       cue.classList.add('cue', 'on')
-      cue.style.opacity = scrollY > 8 ? '0' : ''
       built.append(cue)
+      lead = first - reach(0)
+      // Moved to the last dot drawn of the stretch being drawn, pointing on along it
+      aim = (part: Part) => {
+        const tip = part.along[Math.max(0, part.on - 1)]!
+        cue?.setAttribute('d', pointer(part.guide.getPointAtLength(tip + gap * 0.8), part.guide.getPointAtLength(tip - em)))
+      }
     }
     draw()
     art.value.replaceChildren(built)
@@ -192,7 +207,9 @@ export function useDottedLine(art: Ref<SVGSVGElement | null>, plan?: (line: Line
   }
 
   function draw() {
-    const y = Math.max(state.y, first)
+    const y = Math.max(state.y + lead, first)
+    // The stretch still being drawn: the arrowhead leads it. A finished stretch ends in its own.
+    let drawing: Part | undefined
     for (const part of parts) {
       const count = calm ? part.dots.length : shownOf(part, y)
       while (part.on < count) {
@@ -201,6 +218,15 @@ export function useDottedLine(art: Ref<SVGSVGElement | null>, plan?: (line: Line
       while (part.on > count) {
         part.dots[--part.on]?.classList.remove('on')
       }
+      if (!drawing && part.on > 0 && part.on < part.dots.length - 1) {
+        drawing = part
+      }
+    }
+    if (cue) {
+      if (drawing) {
+        aim?.(drawing)
+      }
+      cue.classList.toggle('on', !!drawing)
     }
   }
 
@@ -240,12 +266,6 @@ export function useDottedLine(art: Ref<SVGSVGElement | null>, plan?: (line: Line
         ease: 'none',
         scrollTrigger: { start: 0, end: 'max', scrub: 0.2, invalidateOnRefresh: true },
         onUpdate: draw
-      })
-      // The arrowhead goes on the first scroll, and comes back at the top
-      ScrollTrigger.create({
-        start: 8,
-        end: 'max',
-        onToggle: self => cue && gsap.to(cue, { opacity: self.isActive ? 0 : 0.9, duration: 0.4, ease: 'power2.out', overwrite: true })
       })
       lay()
     })
