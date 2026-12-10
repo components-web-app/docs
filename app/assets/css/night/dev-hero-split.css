@@ -139,8 +139,8 @@
     position: relative;
     overflow: hidden;
   }
-  /* The sign in the recording, measured from its frames: 39,477 to 1268,577 of 1308x812 (tall: 39,125 to
-     656,226 of 696x616), a few pixels larger. The shadow dims everything else. */
+  /* The sign in the recording, measured from its frames: 39,477 to 1268,577 of 1308x812 (tall: 39,152 to
+     656,253 of 696x616), a few pixels larger. The shadow dims everything else. */
   .dh-spot {
     position: absolute;
     left: calc(2.98% - 6px);
@@ -155,9 +155,9 @@
   }
   .dh-spot.dh-tall {
     left: calc(5.6% - 6px);
-    top: calc(20.29% - 6px);
-    width: calc(88.79% + 12px);
-    height: calc(16.56% + 12px);
+    top: calc(24.68% - 6px);
+    width: calc(88.65% + 12px);
+    height: calc(16.4% + 12px);
   }
   .dh-spot.on {
     opacity: 1;

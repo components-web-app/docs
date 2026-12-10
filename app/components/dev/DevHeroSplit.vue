@@ -35,9 +35,10 @@ const props = withDefaults(defineProps<{
 const custom = !!useSlots().default
 
 // The loop, in milliseconds
-const LOOP = 9400
-const AT = { move: 700, click: 1400, select: 1700, type: 2300, key: 55, toPublish: 3800, publish: 4700, done: 7200, reset: 8900 }
-const LAST = 5400
+// The recording's own beats (dev-hero-*.mp4): Edit pressed at 2.1s, typing from 4.4s, Done pressed at 10.3s
+const LOOP = 12300
+const AT = { move: 1000, click: 2100, select: 3500, type: 4400, key: 75, toPublish: 7400, publish: 8400, done: 10300, reset: 11800 }
+const LAST = 9000
 const t = ref(0)
 // Before a recording's first loop, once: the sign alone, its line lit and a dotted line joining them, held
 // long enough to read, then the recording starts and the editor presses Edit
