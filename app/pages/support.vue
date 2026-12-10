@@ -1,11 +1,45 @@
 <script setup lang="ts">
-// The words are in content/support.yml. Signing up is by email: every button is a mailto, and the
-// contact form (NightContact) sits under the plans when the site can send email.
+// The words are in content/support.yml. Signing up is by email. When the site can send email, the
+// contact form (NightContact) sits under the plans and the Talk to us links go to it: a plan's as
+// ?plan=<name>#contact, which chooses that plan in the form. Without the form they stay mailto links.
 import '~/assets/css/night/all'
+import { CONTACT_TOPICS } from '#shared/contact/fields'
 
 definePageMeta({ colorMode: 'dark' })
 const page = await useNightPage('/support')
 const contactForm = useRuntimeConfig().public.contact.enabled
+
+type Link = { label: string, to: string, form?: string }
+/** A link with a `form` label goes to the form under that label, when there is one. */
+const toForm = (links: Link[]) => links.map(link => contactForm && link.form ? { label: link.form, to: '/support#contact' } : link)
+const heroLinks = computed(() => toForm(page.value.hero.links))
+const closingLinks = computed(() => toForm(page.value.closing.links))
+const planLink = (plan: { name: string, to: string }) => ({
+  label: page.value.plans.button,
+  to: contactForm ? `/support?plan=${plan.name.toLowerCase()}#contact` : plan.to
+})
+
+// Arriving at the form: choose the plan from ?plan=, and after a click on this page move focus to the
+// form's heading (a page opened at #contact already starts Tab there). After mounting only, so the
+// prerendered page and the first render match. afterEach, not a watch on the route, so a second
+// click on the same link moves focus too.
+const route = useRoute()
+const router = useRouter()
+const topic = ref('')
+const contact = ref<{ focus: () => void }>()
+function arrive(to: { query: Record<string, unknown>, hash: string }, focus = true) {
+  const plan = `${to.query.plan ?? ''} plan`.toLowerCase()
+  const chosen = CONTACT_TOPICS.find(name => name.toLowerCase() === plan)
+  if (chosen) topic.value = chosen
+  if (focus && to.hash === '#contact') nextTick(() => contact.value?.focus())
+}
+let stopArriving: (() => void) | undefined
+onMounted(() => {
+  if (!contactForm) return
+  arrive(route, false)
+  stopArriving = router.afterEach(to => arrive(to))
+})
+onBeforeUnmount(() => stopArriving?.())
 useSeoMeta({
   title: page.value.title,
   ogTitle: page.value.title,
@@ -29,7 +63,7 @@ defineOgImage('Docs.satori', {
         <p>{{ page.hero.description }}</p>
       </div>
       <div class="act">
-        <NightLinks :links="page.hero.links" />
+        <NightLinks :links="heroLinks" />
       </div>
     </NightTop>
 
@@ -70,7 +104,7 @@ defineOgImage('Docs.satori', {
               </li>
             </ul>
             <NightLinks
-              :links="[{ label: page.plans.button, to: plan.to }]"
+              :links="[planLink(plan)]"
               :solid="!!plan.usual"
             />
           </li>
@@ -92,7 +126,7 @@ defineOgImage('Docs.satori', {
       </div>
     </section>
 
-    <!-- The contact form, when the site has the SES key; the mailto links stay either way -->
+    <!-- The contact form, when the site has the SES key -->
     <section
       v-if="contactForm"
       id="contact"
@@ -100,8 +134,10 @@ defineOgImage('Docs.satori', {
     >
       <div class="wrap">
         <NightContact
+          ref="contact"
           :title="page.contact.title"
           :intro="page.contact.intro"
+          :topic="topic"
         />
       </div>
     </section>
@@ -263,7 +299,7 @@ defineOgImage('Docs.satori', {
           <p>{{ page.closing.text }}</p>
         </div>
         <div class="act">
-          <NightLinks :links="page.closing.links" />
+          <NightLinks :links="closingLinks" />
         </div>
       </div>
     </section>

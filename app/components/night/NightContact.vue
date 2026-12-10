@@ -62,6 +62,17 @@ async function fetchTicket() {
 }
 onMounted(fetchTicket)
 
+// A page can choose the topic after loading, as /support does when a plan's button brings someone here.
+watch(() => props.topic, (topic) => {
+  if (topic && status.value !== 'sent') fields.topic = topic
+})
+
+/** Moves focus to the heading, for a link that brings someone to the form: Tab goes on into it. */
+function focus() {
+  document.getElementById(fieldId('title'))?.focus({ preventScroll: true })
+}
+defineExpose({ focus })
+
 // Once someone has tried to send, the messages follow what they type.
 watch(fields, () => {
   if (tried.value) errors.value = validateContact(normaliseContact(fields))
@@ -146,6 +157,7 @@ async function again() {
         :id="fieldId('title')"
         :as="level"
         :html="title"
+        tabindex="-1"
       />
       <p>{{ intro }}</p>
       <p class="cf-alt">

@@ -2,12 +2,14 @@ title: Support Plans
 description: CWA is free and open source with every feature included. Support plans give agencies and teams a guaranteed response from the people who build it.
 navigation: false
 # Daniel's draft, to be reviewed. Signing up is always by email: there is no checkout.
+# A link with `form` goes to the contact form under that label when the site has one (see app/pages/support.vue).
 hero:
   title: Support when your client’s site <em>matters.</em>
   description: CWA is free and open source, with every feature included. Support plans are for agencies and teams that want a guaranteed response from the people who build it.
   links:
     - label: Talk to us about a plan
       to: mailto:hello@cwa.rocks?subject=Support%20plan
+      form: Talk to us about a plan
     - label: Read the docs
       to: /getting-started
 plans:
@@ -124,3 +126,4 @@ closing:
   links:
     - label: Email hello@cwa.rocks
       to: mailto:hello@cwa.rocks?subject=Which%20support%20plan
+      form: Send us a message

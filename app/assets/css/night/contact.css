@@ -30,8 +30,13 @@
     border: 1px solid var(--cwa-line);
     background: var(--cwa-panel);
   }
-  .cf-panel:focus {
+  .cf-panel:focus,
+  .cf-intro > [tabindex="-1"]:focus {
     outline: none;
+  }
+  .cf-intro > [tabindex="-1"]:focus-visible {
+    outline: 3px solid var(--cwa-focus);
+    outline-offset: 6px;
   }
   .cf-panel:focus-visible {
     outline: 3px solid var(--cwa-focus);
