@@ -1,4 +1,4 @@
-# Hand-written What's new questions about the Nuxt module after 2.0.0-alpha.47 (heading for alpha.48):
+# Hand-written What's new questions about the Nuxt module 2.0.0-alpha.48:
 # `<CwaSignIn />`, the `method` the signed-in hook gets, and content editors who can't publish.
 # Format: quiz/README.md. Run `pnpm quiz:stamp <id>` to fill in or refresh the hashes.
 
@@ -18,7 +18,7 @@ questions:
       Code that reacts to a provider sign-in, such as analytics, should read the provider from `method`, which
       stays the same whether or not a code was asked for.
     since:
-      - { repo: cwa-nuxt-module, version: 2.0.0-alpha.47, unreleased: true }
+      - { repo: cwa-nuxt-module, version: 2.0.0-alpha.48 }
       - { repo: api-components-bundle, version: 2.0.0-alpha.53 }
     options:
       - { id: a, text: '`''password''`, since the code step finished the sign-in' }
@@ -51,7 +51,7 @@ questions:
       A hand-built password form keeps working for most accounts, so the accounts it locks out are easy to
       miss until their users report it.
     since:
-      - { repo: cwa-nuxt-module, version: 2.0.0-alpha.47, unreleased: true }
+      - { repo: cwa-nuxt-module, version: 2.0.0-alpha.48 }
       - { repo: api-components-bundle, version: 2.0.0-alpha.53 }
     options:
       - { id: a, text: 'Nothing: `signIn()` opens the code step on its own' }
@@ -82,7 +82,7 @@ questions:
     why: >-
       Sign-in tracking that hangs off the component misses every provider sign-in, so put it in the hook.
     since:
-      - { repo: cwa-nuxt-module, version: 2.0.0-alpha.47, unreleased: true }
+      - { repo: cwa-nuxt-module, version: 2.0.0-alpha.48 }
       - { repo: api-components-bundle, version: 2.0.0-alpha.53 }
     options:
       - { id: a, text: 'Yes, when GitHub sends the user back to the login page' }
@@ -116,7 +116,7 @@ questions:
       An editor can prepare a change in full and see why it can't go live, instead of meeting an error after
       clicking.
     since:
-      - { repo: cwa-nuxt-module, version: 2.0.0-alpha.47, unreleased: true }
+      - { repo: cwa-nuxt-module, version: 2.0.0-alpha.48 }
       - { repo: api-components-bundle, version: 2.0.0-alpha.53 }
     options:
       - { id: a, text: 'Nothing: the button is hidden from anyone whose `/me` can''t publish' }
@@ -148,7 +148,7 @@ questions:
       Your own components can check `canPublish` before offering anything that would change the live site,
       so it helps to know what it says when the API doesn't send the field.
     since:
-      - { repo: cwa-nuxt-module, version: 2.0.0-alpha.47, unreleased: true }
+      - { repo: cwa-nuxt-module, version: 2.0.0-alpha.48 }
     options:
       - { id: a, text: '`true`' }
       - { id: b, text: '`false`' }
