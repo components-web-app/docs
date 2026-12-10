@@ -24,7 +24,7 @@ groups:
     clip:
       wide: schedule-desktop
       tall: schedule-portrait
-      label: A go-live date being set, then the sign changing at midnight
+      label: A go-live time being set, then the sign changing on the shop’s page at that time
       name: scheduling the sign to go live
   - id: build
     title: Build

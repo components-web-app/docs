@@ -39,7 +39,7 @@ sections:
     clip:
       wide: schedule-desktop
       tall: schedule-portrait
-      label: A go-live date being set, then the sign changing at midnight
+      label: A go-live time being set, then the sign changing on the shop’s page at that time
       name: scheduling the sign to go live
   - title: Work on it <em>together.</em>
     text: See who else is on the page and what they’re editing. If you both change the same thing, you’re asked which one to keep, so nobody’s work quietly disappears.
