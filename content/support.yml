@@ -53,6 +53,12 @@ plans:
         - A review every quarter
       to: mailto:hello@cwa.rocks?subject=Enterprise%20support%20plan
   button: Talk to us
+steps:
+  title: How signing up works
+  items:
+    - <b>Email us about your sites.</b> Tell us what you run on CWA and which plan you’re thinking of, at <a href="mailto:hello@cwa.rocks?subject=Support%20plan">hello@cwa.rocks</a>.
+    - <b>A call within two working days,</b> to go through your sites and the plan that fits.
+    - <b>We send the agreement.</b> Your cover starts when it’s signed.
 times:
   title: How fast <em>we respond.</em>
   description: The time from your report to a person working on it, by how serious the problem is.

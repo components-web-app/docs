@@ -76,6 +76,17 @@ defineOgImage('Docs.satori', {
         <p class="small">
           {{ page.plans.vat }}
         </p>
+        <div class="signup">
+          <h3>{{ page.steps.title }}</h3>
+          <ol>
+            <li
+              v-for="step in page.steps.items"
+              :key="step"
+            >
+              <NightHtml :html="step" />
+            </li>
+          </ol>
+        </div>
       </div>
     </section>
 

@@ -84,6 +84,57 @@
     justify-content: center;
   }
 
+  /* How signing up works: three numbered steps under the plans */
+  .signup {
+    margin-top: var(--s5);
+    padding-top: var(--s4);
+    border-top: 1px solid var(--cwa-line);
+  }
+  .signup h3 {
+    font-size: 20px;
+  }
+  .signup ol {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--s3) var(--s4);
+    margin-top: var(--s3);
+    counter-reset: signup;
+  }
+  .signup li {
+    counter-increment: signup;
+    display: flex;
+    gap: 14px;
+    font-size: 16px;
+    line-height: 1.55;
+    color: var(--cwa-para);
+  }
+  .signup b {
+    color: var(--cwa-text);
+  }
+  .signup a {
+    color: var(--cwa-teal);
+    text-decoration: underline;
+    text-decoration-color: var(--cwa-teal-deep);
+    text-underline-offset: .25em;
+  }
+  .signup a:hover {
+    color: var(--cwa-text);
+  }
+  /* The step's number, from the list's own order */
+  .signup li::before {
+    content: counter(signup);
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 28px;
+    height: 28px;
+    border: 1px solid var(--cwa-teal);
+    border-radius: 50%;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--cwa-teal);
+  }
+
   /* Response times: a table on wide screens, one block per plan on phones */
   .rt {
     width: 100%;
@@ -181,6 +232,10 @@
   }
 
   @media (max-width: 1080px) {
+    .signup ol {
+      grid-template-columns: minmax(0, 1fr);
+      max-width: 560px;
+    }
     .plan-list {
       grid-template-columns: minmax(0, 1fr);
       max-width: 560px;
