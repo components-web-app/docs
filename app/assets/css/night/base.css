@@ -91,7 +91,7 @@
   .line-art .on {
     opacity: .9;
   }
-  /* The arrowhead that ends the first stretch on load: GSAP fades it on the first scroll */
+  /* The arrowhead that leads the line where it is being drawn (useDottedLine) */
   .line-art .cue {
     transition: none;
   }
