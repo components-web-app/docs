@@ -1,3 +1,4 @@
+import { existsSync, readFileSync } from 'node:fs'
 import { test, expect, type Page } from '@playwright/test'
 import { vipRoute } from '../shared/vip.ts'
 
@@ -390,9 +391,18 @@ test('/vip goes to the home page, without its query, and sets no cookies', async
   for (const path of ['/vips', '/guides/vip', '/']) {
     expect(path).not.toMatch(new RegExp(vipRoute.src))
   }
-  await page.goto('/vip?from=card')
-  await expect(page).toHaveURL(/:\d+\/$/)
-  expect(await context.cookies()).toEqual([])
+  // The redirect is a Vercel route (and server/middleware/vip.ts in `nuxt dev`). A plain static server
+  // serving the generated site has neither, so there the route config the build wrote is checked instead.
+  if ((await page.request.get('/_nuxt/@vite/client')).ok()) {
+    await page.goto('/vip?from=card')
+    await expect(page).toHaveURL(/:\d+\/$/)
+    expect(await context.cookies()).toEqual([])
+    return
+  }
+  const config = '.vercel/output/config.json'
+  test.skip(!existsSync(config), `A static server has no routes, and there's no ${config} to check (build with NITRO_PRESET=vercel-static)`)
+  const { routes } = JSON.parse(readFileSync(config, 'utf8')) as { routes: unknown[] }
+  expect(routes[0]).toEqual(vipRoute)
 })
 
 // Going from any page to any other of the same kind moves nothing in the header. The docs and
