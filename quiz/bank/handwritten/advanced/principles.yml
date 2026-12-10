@@ -522,7 +522,7 @@ questions:
         external `DATABASE_URL` it can use production's database, so a fixture load there would write to
         production.
     sources:
-      - { kind: docs, page: /deployment/ci-cd, anchor: fixtures-on-a-deploy, sectionHash: 'sha256:862c98d37539d178', title: 'CI/CD › Fixtures on a deploy' }
+      - { kind: docs, page: /deployment/ci-cd, anchor: fixtures-on-a-deploy, sectionHash: 'sha256:6af08c2286ac37bb', title: 'CI/CD › Fixtures on a deploy' }
     author: llm-draft
 
   - id: deploy.cloudflare.api-accept

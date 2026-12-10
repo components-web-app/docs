@@ -452,7 +452,7 @@ questions:
       optionNotes:
         d: '`"true"` purges review apps only. An appending load creates only what''s missing, so run it again as it is.'
     sources:
-      - { kind: docs, page: /deployment/troubleshooting, anchor: the-fixture-load-fails-in-its-console-job, sectionHash: 'sha256:4a60b5c311b6d523', title: 'Troubleshooting › The fixture load fails in its console Job' }
+      - { kind: docs, page: /deployment/troubleshooting, anchor: the-fixture-load-fails-in-its-console-job, sectionHash: 'sha256:13676f3b4280785f', title: 'Troubleshooting › The fixture load fails in its console Job' }
     author: llm-draft
 
   - id: deploy.oncall.backup-protected-key
@@ -515,7 +515,7 @@ questions:
     author: llm-draft
 
   - id: deploy.oncall.fixture-flush-error
-    version: 1
+    version: 2
     status: live
     level: advanced
     area: deployment
@@ -523,8 +523,8 @@ questions:
     type: multiple-choice
     difficulty: 3
     prompt: >-
-      A Kubernetes fixture load succeeds, but the console Job's own log ends with an error about flushing the
-      HTTP cache. What does that error mean?
+      A Kubernetes fixture load succeeds, but the console Job's own log ends with a line saying its flush of the HTTP cache
+      failed. What does that line mean?
     why: >-
       Reading that line as a failure leads to needless manual flushes. `FIXTURES NOT LOADED` is the line that
       means the load failed.
@@ -536,10 +536,10 @@ questions:
     answer:
       correct: a
       explanation: >-
-        The load runs in a Job, which can't reach Souin, so its own flush logs an error and the load still exits
+        The load runs in a Job, which can't reach Souin, so its own flush fails (logged as a warning) and the load still exits
         `0`. After a successful load, the fixture job flushes the whole HTTP cache in a ready API pod, then warms
         `/_api`.
     sources:
-      - { kind: docs, page: /deployment/ci-cd, anchor: fixtures-on-a-deploy, sectionHash: 'sha256:862c98d37539d178', title: 'CI/CD › Fixtures on a deploy' }
-      - { kind: docs, page: /deployment/troubleshooting, anchor: the-fixture-load-fails-in-its-console-job, sectionHash: 'sha256:4a60b5c311b6d523', title: 'Troubleshooting › The fixture load fails in its console Job' }
+      - { kind: docs, page: /deployment/ci-cd, anchor: fixtures-on-a-deploy, sectionHash: 'sha256:6af08c2286ac37bb', title: 'CI/CD › Fixtures on a deploy' }
+      - { kind: docs, page: /deployment/troubleshooting, anchor: the-fixture-load-fails-in-its-console-job, sectionHash: 'sha256:13676f3b4280785f', title: 'Troubleshooting › The fixture load fails in its console Job' }
     author: llm-draft

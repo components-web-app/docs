@@ -89,5 +89,5 @@ questions:
         runs after any full flush. Pages aren't warmed, and a failed pass only warns.
         Staging and review apps warm only when `CWA_CI_API_WARM_HTTP_CACHE_MAX_TIME_<TRACK>` is set.
     sources:
-      - { kind: docs, page: /deployment/ci-cd, anchor: fixtures-on-a-deploy, sectionHash: 'sha256:862c98d37539d178', title: 'CI/CD › Fixtures on a deploy' }
+      - { kind: docs, page: /deployment/ci-cd, anchor: fixtures-on-a-deploy, sectionHash: 'sha256:6af08c2286ac37bb', title: 'CI/CD › Fixtures on a deploy' }
     author: llm-draft

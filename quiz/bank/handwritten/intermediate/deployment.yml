@@ -31,7 +31,7 @@ questions:
         c: It creates the admin account, and resets its password each time it runs.
     sources:
       - { kind: docs, page: /getting-started/installation, anchor: _2-let-binup-start-the-site, sectionHash: 'sha256:5bc52d9826f1e284', title: 'Installation › 2. Let bin/up start the site' }
-      - { kind: docs, page: /api/data-fixtures/getting-started, anchor: setup, sectionHash: 'sha256:ac95ff9cc1f351ee', title: 'Getting Started with Fixtures › Setup' }
+      - { kind: docs, page: /api/data-fixtures/getting-started, anchor: setup, sectionHash: 'sha256:3d72ab2815a8516a', title: 'Getting Started with Fixtures › Setup' }
     author: llm-draft
 
   - id: deploy.k8s.php-replicas
