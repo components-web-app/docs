@@ -95,13 +95,19 @@
   }
   /*
    * A line across the page between chapters: as tall as it takes for the screen to scroll away and
-   * the next one to come up, never both at once (the script drifts and fades the line)
+   * the next one to come up, never both at once (the script drifts and fades the line). On a
+   * computer the next screen starts to come up as the line fades, so the page is never empty
    */
   .ds-beat {
     display: flex;
     align-items: center;
     box-sizing: border-box;
-    height: calc(50svh + var(--ds-h) + var(--ds-row) + var(--ds-travel) + 92px);
+    height: calc(50svh + var(--ds-h) + var(--ds-row) + var(--ds-travel) + 92px - var(--ds-overlap, 0px));
+  }
+  @media (min-width: 701px) {
+    .ds-beat {
+      --ds-overlap: 30svh;
+    }
   }
   /*
    * After the last step nothing comes back: its line comes up only once the screen has left (half
@@ -590,6 +596,22 @@
     border: 1px solid #3f3f46;
     border-radius: 10px;
     box-shadow: 0 30px 80px -30px #000;
+  }
+  /*
+   * On a phone a 16:10 clip at the screen's width is too small to read: a code step's result fills
+   * the screen, cropped round the clip's --focus (the sign, or the dialog)
+   */
+  @media (max-width: 700px) {
+    .ds-win .ds-admin:not(.ds-two) .ds-device:has(.ds-clip) .ds-laptop {
+      flex: 1;
+      width: 100%;
+    }
+    .ds-win .ds-admin:not(.ds-two) .ds-window .ds-clip {
+      flex: 1;
+      min-height: 0;
+      aspect-ratio: auto;
+      object-position: var(--focus, 50% 50%);
+    }
   }
   .ds-win .ds-two .ds-device:last-child:has(.ds-clip) .ds-laptop {
     box-shadow: -24px 30px 70px -20px #000;
@@ -1216,6 +1238,19 @@
     right: 0;
     padding: 0;
   }
+  /* A recorded result is 16:10, shorter than the code: the button stays just under it */
+  .ds-work {
+    container-type: inline-size;
+  }
+  .ds-work:has(.ds-win .ds-admin:not(.ds-two) .ds-clip) .ds-follow {
+    top: calc(min(100%, 100cqw / 1.6 + 34px) + 8px);
+  }
+  /* On a phone the result fills the screen (see .ds-clip), so the button stays under the screen */
+  @media (max-width: 700px) {
+    .ds-work:has(.ds-win .ds-admin:not(.ds-two) .ds-clip) .ds-follow {
+      top: calc(100% + 8px);
+    }
+  }
   .ds-play-room {
     display: block;
     height: 44px;
@@ -1276,6 +1311,14 @@
     color: #a1a1aa;
     cursor: pointer;
     transition: color .35s;
+  }
+  /* On a touch screen each half of the switch takes a 44px-tall tap, past its pill */
+  @media (pointer: coarse) {
+    .ds-switch button::after {
+      content: "";
+      position: absolute;
+      inset: -9px 0;
+    }
   }
   /* Once a step's code is written and its result not yet seen: one clear button at the window's foot */
   .ds-see {

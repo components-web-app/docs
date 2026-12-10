@@ -323,13 +323,14 @@ export function storyLines(samples: Record<string, { text: string }> | undefined
  * they scrub): the clip, how long it is, and for two windows, the visitor's clip on the same clock and
  * when (ms) the visitor's window comes in. A scene without a recording is drawn in HTML.
  */
-export const RECORDED: Partial<Record<'json' | 'inline' | 'add' | 'style' | 'publish', { file: string, seconds: number, visitorFile?: string, visitor?: number }>> = {
+// `focus`: on a phone the step's window is filled with the clip, cropped round this point
+export const RECORDED: Partial<Record<'json' | 'inline' | 'add' | 'style' | 'publish', { file: string, seconds: number, visitorFile?: string, visitor?: number, focus?: string }>> = {
   // /cheeses: the empty Sign is clicked, typed into and saved as a draft
-  inline: { file: 'dev-inline', seconds: 5.77 },
+  inline: { file: 'dev-inline', seconds: 5.77, focus: '0% 50%' },
   // /cheeses' signs group: + then Add to end; it ends on the Add dialog, the pointer on the Sign
-  add: { file: 'dev-add', seconds: 5.63 },
+  add: { file: 'dev-add', seconds: 5.63, focus: '50% 50%' },
   // Suluguni's sign: UI, Style, Chalkboard; it ends with the Style menu open again on Chalkboard
-  style: { file: 'dev-style', seconds: 9.8 },
+  style: { file: 'dev-style', seconds: 9.8, focus: '0% 50%' },
   publish: { file: 'dev-publish-editor', seconds: 14, visitorFile: 'dev-publish-visitor', visitor: 8600 }
 }
 

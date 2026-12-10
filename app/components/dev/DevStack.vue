@@ -1,7 +1,7 @@
 <script setup lang="ts">
 // What's in the box: the stack as one static diagram, drawn wide and tall (phones). Point at,
-// tab to or tap a part to light it and its lines and read about it below. The copy is in
-// content/built-for/developers.yml (stack).
+// tab to or tap a part to light it and the parts it connects to; there's no card, and screen
+// readers get each part's words from its label. The copy is in content/built-for/developers.yml (stack).
 interface Part { title: string, sub: string, where: string, text: string, setup?: string, code?: string }
 const props = defineProps<{
   parts: Record<string, Part>
@@ -218,8 +218,19 @@ function onKey(id: Id, event: KeyboardEvent) {
 const onEscape = (event: KeyboardEvent) => {
   if (event.key === 'Escape') selected.value = null
 }
-onMounted(() => document.addEventListener('keydown', onEscape))
-onBeforeUnmount(() => document.removeEventListener('keydown', onEscape))
+// A tap or click anywhere outside the diagram clears the tapped part
+const root = useTemplateRef<HTMLElement>('root')
+const onOutside = (event: PointerEvent) => {
+  if (selected.value && !root.value?.contains(event.target as Node)) selected.value = null
+}
+onMounted(() => {
+  document.addEventListener('keydown', onEscape)
+  document.addEventListener('pointerdown', onOutside, { passive: true })
+})
+onBeforeUnmount(() => {
+  document.removeEventListener('keydown', onEscape)
+  document.removeEventListener('pointerdown', onOutside)
+})
 
 const label = (id: Id) => {
   const p = props.parts[id]!
@@ -230,6 +241,7 @@ const DESKTOP = 'M2.25 5.25a3 3 0 0 1 3-3h13.5a3 3 0 0 1 3 3V15a3 3 0 0 1-3 3h-3
 
 <template>
   <div
+    ref="root"
     class="dev-stack"
     :class="{ focused: !!active }"
   >

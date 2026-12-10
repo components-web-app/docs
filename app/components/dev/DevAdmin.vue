@@ -212,6 +212,7 @@ onBeforeUnmount(() => observer?.disconnect())
               preload="auto"
               width="1280"
               height="800"
+              :style="recorded.focus ? { '--focus': recorded.focus } : undefined"
               :src="!loads ? undefined : clip(`${who === 'visitor' ? recorded.visitorFile : recorded.file}.mp4`)"
               :poster="clip(`${who === 'visitor' ? recorded.visitorFile : recorded.file}-${loads ? 'start' : 'end'}.webp`)"
             />
