@@ -109,10 +109,10 @@ export function isNightPath(path: string) {
   return clean === '/' || clean === '/features' || clean === '/compare' || clean === '/support' || clean === '/extensions-and-themes' || clean.startsWith('/extensions-and-themes/') || clean.startsWith('/built-for/')
 }
 
-/** Docs pages have the docs menu: not the marketing pages, privacy or the quiz. */
+/** Docs pages have the docs menu: not the marketing pages, privacy, accessibility or the quiz. */
 export function isDocsPath(path: string) {
   const clean = path.replace(/\/+$/, '') || '/'
-  return !isNightPath(clean) && clean !== '/privacy' && !/^\/quiz(\/|$)/.test(clean)
+  return !isNightPath(clean) && clean !== '/privacy' && clean !== '/accessibility' && !/^\/quiz(\/|$)/.test(clean)
 }
 
 /** `<siteUrl><path>` without a trailing slash (except the home page). Pass `useDocsChannel().siteUrl`, which includes the version's path. */
@@ -176,6 +176,7 @@ export const footerColumns: FooterColumn[] = [
     heading: 'Legal',
     links: [
       { label: 'Privacy', to: '/privacy' },
+      { label: 'Accessibility', to: '/accessibility' },
       { label: 'Silverback Web Apps', to: 'https://silverbackwebapps.com' }
     ]
   }

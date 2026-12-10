@@ -88,7 +88,7 @@ compliance:
   title: Ticks the boxes <em>procurement asks about.</em>
   items:
     - title: Built to WCAG 2.2 AA
-      text: The editing screens work by keyboard, with Skip to content and a clear focus ring.
+      text: The editing screens work by keyboard, with Skip to content and a clear focus ring. See <a href="/accessibility">Accessibility</a>.
     - title: A role for each job
       text: Editors change the content, user admins manage the logins, and no one can give a role they don’t have.
       link:
