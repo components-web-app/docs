@@ -58,8 +58,8 @@ story:
 
 # After the story, an overview (DevZoom.vue): a small site, file by file, beside what each file makes
 zoom:
-  title: Zoom out. <em>The whole site, file by file.</em>
-  text: Click a file. See what it builds.
+  title: Review and explore <em>this example.</em>
+  text: Click a file to see what it makes on the page.
   labels:
     files: Files
     code: Code
