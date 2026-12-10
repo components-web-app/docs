@@ -199,7 +199,7 @@ type Geo = {
 let geo: Geo | undefined
 let title: HTMLElement | null = null
 
-function layout(depth = 0) {
+function layout() {
   const el = root.value
   const count = counter()
   title = el?.closest('section')?.querySelector<HTMLElement>('.head h2') ?? null
@@ -242,13 +242,22 @@ function layout(depth = 0) {
   // The screen, and the count's row above it, come up clear of the title: the steps start low
   // enough for that
   const list = el.querySelector<HTMLElement>('.ds-steps')!
-  const lead = parseFloat(list.style.marginTop) || 0
+  const lead = parseFloat(list.style.getPropertyValue('--ds-lead')) || 0
   const clear = title.getBoundingClientRect().bottom + y + (phone ? 24 : 40)
   const want = Math.max(0, lead + clear - (centres[0]! - startLine(0) + slotTop))
-  if (Math.abs(want - lead) > 0.5 && depth < 3) {
-    list.style.marginTop = `${want}px`
-    layout(depth + 1)
-    return
+  /*
+   * Set once from this measure, never by measuring again straight away: during a refresh the page
+   * doesn't lay out again, so a second measure saw the old gap and added it twice, and each refresh
+   * after flipped the gap and moved everything under the title by itself. The steps move by the
+   * change, so their measures do too
+   */
+  const shift = Math.abs(want - lead) > 0.5 ? want - lead : 0
+  if (shift) {
+    list.style.setProperty('--ds-lead', `${want}px`)
+    tops.forEach((_, index) => {
+      tops[index]! += shift
+      centres[index]! += shift
+    })
   }
   const railTops = chapters.value.map((chapter, c) => {
     const first = chapter[0]!
@@ -298,7 +307,7 @@ function layout(depth = 0) {
       scale: big / size
     },
     leave: railTops.at(-1)!.end - slotTop - slotHeight,
-    beats: [...el.querySelectorAll<HTMLElement>('.ds-beat > p')].map(line => ({ top: top + line.offsetTop, height: line.offsetHeight }))
+    beats: [...el.querySelectorAll<HTMLElement>('.ds-beat > p')].map(line => ({ top: top + line.offsetTop + shift, height: line.offsetHeight }))
   }
 }
 

@@ -113,6 +113,14 @@
    * After the last step nothing comes back: its line comes up only once the screen has left (half
    * the screen, the row and a quarter window below where the last text leaves it), then the page goes on
    */
+  /*
+   * Room above the first step, set by the script so the screen comes up clear of the title. Padding,
+   * not margin: a margin would collapse with the ones round it, so it wouldn't move the steps by as
+   * much as it says, and the script would never settle on it
+   */
+  .ds-steps {
+    padding-top: var(--ds-lead, 0px);
+  }
   .ds-steps > li:last-child .ds-beat {
     align-items: flex-start;
     height: auto;
@@ -1029,7 +1037,7 @@
     }
     /* Room above the first card for the screen, which comes in with it */
     .ds-steps {
-      padding: var(--ds-card) 0 0;
+      padding: calc(var(--ds-card) + var(--ds-lead, 0px)) 0 0;
     }
     /* A card comes up under the screen and fades as it goes under it (the script fades it) */
     .ds-body {
