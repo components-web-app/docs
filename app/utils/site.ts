@@ -148,9 +148,10 @@ export const footerColumns: FooterColumn[] = [
   {
     heading: 'Compare',
     links: [
-      { label: 'Compare', to: '/compare' },
-      ...COMPARISON_PRODUCTS.filter(product => product.id !== 'cwa')
-        .map(product => ({ label: `CWA vs ${product.name}`, to: `/compare#with-${product.id}` }))
+      // The closest rivals; /compare's own picker has every product
+      ...['wordpress', 'storyblok', 'webflow', 'apostrophe'].map(id => COMPARISON_PRODUCTS.find(product => product.id === id)!)
+        .map(product => ({ label: `CWA vs ${product.name}`, to: `/compare#with-${product.id}` })),
+      { label: 'All comparisons →', to: '/compare' }
     ]
   },
   {
