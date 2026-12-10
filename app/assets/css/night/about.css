@@ -1,0 +1,32 @@
+/* Who's behind CWA only: the story beside its heading, and a section with no cards across the page */
+:where(.promo).about {
+  .story .wrap {
+    display: grid;
+    grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+    align-items: start;
+    gap: var(--s4) clamp(40px, 5vw, 96px);
+  }
+  .story-text {
+    display: grid;
+    gap: var(--s3);
+  }
+  .story-text p {
+    max-width: 34em;
+    font-size: 1.05em;
+  }
+  .asked .lead {
+    margin-top: var(--s3);
+  }
+  .asked .wrap > div:only-child {
+    grid-column: 1 / -1;
+  }
+  .asked .wrap > div:only-child .lead {
+    max-width: 36em;
+  }
+
+  @media (max-width: 900px) {
+    .story .wrap {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+}

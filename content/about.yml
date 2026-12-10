@@ -1,0 +1,45 @@
+title: Who’s behind CWA
+description: CWA is made by Daniel West and Silverback Web Apps, a web design and development agency in London. We build websites on CWA, host and look after them, and support the people who build with it.
+navigation: false
+# The story is Daniel's own words, approved. Add lines here; keep it short.
+hero:
+  title: Who’s behind <em>CWA.</em>
+  description: CWA is made by Silverback Web Apps, a web design and development agency in London.
+  links:
+    - label: Talk to us
+      to: mailto:hello@cwa.rocks?subject=Hello
+    - label: Support plans
+      to: /support
+story:
+  title: Why <em>CWA.</em>
+  paragraphs:
+    - 'I’m Daniel West. I was born the year the web was invented, and I made my first website in 1998, when I was nine: raw HTML, CSS, ASP and Adobe Flash, made and remade for the fun of it. In my teens, someone asked me to build a website for them for the first time.'
+    - In January 2010 I started Silverback Web Apps with my brother, a lifelong designer. I grew to love building with PHP. I watched API Platform arrive and Symfony move from one big framework to independent parts, and I was using Nuxt before its first release.
+    - 'In 2018, decoupled websites and my interest in data and abstraction led me to one question: why can’t every website be described by a single data structure, and what could that make possible? CWA is my answer.'
+sections:
+  - id: what-we-do
+    title: What <em>we do.</em>
+    description: Silverback Web Apps builds custom websites on CWA, guiding each one from the first conversation to the day it goes live and beyond.
+    items:
+      - title: Websites built on CWA
+        icon: i-heroicons-paint-brush
+        text: Design and development of custom websites, with CWA underneath so your team can edit them by clicking and typing.
+      - title: Hosting and care plans
+        icon: i-heroicons-server-stack
+        text: We host the sites we build, and look after them once they’re live.
+      - title: Consultancy
+        icon: i-heroicons-chat-bubble-left-right
+        text: Help planning a website, or building one with CWA.
+      - title: CWA support plans
+        icon: i-heroicons-lifebuoy
+        text: A guaranteed response from the people who build CWA, for agencies and teams with CWA sites. See <a href="/support">Support Plans</a>.
+    more: More about us at <a href="https://silverbackwebapps.com/">Silverback Web Apps</a>.
+  - id: agencies
+    title: Working with <em>agencies.</em>
+    description: If you’re an agency building on CWA, your support plan is with you, and we work through you. Your clients stay yours. We don’t sell to your clients behind your back.
+closing:
+  title: Talk to <em>us.</em>
+  text: Tell us about your website, your sites on CWA or your clients, and we’ll get back to you.
+  links:
+    - label: Email hello@cwa.rocks
+      to: mailto:hello@cwa.rocks?subject=Hello

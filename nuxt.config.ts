@@ -39,8 +39,7 @@ function vercelRedirects(rules: RouteRulesMap) {
 
 const routeRules = withVersionPrefix({
   '/api/search.json': { prerender: true },
-  // About and Built for Business became the Built for pages
-  '/about': { redirect: { to: '/built-for/developers', statusCode: 301 } },
+  // Built for Business became the agencies page
   '/built-for-business': { redirect: { to: '/built-for/agencies', statusCode: 301 } },
   // Why CWA became the comparison page
   '/why-cwa': { redirect: { to: '/compare', statusCode: 301 } },
