@@ -200,7 +200,7 @@ questions:
         component once an editor clicks **Publish now**. The rest of the page shows as usual.
     sources:
       - { kind: docs, page: /core-concepts/admin-panel, anchor: adding-a-component, sectionHash: 'sha256:1f351f6650fb73f7', title: 'The Admin Panel › Adding a Component' }
-      - { kind: docs, page: /core-concepts/admin-panel, anchor: the-manager-panel, sectionHash: 'sha256:a18a98a5e63aae13', title: 'The Admin Panel › The Manager Panel' }
+      - { kind: docs, page: /core-concepts/admin-panel, anchor: the-manager-panel, sectionHash: 'sha256:bbbe9b591bace6ba', title: 'The Admin Panel › The Manager Panel' }
     author: llm-draft
 
   - id: nuxt.styling.global-element

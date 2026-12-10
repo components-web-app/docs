@@ -91,7 +91,7 @@ questions:
       - kind: docs
         page: /nuxt-module/cwa-layer/admin-panel
         anchor: edit-mode
-        sectionHash: sha256:7f049620c201866b
+        sectionHash: sha256:9840b687b30d6355
         title: Admin Panel Reference › Edit Mode
       - kind: docs
         page: /nuxt-module/building-your-ui/creating-components
@@ -148,7 +148,7 @@ questions:
       - kind: docs
         page: /nuxt-module/cwa-layer/admin-panel
         anchor: edit-mode
-        sectionHash: sha256:7f049620c201866b
+        sectionHash: sha256:9840b687b30d6355
         title: Admin Panel Reference › Edit Mode
       - kind: docs
         page: /nuxt-module/component-helpers/images-and-uploads
@@ -199,7 +199,7 @@ questions:
       - kind: docs
         page: /nuxt-module/cwa-layer/admin-panel
         anchor: edit-mode
-        sectionHash: sha256:7f049620c201866b
+        sectionHash: sha256:9840b687b30d6355
         title: Admin Panel Reference › Edit Mode
       - kind: docs
         page: /nuxt-module/component-helpers/rich-text-editor
@@ -477,7 +477,7 @@ questions:
       - kind: docs
         page: /nuxt-module/module-setup
         anchor: typescript-support
-        sectionHash: sha256:c73f4bfc00cba9b6
+        sectionHash: sha256:c5c16421cbfb93de
         title: Module Setup › TypeScript Support
       - kind: docs
         page: /core-concepts/components
@@ -540,7 +540,7 @@ questions:
       - kind: docs
         page: /nuxt-module/module-setup
         anchor: typescript-support
-        sectionHash: sha256:c73f4bfc00cba9b6
+        sectionHash: sha256:c5c16421cbfb93de
         title: Module Setup › TypeScript Support
       - kind: docs
         page: /guides/your-first-page-template
@@ -605,7 +605,7 @@ questions:
       - kind: docs
         page: /nuxt-module/module-setup
         anchor: typescript-support
-        sectionHash: sha256:c73f4bfc00cba9b6
+        sectionHash: sha256:c5c16421cbfb93de
         title: Module Setup › TypeScript Support
       - kind: docs
         page: /guides/your-first-component
@@ -1057,7 +1057,7 @@ questions:
       - kind: docs
         page: /nuxt-module/composables/component/use-cwa-component
         anchor: return-values
-        sectionHash: sha256:a5a36a9138c28cf6
+        sectionHash: sha256:33fbf4db1727a24a
         title: useCwaComponent › Return Values
       - kind: docs
         page: /core-concepts/components
@@ -1121,7 +1121,7 @@ questions:
       - kind: docs
         page: /nuxt-module/composables/component/use-cwa-component
         anchor: return-values
-        sectionHash: sha256:a5a36a9138c28cf6
+        sectionHash: sha256:33fbf4db1727a24a
         title: useCwaComponent › Return Values
       - kind: docs
         page: /guides/your-first-component
@@ -1175,7 +1175,7 @@ questions:
       - kind: docs
         page: /nuxt-module/composables/component/use-cwa-component
         anchor: return-values
-        sectionHash: sha256:a5a36a9138c28cf6
+        sectionHash: sha256:33fbf4db1727a24a
         title: useCwaComponent › Return Values
       - kind: docs
         page: /guides/alternative-ui-variants

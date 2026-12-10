@@ -51,7 +51,7 @@ questions:
       - kind: docs
         page: /nuxt-module/composables/component/use-cwa-component
         anchor: return-values
-        sectionHash: sha256:a5a36a9138c28cf6
+        sectionHash: sha256:33fbf4db1727a24a
         title: useCwaComponent › Return Values
       - kind: docs
         page: /guides/alternative-ui-variants
@@ -104,7 +104,7 @@ questions:
       - kind: docs
         page: /nuxt-module/composables/component/use-cwa-component
         anchor: return-values
-        sectionHash: sha256:a5a36a9138c28cf6
+        sectionHash: sha256:33fbf4db1727a24a
         title: useCwaComponent › Return Values
       - kind: docs
         page: /nuxt-module/building-your-ui/creating-components
@@ -151,7 +151,7 @@ questions:
       - kind: docs
         page: /nuxt-module/composables/component/use-cwa-component
         anchor: return-values
-        sectionHash: sha256:a5a36a9138c28cf6
+        sectionHash: sha256:33fbf4db1727a24a
         title: useCwaComponent › Return Values
       - kind: docs
         page: /nuxt-module/composables/component/use-cwa-component

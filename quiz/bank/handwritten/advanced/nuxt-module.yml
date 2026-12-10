@@ -358,7 +358,7 @@ questions:
         d: On a full page load the server fetches them, and hydration doesn't fetch the route again.
     sources:
       - { kind: docs, page: /nuxt-module/cwa-api/auth, anchor: init, sectionHash: 'sha256:45a1911cd45c6801', title: 'cwa.auth › init()' }
-      - { kind: docs, page: /nuxt-module/component-helpers/real-time-updates, anchor: no-front-end-code-needed, sectionHash: 'sha256:6426c35789c9055b', title: 'Real-Time Updates in Components › No Front-End Code Needed' }
+      - { kind: docs, page: /nuxt-module/component-helpers/real-time-updates, anchor: no-front-end-code-needed, sectionHash: 'sha256:004087a724593437', title: 'Real-Time Updates in Components › No Front-End Code Needed' }
       - { kind: docs, page: /nuxt-module/cwa-layer/admin-panel, anchor: admin-routes, sectionHash: 'sha256:1de3b00803312e79', title: 'Admin Panel Reference › Admin Routes' }
     author: llm-draft
 

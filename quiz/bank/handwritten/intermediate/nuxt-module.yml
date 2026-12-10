@@ -243,7 +243,7 @@ questions:
         Pass the component's `iri`. A nested group resolves its `location` to the component's published IRI
         itself, so you rarely need `publishedIri`.
     sources:
-      - { kind: docs, page: /nuxt-module/composables/component/use-cwa-component, anchor: return-values, sectionHash: 'sha256:a5a36a9138c28cf6', title: 'useCwaComponent › Return Values' }
+      - { kind: docs, page: /nuxt-module/composables/component/use-cwa-component, anchor: return-values, sectionHash: 'sha256:33fbf4db1727a24a', title: 'useCwaComponent › Return Values' }
     author: llm-draft
 
   - id: nuxt.component.resource-states
@@ -624,5 +624,5 @@ questions:
         Once the page has hydrated, the module loads its Mercure client and opens one `EventSource` to
         `MERCURE_PUBLIC_URL`. The client isn't in a visitor's entry bundle, and navigation never waits for it.
     sources:
-      - { kind: docs, page: /nuxt-module/component-helpers/real-time-updates, anchor: no-front-end-code-needed, sectionHash: 'sha256:6426c35789c9055b', title: 'Real-Time Updates in Components › No Front-End Code Needed' }
+      - { kind: docs, page: /nuxt-module/component-helpers/real-time-updates, anchor: no-front-end-code-needed, sectionHash: 'sha256:004087a724593437', title: 'Real-Time Updates in Components › No Front-End Code Needed' }
     author: llm-draft

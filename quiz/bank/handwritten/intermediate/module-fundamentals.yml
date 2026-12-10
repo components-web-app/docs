@@ -160,7 +160,7 @@ questions:
         `collectionItems` holds the response's `member` array. Each item is a raw API resource, so its fields
         are read directly, not through `data`.
     sources:
-      - { kind: docs, page: /nuxt-module/composables/component/use-cwa-component, anchor: withcollection, sectionHash: 'sha256:adb42ca3866b32b3', title: 'useCwaComponent › withCollection()' }
+      - { kind: docs, page: /nuxt-module/composables/component/use-cwa-component, anchor: withcollection, sectionHash: 'sha256:dbc76511b6e8ce89', title: 'useCwaComponent › withCollection()' }
     author: llm-draft
 
   - id: nuxt.collection.query-change-page
@@ -185,10 +185,10 @@ questions:
     answer:
       correct: c
       explanation: >-
-        The collection fetches again whenever the URL query changes, and returns to page 1 when anything other
-        than `page` or `perPage` changes.
+        The sort is one of the query parameters the API lists for the collection, so the collection fetches
+        again when it changes, and returns to page 1 because it isn't `page` or `perPage`.
     sources:
-      - { kind: docs, page: /nuxt-module/composables/component/use-cwa-component, anchor: withcollection, sectionHash: 'sha256:adb42ca3866b32b3', title: 'useCwaComponent › withCollection()' }
+      - { kind: docs, page: /nuxt-module/composables/component/use-cwa-component, anchor: withcollection, sectionHash: 'sha256:dbc76511b6e8ce89', title: 'useCwaComponent › withCollection()' }
     author: llm-draft
 
   - id: nuxt.collection.link-without-route
