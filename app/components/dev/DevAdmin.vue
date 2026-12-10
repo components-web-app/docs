@@ -20,19 +20,19 @@ const props = defineProps<{
   json?: CodeSample
 }>()
 const at = (ms: number) => props.t >= ms
-// The publish step's recordings: both 14s, on the same clock; the visitor's window from 8.6s
 const { baseURL } = useRuntimeConfig().app
 const clip = (name: string) => withBase(`/clips/${name}`, baseURL)
-const VISITOR = 8600
-const CLIP_END = 14
 const videos = useTemplateRef<HTMLVideoElement[]>('videos')
 const still = computed(() => props.t >= 1e9)
+// The scene recorded from the Cheese & Co app, if it is: its window's clip, the visitor's too (same clock), when the visitor's window comes in
+const recorded = computed(() => RECORDED[props.step])
 // Each recording shows the step's moment: its time follows `t`, forwards or back
 watchEffect(() => {
-  if (props.step !== 'publish' || still.value) {
+  const take = recorded.value
+  if (!take || still.value) {
     return
   }
-  const time = Math.min(CLIP_END - 0.05, Math.max(0, props.t / 1000))
+  const time = Math.min(take.seconds - 0.05, Math.max(0, props.t / 1000))
   for (const video of videos.value ?? []) {
     if (Math.abs(video.currentTime - time) > 1 / 30) {
       video.currentTime = time
@@ -68,7 +68,10 @@ const page = computed(() => product.value
   : { path: '/cheeses', title: 'Our cheeses' })
 
 const scene = computed<Scene>(() => {
-  if (props.step === 'json') {
+  if (props.step === 'json' || (recorded.value && props.step !== 'publish')) {
+    if (recorded.value) {
+      return { clicks: [], editing: true, text: '' }
+    }
     return { clicks: [], editing: false, text: OLD_TEXT }
   }
   if (props.step === 'inline') {
@@ -114,9 +117,9 @@ const scene = computed<Scene>(() => {
       text: OLD_TEXT
     }
   }
-  // Two recordings on one clock: the client retypes the draft and publishes it, then (from VISITOR) the
-  // visitor's window, where the page says it's outdated until they update it
-  return { clicks: [], editing: true, visitor: at(VISITOR), text: '' }
+  // A recorded scene: the clip plays it; from the take's `visitor`, the visitor's window is in view
+  const take = recorded.value!
+  return { clicks: [], editing: true, visitor: take.visitor !== undefined && at(take.visitor), text: '' }
 })
 
 const clicking = computed(() => scene.value.clicks.some(ms => props.t >= ms && props.t < ms + 260))
@@ -147,17 +150,17 @@ onBeforeUnmount(() => observer?.disconnect())
   <div
     ref="root"
     class="ds-admin"
-    :class="{ 'ds-two': step === 'publish', 'ds-at-visitor': scene.visitor }"
+    :class="{ 'ds-two': !!recorded?.visitorFile, 'ds-at-visitor': scene.visitor }"
     aria-hidden="true"
   >
     <div class="ds-track">
       <div
-        v-for="who in step === 'publish' ? ['editor', 'visitor'] as const : ['editor'] as const"
+        v-for="who in recorded?.visitorFile ? ['editor', 'visitor'] as const : ['editor'] as const"
         :key="who"
         class="ds-device"
       >
         <small
-          v-if="step === 'publish'"
+          v-if="recorded?.visitorFile"
           class="ds-who"
           :class="`ds-who-${who}`"
         >{{ who === 'editor' ? labels.editor : labels.visitor }}</small>
@@ -182,7 +185,7 @@ onBeforeUnmount(() => observer?.disconnect())
               :class="`c${part[1]}`"
             >{{ part[0] }}</i><template v-else>{{ part[0] }}</template></template></span></code></pre>
             <video
-              v-else-if="step === 'publish'"
+              v-else-if="recorded"
               ref="videos"
               class="ds-clip"
               muted
@@ -190,8 +193,8 @@ onBeforeUnmount(() => observer?.disconnect())
               preload="auto"
               width="1280"
               height="800"
-              :src="still ? undefined : clip(`dev-publish-${who}.mp4`)"
-              :poster="clip(`dev-publish-${who}-${still ? 'end' : 'start'}.webp`)"
+              :src="still ? undefined : clip(`${who === 'visitor' ? recorded.visitorFile : recorded.file}.mp4`)"
+              :poster="clip(`${who === 'visitor' ? recorded.visitorFile : recorded.file}-${still ? 'end' : 'start'}.webp`)"
             />
             <template v-else>
               <div

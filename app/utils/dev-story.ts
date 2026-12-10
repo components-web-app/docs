@@ -312,8 +312,19 @@ export function storyLines(samples: Record<string, { text: string }> | undefined
   }))
 }
 
-/** How long each of DevAdmin.vue's scenes takes to play out, in ms of its `t` */
-export const ADMIN_END = { json: 800, inline: 3600, add: 2400, style: 4800, publish: 14000 } as const
+/*
+ * The scenes recorded from the Cheese & Co app (public/clips, 1280 wide, a keyframe every 4 frames so
+ * they scrub): the clip, how long it is, and for two windows, the visitor's clip on the same clock and
+ * when (ms) the visitor's window comes in. A scene without a recording is drawn in HTML.
+ */
+export const RECORDED: Partial<Record<'json' | 'inline' | 'add' | 'style' | 'publish', { file: string, seconds: number, visitorFile?: string, visitor?: number }>> = {
+  publish: { file: 'dev-publish-editor', seconds: 14, visitorFile: 'dev-publish-visitor', visitor: 8600 }
+}
+
+/** How long each of DevAdmin.vue's scenes takes to play out, in ms of its `t`: a recorded one, its clip */
+type Scene = 'json' | 'inline' | 'add' | 'style' | 'publish'
+const DRAWN: Record<Scene, number> = { json: 800, inline: 3600, add: 2400, style: 4800, publish: 0 }
+export const ADMIN_END = Object.fromEntries(Object.entries(DRAWN).map(([scene, ms]) => [scene, (RECORDED[scene as Scene]?.seconds ?? ms / 1000) * 1000])) as Record<Scene, number>
 
 /*
  * The story's chapters: the steps that share one pinned screen. A step with an `after` line ends its
