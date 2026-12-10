@@ -51,10 +51,10 @@ story:
       after: Now your component is <em>ready for your client to add.</em>
     - title: Add a style
       text: Add a line to <code>styles</code> and it’s in the Style menu. Your client picks it, the Suluguni page’s sign changes, and they save it as a draft.
-      after: Your client just <em>restyled it.</em>
+      after: Adding preset styles is <em>that easy.</em>
     - title: Draft, then publish
-      text: You wrote none of this. Your client’s changes stay a draft until they press Publish now. Visitors already on the page are told there’s a new version.
-      after: That’s the <em>whole component.</em>
+      text: You wrote none of this. Your client edits the component as a draft, and when they’re ready they publish it. Visitors already on the page are told straight away, and can load the new version.
+      after: Your component, <em>supercharged.</em>
 
 # After the story, an overview (DevZoom.vue): a small site, file by file, beside what each file makes
 zoom:
