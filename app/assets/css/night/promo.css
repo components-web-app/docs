@@ -493,26 +493,14 @@
     object-fit: cover;
     background: var(--cwa-panel);
   }
+  /* The clip's button (HomePlayButton): 8px under it at the right, in room kept below the clip */
+  .clip {
+    margin-bottom: 52px;
+  }
   .pp {
     position: absolute;
-    right: 16px;
-    bottom: 16px;
-    width: 44px;
-    height: 44px;
-    padding: 12px;
-    border-radius: 50%;
-    background: rgb(5 5 4 / .72);
-  }
-  .pp svg {
-    width: 20px;
-    height: 20px;
-    fill: var(--cwa-text);
-  }
-  .pp:hover {
-    background: rgb(5 5 4 / .92);
-  }
-  .pp:hover svg {
-    fill: var(--cwa-teal);
+    top: calc(100% + 8px);
+    right: 0;
   }
 
   /* Tabs: text, equal width, a 2px teal underline under the open one */
@@ -1641,12 +1629,12 @@
       max-width: none;
       margin: 0 calc(var(--side) * -1);
     }
+    :is(.top, .feat, .ghead) .clip {
+      margin-bottom: 52px;
+    }
+    /* full width: the button stays inside the page's side margin */
     :is(.top, .feat, .ghead) .clip .pp {
       right: var(--side);
-    }
-    .pp {
-      right: 12px;
-      bottom: 12px;
     }
     &.tall-clips .clip video {
       aspect-ratio: 4 / 5;

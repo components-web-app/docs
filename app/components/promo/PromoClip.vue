@@ -91,7 +91,7 @@ onBeforeUnmount(() => stop?.())
       @ended="end"
     />
     <HomePlayButton
-      class="pp"
+      class="cwa-play pp"
       :state="state"
       :name="name"
       @click="toggle"
