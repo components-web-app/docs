@@ -166,7 +166,7 @@ const working = computed(() => !['term', 'lit'].includes(screen.value))
 
 /*
  * Lines left to write: the code steps' new lines, counted from the same files the editor types. The
- * title's "21 lines of code" leaves it as the reader scrolls on, shrinking to a counter above the
+ * title's "{n} lines of code" leaves it as the reader scrolls on, shrinking to a counter above the
  * screen, which counts down as each step's code is written. At 0 it pops, and it fades out as the
  * screen leaves after the last step.
  */

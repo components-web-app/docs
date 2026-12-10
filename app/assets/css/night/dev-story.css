@@ -1463,7 +1463,7 @@
 }
 
 /*
- * The counter (DevStory.vue): it starts over the title's "21 lines of code", travels to just above the
+ * The counter (DevStory.vue): it starts over the title's "{n} lines of code", travels to just above the
  * screen and counts down there. It rides in the screen's stage, its bottom a row-gap above the screen;
  * the script moves it from the title and pops it at 0.
  */
