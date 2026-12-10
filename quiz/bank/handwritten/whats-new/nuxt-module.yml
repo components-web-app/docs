@@ -57,9 +57,9 @@ questions:
       correct: c
       explanation: >-
         The module holds `page:loading:end` until the new CWA page shows, so the loading bar finishes and the page
-        scrolls to the top then. Pages with `cwa: { disabled: true }` are never held.
+        scrolls to the top then. Your own pages, which load no CWA page, are never held.
     sources:
-      - { kind: docs, page: /nuxt-module/building-your-ui/creating-page-templates, anchor: loading-bar, sectionHash: 'sha256:755a5d7309dea992', title: 'Page Templates › Loading Bar' }
+      - { kind: docs, page: /nuxt-module/building-your-ui/creating-page-templates, anchor: loading-bar, sectionHash: 'sha256:25b667cbdd41c32a', title: 'Page Templates › Loading Bar' }
     author: llm-draft
 
   - id: nuxt.seo.og-image-secret

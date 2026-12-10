@@ -92,8 +92,9 @@ mistakes:
     readMore: { page: /core-concepts/dynamic-pages, anchor: reading-pagedata-in-your-vue-component }
     limit: 3
 
+  # Retired: module 2.0.0-alpha.45 (#565) removed cwa.disabled; an app's own pages ask the API for no route.
   - id: cwa-disabled-false
-    status: live
+    status: retired
     title: A page of your own with CWA route fetching left on
     level: intermediate
     area: nuxt-module

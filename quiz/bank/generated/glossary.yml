@@ -163,12 +163,13 @@ questions:
     answer:
       correct: c
       explanation: The link from a URL path, such as `/about-us`, to the page or page data item shown there. A route
-        can also redirect to another route, and can have a go-live date. See [Routes](/api/routes).
+        can also redirect to another route, and can have a go-live date and an end date. See
+        [Routes](/api/routes).
     sources:
       - kind: docs
         page: /core-concepts/glossary
         anchor: route
-        sectionHash: sha256:b84f573f56eaabd1
+        sectionHash: sha256:7d38807449dbca10
         title: Glossary › Route
     generator:
       name: glossary

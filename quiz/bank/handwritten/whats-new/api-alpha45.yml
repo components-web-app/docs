@@ -29,5 +29,5 @@ questions:
         A path containing whitespace, `?` or `#` is a 422 on `path` wherever a path is written, and the API
         never tidies it for you. A path already stored isn't checked again until it changes.
     sources:
-      - { kind: docs, page: /api/routes, anchor: the-route-resource, sectionHash: 'sha256:352ba9b06b54e154', title: 'Routes › The Route Resource' }
+      - { kind: docs, page: /api/routes, anchor: the-route-resource, sectionHash: 'sha256:31faeb87c2090b99', title: 'Routes › The Route Resource' }
     author: llm-draft

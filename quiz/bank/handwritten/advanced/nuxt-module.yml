@@ -27,7 +27,7 @@ questions:
       optionNotes:
         a: One hour applies only when no API response supplies a lifetime.
     sources:
-      - { kind: docs, page: /nuxt-module/page-caching, anchor: how-long-a-page-is-kept, sectionHash: 'sha256:90268fa8995702d2', title: 'Page Caching › How Long a Page Is Kept' }
+      - { kind: docs, page: /nuxt-module/page-caching, anchor: how-long-a-page-is-kept, sectionHash: 'sha256:b5d720b0d4a95b63', title: 'Page Caching › How Long a Page Is Kept' }
     author: llm-draft
 
   - id: nuxt.page-cache.max-age-zero
@@ -80,7 +80,7 @@ questions:
         third-party fetch is never purged, so with the default lifetime it can stay for up to a year.
         `sharedMaxAge` caps every page.
     sources:
-      - { kind: docs, page: /nuxt-module/page-caching, anchor: how-long-a-page-is-kept, sectionHash: 'sha256:90268fa8995702d2', title: 'Page Caching › How Long a Page Is Kept' }
+      - { kind: docs, page: /nuxt-module/page-caching, anchor: how-long-a-page-is-kept, sectionHash: 'sha256:b5d720b0d4a95b63', title: 'Page Caching › How Long a Page Is Kept' }
     author: llm-draft
 
   - id: nuxt.page-cache.unpublished-component
@@ -110,7 +110,7 @@ questions:
     author: llm-draft
 
   - id: nuxt.setup.load-by-iri-public
-    version: 3
+    version: 4
     status: live
     level: advanced
     area: nuxt-module
@@ -122,7 +122,7 @@ questions:
       Test the page as a signed-out visitor: users who pass `routable_security` can read the CWA page anyway,
       so an admin session hides the `401`.
     options:
-      - { id: a, text: 'Add `cwa: { disabled: true }` to the Nuxt page''s meta' }
+      - { id: a, text: 'Add `cwa: { layout: ''main'' }` to the Nuxt page''s meta' }
       - { id: b, text: Request the page with `?published=true` }
       - { id: c, text: Add a `route_security` rule for its path }
       - { id: d, text: Turn on **Public without a route** for the CWA page }
@@ -132,14 +132,17 @@ questions:
         A page without a route is private under `routable_security`, so visitors get a `401`. The flag,
         `isReachableWithoutRoute`, makes it readable as though a live route reached it.
       optionNotes:
-        a: A page that loads a CWA page by IRI must leave `disabled` off.
+        a: '`cwa.layout` loads a CWA layout around a page. It doesn''t change who can read the CWA page.'
     sources:
       - { kind: docs, page: /nuxt-module/module-setup, anchor: load-a-cwa-page-by-iri, sectionHash: 'sha256:aca777ce426bdb22', title: 'Module Setup › Load a CWA Page by IRI' }
     author: llm-draft
 
   - id: nuxt.setup.own-pages-error
     version: 1
-    status: live
+    status: retired
+    retired:
+      reason: "superseded: from @cwa/nuxt 2.0.0-alpha.45 (#565) an app's own pages ask the API for no route, and cwa.disabled is gone"
+    until: [{ repo: cwa-nuxt-module, version: '2.0.0-alpha.45' }]
     level: advanced
     area: nuxt-module
     tags: [module-setup]

@@ -65,7 +65,7 @@ questions:
         `<CwaSignIn />` holds the whole sign-in: the password, the two-factor code and its setup, the provider
         buttons and the return from a provider. To build every step yourself, use `useCwaLogin`'s `step`.
     sources:
-      - { kind: docs, page: /nuxt-module/authentication, anchor: the-sign-in-component, sectionHash: 'sha256:9ca847c7a9378fb2', title: 'Front-End Authentication › The Sign-In Component' }
+      - { kind: docs, page: /nuxt-module/authentication, anchor: the-sign-in-component, sectionHash: 'sha256:ef27d284fdcb9cfe', title: 'Front-End Authentication › The Sign-In Component' }
     author: llm-draft
 
   - id: nuxt.auth.sign-in-event-provider
@@ -96,6 +96,6 @@ questions:
         login page, so the component's `signed-in` event doesn't hear it. The `cwa:auth:signed-in` hook is
         called once for every sign-in, on whichever page the user returns to.
     sources:
-      - { kind: docs, page: /nuxt-module/authentication, anchor: the-sign-in-component, sectionHash: 'sha256:9ca847c7a9378fb2', title: 'Front-End Authentication › The Sign-In Component' }
+      - { kind: docs, page: /nuxt-module/authentication, anchor: the-sign-in-component, sectionHash: 'sha256:ef27d284fdcb9cfe', title: 'Front-End Authentication › The Sign-In Component' }
       - { kind: docs, page: /extending-the-cwa/auth-events, anchor: when-each-is-called, sectionHash: 'sha256:e747cb69bbabdfc4', title: 'Sign-In and Sign-Out Events › When Each Is Called' }
     author: llm-draft

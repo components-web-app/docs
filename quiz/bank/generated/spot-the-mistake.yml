@@ -466,226 +466,6 @@ questions:
     generator:
       name: spot-the-mistake
       ref: script-dollar-cwa
-  - id: gen.mistake.cwa-disabled-false.1
-    version: 1
-    status: live
-    level: intermediate
-    area: nuxt-module
-    tags:
-      - module-setup
-    type: spot-the-mistake
-    family: mistake:cwa-disabled-false
-    prompt: One line in this code is wrong. Click it.
-    why: "You'll meet this the first time you add a plain Nuxt page, such as a contact or account page: it shows
-      the error page instead of your content."
-    code:
-      lang: vue
-      text: |-
-        <!-- app/app/pages/status.vue -->
-        <script setup lang="ts">
-        definePageMeta({
-            cwa: { disabled: false }
-        })
-        </script>
-    answer:
-      line: 4
-      fix: "    cwa: { disabled: true }"
-      explanation: "Every page of your own that isn't CWA content must set `cwa: { disabled: true }`. Otherwise the
-        route middleware asks the API for a route at the page's path, finds none, and shows the error page."
-    sources:
-      - kind: docs
-        page: /nuxt-module/module-setup
-        anchor: disable-cwa-route-fetching
-        sectionHash: sha256:77a3225a04f34a98
-        title: Module Setup › Disable CWA Route Fetching
-        block: 0
-        blockHash: sha256:c7106abaf1cdaca5
-    generator:
-      name: spot-the-mistake
-      ref: cwa-disabled-false
-  - id: gen.mistake.cwa-disabled-false.2
-    version: 2
-    status: live
-    level: intermediate
-    area: nuxt-module
-    tags:
-      - module-setup
-    type: spot-the-mistake
-    family: mistake:cwa-disabled-false
-    prompt: One line in this code is wrong. Click it.
-    why: "You'll meet this the first time you add a plain Nuxt page, such as a contact or account page: it shows
-      the error page instead of your content."
-    code:
-      lang: vue
-      text: |-
-        <script setup lang="ts">
-        definePageMeta({
-            layout: 'cwa-root-layout',
-            cwa: { disabled: false }
-        })
-        </script>
-    answer:
-      line: 4
-      fix: "    cwa: { disabled: true }"
-      explanation: "Every page of your own that isn't CWA content must set `cwa: { disabled: true }`. Otherwise the
-        route middleware asks the API for a route at the page's path, finds none, and shows the error page."
-    sources:
-      - kind: docs
-        page: /nuxt-module/module-setup
-        anchor: disable-cwa-route-fetching
-        sectionHash: sha256:77a3225a04f34a98
-        title: Module Setup › Disable CWA Route Fetching
-      - kind: docs
-        page: /nuxt-module/module-setup
-        anchor: use-the-cwa-root-layout-on-your-own-page
-        sectionHash: sha256:b0c7167c6d88bb4b
-        title: Module Setup › Use the CWA Root Layout on Your Own Page
-        block: 0
-        blockHash: sha256:fedc5347071c40db
-    generator:
-      name: spot-the-mistake
-      ref: cwa-disabled-false
-  - id: gen.mistake.cwa-disabled-false.3
-    version: 2
-    status: live
-    level: intermediate
-    area: nuxt-module
-    tags:
-      - module-setup
-    type: spot-the-mistake
-    family: mistake:cwa-disabled-false
-    prompt: One line in this code is wrong. Click it.
-    why: "You'll meet this the first time you add a plain Nuxt page, such as a contact or account page: it shows
-      the error page instead of your content."
-    code:
-      lang: vue
-      text: |-
-        <!-- app/app/pages/verify-email/[username]/[token].vue -->
-        <script setup lang="ts">
-        definePageMeta({ cwa: { disabled: false } })
-        const { verifyEmail, submitting, success, error } = useCwaVerifyEmail()
-        onMounted(() => verifyEmail())
-        </script>
-
-        <template>
-          <p v-if="submitting">Verifying…</p>
-          <p v-else-if="success">Your email address is verified.</p>
-          <p v-else-if="error">{{ error }}</p>
-        </template>
-    answer:
-      line: 3
-      fix: "definePageMeta({ cwa: { disabled: true } })"
-      explanation: "Every page of your own that isn't CWA content must set `cwa: { disabled: true }`. Otherwise the
-        route middleware asks the API for a route at the page's path, finds none, and shows the error page."
-    sources:
-      - kind: docs
-        page: /nuxt-module/module-setup
-        anchor: disable-cwa-route-fetching
-        sectionHash: sha256:77a3225a04f34a98
-        title: Module Setup › Disable CWA Route Fetching
-      - kind: docs
-        page: /nuxt-module/composables/auth/use-verify-email
-        anchor: example
-        sectionHash: sha256:bdb04ee026c4df3e
-        title: useCwaVerifyEmail › Example
-        block: 0
-        blockHash: sha256:1135a845db08e5d0
-    generator:
-      name: spot-the-mistake
-      ref: cwa-disabled-false
-  - id: gen.mistake.cwa-disabled-false.4
-    version: 2
-    status: live
-    level: intermediate
-    area: nuxt-module
-    tags:
-      - module-setup
-    type: spot-the-mistake
-    family: mistake:cwa-disabled-false
-    prompt: One line in this code is wrong. Click it.
-    why: "You'll meet this the first time you add a plain Nuxt page, such as a contact or account page: it shows
-      the error page instead of your content."
-    code:
-      lang: ts
-      text: |-
-        // app/app/pages/account.vue
-        definePageMeta({
-            middleware: 'cwa-auth',
-            cwa: { disabled: false },
-        })
-    answer:
-      line: 4
-      fix: "    cwa: { disabled: true },"
-      explanation: "Every page of your own that isn't CWA content must set `cwa: { disabled: true }`. Otherwise the
-        route middleware asks the API for a route at the page's path, finds none, and shows the error page."
-    sources:
-      - kind: docs
-        page: /nuxt-module/module-setup
-        anchor: disable-cwa-route-fetching
-        sectionHash: sha256:77a3225a04f34a98
-        title: Module Setup › Disable CWA Route Fetching
-      - kind: docs
-        page: /nuxt-module/authentication
-        anchor: protecting-pages
-        sectionHash: sha256:e688323b2be1b544
-        title: Front-End Authentication › Protecting Pages
-        block: 0
-        blockHash: sha256:631e4bb611a3587a
-    generator:
-      name: spot-the-mistake
-      ref: cwa-disabled-false
-  - id: gen.mistake.cwa-disabled-false.5
-    version: 2
-    status: live
-    level: intermediate
-    area: nuxt-module
-    tags:
-      - module-setup
-    type: spot-the-mistake
-    family: mistake:cwa-disabled-false
-    prompt: One line in this code is wrong. Click it.
-    why: "You'll meet this the first time you add a plain Nuxt page, such as a contact or account page: it shows
-      the error page instead of your content."
-    code:
-      lang: vue
-      text: |-
-        <!-- app/app/pages/login.vue -->
-        <template>
-            <main class="sign-in-page">
-                <CwaSignIn>
-                    <template #header>
-                        <img src="/logo.svg" alt="Our shop" width="36" height="36">
-                    </template>
-                </CwaSignIn>
-            </main>
-        </template>
-
-        <script setup lang="ts">
-        definePageMeta({
-            cwa: { disabled: false },
-        })
-        </script>
-    answer:
-      line: 14
-      fix: "    cwa: { disabled: true },"
-      explanation: "Every page of your own that isn't CWA content must set `cwa: { disabled: true }`. Otherwise the
-        route middleware asks the API for a route at the page's path, finds none, and shows the error page."
-    sources:
-      - kind: docs
-        page: /nuxt-module/module-setup
-        anchor: disable-cwa-route-fetching
-        sectionHash: sha256:77a3225a04f34a98
-        title: Module Setup › Disable CWA Route Fetching
-      - kind: docs
-        page: /nuxt-module/authentication
-        anchor: customising-the-login-page
-        sectionHash: sha256:03d2f61cf539fe23
-        title: Front-End Authentication › Customising the Login Page
-        block: 0
-        blockHash: sha256:1a4e6c6d87491f65
-    generator:
-      name: spot-the-mistake
-      ref: cwa-disabled-false
   - id: gen.mistake.subpath-import.1
     version: 2
     status: live
@@ -1267,7 +1047,7 @@ questions:
       - kind: docs
         page: /api/data-fixtures/builder-reference
         anchor: pagebuilder-from-cwa-page
-        sectionHash: sha256:fbdb6382ed975afa
+        sectionHash: sha256:19bbbd1d84a4b980
         title: Builder Reference › PageBuilder — from $cwa->page()
       - kind: docs
         page: /api/data-fixtures/writing-a-scaffold
@@ -1307,12 +1087,12 @@ questions:
       - kind: docs
         page: /api/data-fixtures/builder-reference
         anchor: pagebuilder-from-cwa-page
-        sectionHash: sha256:fbdb6382ed975afa
+        sectionHash: sha256:19bbbd1d84a4b980
         title: Builder Reference › PageBuilder — from $cwa->page()
       - kind: docs
         page: /api/data-fixtures/builder-reference
         anchor: pagedatabuilder-from-cwa-pagedata
-        sectionHash: sha256:47d1c5c75e9642c7
+        sectionHash: sha256:b483952e5850ee4d
         title: Builder Reference › PageDataBuilder — from $cwa->pageData()
         block: 1
         blockHash: sha256:af420ca9b5622e29
@@ -2198,6 +1978,236 @@ questions:
     generator:
       name: spot-the-mistake
       ref: publish-group-name
+  - id: gen.mistake.cwa-disabled-false.1
+    version: 1
+    status: retired
+    level: intermediate
+    area: nuxt-module
+    tags:
+      - module-setup
+    family: mistake:cwa-disabled-false
+    prompt: One line in this code is wrong. Click it.
+    why: "You'll meet this the first time you add a plain Nuxt page, such as a contact or account page: it shows
+      the error page instead of your content."
+    sources:
+      - kind: docs
+        page: /nuxt-module/module-setup
+        anchor: disable-cwa-route-fetching
+        sectionHash: sha256:77a3225a04f34a98
+        title: Module Setup › Disable CWA Route Fetching
+        block: 0
+        blockHash: sha256:c7106abaf1cdaca5
+    generator:
+      name: spot-the-mistake
+      ref: cwa-disabled-false
+    type: spot-the-mistake
+    code:
+      lang: vue
+      text: |-
+        <!-- app/app/pages/status.vue -->
+        <script setup lang="ts">
+        definePageMeta({
+            cwa: { disabled: false }
+        })
+        </script>
+    answer:
+      line: 4
+      fix: "    cwa: { disabled: true }"
+      explanation: "Every page of your own that isn't CWA content must set `cwa: { disabled: true }`. Otherwise the
+        route middleware asks the API for a route at the page's path, finds none, and shows the error page."
+    retired:
+      reason: "stale-source: the source block is gone or no longer matches the catalogue entry"
+  - id: gen.mistake.cwa-disabled-false.2
+    version: 2
+    status: retired
+    level: intermediate
+    area: nuxt-module
+    tags:
+      - module-setup
+    family: mistake:cwa-disabled-false
+    prompt: One line in this code is wrong. Click it.
+    why: "You'll meet this the first time you add a plain Nuxt page, such as a contact or account page: it shows
+      the error page instead of your content."
+    sources:
+      - kind: docs
+        page: /nuxt-module/module-setup
+        anchor: disable-cwa-route-fetching
+        sectionHash: sha256:77a3225a04f34a98
+        title: Module Setup › Disable CWA Route Fetching
+      - kind: docs
+        page: /nuxt-module/module-setup
+        anchor: use-the-cwa-root-layout-on-your-own-page
+        sectionHash: sha256:b0c7167c6d88bb4b
+        title: Module Setup › Use the CWA Root Layout on Your Own Page
+        block: 0
+        blockHash: sha256:fedc5347071c40db
+    generator:
+      name: spot-the-mistake
+      ref: cwa-disabled-false
+    type: spot-the-mistake
+    code:
+      lang: vue
+      text: |-
+        <script setup lang="ts">
+        definePageMeta({
+            layout: 'cwa-root-layout',
+            cwa: { disabled: false }
+        })
+        </script>
+    answer:
+      line: 4
+      fix: "    cwa: { disabled: true }"
+      explanation: "Every page of your own that isn't CWA content must set `cwa: { disabled: true }`. Otherwise the
+        route middleware asks the API for a route at the page's path, finds none, and shows the error page."
+    retired:
+      reason: "stale-source: the source block is gone or no longer matches the catalogue entry"
+  - id: gen.mistake.cwa-disabled-false.3
+    version: 2
+    status: retired
+    level: intermediate
+    area: nuxt-module
+    tags:
+      - module-setup
+    family: mistake:cwa-disabled-false
+    prompt: One line in this code is wrong. Click it.
+    why: "You'll meet this the first time you add a plain Nuxt page, such as a contact or account page: it shows
+      the error page instead of your content."
+    sources:
+      - kind: docs
+        page: /nuxt-module/module-setup
+        anchor: disable-cwa-route-fetching
+        sectionHash: sha256:77a3225a04f34a98
+        title: Module Setup › Disable CWA Route Fetching
+      - kind: docs
+        page: /nuxt-module/composables/auth/use-verify-email
+        anchor: example
+        sectionHash: sha256:bdb04ee026c4df3e
+        title: useCwaVerifyEmail › Example
+        block: 0
+        blockHash: sha256:1135a845db08e5d0
+    generator:
+      name: spot-the-mistake
+      ref: cwa-disabled-false
+    type: spot-the-mistake
+    code:
+      lang: vue
+      text: |-
+        <!-- app/app/pages/verify-email/[username]/[token].vue -->
+        <script setup lang="ts">
+        definePageMeta({ cwa: { disabled: false } })
+        const { verifyEmail, submitting, success, error } = useCwaVerifyEmail()
+        onMounted(() => verifyEmail())
+        </script>
+
+        <template>
+          <p v-if="submitting">Verifying…</p>
+          <p v-else-if="success">Your email address is verified.</p>
+          <p v-else-if="error">{{ error }}</p>
+        </template>
+    answer:
+      line: 3
+      fix: "definePageMeta({ cwa: { disabled: true } })"
+      explanation: "Every page of your own that isn't CWA content must set `cwa: { disabled: true }`. Otherwise the
+        route middleware asks the API for a route at the page's path, finds none, and shows the error page."
+    retired:
+      reason: "stale-source: the source block is gone or no longer matches the catalogue entry"
+  - id: gen.mistake.cwa-disabled-false.4
+    version: 2
+    status: retired
+    level: intermediate
+    area: nuxt-module
+    tags:
+      - module-setup
+    family: mistake:cwa-disabled-false
+    prompt: One line in this code is wrong. Click it.
+    why: "You'll meet this the first time you add a plain Nuxt page, such as a contact or account page: it shows
+      the error page instead of your content."
+    sources:
+      - kind: docs
+        page: /nuxt-module/module-setup
+        anchor: disable-cwa-route-fetching
+        sectionHash: sha256:77a3225a04f34a98
+        title: Module Setup › Disable CWA Route Fetching
+      - kind: docs
+        page: /nuxt-module/authentication
+        anchor: protecting-pages
+        sectionHash: sha256:e688323b2be1b544
+        title: Front-End Authentication › Protecting Pages
+        block: 0
+        blockHash: sha256:631e4bb611a3587a
+    generator:
+      name: spot-the-mistake
+      ref: cwa-disabled-false
+    type: spot-the-mistake
+    code:
+      lang: ts
+      text: |-
+        // app/app/pages/account.vue
+        definePageMeta({
+            middleware: 'cwa-auth',
+            cwa: { disabled: false },
+        })
+    answer:
+      line: 4
+      fix: "    cwa: { disabled: true },"
+      explanation: "Every page of your own that isn't CWA content must set `cwa: { disabled: true }`. Otherwise the
+        route middleware asks the API for a route at the page's path, finds none, and shows the error page."
+    retired:
+      reason: "stale-source: the source block is gone or no longer matches the catalogue entry"
+  - id: gen.mistake.cwa-disabled-false.5
+    version: 2
+    status: retired
+    level: intermediate
+    area: nuxt-module
+    tags:
+      - module-setup
+    family: mistake:cwa-disabled-false
+    prompt: One line in this code is wrong. Click it.
+    why: "You'll meet this the first time you add a plain Nuxt page, such as a contact or account page: it shows
+      the error page instead of your content."
+    sources:
+      - kind: docs
+        page: /nuxt-module/module-setup
+        anchor: disable-cwa-route-fetching
+        sectionHash: sha256:77a3225a04f34a98
+        title: Module Setup › Disable CWA Route Fetching
+      - kind: docs
+        page: /nuxt-module/authentication
+        anchor: customising-the-login-page
+        sectionHash: sha256:03d2f61cf539fe23
+        title: Front-End Authentication › Customising the Login Page
+        block: 0
+        blockHash: sha256:1a4e6c6d87491f65
+    generator:
+      name: spot-the-mistake
+      ref: cwa-disabled-false
+    type: spot-the-mistake
+    code:
+      lang: vue
+      text: |-
+        <!-- app/app/pages/login.vue -->
+        <template>
+            <main class="sign-in-page">
+                <CwaSignIn>
+                    <template #header>
+                        <img src="/logo.svg" alt="Our shop" width="36" height="36">
+                    </template>
+                </CwaSignIn>
+            </main>
+        </template>
+
+        <script setup lang="ts">
+        definePageMeta({
+            cwa: { disabled: false },
+        })
+        </script>
+    answer:
+      line: 14
+      fix: "    cwa: { disabled: true },"
+      explanation: "Every page of your own that isn't CWA content must set `cwa: { disabled: true }`. Otherwise the
+        route middleware asks the API for a route at the page's path, finds none, and shows the error page."
+    retired:
+      reason: "stale-source: the source block is gone or no longer matches the catalogue entry"
   - id: gen.mistake.static-layout-nuxt-name.1
     version: 1
     status: retired

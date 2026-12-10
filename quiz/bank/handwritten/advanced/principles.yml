@@ -116,8 +116,8 @@ questions:
         route going live can change pages that never mention it, such as a navigation menu, and no cache tag can
         express that. A page then inherits the lowest lifetime of the responses it used.
     sources:
-      - { kind: docs, page: /api/http-caching, anchor: scheduled-publication-and-cache-lifetime, sectionHash: 'sha256:c6db8175c896f86b', title: 'HTTP Caching › Scheduled Publication and Cache Lifetime' }
-      - { kind: docs, page: /nuxt-module/page-caching, anchor: how-long-a-page-is-kept, sectionHash: 'sha256:90268fa8995702d2', title: 'Page Caching › How Long a Page Is Kept' }
+      - { kind: docs, page: /api/http-caching, anchor: scheduled-publication-and-cache-lifetime, sectionHash: 'sha256:04204dca9b6bc8c8', title: 'HTTP Caching › Scheduled Publication and Cache Lifetime' }
+      - { kind: docs, page: /nuxt-module/page-caching, anchor: how-long-a-page-is-kept, sectionHash: 'sha256:b5d720b0d4a95b63', title: 'Page Caching › How Long a Page Is Kept' }
     author: llm-draft
 
   - id: api.real-time.failed-publish

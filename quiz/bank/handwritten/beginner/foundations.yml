@@ -561,7 +561,7 @@ questions:
         Draft and publish work per component. A whole page is held back by its route, which can be Live,
         Scheduled or Not live. Until it's live, visitors get a 404 while admins can still preview and edit it.
     sources:
-      - { kind: docs, page: /core-concepts/draft-and-publish, anchor: scheduling-a-whole-page, sectionHash: 'sha256:0e8734735db5dc19', title: 'Draft & Publish Workflow › Scheduling a Whole Page' }
+      - { kind: docs, page: /core-concepts/draft-and-publish, anchor: scheduling-a-whole-page, sectionHash: 'sha256:2ec1cae78d5b8f78', title: 'Draft & Publish Workflow › Scheduling a Whole Page' }
     author: llm-draft
 
   - id: core.draft.scheduled-component

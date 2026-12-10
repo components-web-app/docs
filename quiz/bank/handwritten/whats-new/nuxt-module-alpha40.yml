@@ -4,7 +4,7 @@
 
 questions:
   - id: nuxt.setup.cwa-layout-by-reference
-    version: 1
+    version: 2
     status: live
     level: intermediate
     area: nuxt-module
@@ -12,7 +12,7 @@ questions:
     type: multiple-choice
     difficulty: 3
     prompt: >-
-      A status page of your own sets `definePageMeta({ cwa: { disabled: true, layout: 'main' } })`. What does
+      A status page of your own sets `definePageMeta({ cwa: { layout: 'main' } })`. What does
       the module load for it?
     why: >-
       A page outside CWA can still show the site's header and footer, with the component groups editors fill.
@@ -21,7 +21,7 @@ questions:
       - { repo: api-components-bundle, version: 2.0.0-alpha.47 }
     options:
       - { id: a, text: 'The layout with `reference` `main`, and its groups' }
-      - { id: b, text: 'Nothing: `disabled` stops every CWA fetch' }
+      - { id: b, text: 'Nothing: a page of your own loads nothing from the API' }
       - { id: c, text: 'The route at the page''s path, then the `main` layout' }
       - { id: d, text: 'The Nuxt layout named `main`' }
     answer:
@@ -31,10 +31,10 @@ questions:
         server render and after each navigation, and fetches no route, page or manifest. If it can't be loaded,
         the default layout is shown with a warning.
       optionNotes:
-        b: '`layout` is the one fetch `disabled` allows.'
+        b: 'A page of your own loads no route, but `cwa.layout` asks for that one layout.'
         d: 'The Nuxt layout is the `layout` key outside `cwa`. This one is inside `cwa`.'
     sources:
-      - { kind: docs, page: /nuxt-module/module-setup, anchor: use-a-cwa-layout, sectionHash: 'sha256:57ed620099dc1561', title: 'Module Setup › Use a CWA Layout' }
+      - { kind: docs, page: /nuxt-module/module-setup, anchor: use-a-cwa-layout, sectionHash: 'sha256:010a3bc470d936d3', title: 'Module Setup › Use a CWA Layout' }
     author: llm-draft
 
   - id: nuxt.admin.user-admin-only

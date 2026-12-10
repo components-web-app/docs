@@ -305,7 +305,10 @@ questions:
 
   - id: nuxt.setup.fetch-and-disabled
     version: 2
-    status: live
+    status: retired
+    retired:
+      reason: "superseded: from @cwa/nuxt 2.0.0-alpha.45 (#565) cwa.disabled is gone; a page of your own loads no route without it; replaced by nuxt.setup.own-page-meta"
+    until: [{ repo: cwa-nuxt-module, version: '2.0.0-alpha.45' }]
     level: intermediate
     area: nuxt-module
     tags: [module-setup]
@@ -328,6 +331,39 @@ questions:
         the route lookup for the path with the page you name.
     sources:
       - { kind: docs, page: /nuxt-module/configuration/nuxt-config, anchor: definepagemeta-cwa-options, sectionHash: 'sha256:597d668f786e825a', title: 'Nuxt Config › definePageMeta CWA Options' }
+    author: llm-draft
+
+  - id: nuxt.setup.own-page-meta
+    version: 1
+    status: live
+    level: intermediate
+    area: nuxt-module
+    tags: [module-setup]
+    type: multiple-choice
+    difficulty: 2
+    prompt: >-
+      You add `app/app/pages/status.vue`, a page of your own that shows no CWA content. What CWA settings does
+      it need in `definePageMeta`?
+    why: >-
+      A plain Nuxt page, such as a status or account page, works as soon as you create the file, so there's no
+      CWA meta to copy onto it.
+    since: [{ repo: cwa-nuxt-module, version: '2.0.0-alpha.45' }]
+    options:
+      - { id: a, text: 'None: CWA asks the API for no route on it' }
+      - { id: b, text: '`cwa: { fetch: true }`, so the route middleware skips it' }
+      - { id: c, text: '`cwa: { layout: ''cwa-root-layout'' }`, or it gets no layout' }
+      - { id: d, text: 'A route for `/status` made in the admin, or it shows the error page' }
+    answer:
+      correct: a
+      explanation: >-
+        The module loads a route only on its own CWA pages, on a URL no page matches, and on a page that sets
+        `cwa.fetch`. A page of your own needs no CWA meta, and still gets `cwa-root-layout` as its Nuxt layout.
+      optionNotes:
+        b: '`fetch: true` does the opposite: it loads the CWA route at the page''s own path.'
+        c: '`cwa.layout` names a CWA layout by its reference. Your page already gets `cwa-root-layout` as its Nuxt layout.'
+    sources:
+      - { kind: docs, page: /nuxt-module/module-setup, anchor: mixing-your-own-pages-with-cwa, sectionHash: 'sha256:58b08fedf06f0790', title: 'Module Setup › Mixing Your Own Pages with CWA' }
+      - { kind: docs, page: /nuxt-module/configuration/nuxt-config, anchor: definepagemeta-cwa-options, sectionHash: 'sha256:54e1cec5b13068ec', title: 'Nuxt Config › definePageMeta CWA Options' }
     author: llm-draft
 
   - id: nuxt.config.server-api-url
@@ -385,7 +421,7 @@ questions:
         Route middleware is UX, not security. The API enforces access on every request, whatever the front end
         does.
     sources:
-      - { kind: docs, page: /nuxt-module/authentication, anchor: protecting-pages, sectionHash: 'sha256:e688323b2be1b544', title: 'Front-End Authentication › Protecting Pages' }
+      - { kind: docs, page: /nuxt-module/authentication, anchor: protecting-pages, sectionHash: 'sha256:5f19c1a59dd85eab', title: 'Front-End Authentication › Protecting Pages' }
     author: llm-draft
 
   - id: nuxt.auth.after-sign-in

@@ -3963,7 +3963,7 @@
       }
     },
     "gen.mistake.cwa-disabled-false.1": {
-      "status": "live",
+      "status": "retired",
       "version": 1,
       "versions": {
         "1": {
@@ -3973,7 +3973,7 @@
       }
     },
     "gen.mistake.cwa-disabled-false.2": {
-      "status": "live",
+      "status": "retired",
       "version": 2,
       "versions": {
         "2": {
@@ -3983,7 +3983,7 @@
       }
     },
     "gen.mistake.cwa-disabled-false.3": {
-      "status": "live",
+      "status": "retired",
       "version": 2,
       "versions": {
         "1": {
@@ -3997,7 +3997,7 @@
       }
     },
     "gen.mistake.cwa-disabled-false.4": {
-      "status": "live",
+      "status": "retired",
       "version": 2,
       "versions": {
         "2": {
@@ -4007,7 +4007,7 @@
       }
     },
     "gen.mistake.cwa-disabled-false.5": {
-      "status": "live",
+      "status": "retired",
       "version": 2,
       "versions": {
         "1": {
@@ -6754,16 +6754,20 @@
     },
     "nuxt.setup.cwa-layout-by-reference": {
       "status": "live",
-      "version": 1,
+      "version": 2,
       "versions": {
         "1": {
           "fingerprint": "sha256:eccabcb5687ec9fe",
           "docsCommit": "c6a0ad7242d878c491e57c8a4bf6cf035906dda9+dirty"
+        },
+        "2": {
+          "fingerprint": "sha256:e22356f88a0ca357",
+          "docsCommit": "3e45f54e746de9ffd281dca7b17b409b90670540+dirty"
         }
       }
     },
     "nuxt.setup.disabled-pages": {
-      "status": "live",
+      "status": "retired",
       "version": 2,
       "versions": {
         "1": {
@@ -6791,7 +6795,7 @@
       }
     },
     "nuxt.setup.fetch-and-disabled": {
-      "status": "live",
+      "status": "retired",
       "version": 2,
       "versions": {
         "1": {
@@ -6806,7 +6810,7 @@
     },
     "nuxt.setup.load-by-iri-public": {
       "status": "live",
-      "version": 3,
+      "version": 4,
       "versions": {
         "1": {
           "fingerprint": "sha256:75d2fc1373ad1623",
@@ -6819,11 +6823,25 @@
         "3": {
           "fingerprint": "sha256:df049f89c37474e3",
           "docsCommit": "9ff81ee4322ec1346c58b0cfb3bff98d6e868932"
+        },
+        "4": {
+          "fingerprint": "sha256:3d17d88a9f19ed4e",
+          "docsCommit": "3e45f54e746de9ffd281dca7b17b409b90670540+dirty"
+        }
+      }
+    },
+    "nuxt.setup.own-page-meta": {
+      "status": "live",
+      "version": 1,
+      "versions": {
+        "1": {
+          "fingerprint": "sha256:811e5dab8bfce2ab",
+          "docsCommit": "3e45f54e746de9ffd281dca7b17b409b90670540+dirty"
         }
       }
     },
     "nuxt.setup.own-pages-error": {
-      "status": "live",
+      "status": "retired",
       "version": 1,
       "versions": {
         "1": {

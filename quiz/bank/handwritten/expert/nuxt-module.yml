@@ -367,8 +367,8 @@ questions:
         `buildPageCacheHeaders()` takes the lower of `sharedMaxAge` and the responses' lifetime, and
         falls back to 3600 seconds only when neither gives one.
     sources:
-      - { kind: code, repo: cwa-nuxt-module, path: src/runtime/api/http-cache.ts, lines: [120, 125], commit: 0970df9fa69ec2f740c236ccc8fd574699110885, linesHash: 'sha256:3f396d0339e12fdc' }
-      - { kind: docs, page: /nuxt-module/page-caching, anchor: how-long-a-page-is-kept, sectionHash: 'sha256:90268fa8995702d2', title: 'Page Caching › How Long a Page Is Kept' }
+      - { kind: code, repo: cwa-nuxt-module, path: src/runtime/api/http-cache.ts, lines: [120, 125], commit: d89974d29d0925b03856b0bf2fb181592691e413, linesHash: 'sha256:3f396d0339e12fdc' }
+      - { kind: docs, page: /nuxt-module/page-caching, anchor: how-long-a-page-is-kept, sectionHash: 'sha256:b5d720b0d4a95b63', title: 'Page Caching › How Long a Page Is Kept' }
     author: llm-draft
 
   - id: nuxt.internals.page-cache-defaults
@@ -402,6 +402,6 @@ questions:
         `sharedMaxAge` has no default, so a page lasts as long as the lowest lifetime its API responses
         gave.
     sources:
-      - { kind: code, repo: cwa-nuxt-module, path: src/runtime/api/http-cache.ts, lines: [136, 142], commit: 0970df9fa69ec2f740c236ccc8fd574699110885, linesHash: 'sha256:1d07438b19c5235e' }
-      - { kind: docs, page: /nuxt-module/page-caching, anchor: how-long-a-page-is-kept, sectionHash: 'sha256:90268fa8995702d2', title: 'Page Caching › How Long a Page Is Kept' }
+      - { kind: code, repo: cwa-nuxt-module, path: src/runtime/api/http-cache.ts, lines: [136, 142], commit: d89974d29d0925b03856b0bf2fb181592691e413, linesHash: 'sha256:1d07438b19c5235e' }
+      - { kind: docs, page: /nuxt-module/page-caching, anchor: how-long-a-page-is-kept, sectionHash: 'sha256:b5d720b0d4a95b63', title: 'Page Caching › How Long a Page Is Kept' }
     author: llm-draft

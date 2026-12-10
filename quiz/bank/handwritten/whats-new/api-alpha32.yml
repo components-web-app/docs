@@ -146,7 +146,7 @@ questions:
         itself, so letters are case-sensitive. `/admin*` is a prefix: it covers `/administration`, but not
         `/Admin` or a path with `/admin` in the middle.
     sources:
-      - { kind: docs, page: /api/users/access-control, anchor: how-a-pattern-matches, sectionHash: 'sha256:ba08e1a5be0efd41', title: 'Access Control › How a pattern matches' }
+      - { kind: docs, page: /api/users/access-control, anchor: how-a-pattern-matches, sectionHash: 'sha256:329572c6f1492472', title: 'Access Control › How a pattern matches' }
     author: llm-draft
 
   - id: api.security.route-pattern-select
@@ -180,7 +180,7 @@ questions:
         d: 'Letters are case-sensitive. Add a rule for each spelling you need.'
         e: 'The pattern matches from the start of the path. `*/user-area*` would match this one.'
     sources:
-      - { kind: docs, page: /api/users/access-control, anchor: how-a-pattern-matches, sectionHash: 'sha256:ba08e1a5be0efd41', title: 'Access Control › How a pattern matches' }
+      - { kind: docs, page: /api/users/access-control, anchor: how-a-pattern-matches, sectionHash: 'sha256:329572c6f1492472', title: 'Access Control › How a pattern matches' }
     author: llm-draft
 
   - id: api.publishable.draft-reference

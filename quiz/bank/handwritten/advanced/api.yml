@@ -110,7 +110,7 @@ questions:
         A component with a future `publishedAt` sends `Expires` set to that date, and the bundle lowers
         `s-maxage` and `max-age` to the time left. The cached copy expires on time with no purge.
     sources:
-      - { kind: docs, page: /api/http-caching, anchor: scheduled-publication-and-cache-lifetime, sectionHash: 'sha256:c6db8175c896f86b', title: 'HTTP Caching › Scheduled Publication and Cache Lifetime' }
+      - { kind: docs, page: /api/http-caching, anchor: scheduled-publication-and-cache-lifetime, sectionHash: 'sha256:04204dca9b6bc8c8', title: 'HTTP Caching › Scheduled Publication and Cache Lifetime' }
     author: llm-draft
 
   - id: api.cache.site-config-tag

@@ -56,7 +56,7 @@ questions:
         `pages[]` (or `pageData[]`) takes up to 100 IRIs and returns the route of each. It isn't called `page`
         because `page` is the pagination parameter, and `perPage=100` makes every match fit on one page.
     sources:
-      - { kind: docs, page: /api/routes, anchor: finding-the-routes-of-pages, sectionHash: 'sha256:26eafdfef7342540', title: 'Routes › Finding the Routes of Pages' }
+      - { kind: docs, page: /api/routes, anchor: finding-the-routes-of-pages, sectionHash: 'sha256:1b9d0853517eaeca', title: 'Routes › Finding the Routes of Pages' }
     author: llm-draft
 
   - id: api.pages.page-data-count
@@ -112,5 +112,5 @@ questions:
         A missing name is made from the path: each `/` becomes `-`, and a `-` at either end is dropped. If the
         name were taken, `-1`, `-2` and so on would be added.
     sources:
-      - { kind: docs, page: /api/routes, anchor: embedding-a-new-route, sectionHash: 'sha256:f620c2d53be1af8d', title: 'Routes › Embedding a New Route' }
+      - { kind: docs, page: /api/routes, anchor: embedding-a-new-route, sectionHash: 'sha256:31bfed4199f62b00', title: 'Routes › Embedding a New Route' }
     author: llm-draft
