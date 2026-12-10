@@ -147,14 +147,20 @@ ul {
   .site-footer {
     padding-top: 48px;
   }
+  /* Two columns, each group kept whole and the groups packed down them in order, so the footer stays short */
   .cols {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 32px;
+    display: block;
+    columns: 2;
+    column-gap: 24px;
+  }
+  .col {
+    break-inside: avoid;
+    padding-bottom: 32px;
   }
   .base {
     align-items: flex-start;
     flex-direction: column;
-    margin-top: 40px;
+    margin-top: 8px;
   }
   .social {
     margin-left: -8px;
