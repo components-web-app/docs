@@ -11,7 +11,7 @@ const $cwa = useCwa()
 
 <template>
   <main>
-    <h1>{{ $cwa.resources.pageData.value?.data?.name }}</h1>
+    <h1>{{ $cwa.resources.pageData.value?.data?.title }}</h1>
     <p>{{ $cwa.resources.pageData.value?.data?.description }}</p>
     <CwaComponentGroup
       reference="signs"

@@ -4,6 +4,7 @@
 class Sign extends AbstractComponent
 {
     …
+    #[Assert\Length(max: 255)]
     public ?string $title = null;
     …
 }

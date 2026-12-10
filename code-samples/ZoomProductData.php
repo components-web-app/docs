@@ -1,5 +1,5 @@
 <?php
-// Page data: one product. The product page template shows every product
+// Page data: one product (its title comes with AbstractPageData). The product page template shows every product
 
 namespace App\Entity;
 
@@ -12,9 +12,6 @@ use Silverback\ApiComponentsBundle\Entity\Core\AbstractPageData;
 #[ORM\Entity]
 class ProductData extends AbstractPageData
 {
-    #[ORM\Column(type: 'text', nullable: true)]
-    public ?string $name = null;
-
     #[ORM\Column(type: 'text', nullable: true)]
     public ?string $description = null;
 
