@@ -31,7 +31,7 @@ sections:
     clip:
       wide: new-page-desktop
       tall: new-page-portrait
-      label: A Christmas hampers page being made, with a heading and a picture
+      label: A Christmas hampers page being made, with a picture across the top and a chalkboard sign over it
       name: making a new page
   - title: Write it now. <em>Show it later.</em>
     text: Your changes wait as a draft until you press Publish. Or pick a day and time, and go home. It’ll publish itself.
