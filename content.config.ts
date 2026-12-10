@@ -49,7 +49,8 @@ export default defineContentConfig({
             text: z.string(),
             brief: z.string().optional(),
             dev: z.string().optional(),
-            briefOrder: z.number().optional()
+            briefOrder: z.number().optional(),
+            link: z.object({ label: z.string(), to: z.string() }).optional()
           }))
         })).optional(),
         missing: z.record(z.string(), z.any()).optional(),
