@@ -57,22 +57,13 @@ const scene = computed(() => {
   }
 })
 
-// The code: the imports folded, as the story's editor shows them, and defineCwaConfig folded to one line,
-// so the template's lines that the picture lights stay in the frame
+// The code: the whole <script setup> folded to one row, so the template's lines, which the picture lights,
+// are what the panel shows
 const source = computed(() => props.sample?.text.split('\n') ?? [])
 const folds = computed(() => {
-  const list: { start: number, end: number, label: string }[] = []
-  const imports = codeFold(props.sample?.text)
-  if (imports) {
-    list.push(imports)
-  }
-  const start = source.value.findIndex(line => line.startsWith('defineCwaConfig({'))
-  const end = source.value.findIndex((line, index) => index > start && line.startsWith('})'))
-  if (start >= 0 && end > start) {
-    const style = source.value.slice(start, end).join('\n').match(/label: '([^']+)'/)?.[1]
-    list.push({ start, end, label: `defineCwaConfig: name, icon, starting text${style ? ` and the ${style} style` : ''}` })
-  }
-  return list
+  const start = source.value.findIndex(line => /^<script/.test(line))
+  const end = source.value.findIndex((line, index) => index > start && /^<\/script/.test(line))
+  return start >= 0 && end > start ? [{ start, end, label: '<script setup>: the sign’s data, its name and its styles' }] : []
 })
 const find = (needle: string) => source.value.findIndex(line => line.includes(needle))
 const marks = computed(() => ({ model: find(':model="text"'), out: find('{{ resource?.data?.text }}'), from: find('<LazyCwaUiInlineEdit'), to: find('{{ resource?.data?.text }}') }))
@@ -85,6 +76,20 @@ const rows = computed(() => (props.sample?.lines ?? []).flatMap((line, index) =>
   // On phones only the template's few lines show, as a strip
   const near = index >= marks.value.from && index <= marks.value.to
   return [{ line, n: index + 1, folded: !!fold, label: fold?.label, lit, near }]
+}))
+
+// A lit line out of the panel's view scrolls into it, within the panel only
+const code = useTemplateRef<HTMLElement>('code')
+watch(() => scene.value.lit, () => nextTick(() => {
+  const panel = code.value
+  const row = panel?.querySelector<HTMLElement>('.dh-lit')
+  if (!panel || !row) {
+    return
+  }
+  const top = row.offsetTop - panel.offsetTop
+  if (top < panel.scrollTop || top + row.offsetHeight > panel.scrollTop + panel.clientHeight) {
+    panel.scrollTo({ top: Math.max(0, top - panel.clientHeight / 3), behavior: 'smooth' })
+  }
 }))
 
 // The pointer goes to the sign, then to Publish now, measured on the screen
@@ -281,7 +286,7 @@ const pointer = computed(() => points.value?.[scene.value.cursor])
         </span>
         <small>{{ path }}</small>
       </div>
-      <pre><code><span
+      <pre ref="code"><code><span
         v-for="row in rows"
         :key="row.n"
         :data-n="row.n"
