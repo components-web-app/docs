@@ -1,6 +1,6 @@
 <script setup lang="ts">
 // The footer on every page: a directory of the site, the docs and the project (footerColumns in
-// utils/site.ts), then the logo, the copyright and the accounts we have.
+// utils/site.ts), then the logo, the copyright, who made it and the accounts we have.
 const { footer } = useAppConfig()
 </script>
 
@@ -48,6 +48,18 @@ const { footer } = useAppConfig()
         <p class="owner">
           {{ footer.credits }}
           <a :href="footer.owner.to">{{ footer.owner.label }}</a>
+        </p>
+        <p class="made">
+          Proudly made by
+          <a
+            href="https://silverbackwebapps.com/"
+            aria-label="Silverback Web Apps"
+          >
+            <SvgoLogoSwa
+              :font-controlled="false"
+              aria-hidden="true"
+            />
+          </a>
         </p>
         <div class="social">
           <UButton
@@ -131,6 +143,33 @@ ul {
 .owner a:hover,
 .owner a:focus-visible {
   text-decoration: underline;
+}
+.made {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  font-size: 13px;
+  line-height: 18px;
+  white-space: nowrap;
+}
+.made a {
+  display: block;
+  padding: 6px 0;
+}
+/* The logo is drawn white: it takes the footer's text colour, so it reads on the light docs footer too */
+.made svg {
+  display: block;
+  width: auto;
+  height: 22px;
+  color: var(--shell-text);
+}
+.made svg :deep(g[fill]:not([fill="none"])) {
+  fill: currentColor;
+}
+.made a:hover svg,
+.made a:focus-visible svg {
+  color: var(--shell-teal);
 }
 .social {
   display: flex;
