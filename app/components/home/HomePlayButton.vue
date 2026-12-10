@@ -27,3 +27,41 @@ onMounted(() => ready.value = true)
     ><path :d="ICONS[state]" /></svg>
   </button>
 </template>
+
+<style>
+/*
+ * The one look for a clip's play, pause and replay button, for a parent that adds `class="cwa-play"`.
+ * It sits outside the clip, under it at the right; the parent places it. Doubled to win over a page's own button rules.
+ */
+.cwa-play.cwa-play {
+  display: block;
+  flex: none;
+  box-sizing: border-box;
+  width: 44px;
+  height: 44px;
+  margin: 0;
+  padding: 12px;
+  border: 0;
+  border-radius: 50%;
+  background: rgb(5 5 4 / .72);
+  color: var(--cwa-text);
+  opacity: 1;
+  cursor: pointer;
+}
+.cwa-play.cwa-play svg {
+  display: block;
+  width: 20px;
+  height: 20px;
+  fill: var(--cwa-text);
+}
+.cwa-play.cwa-play:hover {
+  background: rgb(5 5 4 / .92);
+}
+.cwa-play.cwa-play:hover svg {
+  fill: var(--cwa-teal);
+}
+.cwa-play.cwa-play:focus-visible {
+  outline: 2px solid var(--cwa-teal);
+  outline-offset: 2px;
+}
+</style>

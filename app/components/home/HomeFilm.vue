@@ -8,7 +8,8 @@ import type { Clip } from '~/utils/clips'
  * shape the window needs is downloaded: `<clip>-page`, `<clip>-phone`, or `<tall>-tall` on phones held upright.
  * `quiet` is for the ones HomeCode.vue plays over the code: there's nothing to announce.
  */
-const props = defineProps<{ clip: string, tall?: string, label?: string, quiet?: boolean }>()
+// `name` names the button after the clip
+const props = defineProps<{ clip: string, tall?: string, label?: string, name?: string, quiet?: boolean }>()
 const emit = defineEmits<{ playing: [], ending: [], ended: [] }>()
 
 const film = useTemplateRef('film')
@@ -186,7 +187,9 @@ defineExpose({
     />
   </div>
   <HomePlayButton
+    class="cwa-play"
     :state="state"
+    :name="name"
     @click="toggle"
   />
 </template>

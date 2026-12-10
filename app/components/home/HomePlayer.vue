@@ -3,8 +3,8 @@ import { withBase } from 'ufo'
 import type { Clip } from '~/utils/clips'
 
 // The clip at the top of the page: it plays by itself while it's in view, over and over, with a pause
-// button and a slider.
-defineProps<{ label: string }>()
+// button and a slider. `name` names the button after the clip.
+defineProps<{ label: string, name?: string }>()
 const video = useTemplateRef('video')
 const film = useTemplateRef('film')
 const { baseURL } = useRuntimeConfig().app
@@ -140,10 +140,6 @@ onBeforeUnmount(() => {
       </div>
     </div>
     <div class="bar">
-      <HomePlayButton
-        :state="state"
-        @click="toggle"
-      />
       <input
         type="range"
         min="0"
@@ -156,6 +152,12 @@ onBeforeUnmount(() => {
         @pointerup="drop"
         @pointercancel="drop"
       >
+      <HomePlayButton
+        class="cwa-play"
+        :state="state"
+        :name="name"
+        @click="toggle"
+      />
     </div>
   </div>
 </template>

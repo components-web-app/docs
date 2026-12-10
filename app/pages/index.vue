@@ -50,7 +50,10 @@ useDottedLine(art, line => root.value && homeLine(root.value, line))
           >
         </div>
       </div>
-      <HomePlayer :label="page.hero.film" />
+      <HomePlayer
+        :label="page.hero.film"
+        :name="page.hero.filmName"
+      />
     </div>
 
     <div class="steps">
@@ -70,7 +73,10 @@ useDottedLine(art, line => root.value && homeLine(root.value, line))
             >
           </div>
         </div>
-        <HomeCode clip="desk">
+        <HomeCode
+          clip="desk"
+          :name="steps.data.filmName"
+        >
           <NightCode
             :sample="samples['Sign.part.php']"
             path="api/src/Entity/Component/Sign.php"
@@ -93,7 +99,10 @@ useDottedLine(art, line => root.value && homeLine(root.value, line))
             >
           </div>
         </div>
-        <HomeCode clip="vue">
+        <HomeCode
+          clip="vue"
+          :name="steps.component.filmName"
+        >
           <NightCode
             :sample="samples['Sign.part.vue']"
             path="app/app/cwa/components/Sign/Sign.vue"
@@ -114,6 +123,7 @@ useDottedLine(art, line => root.value && homeLine(root.value, line))
           <HomeFilm
             clip="real"
             :label="steps.real.film"
+            :name="steps.real.filmName"
           />
         </figure>
       </section>
@@ -130,6 +140,7 @@ useDottedLine(art, line => root.value && homeLine(root.value, line))
           <HomeFilm
             clip="stype"
             :label="steps.edit.film"
+            :name="steps.edit.filmName"
           />
         </figure>
       </section>
@@ -146,6 +157,7 @@ useDottedLine(art, line => root.value && homeLine(root.value, line))
           <HomeFilm
             clip="sstyle"
             :label="steps.design.film"
+            :name="steps.design.filmName"
           />
         </figure>
       </section>
@@ -162,6 +174,7 @@ useDottedLine(art, line => root.value && homeLine(root.value, line))
           <HomeFilm
             clip="sdate"
             :label="steps.draft.film"
+            :name="steps.draft.filmName"
           />
         </figure>
       </section>
@@ -177,6 +190,7 @@ useDottedLine(art, line => root.value && homeLine(root.value, line))
           <HomeFilm
             clip="end"
             :label="steps.midnight.film"
+            :name="steps.midnight.filmName"
           />
         </figure>
       </section>

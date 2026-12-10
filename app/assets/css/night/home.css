@@ -158,16 +158,13 @@
     aspect-ratio: 8/5;
     background: #111;
   }
+  /* the scrub bar, then the button at the right; 44px kept for the button before it appears */
   .bar {
     display: flex;
     align-items: center;
     gap: 14px;
-    margin-top: 10px;
-  }
-  .bar button {
-    width: 36px;
-    height: 36px;
-    padding: 8px;
+    min-height: 44px;
+    margin-top: 8px;
   }
   .bar input {
     flex: 1;
@@ -224,19 +221,11 @@
     mask: var(--m);
     mask-composite: intersect;
   }
+  /* a clip's button, under it at the right, in the room below the section */
   figure>button {
     position: absolute;
-    bottom: 5%;
-    right: 24px;
-    width: 44px;
-    height: 44px;
-    padding: 12px;
-    border-radius: 50%;
-    background: rgba(5,5,4,.72);
-  }
-  section:nth-of-type(odd) figure>button {
-    right: auto;
-    left: 24px;
+    top: calc(100% + 8px);
+    right: var(--side);
   }
   .logos {
     display: flex;
@@ -370,10 +359,7 @@
     border: 1px solid #2c2926;
   }
   .sharp>button {
-    bottom: -50px!important;
-    right: -12px!important;
-    left: auto!important;
-    background: none;
+    right: 0;
   }
   .cap {
     display: flex;
@@ -473,7 +459,7 @@
       margin-top: 28px;
     }
     .bar {
-      padding: 0 var(--side) 0 calc(var(--side) - 8px);
+      padding: 0 var(--side);
     }
     section:nth-of-type(3)>div {
       width: auto!important;
@@ -498,13 +484,9 @@
     figure .film {
       --m: linear-gradient(transparent,#000 5%,#000 95%,transparent),linear-gradient(#000,#000);
     }
-    figure>button,
-    section:nth-of-type(odd) figure>button {
-      left: auto;
-      right: 2px;
-      bottom: -30px;
+    figure>button {
+      right: var(--side);
       z-index: 2;
-      background: none;
     }
     section:has(.sharp),
     section:nth-of-type(odd):has(.sharp) {
@@ -526,7 +508,12 @@
       aspect-ratio: 4/3;
     }
     .sharp>button {
-      bottom: -46px!important;
+      right: 0;
+    }
+    /* room for the button between a clip and its words */
+    .steps figure,
+    .steps figure.sharp.sharp {
+      margin-bottom: 52px;
     }
     .cb.cb pre {
       font-size: clamp(12.5px,1.75vw,22px);
@@ -728,20 +715,11 @@
   .brief-after .go {
     margin: 0;
   }
+  /* the brief's button, 8px under it at the right */
   .brief-after > button {
     position: absolute;
+    top: -20px;
     right: 0;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 44px;
-    height: 44px;
-    margin-right: -12px;
-  }
-  .brief-after > button svg {
-    width: 20px;
-    height: 20px;
-    fill: currentColor;
   }
   /* Phones, upright or on their side: the hero, then HomePhone.vue */
   .phone {
@@ -784,27 +762,19 @@
     .scr:after {
       box-shadow: none;
     }
-    /* the button under a clip, at the right */
+    /* the button under a clip, at the right, inside the page's side margin */
     .bar {
       justify-content: flex-end;
-      margin: 0;
-      padding: 0 calc(var(--side) - 12px);
+      margin: 8px 0 0;
+      padding: 0 var(--side);
     }
     .bar input {
       display: none;
     }
-    .bar button,
     .phone figure>button {
-      position: static;
-      display: block;
-      width: 44px;
-      height: 44px;
-      margin-left: auto;
-      padding: 12px;
-      background: none;
-    }
-    .phone figure>button {
-      margin-right: calc(var(--side) - 12px);
+      top: auto;
+      bottom: 0;
+      right: var(--side);
     }
     .phone section {
       display: block;
@@ -822,10 +792,11 @@
       margin-top: .6em;
     }
     .phone figure {
-      position: static;
+      position: relative;
       width: auto;
       height: auto;
       margin-top: 20px;
+      padding-bottom: 52px;
       aspect-ratio: auto;
     }
     .phone .film {
@@ -980,11 +951,10 @@
       aspect-ratio: 4/3;
     }
     .phone figure>button {
-      margin-right: -12px;
+      right: 0;
     }
     .bar {
       padding-right: 0;
-      margin-right: -12px;
     }
     .bits {
       display: grid;

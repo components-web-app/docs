@@ -10,38 +10,47 @@ hero:
     - label: Get started
       to: /getting-started
   film: Two people edit a cheese shop’s page together, then change the headline’s style and publish it.
+  filmName: two people editing the cheese shop page
 # Phones show edit, design, phoneDraft and phoneCode.
-# The films are described for people who can't see them.
+# The films are described for people who can't see them; filmName names each one's play button.
 steps:
   data:
     title: Set up the <em>data class.</em>
     description: 'Two fields: a title and a line under it. Symfony generates the migration, and API Platform gives you the API.'
+    filmName: writing the data class
   component:
     title: Add the <em><span class="_">front-end</span> component.</em>
     description: Your template file, and the styles your client can pick. A few lines of code, a little bit of styling, and that’s all.
+    filmName: writing the front-end component
   real:
     title: And it’s <em>real.</em>
     description: From wireframe to working page. Logins, drafts, editing and publishing were already there.
     film: On the monitor, a wireframe turns piece by piece into the finished cheese shop page.
+    filmName: the wireframe becoming the page
   edit:
     title: Your client <em>edits the content.</em>
     description: They click it and type, on the real page. You didn’t bolt on a CMS.
     film: The sign is clicked and its words change to Christmas cheese.
+    filmName: editing the sign
   design:
     title: They can’t break <em>your design.</em>
     description: They pick from the styles you made. No fonts or colour pickers.
     film: Price ticket is picked from the Style menu and the sign turns yellow.
+    filmName: picking a style for the sign
   draft:
     title: <em>It’s a draft</em> until the day they choose.
     description: Set a date and time for unpublished changes to go live.
     film: 12/12/2026 00:00 is typed as the go-live date and Schedule is clicked.
+    filmName: scheduling the sign to go live
   midnight:
     title: They can leave the desk. <em>It goes live automatically.</em>
     film: The person at the desk leaves and the lamp goes off. In the dark, the phone reaches 00:00 and the sign on the page changes by itself.
+    filmName: the sign going live at midnight
   phoneDraft:
     title: <em>It’s a draft</em> until the day they choose.
     description: Set a date and time, and it goes live automatically.
     film: In a dark room, a phone reaches 00:00 and the sign on the page changes by itself.
+    filmName: the sign going live at midnight
   phoneCode:
     title: One PHP class. <em>One Vue file.</em>
     description: A few lines of code, a little bit of styling, and that’s all.

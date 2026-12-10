@@ -1,7 +1,7 @@
 <script setup lang="ts">
 // A clip plays, then the code takes its place in the same frame. The replay button shows the clip
 // again. The code is there from the start, so it shows whenever the clip can't play or is scrolled past.
-defineProps<{ clip: string }>()
+defineProps<{ clip: string, name?: string }>()
 const figure = useTemplateRef('figure')
 const film = useTemplateRef('film')
 const playing = ref(false)
@@ -52,6 +52,7 @@ onBeforeUnmount(() => {
     <HomeFilm
       ref="film"
       :clip="clip"
+      :name="name"
       quiet
       @playing="start"
       @ending="playing = false"

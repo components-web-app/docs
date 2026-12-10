@@ -149,6 +149,7 @@ onBeforeUnmount(() => {
       <NightLinks :links="flood.links" />
       <HomePlayButton
         v-if="!calm"
+        class="cwa-play"
         :state="state"
         name="the client brief"
         @click="toggle"

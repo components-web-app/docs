@@ -31,6 +31,7 @@ const films = computed(() => [
           :clip="step.clip"
           :tall="step.tall"
           :label="step.film"
+          :name="step.filmName"
         />
       </figure>
     </section>
