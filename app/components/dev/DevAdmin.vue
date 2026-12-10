@@ -26,6 +26,15 @@ const videos = useTemplateRef<HTMLVideoElement[]>('videos')
 const still = computed(() => props.t >= 1e9)
 // The scene recorded from the Cheese & Co app, if it is: its window's clip, the visitor's too (same clock), when the visitor's window comes in
 const recorded = computed(() => RECORDED[props.step])
+/*
+ * The hand-off to the visitor's window, 0 to 1 over 0.9s of `t` around the take's `visitor`: the
+ * client's window steps back and turns away, and the visitor's slides over it. `t` follows the
+ * scroll, so it runs backwards too.
+ */
+const hand = computed(() => {
+  const at = recorded.value?.visitor
+  return at === undefined ? 0 : Math.min(1, Math.max(0, (props.t - at + 450) / 900))
+})
 // Each recording shows the step's moment: its time follows `t`, forwards or back
 watchEffect(() => {
   const take = recorded.value
@@ -151,6 +160,7 @@ onBeforeUnmount(() => observer?.disconnect())
     ref="root"
     class="ds-admin"
     :class="{ 'ds-two': !!recorded?.visitorFile, 'ds-at-visitor': scene.visitor }"
+    :style="recorded?.visitorFile ? { '--hand': hand } : undefined"
     aria-hidden="true"
   >
     <div class="ds-track">

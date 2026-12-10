@@ -6,7 +6,7 @@ import type { CodeSample } from '#shared/code-samples'
  * dim line of context either side; every other run of lines folds into one row ("12 lines"), which
  * the reader can open. The added lines are typed in, top to bottom, each appearing as its typing
  * starts; boilerplate appears at once and stays dim. `end` says when it's all done (the story scrolls
- * `t` through it), and `fit` how tall the window needs to be for the focused file.
+ * `t` through it). The window keeps one height through a step; the file sits at its top.
  */
 const props = defineProps<{
   to?: CodeSample
@@ -15,7 +15,7 @@ const props = defineProps<{
   t: number
   start?: number
 }>()
-const emit = defineEmits<{ end: [ms: number], fit: [px: number], touch: [] }>()
+const emit = defineEmits<{ end: [ms: number], touch: [] }>()
 
 const PER_CHAR = 15
 // Closing lines appear at once too; the lines that matter are followed by a pause
@@ -96,7 +96,7 @@ function shown() {
 }
 const file = (name: string) => name.split('/').pop()
 
-// How many lines fit, measured on the screen rather than the window, so the window can fit its file.
+// How many lines fit, measured on the screen.
 // A file too long for the screen has its lines drawn closer together, down to a point, so all of it shows.
 const pre = useTemplateRef<HTMLElement>('pre')
 const rows = ref(18)
@@ -118,8 +118,6 @@ function measure() {
   // On phones lines stay a readable size and the file scrolls to what's being typed; some lines wrap
   lineHeight.value = wrap.value ? line : Math.min(line, Math.max(line - 7, Math.floor(room / count)))
   rows.value = Math.max(3, Math.floor(room / lineHeight.value * (wrap.value ? 0.7 : 1)))
-  chrome.value = bar + padding + 2
-  fit()
 }
 // On phones long lines wrap (white-space: pre-wrap), each wrapped row hanging 2ch in: how many rows a file takes
 const wrap = ref<{ width: number, ch: number }>()
@@ -142,12 +140,6 @@ function charWidth(style: CSSStyleDeclaration) {
   }
   context.font = `${style.fontSize} ${style.fontFamily}`
   return context.measureText('0000000000').width / 10
-}
-// The window is as tall as the focused file
-const chrome = ref(0)
-function fit() {
-  const count = rowsOf(shown())
-  emit('fit', Math.ceil(chrome.value + count * lineHeight.value))
 }
 let observer: ResizeObserver | undefined
 onMounted(() => {
@@ -294,7 +286,7 @@ const shownRows = computed(() => {
         v-for="row in shownRows"
         :key="row.key"
         :data-n="row.n"
-        :class="{ 'ds-lit': row.line?.lit, 'ds-dim': row.line?.dim, 'ds-folded': !!row.fold }"
+        :class="{ 'ds-lit': row.line?.lit, 'ds-dim': row.line?.dim, 'ds-folded': !!row.fold, 'ds-new': row.line?.caret }"
         :style="{ '--i': row.line ? row.line.indent : 0 }"
       ><NightFold
         v-if="row.fold || row.opener"

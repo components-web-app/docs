@@ -20,7 +20,7 @@
     --ds-row: calc(34px + var(--ds-row-gap));
     /* Where the screen's top pins: the middle of the window under the bar, a little low */
     --ds-pin: calc(var(--bar) + (100svh - var(--bar) - var(--ds-h)) / 2 + 20px);
-    /* How far a step's text travels past the pinned screen; the script reads it */
+    /* How far a step's text travels past the pinned screen; each step sets its own (DevStory's travelOf) */
     --ds-travel: 35svh;
     position: relative;
   }
@@ -353,6 +353,11 @@
     text-align: right;
     color: #5c6273;
   }
+  /* A line opens as its typing starts, so the lines under it move down rather than jump */
+  .ds-editor code > span.ds-new {
+    overflow: hidden;
+    animation: ds-row-open .2s ease-out;
+  }
   .ds-editor code > span.ds-lit {
     border-left-color: var(--cwa-teal);
     background: color-mix(in srgb, var(--cwa-teal) 10%, transparent);
@@ -381,12 +386,6 @@
   /* Room above the window for the switch, inside the screen so it's never cut off */
   .ds-work {
     --room: 0px;
-  }
-  /* A window that fits its file keeps to the top of the screen, under the count and the switch */
-  .ds-fit .ds-win {
-    top: 0;
-    bottom: auto;
-    height: min(100%, var(--fit));
   }
   .ds-face {
     position: absolute;
@@ -485,8 +484,36 @@
     height: 100%;
     transition: translate .6s ease-in-out;
   }
-  .ds-at-visitor .ds-track {
-    translate: -100% 0;
+  /*
+   * Two windows (the publish step): the visitor's lies over the client's. As --hand goes 0 to 1 the
+   * client's steps back and turns away, dimming, and the visitor's slides in over it from the right
+   */
+  .ds-two .ds-track {
+    position: relative;
+    display: block;
+    perspective: 1400px;
+    --tilt: -15deg;
+  }
+  .ds-two .ds-device {
+    position: absolute;
+    inset: 0;
+  }
+  .ds-two .ds-device:first-child {
+    transform-origin: left center;
+    transform: rotateY(calc(var(--hand, 0) * var(--tilt))) scale(calc(1 - var(--hand, 0) * .15));
+    filter: brightness(calc(1 - var(--hand, 0) * .35));
+  }
+  .ds-two .ds-device:last-child {
+    z-index: 2;
+    translate: calc((1 - var(--hand, 0)) * 105%) 0;
+  }
+  .ds-two .ds-device:last-child .ds-laptop {
+    box-shadow: -24px 30px 70px -20px #000;
+  }
+  @media (max-width: 700px) {
+    .ds-two .ds-track {
+      --tilt: -8deg;
+    }
   }
   .ds-device {
     display: flex;
@@ -1146,17 +1173,13 @@
     justify-content: flex-end;
     padding-top: 8px;
   }
-  /* On a code step the button sits right under the window, and moves as the window changes height */
+  /* On a code step the button sits right under the window */
   .ds-controls.ds-follow {
     position: absolute;
     z-index: 3;
     top: calc(100% + 8px);
     right: 0;
     padding: 0;
-    transition: top .5s ease-in-out;
-  }
-  .ds-fit > .ds-controls.ds-follow {
-    top: calc(min(100%, var(--fit)) + 8px);
   }
   .ds-play-room {
     display: block;
@@ -1218,6 +1241,22 @@
     color: #a1a1aa;
     cursor: pointer;
     transition: color .35s;
+  }
+  /* Once the code is written, Result asks to be clicked: a soft teal pulse, and a line saying why */
+  .ds-switch button.ds-invite {
+    color: var(--cwa-teal);
+    animation: ds-invite 1.6s ease-in-out infinite;
+  }
+  .ds-see {
+    position: absolute;
+    top: 50%;
+    right: calc(100% + 12px);
+    font: 600 13px/1.2 var(--cwa-font);
+    white-space: nowrap;
+    color: var(--cwa-teal);
+    translate: 0 -50%;
+    pointer-events: none;
+    animation: ds-see-in .3s ease-out both;
   }
   .ds-switch button[aria-pressed="true"] {
     color: #fff;
@@ -1384,5 +1423,25 @@
 @keyframes ds-chrome-fade {
   from {
     opacity: 0;
+  }
+}
+@keyframes ds-invite {
+  50% {
+    box-shadow: 0 0 0 4px rgb(94 234 212 / .25), 0 0 18px rgb(94 234 212 / .45);
+  }
+}
+@keyframes ds-see-in {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes ds-row-open {
+  from {
+    min-height: 0;
+    max-height: 0;
+    opacity: 0;
+  }
+  to {
+    max-height: calc(var(--lh, 22px) * 3);
   }
 }

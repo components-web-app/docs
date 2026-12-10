@@ -17,7 +17,7 @@ import type { gsap as Gsap } from 'gsap'
  * line drifts up a little slower than the page, fading in and out in the gap.
  */
 type Step = { title: string, text: string, after?: string }
-type Labels = { visitor: string, editor: string, address: string, screen: string, back: string, front: string, code: string, result: string, only: string, unit: string, unitOne: string, go: string, total: string }
+type Labels = { visitor: string, editor: string, address: string, screen: string, back: string, front: string, code: string, result: string, see?: string, only: string, unit: string, unitOne: string, go: string, total: string }
 const props = defineProps<{ steps: Step[], samples: Record<string, CodeSample>, labels: Labels }>()
 
 const SCREENS = ['term', 'lit', 'gen', 'php', 'vue', 'add', 'style', 'publish'] as const
@@ -49,21 +49,23 @@ const scene = computed(() => result.value === 'inline' ? 'cheeses' : 'product')
 const sample = (name: string) => props.samples[name]
 
 /*
- * A code step shows its code, then once it's written, what it does. A switch above the screen flips
- * between the two; once the reader has used it, the step stays where they put it.
+ * A code step types its code with the scroll, and stays on it once it's written. What the code does
+ * waits for the reader: the switch above the screen invites them to see it, and the first time they
+ * do, the result plays on its own clock at real speed, then holds its last frame. After that the
+ * switch flips freely, and each step keeps the reader's choice as they scroll back and on.
  */
 type Face = 'code' | 'result'
-const HOLD = 500
 const MORPH = 500
 // Step 4: once Sign.php has its column, a terminal slides in under it to migrate and ask the API
 const MIGRATE = 600
 const codeEnd = ref<number>()
-const chosen = ref<Face>()
-const pickedAt = ref<number>()
+const chosen = ref<(Face | undefined)[]>(props.steps.map(() => undefined))
+// Each step's result: whether the reader has opened it, and how far it has played
+const looked = ref<boolean[]>(props.steps.map(() => false))
+const resultClock = ref<number[]>(props.steps.map(() => 0))
+const resultPlays: (ReturnType<typeof Gsap.to> | undefined)[] = []
 watch(screen, () => {
   codeEnd.value = undefined
-  chosen.value = undefined
-  pickedAt.value = undefined
 })
 const result = computed(() => ({ vue: 'inline', add: 'add', style: 'style', publish: 'publish' } as const)[screen.value as 'vue'])
 // Until the editor has measured its file, a guess at how long its typing takes
@@ -71,28 +73,44 @@ const typed = computed(() => codeEnd.value ?? 4000)
 // A step's script, in ms: how long its code takes to type, and the whole of it
 function script(name: Screen) {
   const code = name === screen.value ? typed.value : 4000
-  const after = { vue: 'inline', add: 'add', style: 'style' } as const
   switch (name) {
     case 'term': return { typing: timeTerm(createTerminal).end + 300, total: timeTerm(createTerminal).end + 300 }
     case 'lit': return { typing: 1000, total: 1000 }
     case 'gen': return { typing: timeTerm(componentTerminal).end + 300, total: timeTerm(componentTerminal).end + 300 }
     case 'php': return { typing: code, total: code + MIGRATE + timeTerm(migrateTerminal).end + 300 }
     case 'publish': return { typing: 0, total: ADMIN_END.publish }
-    default: return { typing: code, total: code + HOLD + MORPH + ADMIN_END[after[name]] }
+    default: return { typing: code, total: code }
   }
 }
 // With reduced motion every step is shown finished
 const t = computed(() => reduced.value ? 1e9 : (clock.value[active.value] ?? 0))
-const flipAt = computed(() => Math.min(typed.value + HOLD, pickedAt.value ?? Number.POSITIVE_INFINITY))
-// With reduced motion nothing flips by itself: the code stays, and the switch shows the result
-const face = computed<Face>(() => chosen.value ?? (!reduced.value && codeEnd.value !== undefined && t.value >= codeEnd.value + HOLD ? 'result' : 'code'))
+const face = computed<Face>(() => chosen.value[active.value] ?? 'code')
 function pick(next: Face) {
-  if (next === 'result' && pickedAt.value === undefined && t.value < flipAt.value) {
-    pickedAt.value = t.value
+  const index = active.value
+  chosen.value[index] = next
+  const scene = result.value
+  if (next !== 'result' || looked.value[index] || !scene) {
+    return
   }
-  chosen.value = next
+  // The first look plays the result through, after the crossfade; with reduced motion, its last frame
+  looked.value[index] = true
+  if (reduced.value || !gsap) {
+    resultClock.value[index] = 1e9
+    return
+  }
+  const state = { t: -MORPH }
+  resultPlays[index] = gsap.to(state, {
+    t: ADMIN_END[scene],
+    duration: (ADMIN_END[scene] + MORPH) / 1000 / RESULT_SPEED,
+    ease: 'none',
+    onUpdate: () => {
+      resultClock.value[index] = state.t
+    }
+  })
 }
-const resultT = computed(() => screen.value === 'publish' ? t.value : t.value - flipAt.value - MORPH)
+// Once the code is written, until the reader has looked, the switch asks them to
+const inviting = computed(() => !!result.value && screen.value !== 'publish' && !looked.value[active.value] && !!done.value[active.value] && face.value === 'code')
+const resultT = computed(() => screen.value === 'publish' ? t.value : resultClock.value[active.value] ?? 0)
 const showResult = computed(() => screen.value === 'publish' || (!!result.value && face.value === 'result'))
 
 // What the tree beside the generator shows
@@ -124,10 +142,14 @@ watch(migrating, (on) => {
   }
 })
 
-// The window fits its file, up to the screen's height; the site uses the same window
-const fit = ref<number>()
-// The code's window fits its file; the result's takes the screen, and the controls follow the window
-const fitStyle = computed(() => fit.value && !['gen', 'php'].includes(screen.value) && !showResult.value ? { '--fit': `${fit.value}px` } : undefined)
+// Every screen keeps the stage's one height, code or result, so nothing beside it moves. On a code
+// step the play button sits in the screen's own box, under its window
+/*
+ * How far a step's text rises past the pinned screen, in windows: the scroll it has to play. The
+ * terminals print the most, so they hold longer. Each step sets --ds-travel for its own line's gap.
+ */
+const TRAVEL: Partial<Record<Screen, number>> = { term: 0.6, gen: 0.5 }
+const travelOf = (index: number) => TRAVEL[SCREENS[index] ?? 'term'] ?? 0.35
 const working = computed(() => !['term', 'lit'].includes(screen.value))
 
 /*
@@ -201,10 +223,10 @@ function layout(depth = 0) {
   // The screen's own middle: the play button's row under it doesn't count
   const screenHeight = stage.querySelector<HTMLElement>('.ds-screen')?.offsetHeight ?? slotHeight - row
   const middle = phone ? (card + vh) / 2 : slotTop + row + screenHeight / 2
-  // As --ds-travel in dev-story.css: how far the text rises past the pinned screen, the time it has to play
-  const travel = vh * 0.35
+  // How far the text rises past the pinned screen, the scroll a step has to play (travelOf)
+  const travel = (index: number) => vh * travelOf(index)
   const startLine = (index: number) => phone ? card + heights[index]! / 2 + 60 : middle
-  const endLine = phone ? card - 10 : middle - travel
+  const endLine = (index: number) => phone ? card - 10 : middle - travel(index)
   // The screen, and the count's row above it, come up clear of the title: the steps start low
   // enough for that
   const list = el.querySelector<HTMLElement>('.ds-steps')!
@@ -219,7 +241,7 @@ function layout(depth = 0) {
   const railTops = chapters.value.map((chapter, c) => {
     const first = chapter[0]!
     const start = centres[first]! - startLine(first) + slotTop
-    const end = Math.max(start + slotHeight, centres[chapter.at(-1)!]! - endLine + slotTop + slotHeight)
+    const end = Math.max(start + slotHeight, centres[chapter.at(-1)!]! - endLine(chapter.at(-1)!) + slotTop + slotHeight)
     rails[c]!.style.top = `${start - top}px`
     rails[c]!.style.height = `${end - start}px`
     return { start, end }
@@ -249,10 +271,10 @@ function layout(depth = 0) {
       const first = chapters.value[chapter]![0] === index
       const pinStart = centre - startLine(index)
       // Where it goes under the screen on a phone; where the screen would leave it on a computer
-      const pinEnd = phone ? tops[index]! - card : centre - endLine
+      const pinEnd = phone ? tops[index]! - card : centre - endLine(index)
       // A chapter's first step opens where the screen moves slots; the next one as it nears the middle
       const from = index === 0 ? Number.NEGATIVE_INFINITY : first ? (railTops[chapter - 1]!.end + railTops[chapter]!.start - vh) / 2 : centre - middle - vh * 0.2
-      // Its script starts only once its screen is pinned and its text is level with it, never before
+      // Its script starts once its screen has pinned, so nothing in it changes while it's still moving
       const typeStart = Math.max(from, pinStart)
       return { from, typeStart, pinEnd, height: heights[index]! }
     }),
@@ -451,9 +473,11 @@ function replay(index: number) {
   ended.value[index] = false
   paused.value[index] = false
   clock.value[index] = 0
-  // The switch goes back to flipping by itself
-  chosen.value = undefined
-  pickedAt.value = undefined
+  // The step starts over on its code, and its result waits to be asked for again
+  resultPlays[index]?.kill()
+  chosen.value[index] = undefined
+  looked.value[index] = false
+  resultClock.value[index] = 0
   start(index)
 }
 
@@ -664,8 +688,6 @@ onBeforeUnmount(() => {
                     v-else
                     key="work"
                     class="ds-work"
-                    :class="{ 'ds-fit': !!fitStyle }"
-                    :style="fitStyle"
                   >
                     <Transition
                       name="ds-chrome"
@@ -687,11 +709,18 @@ onBeforeUnmount(() => {
                         </button>
                         <button
                           type="button"
+                          :class="{ 'ds-invite': inviting && !reduced }"
                           :aria-pressed="face === 'result'"
+                          :aria-describedby="inviting ? 'ds-see' : undefined"
                           @click="pick('result')"
                         >
                           {{ labels.result }}
                         </button>
+                        <span
+                          v-if="inviting"
+                          id="ds-see"
+                          class="ds-see"
+                        >{{ labels.see ?? 'See what it does' }}</span>
                       </div>
                     </Transition>
                     <div class="ds-win">
@@ -732,7 +761,6 @@ onBeforeUnmount(() => {
                                   v-bind="editor"
                                   :t="t"
                                   @end="codeEnd = $event"
-                                  @fit="fit = $event"
                                   @touch="pick('code')"
                                 />
                               </Transition>
@@ -792,6 +820,7 @@ onBeforeUnmount(() => {
         v-for="(step, index) in steps"
         :key="step.title"
         :data-step="index"
+        :style="{ '--ds-travel': `${travelOf(index) * 100}svh` }"
         :class="{ 'ds-on': index === active }"
       >
         <div class="ds-body">
