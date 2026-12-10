@@ -254,6 +254,12 @@
     .cf-submit {
       width: 100%;
     }
+    /* The two text links, tall enough to tap */
+    :is(.cf-alt, .cf-note) a {
+      display: inline-block;
+      padding: 12px 0;
+      margin: -12px 0;
+    }
   }
   @media (prefers-reduced-motion: reduce) {
     .cf-spin {
