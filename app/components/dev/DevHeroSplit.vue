@@ -53,8 +53,9 @@ const scene = computed(() => {
     published: now >= AT.publish && now < AT.done,
     clicking: (now >= AT.click - 150 && now < AT.click + 100) || (now >= AT.publish - 150 && now < AT.publish + 100),
     cursor: now < AT.move ? 'rest' : now < AT.toPublish ? 'sign' : now < AT.done ? 'publish' : 'rest',
-    // The line that binds the text, while it's typed; the line visitors see it through, once it's live
-    lit: now >= AT.type && now < AT.done ? 'model' : now >= AT.done && now < AT.reset ? 'out' : undefined,
+    // The line that switches to the editor once edit mode is on; the line that binds the text, while it's
+    // typed; the line visitors see it through, once it's live
+    lit: now >= AT.click && now < AT.type ? 'editing' : now >= AT.type && now < AT.done ? 'model' : now >= AT.done && now < AT.reset ? 'out' : undefined,
     fading: now >= AT.reset
   }
 })
@@ -68,7 +69,7 @@ const folds = computed(() => {
   return start >= 0 && end > start ? [{ start, end, label: '<script setup>: the sign’s data, its name and its styles' }] : []
 })
 const find = (needle: string) => source.value.findIndex(line => line.includes(needle))
-const marks = computed(() => ({ model: find(':model="text"'), out: find('{{ resource?.data?.text }}'), from: find('<LazyCwaUiInlineEdit'), to: find('{{ resource?.data?.text }}') }))
+const marks = computed(() => ({ editing: find('v-if="$cwa.admin.isEditing"'), model: find(':model="text"'), out: find('{{ resource?.data?.text }}'), from: find('<LazyCwaUiInlineEdit'), to: find('{{ resource?.data?.text }}') }))
 const rows = computed(() => (props.sample?.lines ?? []).flatMap((line, index) => {
   if (folds.value.some(at => index > at.start && index <= at.end)) {
     return []
