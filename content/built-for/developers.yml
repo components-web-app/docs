@@ -34,7 +34,7 @@ story:
   steps:
     - title: One command, a running site
       text: <code>pnpm create cwa</code> asks five questions. Then <code>bin/up</code> starts the stack in Docker, loads a home page and prints your login.
-      after: A whole site, and <em>you haven’t typed a line.</em>
+      after: A whole site, <em>without typing any code.</em>
     - title: Two folders you already know
       text: <code>api/</code> is a Symfony app with API Platform, and <code>app/</code> is a Nuxt app. CWA lives in a few folders. Your components’ entities go in <code>api/src/Entity</code>, and their Vue files in <code>app/app/cwa/components</code>, beside your layouts and page templates.
     - title: Generate a component
