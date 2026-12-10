@@ -19,10 +19,11 @@ sections:
   - title: Not too much freedom. <em>Not too many forms.</em>
     text: 'Some tools give clients the whole design to play with. Others give them a wall of forms. CWA sits between: your client edits the real page, using only the blocks and styles you made.'
     flip: true
-    # A video still to record, shown as a dashed placeholder until then
-    soon:
-      title: Video to come
-      text: 'A client editing inside the choices their agency gave them. They retype the sign on the page, add a block from the short list the agency made, then open the Style menu and pick one of its looks. There’s no font, colour or size to change. They publish.'
+    clip:
+      wide: freedom-desktop
+      tall: freedom-portrait
+      label: 'A client retypes the sign and publishes it, adds a block from the four the agency allowed, picks the Chalkboard style for it and publishes that too. There’s no font, colour or size to change.'
+      name: client edits within the agency’s choices
   - title: They pick a style. <em>You made the styles.</em>
     text: There are no font menus or colour pickers unless you build them. Your client chooses from the looks you designed, and sees each one on the page.
     code:
