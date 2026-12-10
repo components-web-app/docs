@@ -164,6 +164,10 @@ watch(() => scene.value.cursor, () => nextTick(measure))
 const { baseURL } = useRuntimeConfig().app
 const film = useTemplateRef<HTMLVideoElement>('film')
 const shape = ref<'wide' | 'tall'>()
+// The tall recording below this width; the same query picks the server-rendered first frame
+const TALL = '(max-width: 559px)'
+// The video shows once it has a frame, over the first-frame picture
+const framed = ref(false)
 // Chosen once mounted, from the frame's width, so only one file loads
 const clip = computed(() => shape.value && props.video?.[shape.value])
 let frame = 0
@@ -202,7 +206,7 @@ onMounted(() => {
   if (custom) {
     return
   }
-  shape.value = stage.value!.clientWidth >= 520 ? 'wide' : 'tall'
+  shape.value = matchMedia(TALL).matches ? 'tall' : 'wide'
   const motion = matchMedia('(prefers-reduced-motion: reduce)')
   const settle = () => {
     still.value = props.video ? prefersStill() : motion.matches
@@ -266,16 +270,28 @@ const pointer = computed(() => points.value?.[scene.value.cursor])
         </div>
         <!-- Started only by `playing`, once it's well in view (whenSeen) -->
         <div class="dh-film">
+          <!-- The first frame, in the page's HTML, so the window is never empty while the page loads -->
+          <picture>
+            <source
+              :media="TALL"
+              :srcset="withBase(video.tall.poster, baseURL)"
+            >
+            <img
+              :src="withBase(video.wide.poster, baseURL)"
+              alt=""
+            >
+          </picture>
           <video
             ref="film"
             class="dh-video"
-            :class="{ 'dh-tall': shape === 'tall' }"
+            :class="{ 'dh-tall': shape === 'tall', 'dh-framed': framed }"
             :src="clip ? withBase(clip.src, baseURL) : undefined"
             :poster="clip ? withBase(clip.poster, baseURL) : undefined"
             preload="metadata"
             muted
             loop
             playsinline
+            @loadeddata="framed = true"
           />
           <!-- The sign's place in the recording (both shapes keep it still), with the rest dimmed around it -->
           <span
