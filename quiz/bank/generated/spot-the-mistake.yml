@@ -546,7 +546,7 @@ questions:
       name: spot-the-mistake
       ref: cwa-disabled-false
   - id: gen.mistake.cwa-disabled-false.3
-    version: 1
+    version: 2
     status: live
     level: intermediate
     area: nuxt-module
@@ -563,7 +563,7 @@ questions:
         <!-- app/app/pages/verify-email/[username]/[token].vue -->
         <script setup lang="ts">
         definePageMeta({ cwa: { disabled: false } })
-        const { verifyEmail, submitting, success, error } = useVerifyEmail()
+        const { verifyEmail, submitting, success, error } = useCwaVerifyEmail()
         onMounted(() => verifyEmail())
         </script>
 
@@ -586,10 +586,10 @@ questions:
       - kind: docs
         page: /nuxt-module/composables/auth/use-verify-email
         anchor: example
-        sectionHash: sha256:f01dbca8cd989e74
-        title: useVerifyEmail › Example
+        sectionHash: sha256:bdb04ee026c4df3e
+        title: useCwaVerifyEmail › Example
         block: 0
-        blockHash: sha256:38357614a04aa9dc
+        blockHash: sha256:1135a845db08e5d0
     generator:
       name: spot-the-mistake
       ref: cwa-disabled-false
@@ -627,7 +627,7 @@ questions:
       - kind: docs
         page: /nuxt-module/authentication
         anchor: protecting-pages
-        sectionHash: sha256:6005c942957b989a
+        sectionHash: sha256:e688323b2be1b544
         title: Front-End Authentication › Protecting Pages
         block: 0
         blockHash: sha256:631e4bb611a3587a
@@ -635,7 +635,7 @@ questions:
       name: spot-the-mistake
       ref: cwa-disabled-false
   - id: gen.mistake.cwa-disabled-false.5
-    version: 1
+    version: 2
     status: live
     level: intermediate
     area: nuxt-module
@@ -651,31 +651,22 @@ questions:
       text: |-
         <!-- app/app/pages/login.vue -->
         <template>
-            <div class="max-w-sm mx-auto mt-16">
-                <h1 class="text-2xl font-bold mb-8">Welcome back</h1>
-                <form @submit.prevent="signIn" class="space-y-4">
-                    <input v-model="credentials.username" type="email" class="input w-full" placeholder="Email" />
-                    <input v-model="credentials.password" type="password" class="input w-full" placeholder="Password" />
-                    <p v-if="error" class="text-red-500 text-sm">{{ error }}</p>
-                    <button type="submit" :disabled="submitting" class="btn-primary w-full">
-                        {{ submitting ? 'Signing in...' : 'Sign in' }}
-                    </button>
-                </form>
-                <NuxtLink to="/forgot-password" class="text-sm text-gray-500 mt-4 block">
-                    Forgot your password?
-                </NuxtLink>
-            </div>
+            <main class="sign-in-page">
+                <CwaSignIn>
+                    <template #header>
+                        <img src="/logo.svg" alt="Our shop" width="36" height="36">
+                    </template>
+                </CwaSignIn>
+            </main>
         </template>
 
         <script setup lang="ts">
-        import { useLogin } from '#imports'
         definePageMeta({
             cwa: { disabled: false },
         })
-        const { credentials, signIn, submitting, error } = useLogin()
         </script>
     answer:
-      line: 22
+      line: 14
       fix: "    cwa: { disabled: true },"
       explanation: "Every page of your own that isn't CWA content must set `cwa: { disabled: true }`. Otherwise the
         route middleware asks the API for a route at the page's path, finds none, and shows the error page."
@@ -688,10 +679,10 @@ questions:
       - kind: docs
         page: /nuxt-module/authentication
         anchor: customising-the-login-page
-        sectionHash: sha256:b81cfcb1b7a4adf6
+        sectionHash: sha256:03d2f61cf539fe23
         title: Front-End Authentication › Customising the Login Page
         block: 0
-        blockHash: sha256:2b94d9514f6c538a
+        blockHash: sha256:1a4e6c6d87491f65
     generator:
       name: spot-the-mistake
       ref: cwa-disabled-false
@@ -1890,6 +1881,61 @@ questions:
         title: Alternative UI Variants › The ui/ file
         block: 0
         blockHash: sha256:9b9e5dc1b03a93a9
+    generator:
+      name: spot-the-mistake
+      ref: component-without-props
+  - id: gen.mistake.component-without-props.10
+    version: 1
+    status: live
+    level: beginner
+    area: nuxt-module
+    tags:
+      - components
+      - composables
+    type: spot-the-mistake
+    family: mistake:component-without-props
+    prompt: One line in this component is wrong. Click it.
+    why: If a new component renders empty while its resource has data in the API, check this call first.
+    code:
+      lang: vue
+      text: |-
+        <script setup lang="ts">
+        import type { IriProp } from '#cwa/composables/cwa-resource'
+
+        const props = defineProps<IriProp>()
+        const { resource, exposeMeta } = useCwaComponent()
+
+        useSchemaOrg([
+          defineProduct({
+            name: () => resource.value?.data?.name,
+            description: () => resource.value?.data?.description,
+            offers: {
+              price: () => resource.value?.data?.price,
+              priceCurrency: 'GBP',
+            },
+          }),
+        ])
+
+        defineExpose(exposeMeta)
+        </script>
+    answer:
+      line: 5
+      fix: const { resource, exposeMeta } = useCwaComponent(props)
+      explanation: "`useCwaComponent()` needs the component's props. The module passes each component an `iri` prop,
+        and the composable reads it to find the resource. Called with nothing, it has no resource to load."
+    sources:
+      - kind: docs
+        page: /nuxt-module/composables/component/use-cwa-component
+        anchor: return-values
+        sectionHash: sha256:a5a36a9138c28cf6
+        title: useCwaComponent › Return Values
+      - kind: docs
+        page: /nuxt-module/configuration/site-config-and-seo
+        anchor: structured-data-from-a-component
+        sectionHash: sha256:53d61e81c6302f06
+        title: Site Config & SEO › Structured data from a component
+        block: 0
+        blockHash: sha256:29c76a98d02418cd
     generator:
       name: spot-the-mistake
       ref: component-without-props

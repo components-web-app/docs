@@ -35,7 +35,7 @@ questions:
         e: '`--path` purges only that route''s tag, `/_api/_/routes//about-us`, and never flushes.'
         d: A load flushes the whole HTTP cache once at the end, API responses and pages together.
     sources:
-      - { kind: docs, page: /api/http-caching, anchor: purging-every-rendered-page, sectionHash: 'sha256:7c8679cca07a9d3b', title: 'HTTP Caching › Purging Every Rendered Page' }
+      - { kind: docs, page: /api/http-caching, anchor: purging-every-rendered-page, sectionHash: 'sha256:1d0f9c0ce794f05e', title: 'HTTP Caching › Purging Every Rendered Page' }
       - { kind: docs, page: /api/http-caching, anchor: flushing-the-whole-http-cache, sectionHash: 'sha256:184455a9ac713993', title: 'HTTP Caching › Flushing the Whole HTTP Cache' }
       - { kind: docs, page: /api/http-caching, anchor: purging-one-page-or-tag, sectionHash: 'sha256:3ffbc94ad3aca208', title: 'HTTP Caching › Purging One Page or Tag' }
     author: llm-draft

@@ -135,7 +135,7 @@ questions:
         d: '`cwa-root-layout` comes from the layer and is applied to every page that sets no `layout` of its own.'
         f: The layer ships both named middleware. You opt into them on the pages you want to guard.
     sources:
-      - { kind: docs, page: /nuxt-module/cwa-layer/overview, anchor: pages-auto-registered, sectionHash: 'sha256:cad6d0bd572b7d8e', title: 'The CWA Layer › Pages (auto-registered)' }
+      - { kind: docs, page: /nuxt-module/cwa-layer/overview, anchor: pages-auto-registered, sectionHash: 'sha256:57caf5b0037a3e95', title: 'The CWA Layer › Pages (auto-registered)' }
       - { kind: docs, page: /nuxt-module/cwa-layer/overview, anchor: layout, sectionHash: 'sha256:dcc3e2c8c5c6fc89', title: 'The CWA Layer › Layout' }
       - { kind: docs, page: /nuxt-module/cwa-layer/overview, anchor: route-middleware, sectionHash: 'sha256:b6fcfbd8e0c2f782', title: 'The CWA Layer › Route Middleware' }
     author: llm-draft
@@ -166,8 +166,8 @@ questions:
         b: A component type is a PHP entity plus Vue files. The admin only adds components of types that already exist.
         d: Vue files are code in your app. The admin's **Page UI** select only picks which page template a page uses.
     sources:
-      - { kind: docs, page: /nuxt-module/cwa-layer/admin-panel, anchor: admin-routes, sectionHash: 'sha256:d923c2443ee942cb', title: 'Admin Panel Reference › Admin Routes' }
-      - { kind: docs, page: /core-concepts/admin-panel, anchor: the-admin-bar, sectionHash: 'sha256:1d8acc34e7ed7fc5', title: 'The Admin Panel › The Admin Bar' }
+      - { kind: docs, page: /nuxt-module/cwa-layer/admin-panel, anchor: admin-routes, sectionHash: 'sha256:461f658b28bacc8f', title: 'Admin Panel Reference › Admin Routes' }
+      - { kind: docs, page: /core-concepts/admin-panel, anchor: the-admin-bar, sectionHash: 'sha256:225fac1b18c22daf', title: 'The Admin Panel › The Admin Bar' }
     author: llm-draft
 
   - id: core.admin.edit-mode-effects

@@ -59,7 +59,7 @@ questions:
         A target property that already holds a component is refused rather than replaced: a `422` with the
         violation on `to.property`, and nothing changes.
     sources:
-      - { kind: docs, page: /api/components/component-groups, anchor: when-a-move-is-refused, sectionHash: 'sha256:13174e60e702e655', title: 'Component Groups & Positions › When a move is refused' }
+      - { kind: docs, page: /api/components/component-groups, anchor: when-a-move-is-refused, sectionHash: 'sha256:7f740a103727f72e', title: 'Component Groups & Positions › When a move is refused' }
     author: llm-draft
 
   - id: api.groups.move-position-into-property
@@ -92,7 +92,7 @@ questions:
     author: llm-draft
 
   - id: api.groups.usage-admin-only
-    version: 2
+    version: 3
     status: live
     level: intermediate
     area: api
@@ -104,20 +104,20 @@ questions:
       What do they get?
     why: >-
       The list of places names pages a user may not be allowed to see, so a front end can show usage only to
-      admins.
+      editors.
     since: [{ repo: api-components-bundle, version: '2.0.0-alpha.32' }]
     options:
       - { id: a, text: 'The counts, without the list of `locations`' }
       - { id: b, text: 'The counts and the locations they can read' }
       - { id: c, text: 'A `401`, the same as an anonymous request' }
-      - { id: d, text: 'A `403`: only `ROLE_CMS_ADMIN` may read it' }
+      - { id: d, text: 'A `403`: it needs the draft permission' }
     answer:
       correct: d
       explanation: >-
-        The usage endpoint is for content admins only (`ROLE_CMS_ADMIN`, which `ROLE_ADMIN` reaches). Any
-        other signed-in user gets a `403`, and an anonymous request a `401`.
+        The usage endpoint needs the draft permission (`ROLE_CMS_EDITOR` by default, which `ROLE_CMS_ADMIN`
+        and `ROLE_ADMIN` reach). Any other signed-in user gets a `403`, and an anonymous request a `401`.
     sources:
-      - { kind: docs, page: /api/components/component-groups, anchor: who-can-read-it, sectionHash: 'sha256:32c633ee0e90edfd', title: 'Component Groups & Positions › Who can read it' }
+      - { kind: docs, page: /api/components/component-groups, anchor: who-can-read-it, sectionHash: 'sha256:7e5b39940b38092e', title: 'Component Groups & Positions › Who can read it' }
     author: llm-draft
 
   - id: api.security.route-pattern-whole-path
@@ -146,7 +146,7 @@ questions:
         itself, so letters are case-sensitive. `/admin*` is a prefix: it covers `/administration`, but not
         `/Admin` or a path with `/admin` in the middle.
     sources:
-      - { kind: docs, page: /api/users/access-control, anchor: how-a-pattern-matches, sectionHash: 'sha256:7709e33eed3f4147', title: 'Access Control › How a pattern matches' }
+      - { kind: docs, page: /api/users/access-control, anchor: how-a-pattern-matches, sectionHash: 'sha256:ba08e1a5be0efd41', title: 'Access Control › How a pattern matches' }
     author: llm-draft
 
   - id: api.security.route-pattern-select
@@ -180,7 +180,7 @@ questions:
         d: 'Letters are case-sensitive. Add a rule for each spelling you need.'
         e: 'The pattern matches from the start of the path. `*/user-area*` would match this one.'
     sources:
-      - { kind: docs, page: /api/users/access-control, anchor: how-a-pattern-matches, sectionHash: 'sha256:7709e33eed3f4147', title: 'Access Control › How a pattern matches' }
+      - { kind: docs, page: /api/users/access-control, anchor: how-a-pattern-matches, sectionHash: 'sha256:ba08e1a5be0efd41', title: 'Access Control › How a pattern matches' }
     author: llm-draft
 
   - id: api.publishable.draft-reference

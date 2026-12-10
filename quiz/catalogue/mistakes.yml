@@ -261,7 +261,7 @@ mistakes:
     why: >-
       If a new component renders empty while its resource has data in the API, check this call first.
     readMore: { page: /nuxt-module/composables/component/use-cwa-component, anchor: return-values }
-    limit: 6
+    limit: 7
 
   - id: publish-group-name
     status: live

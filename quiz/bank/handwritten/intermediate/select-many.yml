@@ -41,7 +41,7 @@ questions:
     author: llm-draft
 
   - id: api.publishable.version-served
-    version: 2
+    version: 3
     status: live
     level: intermediate
     area: api
@@ -58,21 +58,21 @@ questions:
     options:
       - { id: a, text: 'Whether the request has `?published=true`' }
       - { id: b, text: 'Whether the component sits in a layout''s group or a page''s' }
-      - { id: c, text: 'Whether the caller passes `publishable.permission`' }
+      - { id: c, text: 'Whether the caller may edit drafts' }
       - { id: d, text: 'Whether the browser has a Mercure connection open' }
       - { id: e, text: 'Whether the component has a draft at all' }
     answer:
       correct: [a, c, e]
       explanation: >-
-        An anonymous visitor gets the published version. A caller who passes `publishable.permission` gets the
-        draft if one exists, and otherwise the published one. Adding `?published=true` asks for the published
+        An anonymous visitor gets the published version. A caller who may edit drafts (the draft or the publish
+        permission) gets the draft if one exists, and otherwise the published one. Adding `?published=true` asks for the published
         version explicitly. The API reads the caller from the auth cookie, not from the URL.
       optionNotes:
         b: Where the component is placed doesn't matter. The rule is the same for every publishable component.
         d: Mercure only carries updates to open pages. It plays no part in which version a request gets.
         e: A caller who can see drafts gets the published version when there is no draft.
     sources:
-      - { kind: docs, page: /api/components/annotations/publishable, anchor: how-it-works-at-the-api-level, sectionHash: 'sha256:2d6f74f3eb81fb36', title: 'Publishable › How It Works at the API Level' }
+      - { kind: docs, page: /api/components/annotations/publishable, anchor: how-it-works-at-the-api-level, sectionHash: 'sha256:a416f7cce2840d52', title: 'Publishable › How It Works at the API Level' }
       - { kind: docs, page: /core-concepts/draft-and-publish, anchor: how-it-works, sectionHash: 'sha256:bafa42963b5d779b', title: 'Draft & Publish Workflow › How It Works' }
     author: llm-draft
 

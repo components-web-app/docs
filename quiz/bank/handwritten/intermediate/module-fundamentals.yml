@@ -385,11 +385,11 @@ questions:
         Route middleware is UX, not security. The API enforces access on every request, whatever the front end
         does.
     sources:
-      - { kind: docs, page: /nuxt-module/authentication, anchor: protecting-pages, sectionHash: 'sha256:6005c942957b989a', title: 'Front-End Authentication › Protecting Pages' }
+      - { kind: docs, page: /nuxt-module/authentication, anchor: protecting-pages, sectionHash: 'sha256:e688323b2be1b544', title: 'Front-End Authentication › Protecting Pages' }
     author: llm-draft
 
   - id: nuxt.auth.after-sign-in
-    version: 1
+    version: 2
     status: live
     level: intermediate
     area: nuxt-module
@@ -398,7 +398,7 @@ questions:
     difficulty: 2
     prompt: >-
       A visitor opens `/account`, which uses the `cwa-auth` middleware, and is sent to the login page. A custom
-      login form signs them in with `signIn()` from `useLogin()`, called with no `redirect` option. Where do
+      login form signs them in with `signIn()` from `useCwaLogin()`, called with no `redirect` option. Where do
       they go?
     why: >-
       The round trip back to the protected page needs no code of your own, so a custom login form shouldn't
@@ -414,7 +414,7 @@ questions:
         The middleware sends them to `/login?redirect=/account`, and `signIn()` follows the `redirect` query
         parameter, falling back to `/` when there isn't one.
     sources:
-      - { kind: docs, page: /nuxt-module/authentication, anchor: where-the-user-goes-after-signing-in, sectionHash: 'sha256:9f92ddd49dc9e587', title: 'Front-End Authentication › Where the User Goes After Signing in' }
+      - { kind: docs, page: /nuxt-module/authentication, anchor: where-the-user-goes-after-signing-in, sectionHash: 'sha256:95c9363a0d05e60a', title: 'Front-End Authentication › Where the User Goes After Signing in' }
     author: llm-draft
 
   - id: nuxt.forms.field-name

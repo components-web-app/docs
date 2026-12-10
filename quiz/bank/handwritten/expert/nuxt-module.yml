@@ -32,17 +32,18 @@ questions:
       correct: b
       explanation: >-
         The browser stores the cleared cookie, then loads the same URL again without the old session.
-        This happens only for the page's own route request, with a 401 or 403, during a server render.
+        This happens only for the page's own route request, with a 401 or 403, during a server render, and
+        only when the API's cookies clear one the request sent.
       optionNotes:
-        a: The error page shows for a 401 or 403 on the server only when the API's response sets no cookies.
+        a: The error page shows for a 401 or 403 on the server when the API's response clears none of the cookies the request sent.
         d: It reloads the same URL. It doesn't send the visitor to sign in.
     sources:
       - kind: code
         repo: cwa-nuxt-module
         path: src/runtime/storage/stores/resources/actions.ts
-        lines: [640, 650]
-        commit: 279b74eb5519587688d6eadff1d8adc98a7d1d8f
-        linesHash: sha256:23f72f170cfb7b8c
+        lines: [645, 655]
+        commit: d89974d29d0925b03856b0bf2fb181592691e413
+        linesHash: sha256:e2c37f5a44ad51f1
 
   - id: nuxt.internals.redirect-base-url
     version: 3
@@ -86,7 +87,7 @@ questions:
     author: llm-draft
 
   - id: nuxt.internals.disabled-page-fetch
-    version: 3
+    version: 4
     status: live
     level: expert
     area: nuxt-module
@@ -95,10 +96,10 @@ questions:
     difficulty: 3
     docsCoverage: light
     prompt: >-
-      You add an ordinary Nuxt page, `/contact`, with `cwa: { disabled: true }`. A visitor navigates to it from
-      a CWA page. What happens to the CWA page the module held as the current page?
+      You add an ordinary Nuxt page of your own, `/contact`, with no `cwa` options in its page meta. A visitor
+      navigates to it from a CWA page. What happens to the CWA page the module held as the current page?
     why: >-
-      On a disabled page, `$cwa.resources.page` and `layout` don't still hold the CWA page you came
+      On a page of your own, `$cwa.resources.page` and `layout` don't still hold the CWA page you came
       from, so code there can't read it.
     options:
       - { id: a, text: 'It stays the current page until the next CWA page loads' }
@@ -108,10 +109,12 @@ questions:
     answer:
       correct: b
       explanation: >-
-        The middleware calls `clearPrimaryFetch()` and returns. Only a page that also names a CWA layout with
-        `cwa.layout` goes on to fetch something: that layout.
+        The route middleware asks the API for nothing on a page outside CWA, and once the navigation ends the
+        module's `afterEach` hook calls `clearPrimaryFetch()`. Only a page that names a CWA layout with
+        `cwa.layout` fetches something: that layout.
     sources:
-      - { kind: code, repo: cwa-nuxt-module, path: src/runtime/route-middleware.ts, lines: [17, 42], commit: c44ff70c82d7643730e245863860c7f0fe4bc74a, linesHash: 'sha256:b8a59c071d566f33' }
+      - { kind: code, repo: cwa-nuxt-module, path: src/runtime/route-middleware.ts, lines: [40, 42], commit: d89974d29d0925b03856b0bf2fb181592691e413, linesHash: 'sha256:a77b9adc5b52eb7f' }
+      - { kind: code, repo: cwa-nuxt-module, path: src/runtime/navigation-end.ts, lines: [8, 12], commit: d89974d29d0925b03856b0bf2fb181592691e413, linesHash: 'sha256:490afdc2d4d026de' }
     author: llm-draft
 
   - id: nuxt.internals.hydration-middleware
@@ -142,7 +145,7 @@ questions:
         a: Changes after the render arrive over Mercure. The middleware doesn't fetch again on hydration.
         d: It checks that `from` and `to` are the same path, and nothing in the payload.
     sources:
-      - { kind: code, repo: cwa-nuxt-module, path: src/runtime/route-middleware.ts, lines: [89, 99], commit: c44ff70c82d7643730e245863860c7f0fe4bc74a, linesHash: 'sha256:d3eaab0bdf60df73' }
+      - { kind: code, repo: cwa-nuxt-module, path: src/runtime/route-middleware.ts, lines: [89, 99], commit: d89974d29d0925b03856b0bf2fb181592691e413, linesHash: 'sha256:8360827dc154cd5e' }
     author: llm-draft
 
   - id: nuxt.internals.stale-redirect
@@ -171,8 +174,8 @@ questions:
         Each run of the middleware takes a new token. When the first route arrives, its token is no
         longer the current one, so its redirect is dropped.
     sources:
-      - { kind: code, repo: cwa-nuxt-module, path: src/runtime/route-middleware.ts, lines: [105, 116], commit: c44ff70c82d7643730e245863860c7f0fe4bc74a, linesHash: 'sha256:4274538ab20a44e5' }
-      - { kind: code, repo: cwa-nuxt-module, path: src/runtime/route-middleware.ts, lines: [17, 19], commit: c44ff70c82d7643730e245863860c7f0fe4bc74a, linesHash: 'sha256:31b0ff80c9ca159b' }
+      - { kind: code, repo: cwa-nuxt-module, path: src/runtime/route-middleware.ts, lines: [105, 116], commit: d89974d29d0925b03856b0bf2fb181592691e413, linesHash: 'sha256:4274538ab20a44e5' }
+      - { kind: code, repo: cwa-nuxt-module, path: src/runtime/route-middleware.ts, lines: [18, 20], commit: d89974d29d0925b03856b0bf2fb181592691e413, linesHash: 'sha256:31b0ff80c9ca159b' }
     author: llm-draft
 
   - id: nuxt.internals.response-cache-directives
@@ -301,10 +304,10 @@ questions:
     answer:
       correct: b
       explanation: >-
-        On the server it starts `siteConfig.loadConfig()` without awaiting it, and a failure is only
+        On the server it starts `siteConfig.loadRenderConfig()` without awaiting it, and a failure is only
         logged. Then it awaits the route.
     sources:
-      - { kind: code, repo: cwa-nuxt-module, path: src/runtime/route-middleware.ts, lines: [80, 87], commit: c44ff70c82d7643730e245863860c7f0fe4bc74a, linesHash: 'sha256:7eb0e48ffdf5d468' }
+      - { kind: code, repo: cwa-nuxt-module, path: src/runtime/route-middleware.ts, lines: [80, 87], commit: d89974d29d0925b03856b0bf2fb181592691e413, linesHash: 'sha256:adc5af6867fee2d8' }
     author: llm-draft
 
   - id: nuxt.internals.navigate-while-adding
@@ -334,8 +337,8 @@ questions:
         dialog opens: **Keep editing** stops the navigation, and **Discard** drops the unsaved component and
         carries on.
     sources:
-      - { kind: code, repo: cwa-nuxt-module, path: src/runtime/route-middleware.ts, lines: [26, 29], commit: c44ff70c82d7643730e245863860c7f0fe4bc74a, linesHash: 'sha256:41d40238906ac0f0' }
-      - { kind: code, repo: cwa-nuxt-module, path: src/runtime/resources/resources-manager.ts, lines: [553, 562], commit: c44ff70c82d7643730e245863860c7f0fe4bc74a, linesHash: 'sha256:0c7c8d823040a6a1' }
+      - { kind: code, repo: cwa-nuxt-module, path: src/runtime/route-middleware.ts, lines: [27, 30], commit: d89974d29d0925b03856b0bf2fb181592691e413, linesHash: 'sha256:41d40238906ac0f0' }
+      - { kind: code, repo: cwa-nuxt-module, path: src/runtime/resources/resources-manager.ts, lines: [554, 563], commit: d89974d29d0925b03856b0bf2fb181592691e413, linesHash: 'sha256:0c7c8d823040a6a1' }
     author: llm-draft
 
   - id: nuxt.internals.page-cache-fallback

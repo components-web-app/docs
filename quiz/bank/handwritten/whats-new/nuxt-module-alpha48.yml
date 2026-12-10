@@ -1,0 +1,101 @@
+# Hand-written What's new questions about the Nuxt module after 2.0.0-alpha.47 (heading for alpha.48):
+# `<CwaSignIn />` and the `method` the signed-in hook gets.
+# Format: quiz/README.md. Run `pnpm quiz:stamp <id>` to fill in or refresh the hashes.
+
+questions:
+  - id: nuxt.auth.signed-in-method
+    version: 1
+    status: live
+    level: intermediate
+    area: nuxt-module
+    tags: [auth]
+    type: multiple-choice
+    difficulty: 3
+    prompt: >-
+      A plugin listens to `cwa:auth:signed-in` and records how each user signed in. A user signs in with Google,
+      then enters a two-factor code. What is `method` in the hook's argument?
+    why: >-
+      Code that reacts to a provider sign-in, such as analytics, should read the provider from `method`, which
+      stays the same whether or not a code was asked for.
+    since:
+      - { repo: cwa-nuxt-module, version: 2.0.0-alpha.47, unreleased: true }
+      - { repo: api-components-bundle, version: 2.0.0-alpha.53 }
+    options:
+      - { id: a, text: '`''password''`, since the code step finished the sign-in' }
+      - { id: b, text: '`{ provider: ''google'', name: ''Google'' }`' }
+      - { id: c, text: '`''totp''`, the method of the last step' }
+      - { id: d, text: '`{ provider: ''google'', twoFactor: true }`' }
+    answer:
+      correct: b
+      explanation: >-
+        `method` is `'password'` for a password sign-in, or `{ provider, name }` for a sign-in provider: its id
+        and the name the API gives it. A provider sign-in is still `{ provider, name }` when the user also
+        entered a two-factor code.
+    sources:
+      - { kind: docs, page: /extending-the-cwa/auth-events, anchor: listening-from-a-plugin, sectionHash: 'sha256:6e77aab5fe62a7d1', title: 'Sign-In and Sign-Out Events › Listening From a Plugin' }
+    author: llm-draft
+
+  - id: nuxt.auth.own-login-two-factor
+    version: 1
+    status: live
+    level: intermediate
+    area: nuxt-module
+    tags: [auth]
+    type: multiple-choice
+    difficulty: 3
+    prompt: >-
+      A site's own login page is a form bound to `credentials` and `signIn()` from `useCwaLogin()`. Some
+      accounts now use two-factor sign-in and sign-in providers. What does the page need so those accounts can
+      sign in?
+    why: >-
+      A hand-built password form keeps working for most accounts, so the accounts it locks out are easy to
+      miss until their users report it.
+    since:
+      - { repo: cwa-nuxt-module, version: 2.0.0-alpha.47, unreleased: true }
+      - { repo: api-components-bundle, version: 2.0.0-alpha.53 }
+    options:
+      - { id: a, text: 'Nothing: `signIn()` opens the code step on its own' }
+      - { id: b, text: '`<CwaSignIn />`, or each step built from `useCwaLogin`''s `step`' }
+      - { id: c, text: 'The `cwa-auth` middleware on the login page' }
+      - { id: d, text: 'A link to the layer''s `/login` for those accounts' }
+    answer:
+      correct: b
+      explanation: >-
+        A form built from `credentials` alone signs in only accounts without two-factor sign-in or a provider.
+        `<CwaSignIn />` holds the whole sign-in: the password, the two-factor code and its setup, the provider
+        buttons and the return from a provider. To build every step yourself, use `useCwaLogin`'s `step`.
+    sources:
+      - { kind: docs, page: /nuxt-module/authentication, anchor: the-sign-in-component, sectionHash: 'sha256:9ca847c7a9378fb2', title: 'Front-End Authentication › The Sign-In Component' }
+    author: llm-draft
+
+  - id: nuxt.auth.sign-in-event-provider
+    version: 1
+    status: live
+    level: advanced
+    area: nuxt-module
+    tags: [auth]
+    type: multiple-choice
+    difficulty: 4
+    prompt: >-
+      A login page uses `<CwaSignIn @signed-in="trackSignIn" />`. A user without two-factor sign-in signs in
+      with GitHub. Does `trackSignIn` run?
+    why: >-
+      Sign-in tracking that hangs off the component misses every provider sign-in, so put it in the hook.
+    since:
+      - { repo: cwa-nuxt-module, version: 2.0.0-alpha.47, unreleased: true }
+      - { repo: api-components-bundle, version: 2.0.0-alpha.53 }
+    options:
+      - { id: a, text: 'Yes, when GitHub sends the user back to the login page' }
+      - { id: b, text: 'Yes, just before the browser leaves for GitHub' }
+      - { id: c, text: 'No: use the `cwa:auth:signed-in` hook to hear it' }
+      - { id: d, text: 'No: provider sign-ins are reported only on the API' }
+    answer:
+      correct: c
+      explanation: >-
+        A provider sign-in that needs no code goes straight back to the page the user asked for, never to the
+        login page, so the component's `signed-in` event doesn't hear it. The `cwa:auth:signed-in` hook is
+        called once for every sign-in, on whichever page the user returns to.
+    sources:
+      - { kind: docs, page: /nuxt-module/authentication, anchor: the-sign-in-component, sectionHash: 'sha256:9ca847c7a9378fb2', title: 'Front-End Authentication › The Sign-In Component' }
+      - { kind: docs, page: /extending-the-cwa/auth-events, anchor: when-each-is-called, sectionHash: 'sha256:e747cb69bbabdfc4', title: 'Sign-In and Sign-Out Events › When Each Is Called' }
+    author: llm-draft

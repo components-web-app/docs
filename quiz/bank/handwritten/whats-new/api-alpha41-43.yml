@@ -29,7 +29,7 @@ questions:
         else its `Put`. A resource with neither has no item upload route. Creating a resource with a file
         follows the `Post`, and a download follows the `Get`.
     sources:
-      - { kind: docs, page: /api/components/annotations/uploadable, anchor: who-can-upload-and-download, sectionHash: 'sha256:b985912aa71fff58', title: 'Uploadable › Who Can Upload and Download' }
+      - { kind: docs, page: /api/components/annotations/uploadable, anchor: who-can-upload-and-download, sectionHash: 'sha256:998c356606a2bb3d', title: 'Uploadable › Who Can Upload and Download' }
     author: llm-draft
 
   - id: api.routes.filter-by-pages

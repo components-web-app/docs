@@ -390,7 +390,7 @@ questions:
       optionNotes:
         d: The module never swaps the content in by itself; the page keeps the old content until the visitor updates.
     sources:
-      - { kind: docs, page: /nuxt-module/pwa, anchor: offline-and-real-time-updates, sectionHash: 'sha256:47028581267ed447', title: 'Progressive Web App & Offline › Offline and Real-Time Updates' }
+      - { kind: docs, page: /nuxt-module/pwa, anchor: offline-and-real-time-updates, sectionHash: 'sha256:109e75073b38f7a3', title: 'Progressive Web App & Offline › Offline and Real-Time Updates' }
     author: llm-draft
 
   # ---------------------------------------------------------------- Deployment

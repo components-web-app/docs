@@ -62,7 +62,7 @@ questions:
         c: An anchor sent with a `sortValue` is a `422`.
         d: A `PATCH` with no anchor and no change of group leaves the position where it is.
     sources:
-      - { kind: docs, page: /api/components/component-groups, anchor: how-positions-are-ordered, sectionHash: 'sha256:7a2e4bf5ca7093c8', title: 'Component Groups & Positions › How Positions Are Ordered' }
+      - { kind: docs, page: /api/components/component-groups, anchor: how-positions-are-ordered, sectionHash: 'sha256:d7e0c98fd80b6fed', title: 'Component Groups & Positions › How Positions Are Ordered' }
     author: llm-draft
 
   - id: api.groups.order-partial-list
@@ -92,7 +92,7 @@ questions:
         follows now, so `C` goes with `B` and `E` with `D`. `A` comes before every listed position, so it
         stays at the start.
     sources:
-      - { kind: docs, page: /api/components/component-groups, anchor: reordering-a-group-in-one-request, sectionHash: 'sha256:aeb9b00d7995c8c2', title: 'Component Groups & Positions › Reordering a group in one request' }
+      - { kind: docs, page: /api/components/component-groups, anchor: reordering-a-group-in-one-request, sectionHash: 'sha256:617cb2a0fa4e9f2b', title: 'Component Groups & Positions › Reordering a group in one request' }
     author: llm-draft
 
   - id: api.fixtures.load-variants

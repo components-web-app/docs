@@ -170,7 +170,7 @@ questions:
     author: llm-draft
 
   - id: nuxt.admin.top-bar-choice
-    version: 3
+    version: 4
     status: live
     level: intermediate
     area: nuxt-module
@@ -179,7 +179,7 @@ questions:
     difficulty: 3
     prompt: >-
       A site's `nuxt.config` sets `cwa.admin.topBar: ['pages', 'routes']`. One admin, who has both
-      `ROLE_CMS_ADMIN` and `ROLE_USER_ADMIN`, has saved **Users** then **Pages** on **My account › Quick
+      `ROLE_CMS_ADMIN` and `ROLE_USER_ADMIN`, has saved **Users** then **Pages** on **My profile › Quick
       links**. Which quick links follow the Dashboard icon in their top bar?
     why: >-
       Each admin can arrange the top bar for the work they do, while the site's list is only the starting
@@ -203,11 +203,11 @@ questions:
         b: 'Lists aren''t merged. The first one set is used as it is.'
         c: 'The built-in default applies only when neither the admin nor the site has set a list.'
     sources:
-      - { kind: docs, page: /nuxt-module/cwa-layer/admin-panel, anchor: the-admin-top-bar, sectionHash: 'sha256:86539adea8477b17', title: 'Admin Panel Reference › The Admin Top Bar' }
+      - { kind: docs, page: /nuxt-module/cwa-layer/admin-panel, anchor: the-admin-top-bar, sectionHash: 'sha256:f053d0508f7d6d08', title: 'Admin Panel Reference › The Admin Top Bar' }
     author: llm-draft
 
   - id: nuxt.admin.top-bar-new-extension
-    version: 2
+    version: 3
     status: live
     level: advanced
     area: nuxt-module
@@ -227,7 +227,7 @@ questions:
       - { id: a, text: 'Yes: an extension with an icon is always in the top bar' }
       - { id: b, text: 'No: the site''s list leaves out anything it doesn''t name' }
       - { id: c, text: 'Yes: `topBar: true` adds it after the listed quick links' }
-      - { id: d, text: 'No: extensions can only be added from My account' }
+      - { id: d, text: 'No: extensions can only be added from My profile' }
     answer:
       correct: b
       explanation: >-
@@ -237,5 +237,5 @@ questions:
       optionNotes:
         d: 'The site''s `cwa.admin.topBar` can name an extension too, as `ext:<area>`.'
     sources:
-      - { kind: docs, page: /nuxt-module/cwa-layer/admin-panel, anchor: the-admin-top-bar, sectionHash: 'sha256:86539adea8477b17', title: 'Admin Panel Reference › The Admin Top Bar' }
+      - { kind: docs, page: /nuxt-module/cwa-layer/admin-panel, anchor: the-admin-top-bar, sectionHash: 'sha256:f053d0508f7d6d08', title: 'Admin Panel Reference › The Admin Top Bar' }
     author: llm-draft

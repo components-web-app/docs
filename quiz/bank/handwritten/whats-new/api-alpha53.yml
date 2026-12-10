@@ -1,0 +1,173 @@
+# Hand-written What's new questions about the bundle 2.0.0-alpha.53: two-factor sign-in, the 401 when a
+# session has ended, drafts-only editors and `canPublish`.
+# Format: quiz/README.md. Run `pnpm quiz:stamp <id>` to fill in or refresh the hashes.
+
+questions:
+  - id: api.two-factor.login-response
+    version: 1
+    status: live
+    level: intermediate
+    area: api
+    tags: [auth, security]
+    type: multiple-choice
+    difficulty: 3
+    prompt: >-
+      A user has turned on two-factor sign-in. They send the right username and password to `POST /login`.
+      What does the API answer?
+    why: >-
+      A front end that treats any successful `/login` as signed in shows a signed-out page to every user with
+      two-factor sign-in on, because no session exists until the code is checked.
+    since:
+      - { repo: api-components-bundle, version: 2.0.0-alpha.53 }
+    options:
+      - { id: a, text: 'A `204` with the session cookies, then it asks for the code' }
+      - { id: b, text: 'A `200` listing the methods, with a 5-minute challenge cookie' }
+      - { id: c, text: 'A `401` until the code is sent with the password' }
+      - { id: d, text: 'A `403` with the reason `two_factor_enrolment_required`' }
+    answer:
+      correct: b
+      explanation: >-
+        The response is `{"twoFactor": {"methods": [...]}}` and one `cwa_two_factor_challenge` cookie that lasts
+        5 minutes, with no JWT or refresh token yet. The front end sends the factor to `POST /2fa/verify`, which
+        sets the session cookies.
+      optionNotes:
+        d: That's for a user whose role must use two-factor sign-in but who hasn't set it up yet.
+    sources:
+      - { kind: docs, page: /api/users/two-factor-sign-in, anchor: signing-in-with-a-second-factor, sectionHash: 'sha256:8989b9a517e94196', title: 'Two-Factor Sign-In › Signing In With a Second Factor' }
+    author: llm-draft
+
+  - id: api.two-factor.locked-for-the-day
+    version: 1
+    status: live
+    level: advanced
+    area: api
+    tags: [auth, security]
+    type: multiple-choice
+    difficulty: 3
+    prompt: >-
+      A user has entered 20 wrong two-factor codes today. Now they enter the right code from their
+      authenticator app. What happens?
+    why: >-
+      A user blocked for the day can't get in with the right code, so support needs to know a user admin's
+      reset is the way back in sooner.
+    since:
+      - { repo: api-components-bundle, version: 2.0.0-alpha.53 }
+    options:
+      - { id: a, text: 'They are signed in, and their count of wrong codes is cleared' }
+      - { id: b, text: 'A `429`: every factor is refused until the day''s window ends' }
+      - { id: c, text: 'A `422` on `code`, as the code was used up by the block' }
+      - { id: d, text: 'Their account is disabled until a user admin enables it' }
+    answer:
+      correct: b
+      explanation: >-
+        After the twentieth wrong code in a day, the API refuses every factor, even a right one, with a `429`
+        whose `reason` is `two_factor_locked`, until the day's window ends. The user is emailed once, and a user
+        admin's reset of their two-factor sign-in clears the counts.
+    sources:
+      - { kind: docs, page: /api/users/two-factor-sign-in, anchor: limits-on-wrong-codes, sectionHash: 'sha256:9024e4915f1182e8', title: 'Two-Factor Sign-In › Limits on Wrong Codes' }
+    author: llm-draft
+
+  - id: api.sessions.revoked-reason
+    version: 1
+    status: live
+    level: intermediate
+    area: api
+    tags: [auth, security]
+    type: multiple-choice
+    difficulty: 3
+    prompt: >-
+      A user admin changes Sam's password. Sam's browser still holds the JWT cookie from Sam's earlier
+      sign-in, and it requests a public page's data from the API. What does it get?
+    why: >-
+      A front end can tell a signed-out user why from the response's `reason`, and an ended session can't keep
+      reading anything with its old JWT.
+    since:
+      - { repo: api-components-bundle, version: 2.0.0-alpha.53 }
+    options:
+      - { id: a, text: 'The public data, as the path needs no sign-in' }
+      - { id: b, text: 'A `401` with the reason `session_revoked`' }
+      - { id: c, text: 'A `401` with the reason `idle_timeout`' }
+      - { id: d, text: 'The public data until the JWT expires, then a `401`' }
+    answer:
+      correct: b
+      explanation: >-
+        Someone else changing the password ends every one of the user's sessions at once. A JWT of an ended
+        session gets a `private, no-store` problem+json `401` on any path, public ones included, with
+        `reason: session_revoked`, and the response clears the cookie. `idle_timeout` is only for a session idle
+        longer than its limit.
+    sources:
+      - { kind: docs, page: /api/users/sessions, anchor: a-session-ends-at-once, sectionHash: 'sha256:34980e69bc78e6a1', title: 'Sessions › A Session Ends at Once' }
+      - { kind: docs, page: /api/users/sessions, anchor: the-401-when-a-session-has-ended, sectionHash: 'sha256:040e21936ca277c3', title: 'Sessions › The 401 when a session has ended' }
+    author: llm-draft
+
+  - id: api.roles.drafts-only-editor
+    version: 1
+    status: live
+    level: intermediate
+    area: api
+    tags: [security, draft-and-publish]
+    type: select-many
+    difficulty: 3
+    prompt: >-
+      With the bundle's default settings, a user's only admin role is `ROLE_CMS_EDITOR`. Which of these can
+      they do through the API? Choose every one.
+    why: >-
+      You can let someone prepare changes that another person publishes, as long as you know which writes
+      count as publishing.
+    since:
+      - { repo: api-components-bundle, version: 2.0.0-alpha.53 }
+    options:
+      - { id: a, text: Edit the draft of a component that's already published }
+      - { id: b, text: 'Reorder a component group with `PATCH <group IRI>/order`' }
+      - { id: c, text: Add a new component to a group as a never-published draft }
+      - { id: d, text: 'Set a draft''s `publishedAt` to `now`' }
+      - { id: e, text: Read a page that no live route reaches }
+      - { id: f, text: 'Move a component with `POST {component}/move`' }
+    answer:
+      correct: [a, c, e]
+      explanation: >-
+        `ROLE_CMS_EDITOR` passes the draft permission but not the publish permission. They can read and edit
+        drafts, add a new draft to a group and read content that isn't live yet. Anything visitors would see at
+        once, such as publishing, a group's order or a move, needs the publish permission, and is a `403` with
+        a `reason` for them.
+      optionNotes:
+        b: A group's order shows on the live site at once, so it needs the publish permission (`publish_permission_live_change`).
+        d: Setting `publishedAt` is publishing (`publish_permission_publish`).
+        f: '`/move` needs the publish permission, even for a draft.'
+    sources:
+      - { kind: docs, page: /api/users/admin-roles, anchor: drafts-only-editors, sectionHash: 'sha256:88e27d41eed988de', title: 'Admin Roles › Drafts-Only Editors' }
+      - { kind: docs, page: /api/users/admin-roles, anchor: what-needs-the-publish-permission, sectionHash: 'sha256:408fe0dd452a95f0', title: 'Admin Roles › What Needs the Publish Permission' }
+    author: llm-draft
+
+  - id: api.roles.can-publish
+    version: 1
+    status: live
+    level: intermediate
+    area: api
+    tags: [security, draft-and-publish]
+    type: multiple-choice
+    difficulty: 3
+    prompt: >-
+      A project sets `publishable.publish_permission` to an expression of its own. Its front end must offer
+      publishing only to users who pass it. What tells the front end?
+    why: >-
+      A front end that guesses from role names offers a Publish button that the API then refuses, or hides it
+      from someone who may publish.
+    since:
+      - { repo: api-components-bundle, version: 2.0.0-alpha.53 }
+    options:
+      - { id: a, text: '`canPublish` on the signed-in user''s own `/me`' }
+      - { id: b, text: '`roles` on `/me`, checked for `ROLE_CMS_ADMIN`' }
+      - { id: c, text: 'A `403` from `GET /me?published=true`' }
+      - { id: d, text: '`isAdmin` on the signed-in user''s own `/me`' }
+    answer:
+      correct: a
+      explanation: >-
+        `/me` carries `canPublish`, `true` when the signed-in user passes `publishable.publish_permission`,
+        whatever the expression. It's on the user's own record only. A class with its own
+        `#[Publishable(isGranted:)]` can differ from it.
+      optionNotes:
+        b: The expression is the project's own, so a role name doesn't tell you whether the user passes it.
+    sources:
+      - { kind: docs, page: /api/users/admin-roles, anchor: telling-the-front-end-canpublish, sectionHash: 'sha256:18581b45ff24e416', title: 'Admin Roles › Telling the Front End: canPublish' }
+    author: llm-draft

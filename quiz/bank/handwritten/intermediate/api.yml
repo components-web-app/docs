@@ -25,7 +25,7 @@ questions:
         The server replaces `now` with its own time. A client's current time can still be in the future when it
         arrives, which would leave the resource scheduled instead of published.
     sources:
-      - { kind: docs, page: /api/components/annotations/publishable, anchor: publishing-now, sectionHash: 'sha256:66405e68cbb035af', title: 'Publishable › Publishing Now' }
+      - { kind: docs, page: /api/components/annotations/publishable, anchor: publishing-now, sectionHash: 'sha256:0f404c845e9bf657', title: 'Publishable › Publishing Now' }
     author: llm-draft
 
   - id: api.publishable.take-offline
@@ -54,7 +54,7 @@ questions:
         a: That creates or updates a draft and leaves the published version live.
         c: A past date on a live resource is ignored.
     sources:
-      - { kind: docs, page: /api/components/annotations/publishable, anchor: publishing-a-resource, sectionHash: 'sha256:29886ec005f6f69f', title: 'Publishable › Publishing a Resource' }
+      - { kind: docs, page: /api/components/annotations/publishable, anchor: publishing-a-resource, sectionHash: 'sha256:a225a0aaf93a9c54', title: 'Publishable › Publishing a Resource' }
     author: llm-draft
 
   - id: api.routes.redirect-storage
@@ -132,7 +132,7 @@ questions:
         `null` means not live: visitors get a 404, while the route keeps its path, its redirects and its
         children. Admins can still preview and edit the page.
     sources:
-      - { kind: docs, page: /api/routes, anchor: scheduling-and-taking-routes-offline, sectionHash: 'sha256:197d5c5dac44e961', title: 'Routes › Scheduling and Taking Routes Offline' }
+      - { kind: docs, page: /api/routes, anchor: scheduling-and-taking-routes-offline, sectionHash: 'sha256:8311af3265ef9879', title: 'Routes › Scheduling and Taking Routes Offline' }
     author: llm-draft
 
   - id: api.routes.live-at-inheritance

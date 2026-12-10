@@ -662,7 +662,7 @@
     },
     "api.groups.usage-admin-only": {
       "status": "live",
-      "version": 2,
+      "version": 3,
       "versions": {
         "1": {
           "fingerprint": "sha256:4e781d7b215d21c2",
@@ -671,6 +671,10 @@
         "2": {
           "fingerprint": "sha256:bec0569cbc06772a",
           "docsCommit": "a5d0e4477162913a68401f8ac8ab3b5ccf1ac1d2+dirty"
+        },
+        "3": {
+          "fingerprint": "sha256:a350036b8b6f8ad5",
+          "docsCommit": "b2984f8b61e7be386bea3e3c1cc7c9f87e19e0df"
         }
       }
     },
@@ -722,7 +726,7 @@
     },
     "api.internals.next-transition": {
       "status": "live",
-      "version": 2,
+      "version": 3,
       "versions": {
         "1": {
           "fingerprint": "sha256:0fa330ddf4156fa7",
@@ -731,6 +735,10 @@
         "2": {
           "fingerprint": "sha256:e3e467ccbb137be8",
           "docsCommit": "cfd44afa96c8220a2b610226c2cc38e8f8065268"
+        },
+        "3": {
+          "fingerprint": "sha256:5f30eb659a745df1",
+          "docsCommit": "b2984f8b61e7be386bea3e3c1cc7c9f87e19e0df"
         }
       }
     },
@@ -970,7 +978,7 @@
     },
     "api.publishable.permission-writes": {
       "status": "live",
-      "version": 4,
+      "version": 5,
       "versions": {
         "1": {
           "fingerprint": "sha256:75bf4a082afe71d4",
@@ -987,6 +995,10 @@
         "4": {
           "fingerprint": "sha256:299bf13560468a04",
           "docsCommit": "769d52fc711ba88ab60e307dbb36a5585e71e99e"
+        },
+        "5": {
+          "fingerprint": "sha256:bf9192a79da4ff3c",
+          "docsCommit": "b2984f8b61e7be386bea3e3c1cc7c9f87e19e0df"
         }
       }
     },
@@ -1044,7 +1056,7 @@
     },
     "api.publishable.version-served": {
       "status": "live",
-      "version": 2,
+      "version": 3,
       "versions": {
         "1": {
           "fingerprint": "sha256:9ff1e673b171ce72",
@@ -1053,6 +1065,10 @@
         "2": {
           "fingerprint": "sha256:3f58ad7978aab5a2",
           "docsCommit": "9ff81ee4322ec1346c58b0cfb3bff98d6e868932"
+        },
+        "3": {
+          "fingerprint": "sha256:86131199af443497",
+          "docsCommit": "b2984f8b61e7be386bea3e3c1cc7c9f87e19e0df"
         }
       }
     },
@@ -1179,6 +1195,26 @@
         "1": {
           "fingerprint": "sha256:b56ecb1a3604b963",
           "docsCommit": "769d52fc711ba88ab60e307dbb36a5585e71e99e"
+        }
+      }
+    },
+    "api.roles.can-publish": {
+      "status": "live",
+      "version": 1,
+      "versions": {
+        "1": {
+          "fingerprint": "sha256:c53d363afbbbbfcf",
+          "docsCommit": "b2984f8b61e7be386bea3e3c1cc7c9f87e19e0df"
+        }
+      }
+    },
+    "api.roles.drafts-only-editor": {
+      "status": "live",
+      "version": 1,
+      "versions": {
+        "1": {
+          "fingerprint": "sha256:7dca81e21b72a8f3",
+          "docsCommit": "b2984f8b61e7be386bea3e3c1cc7c9f87e19e0df"
         }
       }
     },
@@ -1456,6 +1492,16 @@
         }
       }
     },
+    "api.sessions.revoked-reason": {
+      "status": "live",
+      "version": 1,
+      "versions": {
+        "1": {
+          "fingerprint": "sha256:75cd50795e372a9f",
+          "docsCommit": "b2984f8b61e7be386bea3e3c1cc7c9f87e19e0df"
+        }
+      }
+    },
     "api.storage.delete-stored-files-rows": {
       "status": "live",
       "version": 3,
@@ -1471,6 +1517,26 @@
         "3": {
           "fingerprint": "sha256:f1fd4da168f0d94a",
           "docsCommit": "9ff81ee4322ec1346c58b0cfb3bff98d6e868932"
+        }
+      }
+    },
+    "api.two-factor.locked-for-the-day": {
+      "status": "live",
+      "version": 1,
+      "versions": {
+        "1": {
+          "fingerprint": "sha256:e80ab7ee425870d1",
+          "docsCommit": "b2984f8b61e7be386bea3e3c1cc7c9f87e19e0df"
+        }
+      }
+    },
+    "api.two-factor.login-response": {
+      "status": "live",
+      "version": 1,
+      "versions": {
+        "1": {
+          "fingerprint": "sha256:a7ecd41037e33569",
+          "docsCommit": "b2984f8b61e7be386bea3e3c1cc7c9f87e19e0df"
         }
       }
     },
@@ -3798,6 +3864,16 @@
         }
       }
     },
+    "gen.mistake.component-without-props.10": {
+      "status": "live",
+      "version": 1,
+      "versions": {
+        "1": {
+          "fingerprint": "sha256:9f1fd26dad887bb0",
+          "docsCommit": "b2984f8b61e7be386bea3e3c1cc7c9f87e19e0df"
+        }
+      }
+    },
     "gen.mistake.component-without-props.2": {
       "status": "live",
       "version": 2,
@@ -3908,11 +3984,15 @@
     },
     "gen.mistake.cwa-disabled-false.3": {
       "status": "live",
-      "version": 1,
+      "version": 2,
       "versions": {
         "1": {
           "fingerprint": "sha256:811e9910d6428790",
           "docsCommit": "52428f4f633480572077f2ac32607e2c801e37aa+dirty"
+        },
+        "2": {
+          "fingerprint": "sha256:a04e5627b718354e",
+          "docsCommit": "b2984f8b61e7be386bea3e3c1cc7c9f87e19e0df"
         }
       }
     },
@@ -3928,11 +4008,15 @@
     },
     "gen.mistake.cwa-disabled-false.5": {
       "status": "live",
-      "version": 1,
+      "version": 2,
       "versions": {
         "1": {
           "fingerprint": "sha256:809c690548c5a2c1",
           "docsCommit": "52428f4f633480572077f2ac32607e2c801e37aa+dirty"
+        },
+        "2": {
+          "fingerprint": "sha256:6982782a070a6441",
+          "docsCommit": "b2984f8b61e7be386bea3e3c1cc7c9f87e19e0df"
         }
       }
     },
@@ -5278,7 +5362,7 @@
     },
     "nuxt.admin.top-bar-choice": {
       "status": "live",
-      "version": 3,
+      "version": 4,
       "versions": {
         "1": {
           "fingerprint": "sha256:327048ed25fb563d",
@@ -5291,12 +5375,16 @@
         "3": {
           "fingerprint": "sha256:d86fa448cb5cd06c",
           "docsCommit": "f5edb196dc550a5e1c0e3db1c7b705fa7fe8c656"
+        },
+        "4": {
+          "fingerprint": "sha256:70c0f7c5b5c39637",
+          "docsCommit": "b2984f8b61e7be386bea3e3c1cc7c9f87e19e0df"
         }
       }
     },
     "nuxt.admin.top-bar-new-extension": {
       "status": "live",
-      "version": 2,
+      "version": 3,
       "versions": {
         "1": {
           "fingerprint": "sha256:4c2331245bd2895b",
@@ -5305,6 +5393,10 @@
         "2": {
           "fingerprint": "sha256:24e665dfb68c9ef3",
           "docsCommit": "d24f473d7e08e212fc9049693ca67a81c8ec19d9"
+        },
+        "3": {
+          "fingerprint": "sha256:bc51848941cb5011",
+          "docsCommit": "b2984f8b61e7be386bea3e3c1cc7c9f87e19e0df"
         }
       }
     },
@@ -5320,11 +5412,15 @@
     },
     "nuxt.auth.after-sign-in": {
       "status": "live",
-      "version": 1,
+      "version": 2,
       "versions": {
         "1": {
           "fingerprint": "sha256:b72a4bef5077abef",
           "docsCommit": "5a77f55ee091789ec3f314638209e92ca359558c"
+        },
+        "2": {
+          "fingerprint": "sha256:bf0cfca1d31f7524",
+          "docsCommit": "b2984f8b61e7be386bea3e3c1cc7c9f87e19e0df"
         }
       }
     },
@@ -5335,6 +5431,16 @@
         "1": {
           "fingerprint": "sha256:4269a6b718f5c3bf",
           "docsCommit": "5a77f55ee091789ec3f314638209e92ca359558c"
+        }
+      }
+    },
+    "nuxt.auth.own-login-two-factor": {
+      "status": "live",
+      "version": 1,
+      "versions": {
+        "1": {
+          "fingerprint": "sha256:15375910cd785da0",
+          "docsCommit": "b2984f8b61e7be386bea3e3c1cc7c9f87e19e0df"
         }
       }
     },
@@ -5349,6 +5455,26 @@
         "2": {
           "fingerprint": "sha256:c26951ae8df56831",
           "docsCommit": "f65104ac0970aedb4cebc20251242458be940444+dirty"
+        }
+      }
+    },
+    "nuxt.auth.sign-in-event-provider": {
+      "status": "live",
+      "version": 1,
+      "versions": {
+        "1": {
+          "fingerprint": "sha256:ab490c8354d6d4e4",
+          "docsCommit": "b2984f8b61e7be386bea3e3c1cc7c9f87e19e0df"
+        }
+      }
+    },
+    "nuxt.auth.signed-in-method": {
+      "status": "live",
+      "version": 1,
+      "versions": {
+        "1": {
+          "fingerprint": "sha256:d855c7da24e7c741",
+          "docsCommit": "b2984f8b61e7be386bea3e3c1cc7c9f87e19e0df"
         }
       }
     },
@@ -5846,11 +5972,15 @@
     },
     "nuxt.extend.signed-in-hook": {
       "status": "live",
-      "version": 1,
+      "version": 2,
       "versions": {
         "1": {
           "fingerprint": "sha256:042fc20f4e600fbc",
           "docsCommit": "3b7e4dfa56ba9d46cbf9ac307f6e135b55f63b45"
+        },
+        "2": {
+          "fingerprint": "sha256:5d6114d889c837b3",
+          "docsCommit": "b2984f8b61e7be386bea3e3c1cc7c9f87e19e0df"
         }
       }
     },
@@ -5932,7 +6062,7 @@
     },
     "nuxt.internals.disabled-page-fetch": {
       "status": "live",
-      "version": 3,
+      "version": 4,
       "versions": {
         "1": {
           "fingerprint": "sha256:55b2e2134d1fa876",
@@ -5945,6 +6075,10 @@
         "3": {
           "fingerprint": "sha256:2d1d5da332fa8125",
           "docsCommit": "f65104ac0970aedb4cebc20251242458be940444+dirty"
+        },
+        "4": {
+          "fingerprint": "sha256:68c4cea18fbcf1a8",
+          "docsCommit": "b2984f8b61e7be386bea3e3c1cc7c9f87e19e0df"
         }
       }
     },

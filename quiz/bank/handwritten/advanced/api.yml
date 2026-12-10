@@ -137,7 +137,7 @@ questions:
         The module tags every page it caches with `cwa-html`, and a write to a class in
         `purge_rendered_html_classes` (site config by default) purges it. Both sides must use the same name.
     sources:
-      - { kind: docs, page: /api/http-caching, anchor: purging-every-rendered-page, sectionHash: 'sha256:7c8679cca07a9d3b', title: 'HTTP Caching › Purging Every Rendered Page' }
+      - { kind: docs, page: /api/http-caching, anchor: purging-every-rendered-page, sectionHash: 'sha256:1d0f9c0ce794f05e', title: 'HTTP Caching › Purging Every Rendered Page' }
     author: llm-draft
 
   - id: api.security.unplaced-component
@@ -191,7 +191,7 @@ questions:
         lists records with their own live route.
     sources:
       - { kind: docs, page: /api/users/access-control, anchor: public-access-follows-routes, sectionHash: 'sha256:cd1c23584eb6aead', title: 'Access Control › Public Access Follows Routes' }
-      - { kind: docs, page: /api/users/access-control, anchor: routable_security, sectionHash: 'sha256:97506b9d0d1fc14e', title: 'Access Control › routablesecurity' }
+      - { kind: docs, page: /api/users/access-control, anchor: routable_security, sectionHash: 'sha256:40e15322788c3c8a', title: 'Access Control › routablesecurity' }
     author: llm-draft
 
   - id: api.filters.or-where
@@ -255,7 +255,7 @@ questions:
     author: llm-draft
 
   - id: api.publishable.permission-writes
-    version: 4
+    version: 5
     status: live
     level: advanced
     area: api
@@ -263,11 +263,12 @@ questions:
     type: multiple-choice
     difficulty: 4
     prompt: >-
-      A signed-in user who doesn't pass `publishable.permission` sends a `PATCH` to a publishable component.
-      Nothing in the project changes the component's operations. What happens?
+      A signed-in user who passes neither `publishable.draft_permission` nor `publishable.publish_permission`
+      sends a `PATCH` to a publishable component. Nothing in the project changes the component's operations.
+      What happens?
     why: >-
-      A member or guest account can't edit the site by accident: editing rights come from
-      `publishable.permission`, not from being signed in.
+      A member or guest account can't edit the site by accident: editing rights come from the draft and
+      publish permissions, not from being signed in.
     options:
       - { id: a, text: 'The `PATCH` saves to the draft, which an admin must publish' }
       - { id: b, text: 'Nothing: the API answers `403`' }
@@ -276,12 +277,13 @@ questions:
     answer:
       correct: b
       explanation: >-
-        Every write to a component needs `publishable.permission`, so a signed-in user without it gets a `403`.
+        Every write to a component needs the draft or the publish permission, so a signed-in user with neither
+        gets a `403`.
         Only on an operation opened with `publishable_permission: false` would their `PATCH` reach the component,
         and then it would update the published version directly, skipping the draft stage.
     sources:
-      - { kind: docs, page: /api/components/annotations/publishable, anchor: configuring-who-can-publish, sectionHash: 'sha256:10497e1d3923e6f5', title: 'Publishable › Configuring Who Can Publish' }
-      - { kind: docs, page: /api/users/non-admin-users, anchor: what-only-editors-can-write, sectionHash: 'sha256:3dd32b0df842c4fe', title: 'Sites with Non-Admin Users › What Only Editors Can Write' }
+      - { kind: docs, page: /api/components/annotations/publishable, anchor: configuring-who-can-publish, sectionHash: 'sha256:3900ee6cfc39a49f', title: 'Publishable › Configuring Who Can Publish' }
+      - { kind: docs, page: /api/users/non-admin-users, anchor: what-only-editors-can-write, sectionHash: 'sha256:4aa1c8e4e959a151', title: 'Sites with Non-Admin Users › What Only Editors Can Write' }
     author: llm-draft
 
   - id: api.real-time.protocol-version
@@ -355,7 +357,7 @@ questions:
         `kernel.debug` is on, and a hub expecting `__Secure-mercure_access_token` doesn't read it. Pin the name.
     sources:
       - { kind: docs, page: /api/real-time, anchor: mercureyaml, sectionHash: 'sha256:7fed7db4790ddace', title: 'Real-Time Updates (Mercure) › mercure.yaml', block: 0, blockHash: 'sha256:46bd4d8c83cac316' }
-      - { kind: docs, page: /api/real-time, anchor: the-subscriber-cookie, sectionHash: 'sha256:c2f7cbc75e62c873', title: 'Real-Time Updates (Mercure) › The Subscriber Cookie' }
+      - { kind: docs, page: /api/real-time, anchor: the-subscriber-cookie, sectionHash: 'sha256:8de38b73d6f63638', title: 'Real-Time Updates (Mercure) › The Subscriber Cookie' }
     author: llm-draft
 
   - id: api.cache.personalised-classes

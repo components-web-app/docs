@@ -1422,6 +1422,8 @@ questions:
   - id: gen.target.allowed-components.2
     version: 4
     status: retired
+    retired:
+      reason: "stale-source: the source block is gone or no longer matches the catalogue entry"
     level: beginner
     area: nuxt-module
     tags:
@@ -1484,8 +1486,6 @@ questions:
         - 7
       explanation: The `allowed-components` prop restricts the component types an editor can add to the group, by
         component name.
-    retired:
-      reason: "stale-source: the source block is gone or no longer matches the catalogue entry"
   - id: gen.target.define-expose.3
     version: 2
     status: retired

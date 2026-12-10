@@ -35,7 +35,7 @@ questions:
     author: llm-draft
 
   - id: nuxt.extend.signed-in-hook
-    version: 1
+    version: 2
     status: live
     level: intermediate
     area: nuxt-module
@@ -50,16 +50,16 @@ questions:
     since:
       - { repo: cwa-nuxt-module, version: 2.0.0-alpha.40 }
     options:
-      - { id: a, text: 'No, it is called only after a sign-in through `signIn()`' }
+      - { id: a, text: 'No, it is called only when someone signs in' }
       - { id: b, text: 'Yes, once the page loads and `/me` returns the user' }
       - { id: c, text: 'Yes, during the server render of the first page' }
       - { id: d, text: 'No, it is called only when the user changes role' }
     answer:
       correct: a
       explanation: >-
-        `cwa:auth:signed-in` follows a sign-in through `$cwa.auth.signIn()`, which the login page uses,
-        once the user has loaded. A page load for someone already signed in doesn't call it; read the
-        auth state for that.
+        `cwa:auth:signed-in` is called once for each sign-in, such as a password sign-in through
+        `$cwa.auth.signIn()` or a sign-in provider sending the user back, once the user has loaded. A page
+        load for someone already signed in doesn't call it; read the auth state for that.
     sources:
-      - { kind: docs, page: /extending-the-cwa/auth-events, anchor: when-each-is-called, sectionHash: 'sha256:ac1699f506d588e4', title: 'Sign-In and Sign-Out Events › When Each Is Called' }
+      - { kind: docs, page: /extending-the-cwa/auth-events, anchor: when-each-is-called, sectionHash: 'sha256:e747cb69bbabdfc4', title: 'Sign-In and Sign-Out Events › When Each Is Called' }
     author: llm-draft
