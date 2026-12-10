@@ -1,15 +1,18 @@
 /**
- * pnpm quiz:sample --level <level|whats-new> [--topic <area|all>] [--seed <seed>] [--at <repo@version,…>] [--answers | --key-only] [--json]
+ * pnpm quiz:sample --level <level|whats-new|track> [--topic <area|all>] [--seed <seed>] [--at <repo@version,…>] [--answers | --key-only] [--json]
  *
- * Prints the quiz the page gives for this level (or What's new), topic and seed, with no answers: only what
+ * Prints the quiz the page gives for this level (or What's new, or a track), topic and seed, with no answers: only what
  * `splitQuestion()` puts in a PublicQuestion. `--answers` adds the answer key as a separate list
  * after the quiz; `--key-only` prints only the key. The same seed lists the same ids as the browser.
  *
  * `--at cwa-nuxt-module@2.0.0-alpha.17,api-components-bundle@2.0.0-alpha.22` previews an exam for
  * those versions: the pool is the questions that hold for them (`appliesAt()`), retired ones included.
  * The site has no such quiz yet.
+ *
+ * `--families` prints how many live families each set has (every level, What's new, each track),
+ * against the number the start page needs before it offers What's new or a track.
  */
-import { appliesAt, AREAS, isWhatsNew, QUIZ_SETS, quizLengthFor, REPOS, splitQuestion, whatsNewWindow, WHATS_NEW, type AreaFilter, type QuizSet, type Repo } from '../../quiz/schema.ts'
+import { appliesAt, AREAS, isLevel, poolFor, QUIZ_SETS, quizLengthFor, REPOS, splitQuestion, WHATS_NEW, type AreaFilter, type QuizSet, type Repo } from '../../quiz/schema.ts'
 import { newSeed, selectQuestions, shuffleOptions, SEED_PATTERN } from '../../quiz/lib/select.ts'
 import { loadBank, loadConfig } from './lib/bank.ts'
 
@@ -18,6 +21,20 @@ function arg(name: string): string | undefined {
   return i === -1 ? undefined : process.argv[i + 1]
 }
 const flag = (name: string) => process.argv.includes(`--${name}`)
+
+if (flag('families')) {
+  const config = loadConfig()
+  const all = loadBank().questions.map(lq => lq.question)
+  const families = (qs: typeof all) => new Set(qs.map(q => q.family ?? `q:${q.id}`)).size
+  for (const set of QUIZ_SETS) {
+    const pool = poolFor(all, set, config)
+    const min = set === WHATS_NEW ? config.whatsNew.minFamilies : config.tracks.find(t => t.id === set)?.minFamilies
+    const shown = isLevel(set) ? '' : min === undefined ? '  (not in config.yml)' : `  (${families(pool) >= min ? 'offered' : 'hidden'}, needs ${min})`
+    const perArea = AREAS.map(a => `${a} ${families(pool.filter(q => q.area === a))}`).join(', ')
+    console.log(`${set.padEnd(13)} ${String(families(pool)).padStart(4)} families, ${String(pool.length).padStart(4)} questions${shown}${isLevel(set) ? '' : `\n${''.padEnd(13)} ${perArea}`}`)
+  }
+  process.exit(0)
+}
 
 const level = arg('level') as QuizSet
 const topic = (arg('topic') ?? 'all') as AreaFilter
@@ -32,7 +49,7 @@ for (const pair of (arg('at') ?? '').split(',').filter(Boolean)) {
   at[repo as Repo] = version
 }
 if (!QUIZ_SETS.includes(level) || !(topic === 'all' || AREAS.includes(topic)) || !SEED_PATTERN.test(seed)) {
-  console.error(`Usage: pnpm quiz:sample --level <${QUIZ_SETS.join('|')}> [--topic <all|${AREAS.join('|')}>] [--seed <4-16 a-z0-9>] [--at <repo@version,…>] [--answers | --key-only] [--json]`)
+  console.error(`Usage: pnpm quiz:sample --level <${QUIZ_SETS.join('|')}> [--topic <all|${AREAS.join('|')}>] [--seed <4-16 a-z0-9>] [--at <repo@version,…>] [--answers | --key-only] [--json], or --families`)
   process.exit(1)
 }
 
@@ -40,8 +57,8 @@ const config = loadConfig()
 const { questions } = loadBank()
 const versioned = Object.keys(at).length > 0
 const live = questions.map(lq => lq.question).filter(q => versioned ? q.status !== 'draft' && appliesAt(q, at) : q.status === 'live')
-const window = whatsNewWindow(live, config.whatsNew.releases)
-const split = live.filter(q => level !== WHATS_NEW || isWhatsNew(q, window)).map(q => splitQuestion(q))
+// poolFor() keeps live questions only, so a versioned preview's retired ones are passed as live.
+const split = poolFor(live.map(q => ({ ...q, status: 'live' as const })), level, config).map(q => splitQuestion(q))
 const selection = selectQuestions(split.map(s => s.question), { seed, level, area: topic, count: quizLengthFor(config, level) })
 const keys = new Map(split.map(s => [s.key.id, s.key]))
 const shown = selection.questions.map(q => (q.options ? { ...q, options: shuffleOptions(q.options, seed, q.id) } : q))

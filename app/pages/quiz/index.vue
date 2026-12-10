@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { LEVELS, WHATS_NEW, type AreaFilter, type Level } from '~~/quiz/core'
+import { isLevel, LEVELS, WHATS_NEW, type AreaFilter, type Level, type QuizSet } from '~~/quiz/core'
 import { newSeed } from '~~/quiz/lib/select'
 
 const { data: manifest } = await useQuizManifest()
@@ -29,7 +29,7 @@ const topic = ref<AreaFilter>('all')
 
 onMounted(() => {
   const last = progress.value.last
-  if (last && last.level !== WHATS_NEW) {
+  if (last && isLevel(last.level)) {
     level.value = last.level
     topic.value = last.topic
   } else {
@@ -79,15 +79,23 @@ function start() {
   return navigateTo({ path: '/quiz/play', query: { level: level.value, topic: topic.value, seed: newSeed() } })
 }
 
-// What's new: questions from every level on the latest releases. Offered once it has enough families
-// that two quizzes don't repeat each other.
-const whatsNew = computed(() => manifest.value?.config.whatsNew)
-const whatsNewFamilies = computed(() => manifest.value?.counts[WHATS_NEW]?.all ?? 0)
-const whatsNewOpen = computed(() => !!whatsNew.value && whatsNewFamilies.value >= whatsNew.value.minFamilies)
+// What's new and the tracks: questions from every level, on the latest releases or on one job or
+// background. Each is offered once it has enough families that two quizzes don't repeat each other;
+// in dev a closed one shows too, with its count.
 const isDev = import.meta.dev
+const tracks = computed(() => {
+  const config = manifest.value?.config
+  if (!config) return []
+  const familiesIn = (set: QuizSet) => manifest.value?.counts[set]?.all ?? 0
+  const all = [
+    { id: WHATS_NEW as QuizSet, title: config.whatsNew.title, blurb: config.whatsNew.blurb, icon: 'i-heroicons-sparkles', badge: 'For existing projects', minFamilies: config.whatsNew.minFamilies, families: familiesIn(WHATS_NEW) },
+    ...(config.tracks ?? []).map(t => ({ id: t.id as QuizSet, title: t.title, blurb: t.blurb, icon: t.icon ?? 'i-heroicons-academic-cap', badge: undefined, minFamilies: t.minFamilies, families: familiesIn(t.id) }))
+  ]
+  return all.filter(t => isDev || t.families >= t.minFamilies)
+})
 
-function startWhatsNew() {
-  return navigateTo({ path: '/quiz/play', query: { level: WHATS_NEW, topic: 'all', seed: newSeed() } })
+function startSet(set: QuizSet) {
+  return navigateTo({ path: '/quiz/play', query: { level: set, topic: 'all', seed: newSeed() } })
 }
 
 const QUESTION_TYPES = [
@@ -213,41 +221,34 @@ const QUESTION_TYPES = [
     </section>
 
     <section
-      v-if="whatsNew && (whatsNewOpen || isDev)"
-      aria-labelledby="quiz-whats-new-heading"
-      class="-mt-8 pb-20"
+      v-if="tracks.length"
+      aria-labelledby="quiz-tracks-heading"
+      class="-mt-8 flex flex-col gap-4 pb-20"
     >
-      <div class="flex flex-col gap-4 rounded-lg border border-primary/40 bg-primary/5 p-5 sm:flex-row sm:items-center">
-        <UIcon
-          name="i-heroicons-sparkles"
-          class="size-8 shrink-0 text-primary"
-          aria-hidden="true"
-        />
-        <div class="flex-1">
-          <h2
-            id="quiz-whats-new-heading"
-            class="text-lg font-semibold text-highlighted"
-          >
-            {{ whatsNew.title }}
-          </h2>
-          <p class="text-sm text-muted">
-            {{ whatsNew.blurb }}
-          </p>
-          <p
-            v-if="isDev"
-            class="mt-1 text-xs text-dimmed"
-          >
-            {{ whatsNewFamilies }} questions in the bank (shown from {{ whatsNew.minFamilies }})
-          </p>
-        </div>
-        <UButton
-          label="Start What's new"
-          size="lg"
-          color="neutral"
-          variant="outline"
-          trailing-icon="i-heroicons-arrow-right"
-          :disabled="!whatsNewFamilies"
-          @click="startWhatsNew"
+      <div>
+        <h2
+          id="quiz-tracks-heading"
+          class="text-xl font-semibold text-highlighted"
+        >
+          Or pick a theme
+        </h2>
+        <p class="mt-1 text-sm text-muted">
+          Questions from every level, for one job, one background or the latest releases.
+        </p>
+      </div>
+      <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <QuizTrackCard
+          v-for="track in tracks"
+          :key="track.id"
+          :title="track.title"
+          :blurb="track.blurb"
+          :icon="track.icon"
+          :badge="track.badge"
+          :families="track.families"
+          :min-families="track.minFamilies"
+          :passed="progress.passed.includes(track.id)"
+          :best="progress.best[track.id]"
+          @start="startSet(track.id)"
         />
       </div>
     </section>

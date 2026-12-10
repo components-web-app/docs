@@ -1,4 +1,4 @@
-import type { QuizResponse } from '~~/quiz/core'
+import type { Area, Link, QuizResponse } from '~~/quiz/core'
 import type { QuizItem, QuizSettings, QuizSource } from './useQuizBank'
 import type { QuizFeedbackGrader, QuizGradeResult } from './useQuizGrader'
 
@@ -124,6 +124,13 @@ export type QuizSummary = {
   strongTags: string[]
   /** Tags of wrong answers, most often missed first. */
   weakTags: string[]
+  /** Right and graded answers per area, in the order areas first appear in the quiz. */
+  areas: { area: Area, correct: number, graded: number }[]
+  /**
+   * The docs sections behind wrong answers, each once, in quiz order. Their labels are the stamped
+   * section titles (`Page › Section`), so the link text names its target.
+   */
+  missed: Link[]
 }
 
 /** Scores graded answers only. An ungraded answer is neither right nor wrong. */
@@ -138,7 +145,24 @@ export function summariseQuiz(records: QuizRecord[]): QuizSummary {
       map.set(tag, (map.get(tag) ?? 0) + 1)
     }
   }
+  const areas = new Map<Area, { area: Area, correct: number, graded: number }>()
+  const missed = new Map<string, Link>()
+  for (const r of graded) {
+    const entry = areas.get(r.question.area) ?? { area: r.question.area, correct: 0, graded: 0 }
+    entry.graded++
+    if (r.result.correct) {
+      entry.correct++
+    } else {
+      // Docs links only: a pinned GitHub line range is an expert's source, not reading.
+      for (const link of r.result.key?.links ?? []) {
+        if (link.to.startsWith('/') && !missed.has(link.to)) missed.set(link.to, link)
+      }
+    }
+    areas.set(r.question.area, entry)
+  }
   return {
+    areas: [...areas.values()],
+    missed: [...missed.values()],
     graded: graded.length,
     correct,
     ungraded: records.length - graded.length,

@@ -208,7 +208,12 @@ A question is only fair if the reader knows what it's asking about. Name things 
   when they mean that tool's thing.
 
 `quiz:check` warns when a prompt, option, explanation or `why` says "region", or "slot" outside Vue's
-slots *(check)*.
+slots *(check)*. It also warns on two loose phrases *(check)*:
+
+- **"Nuxt cache"**: name the cache. The page cache (Caddy stores the rendered HTML), the API cache, the
+  route cache or the service worker cache.
+- **"self-signed"**: local HTTPS certificates are signed by Caddy's local certificate authority (local CA),
+  which the browser doesn't trust until you install it. Say that.
 
 ## Writing fair questions
 
@@ -223,6 +228,28 @@ These rules are for every question, generated or not. `pnpm quiz:check` tests th
   not be the longest by a clear margin *(check: warns when it is over 1.5× the median of the others)*.
   Across the bank, spread the right answer over `a` to `e` *(check: reports the spread)*.
 - **Nothing tied to a release number** in a prompt or answer, unless the prompt names that release.
+
+### Option cues quiz:check warns about
+
+A test-wise reader can rule options out without knowing CWA. `quiz:check` warns on four patterns, each
+message starting `cue:` and naming the options. They are warnings: fix them, or leave one where the
+wording is the only honest one.
+
+- **Absolute words only in wrong options.** "only", "every", "all", "always", "never" or "any" in two or
+  more wrong options and in no right one (words inside inline code don't count). Reword the wrong ones, or
+  let a right option carry the word where it's true.
+- **"Nothing" as a wrong option.** An option that starts "Nothing", "None", "No change", "You don't",
+  "You never need" or "It doesn't need", while no right option does. The bank had 62 such wrong options and
+  11 right ones, so readers learn to rule "Nothing" out. Each item warns when:
+  - two or more of its wrong options are "Nothing" options, a giveaway on its own; or
+  - one is, and at the question's level "Nothing" is the right answer in under 25% of the "Nothing" options
+    (`NOTHING_KEY_SHARE` in `scripts/quiz/check.ts`).
+
+  The per-level share is in the report, so once a level reaches 25% its single "Nothing" distractors stop
+  warning: a reader can no longer rule them out on the pattern. Keep a "Nothing" option where it's a real
+  answer someone would give, and make it right where it is.
+- **Only the right option is formatted differently.** The right options are the only ones with inline code,
+  or the only ones without, in a question with three or more options. Format every option the same way.
 - **Select many:** every option is clearly right or clearly wrong by the docs. One that is right only in some
   setup is a trap, not a test.
 - **Spot the mistake:** exactly one line is wrong. Trimming a block must not leave something else that looks
@@ -258,7 +285,7 @@ These rules are for every question, generated or not. `pnpm quiz:check` tests th
 ```
 
 Find the version with `git tag --contains <commit> --sort=v:refname | head -1` in the source repo. Store it
-without a leading `v`. A question joins the What's new quiz while its version is one of the repo's three
+without a leading `v`. A question joins the What's new quiz (offered to existing projects) while its version is one of the repo's three
 newest in the bank (`whatsNew.releases` in `config.yml`), so writing questions for a new release moves What's
 new on by itself. When an unreleased change ships, `quiz:check` warns; set the release's version and drop
 `unreleased`.
@@ -266,6 +293,25 @@ new on by itself. When an unreleased change ships, `quiz:check` warns; set the r
 When a question stops being true because the behaviour changed, retire it with
 `retired: { reason: superseded … }` and add `until` with the first release that changed it. Exams for older
 versions can still use it.
+
+## Tracks
+
+A track is a quiz beside the levels on one job or background: Operations, Security and data protection,
+and Coming from Symfony (`tracks` in `config.yml`). It takes live questions from every level that are in
+one of its `areas` or carry one of its `tags`, with one question per family as in any quiz:
+
+| Track | Takes |
+|---|---|
+| `operations` | area `deployment`, and tag `on-call` |
+| `security` | tags `security`, `auth`, `privacy` |
+| `from-symfony` | tag `from-symfony` |
+
+So a question joins a track by its tags, with nothing else to set. Tag `on-call` a symptom → cause → safe
+fix question, `privacy` one on personal data, `from-symfony` one on where CWA changes what a Symfony or API
+Platform developer expects. The start page hides a track until it has `minFamilies` families;
+`pnpm quiz:sample --families` and `quiz:check`'s report print the counts. A new track needs an id in
+`TRACKS` (`quiz/core.ts`), its entry in `config.yml` and its two JSON routes in `nuxt.config.ts`'s
+prerender list.
 
 ## Stale questions
 

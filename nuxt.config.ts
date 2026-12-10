@@ -181,7 +181,8 @@ export default defineNuxtConfig({
         '/quiz',
         '/quiz/play',
         '/api/quiz/config.json',
-        ...['beginner', 'intermediate', 'advanced', 'expert', 'whats-new'].flatMap(level => [
+        // Every quiz set: QUIZ_SETS in quiz/core.ts
+        ...['beginner', 'intermediate', 'advanced', 'expert', 'whats-new', 'operations', 'security', 'from-symfony'].flatMap(level => [
           `/api/quiz/questions/${level}.json`,
           `/api/quiz/keys/${level}.json`
         ])

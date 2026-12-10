@@ -62,6 +62,47 @@ whatsNew:
     - { min: 0.6, title: Up to date }
     - { min: 0.9, title: Living on main }
 
+# Quizzes on one job or background, from every level. A track takes the live questions in one of
+# its `areas` or with one of its `tags`. Hidden on the start page until it has `minFamilies` families.
+tracks:
+  - id: operations
+    title: Operations
+    blurb: For whoever deploys and looks after a site. Deploying, caches, and working out what went wrong from a log line or a header.
+    icon: i-heroicons-wrench-screwdriver
+    areas: [deployment]
+    tags: [on-call]
+    minFamilies: 10
+    passMark: 0.7
+    ranks:
+      - { min: 0, title: Pager on silent }
+      - { min: 0.5, title: First responder }
+      - { min: 0.7, title: Steady hands }
+      - { min: 0.9, title: Calm at 3am }
+  - id: security
+    title: Security and data protection
+    blurb: Who can see and change what, how signing in works, and where personal data is kept. For anyone who answers a security review.
+    icon: i-heroicons-shield-check
+    tags: [security, auth, privacy]
+    minFamilies: 10
+    passMark: 0.7
+    ranks:
+      - { min: 0, title: Door left open }
+      - { min: 0.5, title: Locked the front door }
+      - { min: 0.7, title: Least privilege }
+      - { min: 0.9, title: Ready for the audit }
+  - id: from-symfony
+    title: Coming from Symfony
+    blurb: For Symfony and API Platform developers. Where CWA changes what you'd expect, and where it leaves things as they are.
+    icon: i-heroicons-arrows-right-left
+    tags: [from-symfony]
+    minFamilies: 10
+    passMark: 0.7
+    ranks:
+      - { min: 0, title: Bundle installed }
+      - { min: 0.5, title: Reading the config }
+      - { min: 0.7, title: Knows the listeners }
+      - { min: 0.9, title: Could have written the bundle }
+
 areas:
   - { id: core-concepts, label: Core concepts }
   - { id: api, label: API }
@@ -91,4 +132,7 @@ tags:
   - { id: deployment, label: Deploying, read: { page: /deployment/ci-cd } }
   - { id: kubernetes, label: Kubernetes, read: { page: /deployment/kubernetes } }
   - { id: cloudflare, label: Cloudflare, read: { page: /deployment/cloudflare } }
+  - { id: privacy, label: Personal data and privacy, read: { page: /deployment/privacy-facts } }
+  - { id: on-call, label: When something goes wrong, read: { page: /deployment/troubleshooting } }
+  - { id: from-symfony, label: Coming from Symfony, read: { page: /api/extension-points } }
   - { id: internals, label: Inside the module, read: { page: /core-concepts/architecture } }

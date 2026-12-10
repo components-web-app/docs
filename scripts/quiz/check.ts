@@ -10,7 +10,7 @@
  */
 import { existsSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
-import { compareVersions, isWhatsNew, QUESTION_TYPES, REPOS, whatsNewWindow, type Question, type Repo, type Source } from '../../quiz/schema.ts'
+import { compareVersions, isWhatsNew, poolFor, QUESTION_TYPES, REPOS, whatsNewWindow, type Question, type QuizConfig, type Repo, type Source } from '../../quiz/schema.ts'
 import { readAllPages, dedent, locateRun, ROOT, sourceTitle, type DocsPage } from './lib/docs.ts'
 import { fetchRepo, findMoved, linesHash, readAt, releaseTags, sliceLines, trackedHead } from './lib/source.ts'
 import { fingerprint, loadBank, loadConfig, loadLock, LOCK_FILE, rel, type LoadedQuestion } from './lib/bank.ts'
@@ -212,6 +212,8 @@ function checkLinks(lq: LoadedQuestion, pages: Map<string, DocsPage>) {
  */
 const LOOSE_TERMS: { pattern: RegExp, use: string }[] = [
   { pattern: /\bregions?\b/i, use: 'component group' },
+  { pattern: /\bnuxt(?:'s)? cache\b/i, use: 'the cache you mean: the page cache (Caddy stores the rendered HTML), the API cache, the route cache or the service worker cache' },
+  { pattern: /\bself[- ]signed\b/i, use: 'Caddy\'s local certificate authority (local CA): local HTTPS certificates are signed by it, not self-signed' },
   { pattern: /(?<!\b(?:default|named|scoped|vue's|vue|layout's)\s)\bslots?\b(?!\s*(?:prop|content))/i, use: 'component position, or say Vue\'s slot' }
 ]
 
@@ -231,6 +233,78 @@ function checkTerms(lq: LoadedQuestion) {
     for (const t of LOOSE_TERMS) {
       const m = prose.match(t.pattern)
       if (m) add('warning', lq, `${where} says "${m[0]}". Use the glossary term: ${t.use} (quiz/README.md, "Use CWA's terms")`)
+    }
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Option cues (quiz/README.md, "Option cues quiz:check warns about")
+// ---------------------------------------------------------------------------
+
+/** Words a test-wise reader rules out: a wrong option that says "always" is easy to spot. */
+const ABSOLUTE = /\b(only|every|all|always|never|any)\b/i
+/** Options that say nothing happens or nothing is needed. */
+const NOTHING = /^(nothing|none|no change|no changes|you don't|you do not|you never need|it doesn't need)\b/i
+
+/** An option's words outside inline code. */
+const optionProse = (text: string) => plainText(text.replace(/`[^`]*`/g, ' '))
+const hasCode = (text: string) => /`[^`]+`/.test(text)
+
+type OptionQuestion = Extract<Question, { type: 'multiple-choice' | 'select-many' }>
+const rightIds = (q: OptionQuestion): Set<string> => new Set(q.type === 'multiple-choice' ? [q.answer.correct] : q.answer.correct)
+
+/** Per level: how many "Nothing"-type options are right, and how many are wrong. */
+const nothingByLevel = new Map<string, { right: number, wrong: number }>()
+
+function countNothing(lq: LoadedQuestion) {
+  const q = lq.question
+  if (q.status !== 'live' || (q.type !== 'multiple-choice' && q.type !== 'select-many')) return
+  const right = rightIds(q)
+  const tally = nothingByLevel.get(q.level) ?? { right: 0, wrong: 0 }
+  for (const o of q.options) {
+    if (NOTHING.test(optionProse(o.text).trim())) tally[right.has(o.id) ? 'right' : 'wrong']++
+  }
+  nothingByLevel.set(q.level, tally)
+}
+
+/** A level where "Nothing" is right in under this share of its "Nothing" options teaches readers to rule it out. */
+const NOTHING_KEY_SHARE = 0.25
+
+function checkCues(lq: LoadedQuestion) {
+  const q = lq.question
+  if (q.status !== 'live' || (q.type !== 'multiple-choice' && q.type !== 'select-many')) return
+  const right = rightIds(q)
+  const keys = q.options.filter(o => right.has(o.id))
+  const wrong = q.options.filter(o => !right.has(o.id))
+
+  // Absolute words in two or more wrong options and in no right one.
+  const absWrong = wrong.filter(o => ABSOLUTE.test(optionProse(o.text)))
+  if (absWrong.length >= 2 && !keys.some(o => ABSOLUTE.test(optionProse(o.text)))) {
+    const words = [...new Set(absWrong.map(o => optionProse(o.text).match(ABSOLUTE)![1].toLowerCase()))].join('", "')
+    add('warning', lq, `cue: options ${absWrong.map(o => o.id).join(', ')} say "${words}" and the right ${keys.length > 1 ? 'ones don\'t' : 'one doesn\'t'}. A reader can rule them out on the word alone; reword them, or let a right option carry the word where it's true`)
+  }
+
+  // "Nothing"-type options that are wrong while no right option is one.
+  if (!keys.some(o => NOTHING.test(optionProse(o.text).trim()))) {
+    const nothingWrong = wrong.filter(o => NOTHING.test(optionProse(o.text).trim()))
+    const tally = nothingByLevel.get(q.level) ?? { right: 0, wrong: 0 }
+    const levelShare = tally.right / Math.max(1, tally.right + tally.wrong)
+    if (nothingWrong.length >= 2) {
+      add('warning', lq, `cue: options ${nothingWrong.map(o => o.id).join(', ')} say nothing is needed or nothing happens, and both are wrong. Rewrite them as real actions or outcomes`)
+    } else if (nothingWrong.length === 1 && levelShare < NOTHING_KEY_SHARE) {
+      add('warning', lq, `cue: option ${nothingWrong[0].id} ("${optionProse(nothingWrong[0].text).trim().slice(0, 40)}") is a wrong "Nothing" option, and at this level "Nothing" is right in ${tally.right} of ${tally.right + tally.wrong}. Readers learn to rule it out: make it a real action, or keep it where "Nothing" is sometimes the answer`)
+    }
+  }
+
+  // The right options are the only ones with inline code, or the only ones without.
+  if (q.options.length >= 3) {
+    const coded = new Set(q.options.filter(o => hasCode(o.text)).map(o => o.id))
+    const same = (a: Set<string>, b: Set<string>) => a.size === b.size && [...a].every(x => b.has(x))
+    const plain = new Set(q.options.filter(o => !coded.has(o.id)).map(o => o.id))
+    if (coded.size && plain.size && same(coded, right)) {
+      add('warning', lq, `cue: only the right ${right.size > 1 ? 'options have' : 'option has'} inline code. Format every option the same way`)
+    } else if (coded.size && plain.size && same(plain, right)) {
+      add('warning', lq, `cue: only the right ${right.size > 1 ? 'options have' : 'option has'} no inline code. Format every option the same way`)
     }
   }
 }
@@ -289,6 +363,7 @@ async function main() {
     else seen.set(lq.question.id, lq.file)
   }
 
+  for (const lq of questions) countNothing(lq)
   for (const lq of questions) {
     const q = lq.question
     for (const tag of q.tags) if (!tagIds.has(tag)) add('error', lq, `tag "${tag}" isn't in quiz/config.yml`)
@@ -300,6 +375,7 @@ async function main() {
     checkFairness(lq)
     checkLinks(lq, pages)
     checkTerms(lq)
+    checkCues(lq)
     checkWhy(lq)
     checkVersions(lq)
   }
@@ -335,7 +411,7 @@ async function main() {
     }
   }
 
-  printReports(questions, config.levels.map(l => l.id), config.whatsNew)
+  printReports(questions, config)
 
   const isError = (f: typeof findings[number]) => f.severity === 'error' || (STRICT && !(DRIFT_WARN && f.drift))
   const errors = findings.filter(isError)
@@ -349,15 +425,31 @@ async function main() {
   if (errors.length) process.exitCode = 1
 }
 
-function printReports(questions: LoadedQuestion[], levels: string[], whatsNew: { releases: number, minFamilies: number }) {
+function printReports(questions: LoadedQuestion[], config: QuizConfig) {
+  const levels = config.levels.map(l => l.id)
+  const whatsNew = config.whatsNew
   const live = questions.filter(lq => lq.question.status === 'live').map(lq => lq.question)
   const lines: string[] = [...report]
+  const familyCount = (qs: Question[]) => new Set(qs.map(q => q.family ?? `q:${q.id}`)).size
 
   const window = whatsNewWindow(live, whatsNew.releases)
   const fresh = live.filter(q => isWhatsNew(q, window))
-  const freshFamilies = new Set(fresh.map(q => q.family ?? `q:${q.id}`)).size
+  const freshFamilies = familyCount(fresh)
   lines.push(`What's new: ${fresh.length} questions in ${freshFamilies} families, on ${[...window].map(([repo, v]) => `${repo} ${[...v].join(', ')}`).join('; ') || 'no releases yet'}`)
   if (freshFamilies < whatsNew.minFamilies) findings.push({ severity: 'warning', id: '-', file: 'quiz/config.yml', message: `What's new has ${freshFamilies} families, under minFamilies (${whatsNew.minFamilies}), so the start page hides it. Write questions on the latest releases` })
+
+  lines.push('Tracks (live families, and what the start page needs):')
+  for (const track of config.tracks) {
+    const pool = poolFor(live, track.id, config)
+    const n = familyCount(pool)
+    lines.push(`  ${track.id.padEnd(13)} ${String(n).padStart(3)} families of ${track.minFamilies}${n < track.minFamilies ? ' (hidden)' : ''}`)
+    if (n < track.minFamilies) findings.push({ severity: 'warning', id: '-', file: 'quiz/config.yml', message: `the ${track.title} track has ${n} families, under minFamilies (${track.minFamilies}), so the start page hides it. Tag questions with ${[...(track.areas ?? []).map(a => `area ${a}`), ...(track.tags ?? []).map(t => `tag ${t}`)].join(' or ')}` })
+  }
+
+  lines.push(`"Nothing"-type options that are the right answer, per level (under ${Math.round(NOTHING_KEY_SHARE * 100)}% teaches readers to rule them out):`)
+  for (const [level, t] of [...nothingByLevel].filter(([, t]) => t.right + t.wrong > 0).sort((a, b) => levels.indexOf(a[0]) - levels.indexOf(b[0]))) {
+    lines.push(`  ${level.padEnd(13)} ${t.right} right, ${t.wrong} wrong${t.right / (t.right + t.wrong) < NOTHING_KEY_SHARE ? ' (low)' : ''}`)
+  }
 
   lines.push('Live questions per level and type:')
   for (const level of levels) {
@@ -396,7 +488,7 @@ function printReports(questions: LoadedQuestion[], levels: string[], whatsNew: {
   lines.push(`Live families per level (target 60), and per area (target 10):`)
   for (const level of levels) {
     const atLevel = live.filter(q => q.level === level)
-    const fam = (qs: Question[]) => new Set(qs.map(q => q.family ?? `q:${q.id}`)).size
+    const fam = familyCount
     const areas = [...new Set(atLevel.map(q => q.area))].sort().map(a => `${a} ${fam(atLevel.filter(q => q.area === a))}`)
     lines.push(`  ${level.padEnd(13)} ${String(fam(atLevel)).padStart(3)}  (${areas.join(', ')})`)
   }

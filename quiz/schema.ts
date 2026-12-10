@@ -7,7 +7,7 @@
  * directly (type stripping) and Vite/Nitro can bundle it.
  */
 import { z } from 'zod'
-import { AREAS, LEVELS, REPOS, STATUSES, VERSION_PATTERN, type AnswerKey, type Link, type PublicQuestion, type Repo } from './core.ts'
+import { AREAS, LEVELS, REPOS, STATUSES, TRACKS, VERSION_PATTERN, type AnswerKey, type Link, type PublicQuestion, type Repo } from './core.ts'
 
 // The vocabulary, the client-side types and the grader live in core.ts, which has no zod in it, so
 // the quiz pages can import them without shipping zod to the browser. Everything is re-exported here.
@@ -396,6 +396,24 @@ export const QuizConfigSchema = z.object({
     passMark: z.number().min(0).max(1),
     ranks: z.array(z.object({ min: z.number().min(0).max(1), title: z.string() }).strict()).min(1)
   }).strict(),
+  /**
+   * Quizzes on one job or background, beside the levels. A track takes live questions from every
+   * level that are in one of its `areas` or carry one of its `tags`, one question per family as ever.
+   */
+  tracks: z.array(z.object({
+    id: z.enum(TRACKS),
+    title: z.string(),
+    blurb: z.string(),
+    /** A Heroicons name for the start page card, such as `i-heroicons-wrench-screwdriver`. */
+    icon: z.string().regex(/^i-[a-z0-9-]+$/).optional(),
+    areas: z.array(z.enum(AREAS)).optional(),
+    tags: z.array(z.string()).optional(),
+    /** The start page offers the track once it has this many families. */
+    minFamilies: z.number().int().min(1).max(30),
+    quizLength: z.number().int().min(3).max(30).optional(),
+    passMark: z.number().min(0).max(1),
+    ranks: z.array(z.object({ min: z.number().min(0).max(1), title: z.string() }).strict()).min(1)
+  }).strict().refine(t => (t.areas?.length ?? 0) + (t.tags?.length ?? 0) > 0, 'a track needs `areas` or `tags`')).default([]),
   areas: z.array(z.object({ id: z.enum(AREAS), label: z.string() }).strict()),
   tags: z.array(z.object({
     id: z.string().regex(/^[a-z0-9-]+$/),
@@ -403,7 +421,17 @@ export const QuizConfigSchema = z.object({
     /** Suggested reading when the reader gets this tag wrong. */
     read: z.object({ page: DocsPath, anchor: z.string().optional() }).strict()
   }).strict())
-}).strict()
+}).strict().superRefine((config, ctx) => {
+  const tagIds = new Set(config.tags.map(t => t.id))
+  const seen = new Set<string>()
+  config.tracks.forEach((track, i) => {
+    if (seen.has(track.id)) ctx.addIssue({ code: z.ZodIssueCode.custom, path: ['tracks', i, 'id'], message: `track ${track.id} is listed twice` })
+    seen.add(track.id)
+    for (const tag of track.tags ?? []) {
+      if (!tagIds.has(tag)) ctx.addIssue({ code: z.ZodIssueCode.custom, path: ['tracks', i, 'tags'], message: `tag "${tag}" isn't in \`tags\`` })
+    }
+  })
+})
 export type QuizConfig = z.infer<typeof QuizConfigSchema>
 
 // ---------------------------------------------------------------------------

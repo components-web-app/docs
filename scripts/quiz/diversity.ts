@@ -1,7 +1,8 @@
 /**
  * pnpm quiz:diversity [--seeds 100]
  *
- * How much two quizzes overlap (quiz/DESIGN.md section 7). For each level on "Everything", draws N
+ * How much two quizzes overlap (quiz/DESIGN.md section 7). For each level, What's new and each track
+ * on "Everything", draws N
  * seeds and compares every pair: the max and mean number of shared questions, the pairs sharing
  * more than half, and the same measured in families (two variants of one fact count as shared).
  * Also reports live families per level and area against the targets (60 per level, 10 per area),
@@ -9,26 +10,27 @@
  * Prints a WARN line for every level that breaks the "no more than half" rule, so the gap shows in
  * CI. Fails only when a level with 120+ live questions breaks it (quiz/DESIGN.md section 7).
  */
-import { LEVELS, quizLengthFor, splitQuestion, type PublicQuestion } from '../../quiz/schema.ts'
+import { isLevel, poolFor, QUIZ_SETS, quizLengthFor, splitQuestion, type PublicQuestion } from '../../quiz/schema.ts'
 import { selectQuestions } from '../../quiz/lib/select.ts'
 import { loadBank, loadConfig } from './lib/bank.ts'
 
 const i = process.argv.indexOf('--seeds')
 const seeds = i === -1 ? 100 : Number(process.argv[i + 1])
 const config = loadConfig()
-const live = loadBank().questions.filter(lq => lq.question.status === 'live').map(lq => splitQuestion(lq.question).question)
+const bank = loadBank().questions.map(lq => lq.question)
 const familyOf = (q: PublicQuestion) => q.family ?? `q:${q.id}`
 
 let failed = false
-for (const level of LEVELS) {
-  const pool = live.filter(q => q.level === level)
+for (const level of QUIZ_SETS) {
+  const pool = poolFor(bank, level, config).map(q => splitQuestion(q).question)
   const families = new Set(pool.map(familyOf))
   const areas = [...new Set(pool.map(q => q.area))].sort()
   const perArea = areas.map((a) => {
     const n = new Set(pool.filter(q => q.area === a).map(familyOf)).size
-    return `${a} ${n}${n < 10 ? ' (below 10)' : ''}`
+    return `${a} ${n}${isLevel(level) && n < 10 ? ' (below 10)' : ''}`
   })
-  console.log(`${level}: ${pool.length} live questions, ${families.size} families${families.size < 60 ? ' (target 60)' : ''}`)
+  // The family targets are for levels; What's new and the tracks are sized by minFamilies in config.yml.
+  console.log(`${level}: ${pool.length} live questions, ${families.size} families${isLevel(level) && families.size < 60 ? ' (target 60)' : ''}`)
   console.log(`  families per area: ${perArea.join(', ') || '-'}`)
   if (pool.length === 0) continue
   const length = quizLengthFor(config, level)

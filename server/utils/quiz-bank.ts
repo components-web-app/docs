@@ -1,5 +1,5 @@
 import { parse } from 'yaml'
-import { BankFileSchema, isWhatsNew, QUIZ_SETS, QuizConfigSchema, splitQuestion, whatsNewWindow, WHATS_NEW, type AnswerKey, type PublicQuestion, type Question, type QuizConfig, type QuizSet } from '../../quiz/schema'
+import { BankFileSchema, poolFor, QUIZ_SETS, QuizConfigSchema, splitQuestion, type AnswerKey, type PublicQuestion, type Question, type QuizConfig, type QuizSet } from '../../quiz/schema'
 
 /**
  * Reads the quiz bank from quiz/ (a Nitro server asset, see nuxt.config.ts) at prerender time.
@@ -26,6 +26,10 @@ let configCache: Promise<QuizConfig> | undefined
 let bankCache: Promise<Question[]> | undefined
 
 export function loadQuizConfig(): Promise<QuizConfig> {
+  // In dev, read the files on every request, so bank edits show without a restart.
+  if (import.meta.dev) {
+    configCache = undefined
+  }
   configCache ??= (async () => {
     const result = QuizConfigSchema.safeParse(parse(await readText('config.yml')))
     if (!result.success) {
@@ -33,11 +37,18 @@ export function loadQuizConfig(): Promise<QuizConfig> {
     }
     return result.data
   })()
+  // In dev, a bad edit mustn't stick: the next request reads the files again.
+  configCache.catch(() => {
+    configCache = undefined
+  })
   return configCache
 }
 
 /** Every question in quiz/bank/**, validated. Ids must be unique across files. */
 export function loadQuizBank(): Promise<Question[]> {
+  if (import.meta.dev) {
+    bankCache = undefined
+  }
   bankCache ??= (async () => {
     const config = await loadQuizConfig()
     const tagIds = new Set(config.tags.map(t => t.id))
@@ -71,17 +82,15 @@ export function loadQuizBank(): Promise<Question[]> {
     }
     return questions
   })()
+  bankCache.catch(() => {
+    bankCache = undefined
+  })
   return bankCache
 }
 
-/** The live questions in a set: one level, or What's new (every level, newest releases only). */
+/** The live questions in a set: a level, What's new or a track (`poolFor()` in quiz/core.ts). */
 export async function liveInSet(set: QuizSet): Promise<Question[]> {
-  const live = (await loadQuizBank()).filter(q => q.status === 'live')
-  if (set !== WHATS_NEW) {
-    return live.filter(q => q.level === set)
-  }
-  const window = whatsNewWindow(live, (await loadQuizConfig()).whatsNew.releases)
-  return live.filter(q => isWhatsNew(q, window))
+  return poolFor(await loadQuizBank(), set, await loadQuizConfig())
 }
 
 /** Live questions in a set, split into what the client sees and the answer keys. */
@@ -90,7 +99,7 @@ export async function loadSet(set: QuizSet): Promise<{ questions: PublicQuestion
   return { questions: split.map(s => s.question), keys: split.map(s => s.key) }
 }
 
-/** `beginner.json` → `beginner`, `whats-new.json` → `whats-new`, or a 404. */
+/** `beginner.json` → `beginner`, `whats-new.json` → `whats-new`, `operations.json` → `operations`, or a 404. */
 export function setParam(param: string | undefined): QuizSet {
   const set = (param || '').replace(/\.json$/, '')
   if (!(QUIZ_SETS as readonly string[]).includes(set)) {

@@ -2,9 +2,10 @@ import { AREAS, QUIZ_SETS, type AreaFilter, type QuizSet } from '../../../quiz/s
 import type { QuizManifest } from '../../../quiz/lib/render'
 
 /**
- * /api/quiz/config.json: quiz/config.yml, validated, plus how many live families each level (and
- * What's new) has, per topic. The start page uses them to offer or close a level, topic or What's new. A quiz shows at most one question per family, so the family
- * count is the most questions a quiz there can have. Prerendered (nuxt.config.ts).
+ * /api/quiz/config.json: quiz/config.yml, validated, plus how many live families each level, What's
+ * new and each track has, per topic. The start page uses them to offer or close a level, topic, What's
+ * new or track. A quiz shows at most one question per family, so the family count is the most
+ * questions a quiz there can have. Prerendered (nuxt.config.ts).
  */
 export default defineEventHandler(async (): Promise<QuizManifest> => {
   const config = await loadQuizConfig()

@@ -1,10 +1,11 @@
 <script setup lang="ts">
+import { isLevel } from '~~/quiz/core'
 import type { AreaFilter, Link, QuizConfig, SetConfig } from '~~/quiz/schema'
 import type { QuizRecord, QuizSummary } from '~/composables/useQuiz'
 
 /**
- * The end of a quiz: score, rank title, pass or not, tags answered well, reading for the tags of
- * wrong answers, and a list of the answers with a link for each. Ungraded answers are left out of the
+ * The end of a quiz: score, rank title, pass or not, the score per area, tags answered well, the docs
+ * sections behind wrong answers, reading for their tags, and a list of the answers with a link for each. Ungraded answers are left out of the
  * score and said so. An exam mode would leave out the answer list.
  */
 const props = defineProps<{
@@ -47,22 +48,34 @@ const readNext = computed<Link[]>(() => props.summary.weakTags
   .slice(0, 4)
   .map(t => ({ label: t.label, to: t.read.anchor ? `${t.read.page}#${t.read.anchor}` : t.read.page })))
 
-/** Why a pass at this mark isn't stored as a pass of the level. */
+const areaLabel = (id: string) => props.config.areas.find(a => a.id === id)?.label ?? id
+
+/** The score per area, when the quiz covered more than one. */
+const areaScores = computed(() => props.summary.areas.length > 1 ? props.summary.areas : [])
+
+/** The section links behind wrong answers, minus the tag pages already under Read next. */
+const missedSections = computed(() => {
+  const tagPages = new Set(readNext.value.map(l => l.to))
+  return props.summary.missed.filter(l => !tagPages.has(l.to)).slice(0, 8)
+})
+
+/** Why a pass at this mark isn't stored as a pass of the level (or of What's new or the track). */
 const notCountedReason = computed(() => {
   if (!reached.value || props.passRecorded) {
     return undefined
   }
+  const what = isLevel(props.level.id) ? 'the level' : props.level.title
   if (!props.firstAttempt) {
-    return 'A pass counts towards the level only on your first try at a quiz. Start a new one to count it.'
+    return `A pass counts towards ${what} only on your first try at a quiz. Start a new one to count it.`
   }
   if (props.topic !== 'all') {
-    return 'A pass counts towards the level only on Everything.'
+    return `A pass counts towards ${what} only on Everything.`
   }
   if (props.shortBy > 0) {
-    return 'A pass counts towards the level only on a full-length quiz.'
+    return `A pass counts towards ${what} only on a full-length quiz.`
   }
   if (props.summary.ungraded > 0) {
-    return 'A pass counts towards the level only when every answer is scored.'
+    return `A pass counts towards ${what} only when every answer is scored.`
   }
   return undefined
 })
@@ -121,6 +134,30 @@ const notCountedReason = computed(() => {
     </div>
 
     <div
+      v-if="areaScores.length"
+      class="flex flex-col gap-2"
+    >
+      <h2 class="font-semibold text-highlighted">
+        By area
+      </h2>
+      <ul class="grid grid-cols-2 gap-2 sm:grid-cols-4">
+        <li
+          v-for="score in areaScores"
+          :key="score.area"
+          class="rounded-lg border border-default px-3 py-2"
+        >
+          <p class="text-xs text-muted">
+            {{ areaLabel(score.area) }}
+          </p>
+          <p class="font-semibold tabular-nums text-highlighted">
+            {{ score.correct }}/{{ score.graded }}
+            <span class="sr-only">right</span>
+          </p>
+        </li>
+      </ul>
+    </div>
+
+    <div
       v-if="summary.strongTags.length"
       class="flex flex-col gap-2"
     >
@@ -148,6 +185,23 @@ const notCountedReason = computed(() => {
       <ul class="flex flex-col items-start gap-1">
         <li
           v-for="link in readNext"
+          :key="link.to"
+        >
+          <QuizReadLink :link="link" />
+        </li>
+      </ul>
+    </div>
+
+    <div
+      v-if="missedSections.length"
+      class="flex flex-col gap-2"
+    >
+      <h2 class="font-semibold text-highlighted">
+        Sections to read again
+      </h2>
+      <ul class="flex flex-col items-start gap-1">
+        <li
+          v-for="link in missedSections"
           :key="link.to"
         >
           <QuizReadLink :link="link" />
@@ -202,7 +256,7 @@ const notCountedReason = computed(() => {
         @click="emit('nextLevel')"
       />
       <UButton
-        :label="level.id === 'whats-new' ? 'Try another' : 'Try this level again'"
+        :label="isLevel(level.id) ? 'Try this level again' : 'Try another'"
         icon="i-heroicons-arrow-path"
         size="lg"
         :color="hasNextLevel && reached ? 'neutral' : 'primary'"

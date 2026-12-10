@@ -525,6 +525,17 @@ just after its version). The window comes from the bank alone: writing questions
 it on, with no config change and no network at build time. The start page shows it once it has
 `whatsNew.minFamilies` families. Selection is the same as for a level, with no topic filter.
 
+### Tracks
+
+A track is a quiz beside the levels on one job or background (`level=<track id>` in a play link,
+`/api/quiz/questions/<track id>.json`). The ids are fixed in `TRACKS` (`quiz/core.ts`): `operations`,
+`security`, `from-symfony`. `config.yml`'s `tracks` gives each a title, blurb, icon, the `areas` and `tags`
+it takes (a question in any listed area or with any listed tag), `minFamilies`, `quizLength`, `passMark`
+and `ranks`. `poolFor()` in `quiz/core.ts` builds every set's pool (level, What's new, track), so the
+server, `quiz:sample`, `quiz:diversity` and `quiz:check` agree. Selection is the same as What's new: every
+level, no topic filter, one question per family. The start page shows a track once it has `minFamilies`
+families, like What's new.
+
 ### A note on criterion 10 (overlap)
 
 With 20 questions per level and 10 per quiz, two random quizzes share 6 or more questions a third of
@@ -564,7 +575,8 @@ at least 10 per area that has questions at that level.
   expert card says its questions come from the source of the bundle, the Nuxt module and the template,
   and some cover behaviour the docs don't describe), a topic filter defaulting to "Everything", and a
   Start button. Levels already passed (from local storage) show a mark. Start makes a seed and goes to
-  `/quiz/play`.
+  `/quiz/play`. Below, "Or pick a theme": a card each for What's new (labelled "For existing projects")
+  and every track with enough families, each with its own Start button.
 - `/quiz/play?level=advanced&topic=all&seed=k3j9x2ab`: the quiz, then the result screen on the same
   page. The URL holds the level, topic and seed only, never answers or a score, so it is the share
   link. A missing or invalid seed gets a new one with `router.replace`. `noindex`.
@@ -604,8 +616,10 @@ interface (a `next()` method would be added for adaptive use).
 
 ### The result screen
 
-The score, the rank title from `config.levels[].ranks` (the highest `min` at or below the score),
-whether it passed the level's pass mark, the tags answered well, "Read next" links for the tags
+The score, the rank title from the set's `ranks` (the highest `min` at or below the score),
+whether it passed the set's pass mark, the score per area (when the quiz covered more than one), the
+tags answered well, "Sections to read again" (the docs sources of wrong answers, once each, labelled
+with their stamped `Page › Section` titles; pinned GitHub lines are left out), "Read next" links for the tags
 of wrong answers (from `config.tags[].read`), and a collapsible "Your answers" list with each prompt,
 right or wrong, and its first read-more link. An exam would leave the list out. Buttons: "Try the next level" (a new seed), "Try this
 level again" (a new seed), and "Share this quiz" (the current URL, through `navigator.share` or the
@@ -613,7 +627,7 @@ clipboard).
 
 ### Local storage
 
-One key, `cwa-quiz:v1`: `{ best: { <level>: { score, total, at } }, passed: Level[], last: { level,
+One key, `cwa-quiz:v1`: `{ best: { <set>: { score, total, at } }, passed: QuizSet[], last: { level,
 topic }, started: string[] }`. `started` holds the last 200 quizzes (`level|topic|seed`) answered at
 least once, so a pass counts only on a first attempt: reloading a quiz after seeing its answers can't
 record one. Every access is in `try/catch`; when storage is blocked, the quiz works and remembers
@@ -633,8 +647,8 @@ the level to `passed`. This keeps v1's "passed" meaning the same as an exam pass
 | `pnpm quiz:stamp <id…>` | After a person has reviewed a question: fills in or refreshes its hashes, and re-pins an expert source to the tracked branch's head (new commit, moved line range). `--all-stale` stamps every stale question. Never changes a question's text. |
 | `pnpm quiz:check` | All checks below. `--strict` turns warnings into errors. `--fetch` fetches the source repos first. |
 | `pnpm quiz:lock` | Records every live and retired id with its version and fingerprint in `quiz/bank.lock.json`. Run when a PR's questions are approved. |
-| `pnpm quiz:sample --level L [--topic T] [--seed S] [--answers]` | Prints the quiz `select.ts` would give, without answers unless asked. |
-| `pnpm quiz:diversity [--seeds 100]` | The overlap report from section 7. |
+| `pnpm quiz:sample --level L [--topic T] [--seed S] [--answers]` | Prints the quiz `select.ts` would give, without answers unless asked. `L` is a level, `whats-new` or a track. `--families` prints the live families of every set and whether the start page offers it. |
+| `pnpm quiz:diversity [--seeds 100]` | The overlap report from section 7, for every level, What's new and each track. |
 | `pnpm quiz:no-llm` | Run after `pnpm generate`: greps `.output/public` and the lockfile (section 10). |
 
 ### What `quiz:check` reports
@@ -679,6 +693,11 @@ exam answer needs.
 | A `calibration` whose `version` isn't the question's | error |
 | `reviewed` missing, by the `author`, or for an older version | report (v1), error in an exam bank |
 | Live families per level and area against the targets in section 7 | report |
+| Live families per track, and a track under its `minFamilies` | report, warning |
+| Absolute words ("only", "every", "all", "always", "never", "any") in 2+ wrong options and no right one | warning (`cue:`) |
+| Two or more wrong "Nothing"-type options, or one where its level's "Nothing" options are under 25% right (the share per level is reported) | warning (`cue:`), report |
+| The right options are the only ones with, or without, inline code | warning (`cue:`) |
+| "Nuxt cache" or "self-signed" in a live question | warning |
 
 ### Where it runs
 

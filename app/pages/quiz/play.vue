@@ -1,10 +1,11 @@
 <script setup lang="ts">
-import { AREAS, LEVELS, QUIZ_SETS, quizLengthFor, setConfigFor, WHATS_NEW, type AreaFilter, type Level, type QuizSet } from '~~/quiz/core'
+import { AREAS, isLevel, LEVELS, QUIZ_SETS, quizLengthFor, setConfigFor, type AreaFilter, type Level, type QuizSet } from '~~/quiz/core'
 import { newSeed, SEED_PATTERN } from '~~/quiz/lib/select'
 import type { QuizChoice } from '~/composables/useQuiz'
 
 /**
- * /quiz/play?level=advanced&topic=all&seed=k3j9x2ab, or level=whats-new for the latest releases
+ * /quiz/play?level=advanced&topic=all&seed=k3j9x2ab, or level=whats-new for the latest releases, or
+ * level=<track id> (operations, security, from-symfony) for a track
  *
  * The URL holds the level, topic and seed only, never answers or a score, so it is the share link.
  * The page is a prerendered shell: everything that depends on the query runs after mount, so the
@@ -60,8 +61,8 @@ const topicLabel = computed(() => {
 })
 const nextLevel = computed<Level | undefined>(() => {
   const level = settings.value?.level
-  // What's new has no next level.
-  return level && level !== WHATS_NEW ? LEVELS[LEVELS.indexOf(level) + 1] : undefined
+  // What's new and the tracks have no next level.
+  return level && isLevel(level) ? LEVELS[LEVELS.indexOf(level) + 1] : undefined
 })
 
 function readQuery() {
@@ -70,8 +71,8 @@ function readQuery() {
   const seed = String(route.query.seed ?? '')
   return {
     level: (QUIZ_SETS as readonly string[]).includes(level) ? level as QuizSet : undefined,
-    // What's new is one short quiz across every topic.
-    topic: (level !== WHATS_NEW && (topic === 'all' || (AREAS as readonly string[]).includes(topic)) ? topic : 'all') as AreaFilter,
+    // What's new and the tracks are one quiz across every topic.
+    topic: (isLevel(level) && (topic === 'all' || (AREAS as readonly string[]).includes(topic)) ? topic : 'all') as AreaFilter,
     seed: SEED_PATTERN.test(seed) ? seed : undefined
   }
 }
@@ -236,7 +237,9 @@ function restart(level?: Level) {
 
 async function share() {
   const url = window.location.href
-  const text = settings.value?.level === WHATS_NEW ? 'Try this CWA quiz on what\'s new' : `Try this CWA quiz: ${levelConfig.value?.title ?? ''} level`
+  const level = settings.value?.level
+  const title = levelConfig.value?.title ?? ''
+  const text = level && isLevel(level) ? `Try this CWA quiz: ${title} level` : `Try this CWA quiz: ${title}`
   try {
     if (navigator.share) {
       await navigator.share({ title: 'CWA quiz', text, url })

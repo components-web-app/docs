@@ -38,9 +38,33 @@ export type Repo = keyof typeof REPOS
  */
 export const WHATS_NEW = 'whats-new' as const
 
-/** Every quiz a play link can name: one per level, and What's new. */
-export const QUIZ_SETS = [...LEVELS, WHATS_NEW] as const
+/**
+ * Quizzes on one job or background, from every level: their questions come from an area or tags
+ * (`tracks` in quiz/config.yml says which). A play link names one as `level=<track id>`.
+ */
+export const TRACKS = ['operations', 'security', 'from-symfony'] as const
+export type Track = typeof TRACKS[number]
+
+/** Every quiz a play link can name: one per level, What's new, and one per track. */
+export const QUIZ_SETS = [...LEVELS, WHATS_NEW, ...TRACKS] as const
 export type QuizSet = typeof QUIZ_SETS[number]
+
+/** Whether a set is a level. Only a level has a topic filter and a next level; the others draw from every level. */
+export function isLevel(set: string): set is Level {
+  return (LEVELS as readonly string[]).includes(set)
+}
+
+export function isTrack(set: string): set is Track {
+  return (TRACKS as readonly string[]).includes(set)
+}
+
+/** Which questions a track takes: any question in one of `areas`, or with one of `tags`. */
+export type TrackMatch = { areas?: readonly string[], tags?: readonly string[] }
+
+/** Whether a question belongs to a track. */
+export function inTrack(q: { area?: string, tags?: readonly string[] }, match: TrackMatch): boolean {
+  return (!!q.area && !!match.areas?.includes(q.area)) || (q.tags ?? []).some(t => !!match.tags?.includes(t))
+}
 
 /** What the start page, the play page and the result screen need to know about one quiz set. */
 export type SetConfig = {
@@ -52,16 +76,24 @@ export type SetConfig = {
   ranks: { min: number, title: string }[]
 }
 
+type SetEntryLike = { id?: string, title?: string, blurb?: string, quizLength?: number, passMark?: number, ranks?: { min?: number, title?: string }[] }
+
 type ConfigLike = {
   quizLength?: number
-  levels?: { id?: string, title?: string, blurb?: string, quizLength?: number, passMark?: number, ranks?: { min?: number, title?: string }[] }[]
-  whatsNew?: { title?: string, blurb?: string, quizLength?: number, passMark?: number, ranks?: { min?: number, title?: string }[] }
+  levels?: SetEntryLike[]
+  whatsNew?: Omit<SetEntryLike, 'id'>
+  tracks?: (SetEntryLike & TrackMatch)[]
 }
 
-/** The config for a level or for What's new, in one shape. */
+function entryFor(config: ConfigLike, set: string): SetEntryLike | undefined {
+  if (set === WHATS_NEW) return config.whatsNew
+  return isTrack(set) ? config.tracks?.find(t => t.id === set) : config.levels?.find(l => l.id === set)
+}
+
+/** The config for a level, What's new or a track, in one shape. */
 export function setConfigFor(config: ConfigLike, set: QuizSet): SetConfig | undefined {
   // Optional fields: the Nuxt app type-checks without strictNullChecks, where zod's output is all optional.
-  const entry = set === WHATS_NEW ? config.whatsNew : config.levels?.find(l => l.id === set)
+  const entry = entryFor(config, set)
   if (!entry) {
     return undefined
   }
@@ -77,7 +109,7 @@ export function setConfigFor(config: ConfigLike, set: QuizSet): SetConfig | unde
 
 /** How many questions a quiz in this set has: the set's own `quizLength`, else the global one. */
 export function quizLengthFor(config: ConfigLike, set: string): number {
-  const own = set === WHATS_NEW ? config.whatsNew?.quizLength : config.levels?.find(l => l.id === set)?.quizLength
+  const own = entryFor(config, set)?.quizLength
   return own ?? config.quizLength ?? 10
 }
 
@@ -188,6 +220,26 @@ export function whatsNewWindow(questions: Versioned[], releases: number): Map<Re
 /** Whether a question is about a change in the What's new window. */
 export function isWhatsNew(q: Versioned, window: Map<Repo, Set<string>>): boolean {
   return (q.since ?? []).some(s => !!s.repo && !!window.get(s.repo)?.has(refKey(s)))
+}
+
+/**
+ * The live questions of one set: a level's own, What's new's (every level, the newest releases) or a
+ * track's (every level, its areas and tags). A track missing from the config is empty. The server,
+ * `quiz:sample`, `quiz:diversity` and `quiz:check` all build pools with this.
+ */
+export function poolFor<T extends Versioned & { level?: string, area?: string, tags?: readonly string[] }>(
+  questions: T[],
+  set: QuizSet,
+  config: { whatsNew?: { releases?: number }, tracks?: ({ id?: string } & TrackMatch)[] }
+): T[] {
+  const live = questions.filter(q => q.status === undefined || q.status === 'live')
+  if (isLevel(set)) return live.filter(q => q.level === set)
+  if (set === WHATS_NEW) {
+    const window = whatsNewWindow(live, config.whatsNew?.releases ?? 3)
+    return live.filter(q => isWhatsNew(q, window))
+  }
+  const track = config.tracks?.find(t => t.id === set)
+  return track ? live.filter(q => inTrack(q, track)) : []
 }
 
 /** A read-more link. Validated by `LinkSchema` in schema.ts. */
