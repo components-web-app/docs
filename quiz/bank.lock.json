@@ -4712,11 +4712,15 @@
     },
     "deploy.oncall.redis-not-shared-visitors": {
       "status": "live",
-      "version": 1,
+      "version": 2,
       "versions": {
         "1": {
           "fingerprint": "sha256:0247bea6b33a2451",
           "docsCommit": "df523ac04c98b7901aa248004a9bbb7c3aa47af1"
+        },
+        "2": {
+          "fingerprint": "sha256:d98049905e1b4152",
+          "docsCommit": "f06380d206812ed40f6d87ac47a5cb289fb5ee0c"
         }
       }
     },
@@ -4742,11 +4746,15 @@
     },
     "deploy.oncall.rollout-did-not-finish": {
       "status": "live",
-      "version": 1,
+      "version": 2,
       "versions": {
         "1": {
           "fingerprint": "sha256:c697daf5152747c0",
           "docsCommit": "df523ac04c98b7901aa248004a9bbb7c3aa47af1"
+        },
+        "2": {
+          "fingerprint": "sha256:6c13404e462a39e5",
+          "docsCommit": "f06380d206812ed40f6d87ac47a5cb289fb5ee0c"
         }
       }
     },
