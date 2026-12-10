@@ -1981,6 +1981,8 @@ questions:
   - id: gen.mistake.cwa-disabled-false.1
     version: 1
     status: retired
+    retired:
+      reason: "stale-source: the source block is gone or no longer matches the catalogue entry"
     level: intermediate
     area: nuxt-module
     tags:
@@ -2015,11 +2017,11 @@ questions:
       fix: "    cwa: { disabled: true }"
       explanation: "Every page of your own that isn't CWA content must set `cwa: { disabled: true }`. Otherwise the
         route middleware asks the API for a route at the page's path, finds none, and shows the error page."
-    retired:
-      reason: "stale-source: the source block is gone or no longer matches the catalogue entry"
   - id: gen.mistake.cwa-disabled-false.2
     version: 2
     status: retired
+    retired:
+      reason: "stale-source: the source block is gone or no longer matches the catalogue entry"
     level: intermediate
     area: nuxt-module
     tags:
@@ -2059,11 +2061,11 @@ questions:
       fix: "    cwa: { disabled: true }"
       explanation: "Every page of your own that isn't CWA content must set `cwa: { disabled: true }`. Otherwise the
         route middleware asks the API for a route at the page's path, finds none, and shows the error page."
-    retired:
-      reason: "stale-source: the source block is gone or no longer matches the catalogue entry"
   - id: gen.mistake.cwa-disabled-false.3
     version: 2
     status: retired
+    retired:
+      reason: "stale-source: the source block is gone or no longer matches the catalogue entry"
     level: intermediate
     area: nuxt-module
     tags:
@@ -2109,11 +2111,11 @@ questions:
       fix: "definePageMeta({ cwa: { disabled: true } })"
       explanation: "Every page of your own that isn't CWA content must set `cwa: { disabled: true }`. Otherwise the
         route middleware asks the API for a route at the page's path, finds none, and shows the error page."
-    retired:
-      reason: "stale-source: the source block is gone or no longer matches the catalogue entry"
   - id: gen.mistake.cwa-disabled-false.4
     version: 2
     status: retired
+    retired:
+      reason: "stale-source: the source block is gone or no longer matches the catalogue entry"
     level: intermediate
     area: nuxt-module
     tags:
@@ -2152,11 +2154,11 @@ questions:
       fix: "    cwa: { disabled: true },"
       explanation: "Every page of your own that isn't CWA content must set `cwa: { disabled: true }`. Otherwise the
         route middleware asks the API for a route at the page's path, finds none, and shows the error page."
-    retired:
-      reason: "stale-source: the source block is gone or no longer matches the catalogue entry"
   - id: gen.mistake.cwa-disabled-false.5
     version: 2
     status: retired
+    retired:
+      reason: "stale-source: the source block is gone or no longer matches the catalogue entry"
     level: intermediate
     area: nuxt-module
     tags:
@@ -2206,8 +2208,6 @@ questions:
       fix: "    cwa: { disabled: true },"
       explanation: "Every page of your own that isn't CWA content must set `cwa: { disabled: true }`. Otherwise the
         route middleware asks the API for a route at the page's path, finds none, and shows the error page."
-    retired:
-      reason: "stale-source: the source block is gone or no longer matches the catalogue entry"
   - id: gen.mistake.static-layout-nuxt-name.1
     version: 1
     status: retired
