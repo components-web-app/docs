@@ -439,6 +439,10 @@ for (const [kind, paths] of Object.entries(PAGE_TYPES)) {
       for (const path of paths) {
         await page.goto(path)
         await page.waitForLoadState('networkidle')
+        // A link to another site gets its hidden "(opens in a new tab)" once the page has hydrated,
+        // which can be after the network settles: read the header once every such link has it
+        await page.waitForFunction(() => [...document.querySelectorAll<HTMLAnchorElement>('.site-header a[href^="http"]')]
+          .every(link => link.host === location.host || link.querySelector(':scope > .new-tab-note')))
         places[path] = await page.evaluate(() => {
           const items = document.querySelectorAll('.site-header, .site-header :is(a, button):not(.docs-menu, .menu-panel a, .sections a), .site-burger')
           return [...items].map((item) => {
