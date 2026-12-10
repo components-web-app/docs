@@ -1,9 +1,10 @@
 import type { Ref } from 'vue'
 
 const SVG = 'http://www.w3.org/2000/svg'
-// `lowest`: for each dot, the lowest point the line has reached by then. A dot shows once the draw line
-// is below it and every dot before it, so the line grows in order even where it loops back up.
-type Part = { dots: SVGElement[], lowest: number[], along: number[], on: number, guide: SVGPathElement }
+// Each stretch of line draws evenly between two depths of the draw line, `from` and `to`: its own top
+// and bottom, stretched where it runs mostly across the page, and never starting before the stretch
+// above it ends, so a sideways run or a loop doesn't flash in all at once
+type Part = { dots: SVGElement[], along: number[], length: number, from: number, to: number, on: number, guide: SVGPathElement }
 
 type Box = { l: number, t: number, b: number, w: number }
 
@@ -11,7 +12,7 @@ type Box = { l: number, t: number, b: number, w: number }
 export interface LinePlan { W: number, em: number, box: (element?: Element | null) => Box, dot: (d: string) => void }
 
 export interface DottedLineOptions {
-  /** On load, the first stretch is drawn, and an arrowhead leads the line wherever it's being drawn (default true) */
+  /** On load an arrowhead waits at the line's start, then leads it wherever it's being drawn (default true) */
   cue?: boolean
   /** How far down the window the line is drawn to, as a fraction of its height (default 0.72) */
   at?: number
@@ -58,9 +59,7 @@ export function useDottedLine(art: Ref<SVGSVGElement | null>, plan?: (line: Line
   let pending = 0
   // Where the line is drawn to, in the svg's own coordinates
   const state = { y: 0 }
-  // The first stretch, drawn from the start: the line stays that far ahead of the scroll, so it grows
-  // from the first pixel scrolled. The arrowhead leads it, at the last dot drawn.
-  let first = Number.NEGATIVE_INFINITY
+  // How far ahead of the window's draw line the line is drawn, so it starts with the first pixel scrolled
   let lead = 0
   let cue: SVGPathElement | undefined
   let aim: ((part: Part) => void) | undefined
@@ -88,7 +87,6 @@ export function useDottedLine(art: Ref<SVGSVGElement | null>, plan?: (line: Line
       parts = []
       cue = undefined
       aim = undefined
-      first = Number.NEGATIVE_INFINITY
       lead = 0
       laid = ''
       return
@@ -130,7 +128,6 @@ export function useDottedLine(art: Ref<SVGSVGElement | null>, plan?: (line: Line
     parts = []
     cue = undefined
     aim = undefined
-    first = Number.NEGATIVE_INFINITY
     lead = 0
     // Built off the page and drawn before it goes in, so the dots already showing don't fade in again
     const built = document.createDocumentFragment()
@@ -143,72 +140,63 @@ export function useDottedLine(art: Ref<SVGSVGElement | null>, plan?: (line: Line
         return
       }
       const dots: SVGElement[] = []
-      const lowest: number[] = []
       const along: number[] = []
       const count = Math.max(1, Math.round(length / gap))
+      let top = Number.POSITIVE_INFINITY
+      let bottom = Number.NEGATIVE_INFINITY
       for (let i = 0; i <= count; i++) {
         const circle = document.createElementNS(SVG, 'circle')
         const point = guide.getPointAtLength(length * i / count)
-        lowest.push(Math.max(point.y, lowest.at(-1) ?? point.y))
+        top = Math.min(top, point.y)
+        bottom = Math.max(bottom, point.y)
         along.push(length * i / count)
         circle.setAttribute('cx', String(point.x + wobble() * R * 1.1))
         circle.setAttribute('cy', String(point.y + wobble() * R * 1.1))
         circle.setAttribute('r', String(R * (1 + wobble() * 0.45)))
         dots.push(circle)
       }
-      // Where the line loops back up, the loop's dots share one depth and would show in a single
-      // frame: each waits its share of the way to the next depth, so the loop draws with the scroll
-      for (let i = 0; i < lowest.length;) {
-        let j = i
-        while (j + 1 < lowest.length && lowest[j + 1] === lowest[i]) {
-          j++
-        }
-        const next = lowest[j + 1]
-        if (next !== undefined) {
-          for (let k = i + 1; k <= j; k++) {
-            lowest[k] = lowest[i]! + (next - lowest[i]!) * (k - i) / (j + 1 - i)
-          }
-        }
-        i = j + 1
-      }
-      dots.push(arrow(guide.getPointAtLength(length), guide.getPointAtLength(length - em)))
-      lowest.push(lowest.at(-1)!)
+      // Its end: shown at once, where the leading arrowhead was, so the hand-over doesn't blink
+      const end = arrow(guide.getPointAtLength(length), guide.getPointAtLength(length - em))
+      end.classList.add('end')
+      dots.push(end)
       along.push(length)
+      const from = Math.max(top, parts.at(-1)?.to ?? top)
+      parts.push({ dots, along, length, from, to: from + Math.max(bottom - top, length * 0.5), on: 0, guide })
       built.append(...dots)
-      parts.push({ dots, lowest, along, on: 0, guide })
     }
 
     paths.forEach(dot)
 
-    // The first stretch: down to near the bottom of the window as the page opens, at least a few dots
+    // On load only the arrowhead shows, at the start of the line; the first pixel scrolled starts drawing it
     const start = parts[0]
     if (start && hasCue && !calm) {
-      first = Math.min(start.lowest.at(-1)!, Math.max(start.lowest[0]! + em * 3, reach(0) + innerHeight * (1 - at) - em * 2.5))
-      // At the last dot drawn, pointing the way the line goes on
-      const tip = start.along[Math.max(0, shownOf(start, first) - 1)]!
-      cue = arrow(start.guide.getPointAtLength(tip + gap * 0.8), start.guide.getPointAtLength(tip - em))
+      lead = start.from - reach(0)
+      cue = document.createElementNS(SVG, 'path')
+      cue.setAttribute('stroke-width', String(R * 1.7))
       cue.classList.add('cue', 'on')
       built.append(cue)
-      lead = first - reach(0)
-      // Moved to the last dot drawn of the stretch being drawn, pointing on along it
+      // Just past the last dot drawn, pointing on along the line; at the very end, exactly where the
+      // stretch's own arrowhead is
       aim = (part: Part) => {
-        const tip = part.along[Math.max(0, part.on - 1)]!
-        cue?.setAttribute('d', pointer(part.guide.getPointAtLength(tip + gap * 0.8), part.guide.getPointAtLength(tip - em)))
+        const tip = part.on > 0 ? part.along[part.on - 1]! + gap * 0.8 : em
+        const at = Math.min(Math.max(tip, em), part.length)
+        cue?.setAttribute('d', pointer(part.guide.getPointAtLength(at), part.guide.getPointAtLength(at - em)))
       }
     }
     draw()
     art.value.replaceChildren(built)
   }
 
-  // How many of a part's dots show with the line drawn down to `y`
+  // How many of a part's dots show with the line drawn down to `y`: evenly from `from` to `to`
   const shownOf = (part: Part, y: number) => {
-    const index = part.lowest.findIndex(low => low > y)
-    return index < 0 ? part.dots.length : index
+    const share = (y - part.from) / (part.to - part.from || 1)
+    return Math.round(Math.min(1, Math.max(0, share)) * part.dots.length)
   }
 
   function draw() {
-    const y = Math.max(state.y + lead, first)
-    // The stretch still being drawn: the arrowhead leads it. A finished stretch ends in its own.
+    const y = state.y + lead
+    // The first stretch not yet finished: the arrowhead leads it, or waits at its start.
+    // A finished stretch ends in its own arrowhead.
     let drawing: Part | undefined
     for (const part of parts) {
       const count = calm ? part.dots.length : shownOf(part, y)
@@ -218,7 +206,7 @@ export function useDottedLine(art: Ref<SVGSVGElement | null>, plan?: (line: Line
       while (part.on > count) {
         part.dots[--part.on]?.classList.remove('on')
       }
-      if (!drawing && part.on > 0 && part.on < part.dots.length - 1) {
+      if (!drawing && part.on < part.dots.length) {
         drawing = part
       }
     }

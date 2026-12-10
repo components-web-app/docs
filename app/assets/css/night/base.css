@@ -92,7 +92,8 @@
     opacity: .9;
   }
   /* The arrowhead that leads the line where it is being drawn (useDottedLine) */
-  .line-art .cue {
+  .line-art .cue,
+  .line-art .end {
     transition: none;
   }
   @media (prefers-reduced-motion: reduce) {
