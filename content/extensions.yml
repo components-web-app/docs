@@ -2,7 +2,7 @@
 # Only public ones, and only what their repository says: the README, theme.json or extension.json, and the docs.
 # `shots`: a picture from public/images/built-for (`src`, with `alt`), or `needed`, which shows a placeholder
 # saying which screenshot is still to come (with `alt`, what it will show). `install.steps` may hold <code> and links.
-# `status` and `version` mark an extension still being built (0.1.0-alpha.1), with `note`, one line on its page saying what that means; the themes have no version of their own.
+# `status` marks an extension still being built, with `note`, one line on its page saying what that means. No version numbers: the README and docs say what each needs.
 items:
   - slug: base
     name: Base
@@ -21,7 +21,7 @@ items:
     install:
       command: npx -p create-cwa cwa add base
       steps:
-        - In your project’s root, with the stack running (<code>sh bin/up</code>). It needs <code>@cwa/nuxt</code> 2.0.0-alpha.45 or later.
+        - In your project’s root, with the stack running (<code>sh bin/up</code>).
         - It lists what it will add and asks first. Then it copies the theme’s Vue files to <code>app/themes/</code> and its PHP classes to <code>api/</code>, adds the npm packages it needs, and creates and runs a migration. It never replaces a file of yours.
         - Commit what it added, with <code>cwa.lock.json</code>.
       docs: { label: Installation › Add a theme, to: /getting-started/installation#add-a-theme }
@@ -29,8 +29,8 @@ items:
   - slug: playground
     name: Playground
     type: Theme
-    text: The dark look of the CWA playground.
-    summary: The dark look of the CWA playground, on top of the Base theme’s components and pages.
+    text: The dark look of the CWA demo.
+    summary: The dark look of the CWA demo, on top of the Base theme’s components and pages.
     adds:
       - Its own layout, page headings, footer text and logo
       - Always dark, whatever the visitor’s colour mode
@@ -42,7 +42,7 @@ items:
     install:
       command: npx -p create-cwa cwa add playground
       steps:
-        - In your project’s root, with the stack running (<code>sh bin/up</code>). It needs <code>@cwa/nuxt</code> 2.0.0-alpha.45 or later.
+        - In your project’s root, with the stack running (<code>sh bin/up</code>).
         - It adds the Base theme too, because Playground builds on it. Then it copies the Vue files to <code>app/themes/</code> and the PHP classes to <code>api/</code>, and creates and runs a migration. It never replaces a file of yours.
         - Commit what it added, with <code>cwa.lock.json</code>.
       docs: { label: Installation › Add a theme, to: /getting-started/installation#add-a-theme }
@@ -63,7 +63,7 @@ items:
     install:
       command: npx -p create-cwa cwa add cheese-shop
       steps:
-        - In your project’s root, with the stack running (<code>sh bin/up</code>). It needs <code>@cwa/nuxt</code> 2.0.0-alpha.45 or later.
+        - In your project’s root, with the stack running (<code>sh bin/up</code>).
         - It adds the Base theme too, because the shop builds on it. The example pages only fill in what’s missing, so your home page stays. In a project with nothing in it yet, <code>--reset-database</code> empties the local database first, so you get the shop’s own home page.
         - Commit what it added, with <code>cwa.lock.json</code>.
       docs: { label: Installation › Add a theme, to: /getting-started/installation#add-a-theme }
@@ -74,7 +74,6 @@ items:
     text: 'A shop for digital goods: catalogue, basket, coupons, checkout, orders, downloads, receipts and sales reports.'
     status: In development
     note: Being built now. Try it, but expect changes before the first release.
-    version: 0.1.0-alpha.1
     summary: A shop for digital goods, added to any CWA site as packages, so it updates like any other dependency.
     adds:
       - A catalogue, prices and coupons
@@ -94,7 +93,7 @@ items:
     install:
       command: npx -p create-cwa cwa add ecommerce
       steps:
-        - In your project’s root, with the stack running (<code>sh bin/up</code>). It needs <code>@cwa/nuxt</code> 2.0.0-alpha.45 and the API bundle 2.0.0-alpha.48 or later.
+        - In your project’s root, with the stack running (<code>sh bin/up</code>).
         - It installs the extension’s Composer and npm packages, writes its settings to <code>api/config/</code>, adds its Nuxt module to <code>app/extensions.json</code> and creates the migration.
         - Commit it all with <code>cwa.ecommerce.lock.json</code>. Updates come with <code>composer update</code> and <code>pnpm up</code>.
       docs: { label: E-commerce’s README on GitHub, to: 'https://github.com/components-web-app/extensions/tree/main/ecommerce#readme' }
@@ -105,7 +104,6 @@ items:
     text: 'Adds Opayo to the E-commerce extension: cards with 3-D Secure, PayPal, Apple Pay and Google Pay.'
     status: In development
     note: Being built now. Try it, but expect changes before the first release.
-    version: 0.1.0-alpha.1
     summary: 'Adds Opayo to the E-commerce extension: cards with 3-D Secure, PayPal, Apple Pay and Google Pay, as payment methods in its checkout.'
     adds:
       - Opayo’s card form, with 3-D Secure

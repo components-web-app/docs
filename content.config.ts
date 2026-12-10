@@ -101,7 +101,6 @@ export default defineContentConfig({
           summary: z.string(),
           status: z.string().optional(),
           note: z.string().optional(),
-          version: z.string().optional(),
           providers: z.string().optional(),
           adds: z.array(z.string()),
           shots: z.array(z.object({

@@ -30,7 +30,7 @@ defineOgImage('Docs.satori', {
         class="xitem"
       >
         <header>
-          <span class="kind">{{ item.type }}<template v-if="item.version"> · {{ item.version }}</template><ExtBadge
+          <span class="kind">{{ item.type }}<ExtBadge
             v-if="item.status"
             :label="item.status"
           /></span>

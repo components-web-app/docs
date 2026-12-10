@@ -30,8 +30,11 @@ how:
       text: Put it in <code>extends</code>. A file in your own project with the same name wins, and the theme’s styles and settings fill in the rest.
       sample: Theme.nuxt.ts
       path: app/nuxt.config.ts
+# The list is in two groups: what's ready (no `status`) and what's still being built
 available:
-  title: Available <em>today.</em>
+  title: Themes and <em>extensions.</em>
+  ready: Ready to add
+  soon: In the works
   description: 'All public and MIT licensed. Each is one cwa add in the project’s root: one theme per project (a theme can build on other themes), and any number of extensions.'
 build:
   title: Build <em>your own.</em>

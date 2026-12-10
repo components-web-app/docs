@@ -17,9 +17,10 @@ defineOgImage('Docs.satori', {
   description: page.value.description
 })
 
+// What's ready to add, then what's still being built (it has a `status`)
 const groups = computed(() => [
-  { title: 'Themes', items: items.value.filter(item => item.type === 'Theme') },
-  { title: 'Extensions', items: items.value.filter(item => item.type === 'Extension') }
+  { title: page.value.available.ready, items: items.value.filter(item => !item.status) },
+  { title: page.value.available.soon, items: items.value.filter(item => item.status) }
 ].filter(group => group.items.length))
 </script>
 
