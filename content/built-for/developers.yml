@@ -38,18 +38,18 @@ story:
       text: <code>pnpm create cwa</code> asks five questions. Then <code>bin/up</code> starts the stack in Docker, loads a home page and prints your login. A new site starts plain, and you can add a ready-made theme with <code>cwa add</code>. We’ve used the Cheese shop theme here, to show how polished it can look.
       after: A whole site, <em>without typing any code.</em>
     - title: Two folders you already know
-      text: <code>api/</code> is a Symfony app with API Platform, and <code>app/</code> is a Nuxt app. CWA lives in a few folders. Your components’ entities go in <code>api/src/Entity</code>, and their Vue files in <code>app/app/cwa/components</code>, beside your layouts and page templates.
+      text: <code>api/</code> is a Symfony app with API Platform, and <code>app/</code> is a Nuxt app. CWA lives in a few folders. Your components’ entities go in <code>api/src/Entity/Component</code>, and their Vue files in <code>app/app/cwa/components</code>, beside your layouts and page templates.
     - title: Generate a component
       text: Run <code>cwa make:component</code> in the app container and the generator asks the name, the type and the behaviours you want. It writes <code>Sign.vue</code> and prints the command that makes <code>Sign.php</code>.
       after: New component. <em>No coding yet.</em>
     - title: Create the back-end
-      text: The entity is a Doctrine class. Give it a column for the sign’s text and switch on live updates. Migrate the database, and API Platform gives every sign its own address in the API.
+      text: The entity is a Doctrine class. Give it a column for the sign’s text and switch on live updates. Make the migration, check its SQL and delete its <code>down()</code> (migrations only go forward), then migrate, and API Platform gives every sign its own address in the API.
       after: '<em>{n} lines</em>, and your component’s data is set up.'
     - title: Create the front-end
-      text: <code>useCwaComponent</code> loads the sign’s data. In edit mode your client clicks the empty sign on <code>/cheeses</code> and types straight onto the page, then saves it as a draft.
+      text: <code>useCwaComponent</code> loads the sign’s data. In edit mode your client adds a Sign to <code>/cheeses</code>. It starts empty, so they click it, type straight onto the page and save it as a draft.
       after: '<em>{n} lines</em> to enable a full CMS.'
     - title: Ready to add
-      text: <code>defineCwaConfig</code> gives the Sign a name, icon and description in the Add dialog, and the text a new one starts with. The component group on <code>/cheeses</code> allows only a Sign, so that’s all your client can add there.
+      text: <code>defineCwaConfig</code> gives the Sign a name, icon and description in the Add dialog, and the text a new one starts with. One line in <code>PrimaryPage.vue</code> lets the component group on <code>/cheeses</code> take only a Sign, so that’s all your client can add there.
       after: Now your component is <em>ready for your client to add.</em>
     - title: Add a style
       text: Add a line to <code>styles</code> and it’s in the Style menu. Your client picks it, the Suluguni page’s sign changes, and they save it as a draft.

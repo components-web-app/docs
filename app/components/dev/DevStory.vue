@@ -70,6 +70,9 @@ watch(screen, () => {
 const result = computed(() => ({ vue: 'inline', add: 'add', style: 'style', publish: 'publish' } as const)[screen.value as 'vue'])
 // Until the editor has measured its file, a guess at how long its typing takes
 const typed = computed(() => codeEnd.value ?? 4000)
+// Step 6: after Sign.vue, a pause, then the second file opens under it and its line is typed
+const ALSO_GAP = 300
+const ALSO = ALSO_GAP + 1800
 // A step's script, in ms: how long its code takes to type, and the whole of it
 function script(name: Screen) {
   const code = name === screen.value ? typed.value : 4000
@@ -79,6 +82,8 @@ function script(name: Screen) {
     case 'gen': return { typing: timeTerm(componentTerminal).end + 300, total: timeTerm(componentTerminal).end + 300 }
     case 'php': return { typing: code, total: code + MIGRATE + timeTerm(migrateTerminal).end + 300 }
     case 'publish': return { typing: 0, total: ADMIN_END.publish }
+    // Then PrimaryPage.vue's one line, under Sign.vue
+    case 'add': return { typing: code + ALSO, total: code + ALSO }
     default: return { typing: code, total: code }
   }
 }
@@ -129,6 +134,12 @@ const editor = computed(() => {
   const edit = STORY_EDITS[screen.value]
   return edit && { from: sample(edit.from ?? edit.base ?? ''), to: sample(edit.to), path: edit.path }
 })
+const also = computed(() => {
+  const edit = STORY_EDITS[screen.value]?.also
+  return edit && { from: sample(edit.from ?? ''), to: sample(edit.to), path: edit.path }
+})
+const alsoT = computed(() => t.value - typed.value - ALSO_GAP)
+const opening = computed(() => !!also.value && (t.value >= 1e9 || (codeEnd.value !== undefined && alsoT.value >= 0)))
 // A finished step shows its terminal whether or not its editor has measured yet
 const migrating = computed(() => screen.value === 'php' && (t.value >= 1e9 || (codeEnd.value !== undefined && t.value >= codeEnd.value + MIGRATE)))
 const migrateT = computed(() => t.value - typed.value - MIGRATE)
@@ -765,7 +776,7 @@ onBeforeUnmount(() => {
                             />
                             <div
                               class="ds-pane"
-                              :class="{ 'ds-stack': screen === 'php', 'ds-run': migrating }"
+                              :class="{ 'ds-stack': screen === 'php' || !!also, 'ds-also': !!also, 'ds-run': migrating || opening }"
                             >
                               <Transition name="ds-swap">
                                 <DevTerm
@@ -790,6 +801,17 @@ onBeforeUnmount(() => {
                                   v-if="migrating"
                                   :script="migrateTerminal"
                                   :t="migrateT"
+                                />
+                              </div>
+                              <div
+                                v-else-if="also"
+                                class="ds-under"
+                              >
+                                <DevEditor
+                                  v-if="opening"
+                                  v-bind="also"
+                                  :t="alsoT"
+                                  @touch="pick('code')"
                                 />
                               </div>
                             </div>

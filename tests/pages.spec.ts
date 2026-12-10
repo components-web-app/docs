@@ -342,12 +342,13 @@ test('developers - with reduced motion each step is shown finished', async ({ br
   await expect(page.locator('.ds-switch')).toHaveCount(0)
   await expect(page.locator('.ds-editor')).toContainText('Sign.php')
   await expect(page.locator('.ds-under')).toContainText('/_api/component/signs')
-  // Step 6 shows the one file it changes, finished
+  // Step 6 shows its two files, finished: Sign.vue, and PrimaryPage.vue's one line under it
   await reachStep(page, 5)
   await expect(page.locator('.ds')).toHaveAttribute('data-screen', 'add')
   // A jump from step 4 crossfades one file into the other: wait for the old one to go
-  await expect(page.locator('.ds-editor')).toHaveCount(1)
-  await expect(page.locator('.ds-editor')).toContainText('defaultData')
+  await expect(page.locator('.ds-editor')).toHaveCount(2)
+  await expect(page.locator('.ds-editor').first()).toContainText('defaultData')
+  await expect(page.locator('.ds-under .ds-editor')).toContainText(':allowed-components="[CwaComponentNames.Sign]"')
   await context.close()
 })
 

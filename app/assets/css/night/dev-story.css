@@ -1373,6 +1373,10 @@
   .ds-pane.ds-stack.ds-run {
     grid-template-rows: minmax(0, .45fr) minmax(0, .55fr);
   }
+  /* Step 6's second file needs only its one line and the folds round it */
+  .ds-pane.ds-stack.ds-also.ds-run {
+    grid-template-rows: minmax(0, .6fr) minmax(0, .4fr);
+  }
   .ds-stack > * {
     position: relative;
     inset: auto;

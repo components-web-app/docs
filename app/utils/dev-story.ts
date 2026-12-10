@@ -165,6 +165,10 @@ export const migrateTerminal: TermEvent[] = [
   { do: 'print', lines: [`${PROJECT}docker compose exec php bin/console make:migration`], caret: 0, wait: 0 },
   { do: 'key', key: 'Enter', wait: 400 },
   { do: 'print', lines: ['', ' {g:created}: migrations/Version20261209103000.php', '', PROJECT], wait: 600, caret: 0 },
+  // The template's migrations only go forward: read the SQL, and delete the generated down()
+  { do: 'type', text: '# Checked its SQL, deleted its down()' },
+  { do: 'key', key: 'Enter' },
+  { do: 'print', lines: [PROJECT], wait: 300, caret: 0 },
   { do: 'type', text: 'docker compose exec php bin/console doctrine:migrations:migrate' },
   { do: 'key', key: 'Enter' },
   { do: 'print', lines: ['', ' {g:[OK] Successfully migrated to version: DoctrineMigrations\\Version20261209103000}', '', PROJECT], wait: 900, caret: 0 },
@@ -292,12 +296,14 @@ export const BOILERPLATE = /^\s*(<!--|\/\/ |<\?php|import |const props = defineP
  * The files the story's code steps type, by sample name. `from` is the file before the step, or for
  * Sign.vue the generator's `base`; the editor shows what the step adds to it.
  */
+type StoryEdit = { from?: string, base?: string, to: string, path: string }
 export const STORY_EDITS = {
   php: { from: 'DevSign.gen.php', to: 'DevSign.php', path: 'api/src/Entity/Component/Sign.php' },
   vue: { base: 'DevSign.gen.vue', to: 'DevSign.vue', path: 'app/app/cwa/components/Sign/Sign.vue' },
-  add: { from: 'DevSign.vue', to: 'DevSign.add.vue', path: 'app/app/cwa/components/Sign/Sign.vue' },
+  // Step 6 also limits /cheeses' signs group to the Sign, in a second file under the first
+  add: { from: 'DevSign.vue', to: 'DevSign.add.vue', path: 'app/app/cwa/components/Sign/Sign.vue', also: { from: 'DevPrimaryPage.vue', to: 'DevPrimaryPage.add.vue', path: 'app/app/cwa/pages/PrimaryPage.vue' } },
   style: { from: 'DevSign.add.vue', to: 'DevSign.style.vue', path: 'app/app/cwa/components/Sign/Sign.vue' }
-} as Record<string, { from?: string, base?: string, to: string, path: string }>
+} as Record<string, StoryEdit & { also?: StoryEdit }>
 
 /**
  * How many lines each code step has the reader write: lines that aren't in the file before it (or the
@@ -305,11 +311,11 @@ export const STORY_EDITS = {
  */
 export function storyLines(samples: Record<string, { text: string }> | undefined): Record<string, number> {
   const lines = (name?: string) => name ? samples?.[name]?.text.split('\n') ?? [] : []
-  return Object.fromEntries(Object.entries(STORY_EDITS).map(([screen, edit]) => {
+  const count = (edit: StoryEdit) => {
     const after = lines(edit.to)
-    const added = addedLines(lines(edit.base ?? edit.from), after)
-    return [screen, [...added].filter(index => !BOILERPLATE.test(after[index]!)).length]
-  }))
+    return [...addedLines(lines(edit.base ?? edit.from), after)].filter(index => !BOILERPLATE.test(after[index]!)).length
+  }
+  return Object.fromEntries(Object.entries(STORY_EDITS).map(([screen, edit]) => [screen, count(edit) + (edit.also ? count(edit.also) : 0)]))
 }
 
 /*
