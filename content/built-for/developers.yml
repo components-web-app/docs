@@ -21,6 +21,8 @@ story:
   front: Front-end
   code: Code
   result: Result
+  # The button the first time a step's code is written
+  see: See the result
   # The counter: the title leaves for a spot above the screen, and counts down to 0, where "Only" goes and it fades out
   only: Only
   unit: lines of code
@@ -116,7 +118,7 @@ zoom:
       description: Fresh, soft and tangy, from Imereti in western Georgia.
       banner: Fresh imeretian today
 
-# What's in the box (DevStack.vue): the parts, and what each says when it's pointed at
+# What's in the box (DevStack.vue): the parts; pointing at one lights it and its connections, and screen readers get its words
 stack:
   title: What’s in <em>the box.</em>
   description: The latest PHP, Symfony, Nuxt and PostgreSQL, tuned for speed and wired together. PHP stays loaded in memory, pages are cached and cleared only where content changed, and edits reach visitors live.
