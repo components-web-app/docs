@@ -188,11 +188,6 @@
   .dh-link circle {
     fill: var(--cwa-teal);
   }
-  @keyframes dh-dots {
-    to {
-      stroke-dashoffset: -8;
-    }
-  }
   .dh-window {
     display: flex;
     flex-direction: column;
@@ -501,5 +496,12 @@
 @keyframes dh-pulse {
   50% {
     background: color-mix(in srgb, var(--cwa-teal) 30%, transparent);
+  }
+}
+
+/* At the top level: lightningcss refuses @keyframes nested in a rule */
+@keyframes dh-dots {
+  to {
+    stroke-dashoffset: -8;
   }
 }
