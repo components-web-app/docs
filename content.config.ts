@@ -70,6 +70,8 @@ export default defineContentConfig({
         audience: z.record(z.string(), z.any()).optional(),
         sites: z.record(z.string(), z.any()).optional(),
         costs: z.record(z.string(), z.any()).optional(),
+        // content/built-for/content-managers.yml: the next step for a reader who wants a site built
+        hire: z.record(z.string(), z.any()).optional(),
         compliance: z.record(z.string(), z.any()).optional(),
         fit: z.record(z.string(), z.any()).optional(),
         performance: z.record(z.string(), z.any()).optional(),

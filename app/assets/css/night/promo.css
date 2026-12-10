@@ -1660,7 +1660,7 @@
     :is(.top, .feat, .ghead) .clip .pp {
       right: var(--side);
     }
-    &.tall-clips .clip video {
+    &.tall-clips .clip:not(.keep-wide) video {
       aspect-ratio: 4 / 5;
     }
     .cmd {

@@ -137,5 +137,38 @@ defineOgImage('Docs.satori', {
         </div>
       </div>
     </section>
+
+    <section class="end hire">
+      <div class="wrap">
+        <div>
+          <NightHtml
+            as="h2"
+            :html="page.hire.title"
+          />
+          <p>{{ page.hire.text }}</p>
+        </div>
+        <div class="act">
+          <NightLinks
+            :links="page.hire.links"
+            :solid="false"
+          />
+        </div>
+      </div>
+    </section>
   </div>
 </template>
+
+<style scoped>
+/* The next step for a reader who wants a site built: quieter than the demo above it, under a line */
+.hire {
+  margin: 0 var(--side);
+  padding: var(--s4) 0;
+  border-top: 1px solid var(--cwa-line);
+}
+.hire .wrap {
+  padding: 0;
+}
+.hire h2 {
+  font-size: clamp(26px, 2.6vw, 36px);
+}
+</style>

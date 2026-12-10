@@ -2,7 +2,7 @@ title: Built for Content Managers
 description: Change your website by clicking on it and typing.
 navigation: false
 hero:
-  title: Click it. Type. <em>That’s the new website.</em>
+  title: See it. Click it. <em>Change it.</em>
   description: Edit the page you see, right where you see it. No forms to hunt through, and no guessing how it’ll look. It works on your phone, too.
   links:
     - label: Try editing Cheese & Co
@@ -42,18 +42,23 @@ sections:
   - title: Work on it <em>together.</em>
     text: See who else is on the page and what they’re editing. If you both change the same thing, you’re asked which one to keep, so nobody’s work quietly disappears.
     flip: true
-    ill:
-      src: ill-about-sync.svg
-      alt: Three people around a stopwatch, with arrows passing work between them
+    # The home page's hero clip, kept wide on phones (`keepWide`)
+    clip:
+      wide: editing-page
+      tall: editing-phone
+      keepWide: true
+      label: Two people edit Cheese & Co’s page together, then change the headline’s style and publish it.
+      name: two people editing the page
   # An AI assistant: ask in plain words, and it leaves a draft. `chat` draws PromoAssistant.vue, a real session redrawn above a clip of the draft being published
   - title: Edit content with <em>your AI assistant.</em>
-    text: Connect an AI assistant such as Claude to your website, then tell it what you want.
+    text: For content admins. Connect an AI assistant such as Claude from My profile, then tell it what you want.
     items:
       - <b>Ask in plain words.</b> “Change the sign to say we’re closed on Monday.” No menus to learn.
-      - <b>It works as a draft.</b> Visitors see nothing until it’s published.
+      - <b>It works as a draft.</b> By default, visitors see nothing until it’s published.
       - <b>Publishing is your call.</b> It can only publish if you allow it, and it never deletes anything.
       - <b>Every change is in the history.</b> See who changed what, and put back an earlier version.
       - <b>It can only change what you’re allowed to change.</b> And it can’t connect until you approve it.
+    small: How to connect one, and what it can do, is in <a href="/core-concepts/ai-assistants">AI Assistants</a>.
     chat:
       ask: On the Cheese & Co site, change the sign on the /cheeses page to say we're closed on Monday. Leave it as a draft.
       steps: [cheese-and-co 5 times, cheese-and-co 2 times]
@@ -63,7 +68,7 @@ sections:
 # Two cards, side by side: what waits for Publish and what happens straight away
 costs:
   title: Some changes wait. <em>Some happen now.</em>
-  text: Words and styles stay a draft until you press Publish. Moving or removing a block changes the live page straight away, so those come with a safety net.
+  text: Most changes wait for you to press Publish. A few change the live page straight away.
   wait:
     title: Waits for Publish
     items:
@@ -75,6 +80,7 @@ costs:
     items:
       - Moving a block. After a drag you can undo it for ten seconds.
       - Removing a block. You’re asked first.
+      - Editing a block with no Publish button. Your changes show on the live page as you make them.
   items:
     - <b>The design.</b> Fonts, colours and spacing are looked after for you.
     - <b>The live words.</b> They stay as they are while you work on a draft.
@@ -87,10 +93,10 @@ questions:
       text: No. If you can click and type, you’re ready. Someone builds the site for you first.
     - title: What goes live straight away?
       icon: i-heroicons-bolt
-      text: Moving or removing a block. You get ten seconds to undo a drag, and you’re asked before anything is removed. Everything else waits as a draft until you press Publish. A block with no Publish button has no draft, so its changes show as you make them.
+      text: Only what’s under Happens now, above. Everything else waits as a draft until you press Publish.
     - title: What if I change my mind?
       icon: i-heroicons-arrow-uturn-left
-      text: Delete the draft and the live version stays as it was. Site settings also keeps a history of recent changes, so you can put back an earlier version.
+      text: Delete the draft and the live version stays as it was. Content admins also have a History tab in site settings, with the last 30 days of changes by default, and can put back an earlier version.
     - title: Can I use the same thing on several pages?
       icon: i-heroicons-square-2-stack
       text: Yes. Put one block in as many places as you like. Change it once and it changes everywhere.
@@ -100,3 +106,14 @@ closing:
   links:
     - label: Try editing Cheese & Co
       to: demo:cheese-shop
+# The next step for a reader who wants a site built: Silverback Web Apps
+hire:
+  title: Looking for someone <em>to build your website?</em>
+  text: Silverback Web Apps make CWA, and build websites with it.
+  links:
+    - label: Talk to us
+      to: mailto:hello@cwa.rocks
+    - label: Who’s behind CWA
+      to: /about
+    - label: Silverback Web Apps
+      to: https://silverbackwebapps.com/

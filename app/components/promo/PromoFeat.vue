@@ -11,7 +11,7 @@ interface Feature {
   small?: string
   flip?: boolean
   code?: { sample: string, caption: string }
-  clip?: { wide: string, tall: string, label: string, name: string }
+  clip?: { wide: string, tall: string, label: string, name: string, keepWide?: boolean }
   ill?: { src: string, alt: string }
   chat?: { ask: string, steps: string[], found: string, reply: string, label: string }
   soon?: { title: string, text: string }

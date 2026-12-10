@@ -2,13 +2,14 @@
 import { withBase } from 'ufo'
 
 /**
- * A clip from public/clips: `wide`, or `tall` on phones. It plays once when all
+ * A clip from public/clips: `wide`, or `tall` on phones. `keepWide` keeps a landscape `tall` file in its own
+ * shape on a page whose phone clips are tall (.tall-clips), instead of cropping it. It plays once when all
  * of it is in view (whenSeen), then keeps its last frame. Its still is its first frame until then. With reduced motion it
  * shows the last frame and waits for the button, which is named after the clip.
  * The still is a picture under the video, not its poster: the HTML can choose the shape by media query, so a phone
  * never shows the wide still first and swaps it once the page takes over. The video shows once it has a frame.
  */
-const props = defineProps<{ wide: string, tall: string, label: string, name: string }>()
+const props = defineProps<{ wide: string, tall: string, label: string, name: string, keepWide?: boolean }>()
 const PHONE = '(max-width: 700px)'
 const CALM = '(prefers-reduced-motion: reduce)'
 const { baseURL } = useRuntimeConfig().app
@@ -82,7 +83,10 @@ onBeforeUnmount(() => stop?.())
 </script>
 
 <template>
-  <figure class="clip">
+  <figure
+    class="clip"
+    :class="{ 'keep-wide': keepWide }"
+  >
     <picture>
       <source
         :media="`${CALM} and ${PHONE}`"
