@@ -39,6 +39,12 @@ const LOOP = 9400
 const AT = { move: 700, click: 1400, select: 1700, type: 2300, key: 55, toPublish: 3800, publish: 4700, done: 7200, reset: 8900 }
 const LAST = 5400
 const t = ref(0)
+// Before a recording's first loop, once: the sign alone, its line lit and a dotted line joining them, held
+// long enough to read, then the recording starts and the editor presses Edit
+const INTRO = { light: 600, hold: 4400, end: 5000 }
+const intro = ref(0)
+const introducing = computed(() => !!props.video && intro.value < INTRO.end)
+const linking = computed(() => introducing.value && intro.value >= INTRO.light && intro.value < INTRO.hold)
 const typed = computed(() => Math.max(0, Math.min(props.copy.after.length, Math.floor((t.value - AT.type) / AT.key))))
 const scene = computed(() => {
   const now = t.value
@@ -54,8 +60,10 @@ const scene = computed(() => {
     clicking: (now >= AT.click - 150 && now < AT.click + 100) || (now >= AT.publish - 150 && now < AT.publish + 100),
     cursor: now < AT.move ? 'rest' : now < AT.toPublish ? 'sign' : now < AT.done ? 'publish' : 'rest',
     // The line that switches to the editor once edit mode is on; the line that binds the text, while it's
-    // typed; the line visitors see it through, once it's live
-    lit: now >= AT.click && now < AT.type ? 'editing' : now >= AT.type && now < AT.done ? 'model' : now >= AT.done && now < AT.reset ? 'out' : undefined,
+    // typed; and whenever edit mode is off, the line visitors see it through
+    lit: introducing.value
+      ? (intro.value >= INTRO.light ? 'out' : undefined)
+      : now >= AT.click && now < AT.type ? 'editing' : now >= AT.type && now < AT.done ? 'model' : 'out',
     fading: now >= AT.reset
   }
 })
@@ -94,6 +102,32 @@ watch(() => scene.value.lit, () => nextTick(() => {
     panel.scrollTo({ top: Math.max(0, top - panel.clientHeight / 3), behavior: 'smooth' })
   }
 }))
+
+// The introduction's dotted line, from the end of the lit line's text to the sign, measured in the frame
+const spot = useTemplateRef<HTMLElement>('spot')
+const link = ref<{ d: string, x: number, y: number }>()
+function measureLink() {
+  const frame = root.value?.getBoundingClientRect()
+  const row = code.value?.querySelector<HTMLElement>('.dh-lit')
+  const to = spot.value?.getBoundingClientRect()
+  if (!frame || !row || !to) {
+    return
+  }
+  const range = document.createRange()
+  range.selectNodeContents(row)
+  const text = range.getBoundingClientRect()
+  const x1 = text.right - frame.left + 10
+  const y1 = text.top + text.height / 2 - frame.top
+  // Beside the code (wide): to the sign's left edge; above it (phones): up to the sign's foot
+  const side = to.left - frame.left > x1
+  const x2 = side ? to.left - frame.left : Math.min(to.right - frame.left - 24, Math.max(to.left - frame.left + 24, x1))
+  const y2 = side ? to.top + to.height / 2 - frame.top : to.bottom - frame.top
+  const d = side
+    ? `M${x1},${y1} C${(x1 + x2) / 2},${y1} ${(x1 + x2) / 2},${y2} ${x2},${y2}`
+    : `M${x1},${y1} C${x1},${(y1 + y2) / 2} ${x2},${(y1 + y2) / 2} ${x2},${y2}`
+  link.value = { d, x: x2, y: y2 }
+}
+watch(linking, on => on && nextTick(() => requestAnimationFrame(measureLink)))
 
 // The pointer goes to the sign, then to Publish now, measured on the screen
 const stage = useTemplateRef<HTMLElement>('stage')
@@ -134,7 +168,12 @@ const clip = computed(() => shape.value && props.video?.[shape.value])
 let frame = 0
 let last = 0
 function tick(now: number) {
-  if (film.value) {
+  if (film.value && introducing.value) {
+    intro.value += last ? Math.min(now - last, 100) : 0
+    if (!introducing.value) {
+      film.value.play().catch(() => {})
+    }
+  } else if (film.value) {
     t.value = film.value.currentTime * 1000
   } else if (last) {
     t.value = (t.value + Math.min(now - last, 100)) % LOOP
@@ -149,7 +188,7 @@ watch(playing, (on) => {
     frame = requestAnimationFrame(tick)
   }
   if (film.value) {
-    if (on) {
+    if (on && !introducing.value) {
       film.value.play().catch(() => {})
     } else {
       film.value.pause()
@@ -167,13 +206,20 @@ onMounted(() => {
   const settle = () => {
     still.value = props.video ? prefersStill() : motion.matches
     if (still.value) {
-      t.value = LAST
+      // A recording stays on its first frame, the sign as visitors see it, with its line lit
+      t.value = props.video ? 0 : LAST
+      intro.value = INTRO.end
     }
   }
   settle()
   motion.addEventListener('change', settle)
   unseen = whenSeen(root.value!, () => visible.value = true, () => visible.value = false)
-  resize = new ResizeObserver(measure)
+  resize = new ResizeObserver(() => {
+    measure()
+    if (linking.value) {
+      measureLink()
+    }
+  })
   resize.observe(stage.value!)
   measure()
 })
@@ -192,7 +238,7 @@ const pointer = computed(() => points.value?.[scene.value.cursor])
     :class="{ 'dh-still': still, 'dh-custom': custom }"
     @pointerenter="over = true"
     @pointerleave="over = false"
-    @focusin="over = !($event.target as HTMLElement).closest('.dh-pause')"
+    @focusin="over = true"
     @focusout="over = false"
   >
     <slot v-if="custom" />
@@ -218,17 +264,25 @@ const pointer = computed(() => points.value?.[scene.value.cursor])
           <span class="dh-url">{{ copy.address }}</span>
         </div>
         <!-- Started only by `playing`, once it's well in view (whenSeen) -->
-        <video
-          ref="film"
-          class="dh-video"
-          :class="{ 'dh-tall': shape === 'tall' }"
-          :src="clip ? withBase(clip.src, baseURL) : undefined"
-          :poster="clip ? withBase(clip.poster, baseURL) : undefined"
-          preload="metadata"
-          muted
-          loop
-          playsinline
-        />
+        <div class="dh-film">
+          <video
+            ref="film"
+            class="dh-video"
+            :class="{ 'dh-tall': shape === 'tall' }"
+            :src="clip ? withBase(clip.src, baseURL) : undefined"
+            :poster="clip ? withBase(clip.poster, baseURL) : undefined"
+            preload="metadata"
+            muted
+            loop
+            playsinline
+          />
+          <!-- The sign's place in the recording (both shapes keep it still), with the rest dimmed around it -->
+          <span
+            ref="spot"
+            class="dh-spot"
+            :class="{ 'on': linking, 'dh-tall': shape === 'tall' }"
+          />
+        </div>
       </div>
       <div
         v-else
@@ -333,15 +387,30 @@ const pointer = computed(() => points.value?.[scene.value.cursor])
         :class="`c${part[1]}`"
       >{{ part[0] }}</i><template v-else>{{ part[0] }}</template></template></span></code></pre>
     </div>
-
-    <button
-      v-if="!still && !custom"
-      type="button"
-      class="dh-pause"
-      :aria-label="paused ? copy.play : copy.pause"
-      @click="chosen = paused ? 'playing' : 'paused'"
+    <svg
+      v-if="video && link"
+      class="dh-link"
+      :class="{ on: linking }"
+      aria-hidden="true"
     >
-      <UIcon :name="paused ? 'i-heroicons-play-20-solid' : 'i-heroicons-pause-20-solid'" />
-    </button>
+      <path :d="link.d" />
+      <circle
+        :cx="link.x"
+        :cy="link.y"
+        r="4"
+      />
+    </svg>
   </figure>
+  <!-- Play and pause: the site's one control for every preview, under it at the right, as in the story -->
+  <div
+    v-if="!still && !custom"
+    class="dh-controls"
+  >
+    <HomePlayButton
+      class="dh-pause"
+      :state="paused ? 'play' : 'pause'"
+      name="the Sign component being edited"
+      @click="chosen = paused ? 'playing' : 'paused'"
+    />
+  </div>
 </template>

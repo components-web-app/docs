@@ -8,8 +8,8 @@ const written = computed(() => Object.values(storyLines(samples.value ?? undefin
 const { data: extensions } = await useExtensions()
 // The hero's browser half: a recording on the Cheese & Co app, made on DevHeroSplit's beats
 const heroVideo = {
-  wide: { src: '/clips/dev-hero-wide.mp4', poster: '/clips/dev-hero-wide.webp' },
-  tall: { src: '/clips/dev-hero-tall.mp4', poster: '/clips/dev-hero-tall.webp' }
+  wide: { src: '/clips/dev-hero-wide.mp4', poster: '/clips/dev-hero-wide-start.webp' },
+  tall: { src: '/clips/dev-hero-tall.mp4', poster: '/clips/dev-hero-tall-start.webp' }
 }
 // The themes and extensions shown small beside Extend it
 const picks = computed(() => (page.value.extend.picks as string[]).map(slug => extensions.value.find(item => item.slug === slug)).filter(item => !!item))
