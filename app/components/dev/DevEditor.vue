@@ -2,11 +2,11 @@
 import type { CodeSample } from '#shared/code-samples'
 
 /*
- * A file in an editor. The lines `to` adds to `from` (every line of a `fresh` file) are laid out
- * blank from the start and typed in, top to bottom, so nothing below them moves; boilerplate appears
- * at once and stays dim. When a block is out of view, the file scrolls to it as it starts. `peek` is a
- * second file, shown in its own tab for a moment once the typing is done. `end` says when it's all
- * done (the story scrolls `t` through it), and `fit` how tall the window needs to be for the whole file.
+ * A file in an editor, focused on what the step writes: the lines `to` adds to `from`, lit, with one
+ * dim line of context either side; every other run of lines folds into one row ("12 lines"), which
+ * the reader can open. The added lines are typed in, top to bottom, each appearing as its typing
+ * starts; boilerplate appears at once and stays dim. `end` says when it's all done (the story scrolls
+ * `t` through it), and `fit` how tall the window needs to be for the focused file.
  */
 const props = defineProps<{
   to?: CodeSample
@@ -14,27 +14,85 @@ const props = defineProps<{
   path: string
   t: number
   start?: number
-  fresh?: boolean
-  peek?: { to?: CodeSample, path: string }
 }>()
 const emit = defineEmits<{ end: [ms: number], fit: [px: number], touch: [] }>()
 
-const uid = useId()
 const PER_CHAR = 15
-// The peeked file stays in front for this long, in the step's scrolled time
-const PEEK = 1800
-// Lines that are only scaffolding, and the comment saying what a file is: shown at once, and dim
 // Closing lines appear at once too; the lines that matter are followed by a pause
 const INSTANT = /^\s*(<\/|[})\]]|\/>|$)/
 const KEY = /defineCwaConfig|useCwaComponent|InlineEdit|Column|styles:/
 const SCROLL = 150
 const text = (sample?: CodeSample) => sample?.text.split('\n') ?? []
-// The namespace and imports start folded into one row, as an editor folds them; the reader can open them
-const open = ref(false)
-function shown(sample?: CodeSample) {
-  const lines = text(sample)
-  const fold = open.value ? undefined : codeFold(sample?.text)
-  return fold ? [...lines.slice(0, fold.start), fold.label, ...lines.slice(fold.end + 1)] : lines
+
+// The lines the step writes
+const added = computed(() => props.from ? addedLines(text(props.from), text(props.to)) : new Set<number>())
+
+// Folds the reader has opened, by their first line
+const opened = ref<number[]>([])
+type Fold = { start: number, end: number, label: string }
+type Row = { index: number, opener?: Fold } | { fold: Fold }
+/** The rows a file shows: `lit` lines, a line of context either side (two, past a blank), runs of two or more lines folded */
+function focusRows(lines: string[], lit: Set<number>, open: number[]): Row[] {
+  if (!lit.size) {
+    return lines.map((_, index) => ({ index }))
+  }
+  const keep = new Set(lit)
+  const near = (index: number, step: number) => {
+    const next = index + step
+    if (next >= 0 && next < lines.length && !lit.has(next)) {
+      keep.add(next)
+      if (!lines[next]!.trim() && next + step >= 0 && next + step < lines.length) {
+        keep.add(next + step)
+      }
+    }
+  }
+  for (const index of lit) {
+    near(index, -1)
+    near(index, 1)
+  }
+  const rows: Row[] = []
+  let index = 0
+  while (index < lines.length) {
+    if (keep.has(index)) {
+      rows.push({ index: index++ })
+      continue
+    }
+    let end = index
+    while (end + 1 < lines.length && !keep.has(end + 1)) {
+      end++
+    }
+    const count = end - index + 1
+    const label = foldLabel(lines.slice(index, end + 1), count)
+    const fold = { start: index, end, label }
+    if (count < 2 || open.includes(index)) {
+      for (let at = index; at <= end; at++) {
+        rows.push(at === index && count > 1 ? { index: at, opener: fold } : { index: at })
+      }
+    } else {
+      rows.push({ fold })
+    }
+    index = end + 1
+  }
+  return rows
+}
+/** What a fold holds: its imports, then how many other lines, as "2 imports and 3 more lines" */
+function foldLabel(lines: string[], count: number) {
+  const imports = lines.filter(line => /^(import |use [A-Z\\])/.test(line)).length
+  const rest = lines.filter(line => line.trim() && !/^(import |use [A-Z\\]|namespace )/.test(line)).length
+  if (!imports) {
+    return `${count} lines`
+  }
+  const named = `${imports} ${imports === 1 ? 'import' : 'imports'}`
+  return rest ? `${named} and ${rest} more ${rest === 1 ? 'line' : 'lines'}` : named
+}
+function toggle(fold: Fold) {
+  opened.value = opened.value.includes(fold.start) ? opened.value.filter(at => at !== fold.start) : [...opened.value, fold.start]
+  emit('touch')
+}
+/** What a file shows, as text: for measuring */
+function shown() {
+  const lines = text(props.to)
+  return focusRows(lines, added.value, opened.value).map(row => 'fold' in row ? row.fold.label : lines[row.index]!)
 }
 const file = (name: string) => name.split('/').pop()
 
@@ -55,7 +113,7 @@ function measure() {
   wrap.value = style.whiteSpace === 'pre-wrap'
     ? { width: pre.value.clientWidth - (parseFloat(style.getPropertyValue('--gutter')) || 52) - 16, ch: charWidth(style) }
     : undefined
-  const count = Math.max(rowsOf(shown(props.to)), rowsOf(shown(props.peek?.to)))
+  const count = rowsOf(shown())
   const line = parseFloat(style.getPropertyValue('--line')) || 22
   // On phones lines stay a readable size and the file scrolls to what's being typed; some lines wrap
   lineHeight.value = wrap.value ? line : Math.min(line, Math.max(line - 7, Math.floor(room / count)))
@@ -85,10 +143,10 @@ function charWidth(style: CSSStyleDeclaration) {
   context.font = `${style.fontSize} ${style.fontFamily}`
   return context.measureText('0000000000').width / 10
 }
-// The window is as tall as the file in front: the peeked file when it's shown
+// The window is as tall as the focused file
 const chrome = ref(0)
 function fit() {
-  const count = rowsOf(shown(peeking.value ? props.peek?.to : props.to))
+  const count = rowsOf(shown())
   emit('fit', Math.ceil(chrome.value + count * lineHeight.value))
 }
 let observer: ResizeObserver | undefined
@@ -101,8 +159,7 @@ onBeforeUnmount(() => observer?.disconnect())
 
 const plan = computed(() => {
   const after = text(props.to)
-  const added = props.fresh ? new Set(Array.from(after.keys()).filter(index => after[index]!.trim())) : props.from ? addedLines(text(props.from), after) : new Set<number>()
-  const order = [...added].sort((a, b) => a - b)
+  const order = [...added.value].sort((a, b) => a - b)
   // Blocks of lines typed one after another
   const blocks: number[][] = []
   for (const index of order) {
@@ -113,16 +170,24 @@ const plan = computed(() => {
       blocks.push([index])
     }
   }
+  // Where each line sits in the focused file, folds closed; the file scrolls by these rows
+  const rowsShown = focusRows(after, added.value, [])
+  const place = new Map<number, number>()
+  rowsShown.forEach((row, n) => place.set('fold' in row ? row.fold.start : row.index, n))
+  const lineAt = (n: number) => {
+    const row = rowsShown[Math.max(0, n)]
+    return row ? ('fold' in row ? row.fold.start : row.index) : 0
+  }
   const at = new Map<number, [start: number, length: number]>()
   const shifts: [time: number, shift: number][] = []
   let shift = 0
   let time = props.start ?? 500
   for (const block of blocks) {
-    const first = block[0]!
-    const last = block.at(-1)!
+    const first = place.get(block[0]!) ?? 0
+    const last = place.get(block.at(-1)!) ?? 0
     if (first < shift || last >= shift + rows.value) {
-      shift = Math.max(0, Math.min(first - 2, after.length - rows.value))
-      shifts.push([time, shift])
+      shift = Math.max(0, Math.min(first - 2, rowsShown.length - rows.value))
+      shifts.push([time, lineAt(shift)])
       time += SCROLL
     }
     for (const index of block) {
@@ -136,26 +201,6 @@ const plan = computed(() => {
   }
   return { at, shifts, end: time }
 })
-// The second tab shows for a moment once the typing is done; a reader who picks a tab gets that file, finished
-const picked = ref<'main' | 'peek'>()
-const peeking = computed(() => !!props.peek && (picked.value ? picked.value === 'peek' : props.t >= plan.value.end + 300))
-const done = computed(() => !!picked.value)
-const tabs = useTemplateRef<HTMLButtonElement[]>('tabs')
-function choose(which: 'main' | 'peek', focus = false) {
-  picked.value = which
-  emit('touch')
-  if (focus) {
-    nextTick(() => tabs.value?.[which === 'peek' ? 1 : 0]?.focus())
-  }
-}
-function arrow(event: KeyboardEvent) {
-  if (['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) {
-    event.preventDefault()
-    const next = event.key === 'Home' ? 'main' : event.key === 'End' ? 'peek' : peeking.value ? 'main' : 'peek'
-    choose(next, true)
-  }
-}
-
 const shift = computed(() => {
   let current = 0
   for (const [time, value] of plan.value.shifts) {
@@ -172,11 +217,9 @@ function go(smooth: boolean) {
   if (!pre.value || !following.value) {
     return
   }
-  // Scrolled to the line itself, as wrapped lines take more than one row (a folded line scrolls to its fold)
-  const fold = open.value ? undefined : codeFold(props.to?.text)
-  const at = fold && shift.value >= fold.start && shift.value <= fold.end ? fold.start : shift.value
-  const line = pre.value.querySelector<HTMLElement>(`code > span[data-n="${at + 1}"]`)
-  const top = peeking.value || !line ? 0 : line.offsetTop - parseFloat(getComputedStyle(pre.value).paddingTop)
+  // The first line of the rows to show: a line's own row, or its fold's
+  const line = pre.value.querySelector<HTMLElement>(`code > span[data-n="${shift.value + 1}"]`)
+  const top = !line ? 0 : line.offsetTop - parseFloat(getComputedStyle(pre.value).paddingTop)
   ownUntil = performance.now() + (smooth ? 700 : 50)
   pre.value.scrollTo({ top, behavior: smooth ? 'smooth' : 'instant' })
 }
@@ -195,110 +238,77 @@ function latest() {
   following.value = true
   go(true)
 }
-watch([shift, peeking], () => go(true))
+watch(shift, () => go(true))
 // The story maps its scroll onto this, so it hears again whenever the plan changes (a remeasure)
-watch(() => plan.value.end, end => emit('end', end + (props.peek ? PEEK : 0)), { immediate: true })
-watch(peeking, fit)
-watch(open, () => nextTick(measure))
+watch(() => plan.value.end, end => emit('end', end), { immediate: true })
+watch(opened, () => nextTick(measure))
 onMounted(() => go(false))
 
 const lines = computed(() => {
-  if (peeking.value) {
-    return (props.peek!.to?.lines ?? []).map((line, index) => ({ ...line, caret: false, lit: false, dim: BOILERPLATE.test(text(props.peek!.to)[index]!) }))
-  }
   const source = text(props.to)
   return (props.to?.lines ?? []).map((line, index) => {
     const at = plan.value.at.get(index)
-    const dim = BOILERPLATE.test(source[index]!)
-    if (!at || done.value) {
-      return { ...line, caret: false, lit: !!at && !dim && !!source[index]!.trim(), dim }
+    // Context and boilerplate stay dim; the lines the step writes are lit once they start
+    const dim = !at || BOILERPLATE.test(source[index]!)
+    const filled = !!source[index]!.trim()
+    if (!at) {
+      return { ...line, caret: false, hidden: false, lit: !!at && !dim && filled, dim }
     }
     const count = Math.max(0, Math.floor((props.t - at[0]) / PER_CHAR))
-    // A line is lit once it starts, and only if it has something on it
-    return { ...line, parts: count >= at[1] ? line.parts : cutParts(line.parts, count), caret: props.t >= at[0] && count < at[1], lit: props.t >= at[0] && !dim && !!source[index]!.trim(), dim }
+    // A line shows once its typing starts, and is lit only if it has something on it
+    return { ...line, parts: count >= at[1] ? line.parts : cutParts(line.parts, count), caret: props.t >= at[0] && count < at[1], hidden: props.t < at[0], lit: props.t >= at[0] && !dim && filled, dim }
   })
 })
-// Each line with its number; folded, the namespace and imports are one row numbered by their first line
-const fold = computed(() => codeFold((peeking.value ? props.peek!.to : props.to)?.text))
-const shownRows = computed(() => lines.value.flatMap((line, index) => {
-  const at = fold.value
-  const first = !!at && index === at.start
-  if (!at || open.value || index < at.start || index > at.end) {
-    return [{ line, n: index + 1, first, folded: false }]
-  }
-  return first ? [{ line, n: index + 1, first, folded: true }] : []
-}))
+const shownRows = computed(() => {
+  return focusRows(text(props.to), added.value, opened.value).flatMap((row) => {
+    if ('fold' in row) {
+      return [{ key: `f${row.fold.start}`, n: row.fold.start + 1, fold: row.fold, opener: undefined, line: undefined }]
+    }
+    const line = lines.value[row.index]
+    return !line || line.hidden ? [] : [{ key: `l${row.index}`, n: row.index + 1, fold: undefined, opener: row.opener, line }]
+  })
+})
 </script>
 
 <template>
   <div class="ds-editor cb">
     <div class="ds-tabbar">
-      <div
-        v-if="peek"
-        class="ds-tablist"
-        role="tablist"
-        aria-label="Open files"
-        @keydown="arrow"
-      >
-        <button
-          v-for="tab in ([{ id: 'main', path }, { id: 'peek', path: peek.path }] as const)"
-          :id="`${uid}-${tab.id}`"
-          ref="tabs"
-          :key="tab.id"
-          type="button"
-          role="tab"
-          class="ds-tab"
-          :class="{ 'ds-on': (tab.id === 'peek') === peeking }"
-          :aria-selected="(tab.id === 'peek') === peeking"
-          :aria-controls="`${uid}-panel`"
-          :tabindex="(tab.id === 'peek') === peeking ? 0 : -1"
-          @click="choose(tab.id)"
-        >
-          <NightFileIcon :file="tab.path" />
-          {{ file(tab.path) }}
-        </button>
-      </div>
-      <span
-        v-else
-        class="ds-tab ds-on"
-      >
+      <span class="ds-tab ds-on">
         <NightFileIcon :file="path" />
         {{ file(path) }}
       </span>
-      <small>{{ peeking ? peek!.path : path }}</small>
+      <small>{{ path }}</small>
     </div>
     <div class="ds-term-wrap">
       <pre
-        :id="`${uid}-panel`"
         ref="pre"
         class="ds-scroll"
         :style="{ '--lh': `${lineHeight}px` }"
         tabindex="0"
-        :role="peek ? 'tabpanel' : 'region'"
-        :aria-labelledby="peek ? `${uid}-${peeking ? 'peek' : 'main'}` : undefined"
-        :aria-label="peek ? undefined : path"
+        role="region"
+        :aria-label="path"
         @wheel.passive="readerScrolled"
         @touchmove.passive="readerScrolled"
         @keydown="readerScrolled"
       ><code><span
         v-for="row in shownRows"
-        :key="row.n"
+        :key="row.key"
         :data-n="row.n"
-        :class="{ 'ds-lit': row.line.lit && !row.folded, 'ds-dim': row.line.dim, 'ds-folded': row.folded }"
-        :style="{ '--i': row.folded ? 0 : row.line.indent }"
+        :class="{ 'ds-lit': row.line?.lit, 'ds-dim': row.line?.dim, 'ds-folded': !!row.fold }"
+        :style="{ '--i': row.line ? row.line.indent : 0 }"
       ><NightFold
-        v-if="row.first"
-        :open="open"
-        :label="fold!.label"
-        @toggle="open = !open"
+        v-if="row.fold || row.opener"
+        :open="!row.fold"
+        :label="(row.fold ?? row.opener)!.label"
+        @toggle="toggle((row.fold ?? row.opener)!)"
       /><template
-        v-for="(part, n) in row.folded ? [] : row.line.parts"
+        v-for="(part, n) in row.line?.parts ?? []"
         :key="n"
       ><i
         v-if="part[1] !== undefined"
         :class="`c${part[1]}`"
       >{{ part[0] }}</i><template v-else>{{ part[0] }}</template></template><b
-        v-if="row.line.caret && !row.folded"
+        v-if="row.line?.caret"
         class="ds-caret"
       /></span></code></pre>
       <button

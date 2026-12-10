@@ -21,7 +21,7 @@
     /* Where the screen's top pins: the middle of the window under the bar, a little low */
     --ds-pin: calc(var(--bar) + (100svh - var(--bar) - var(--ds-h)) / 2 + 20px);
     /* How far a step's text travels past the pinned screen; the script reads it */
-    --ds-travel: 20svh;
+    --ds-travel: 35svh;
     position: relative;
   }
   .ds-rail {
@@ -312,32 +312,6 @@
     font: 500 13px/1.4 var(--cwa-font);
     color: #e4e4e7;
   }
-  /* Two open files are real tabs: a click or the arrow keys show the other file */
-  .ds-tablist {
-    display: flex;
-    align-self: stretch;
-    align-items: end;
-  }
-  button.ds-tab {
-    border-width: 2px 0 0;
-    border-style: solid;
-    cursor: pointer;
-  }
-  button.ds-tab:not(.ds-on):hover {
-    background: #1b1e26;
-    color: #e4e4e7;
-  }
-  button.ds-tab:focus-visible {
-    outline: 2px solid var(--cwa-teal);
-    outline-offset: -2px;
-  }
-  /* With two files open, the other one's tab is quieter */
-  .ds-tab:not(.ds-on):has(~ .ds-tab),
-  .ds-tab ~ .ds-tab:not(.ds-on) {
-    border-top-color: transparent;
-    background: transparent;
-    color: #a1a1aa;
-  }
   .ds-tabbar small {
     min-width: 0;
     overflow: hidden;
@@ -499,9 +473,6 @@
     position: absolute;
     inset: 0;
   }
-  .ds-sign.ds-fresh {
-    animation: ds-flash .8s ease-out;
-  }
   .ds-admin {
     position: relative;
     height: 100%;
@@ -569,6 +540,16 @@
     bottom: 14px;
     left: 14px;
   }
+  /* The publish step's recordings fill the window under the browser bar */
+  .ds-window .ds-clip {
+    display: block;
+    flex: 1;
+    min-height: 0;
+    width: 100%;
+    object-fit: contain;
+    object-position: top;
+    background: #fff;
+  }
   .ds-browser {
     display: flex;
     flex: none;
@@ -596,28 +577,6 @@
     background: #fff;
     font-size: 12px;
     color: #57534e;
-  }
-  .ds-notice {
-    position: absolute;
-    top: 8px;
-    left: 50%;
-    z-index: 3;
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    padding: 4px 4px 4px 12px;
-    background: #1c1917;
-    box-shadow: 0 10px 30px -8px #0008;
-    font-size: 13px;
-    white-space: nowrap;
-    color: #fff;
-    translate: -50% 0;
-    animation: ds-press .35s ease-out;
-  }
-  .ds-notice b {
-    padding: 4px 10px;
-    background: #2563eb;
-    font-weight: 600;
   }
   .ds-empty.ds-off {
     opacity: 0;
@@ -742,10 +701,6 @@
     outline: 2px solid #3b82f6;
     outline-offset: 4px;
   }
-  .ds-sign .ds-sel {
-    background: #93c5fd;
-    color: #1c1917;
-  }
   .ds-sign .ds-caret {
     width: 2px;
   }
@@ -841,6 +796,9 @@
   }
   .ds-options li {
     padding: 8px 12px;
+  }
+  .ds-options li.ds-hover {
+    background: #44403c;
   }
   .ds-options li.ds-on::after {
     content: '✓';
@@ -953,7 +911,7 @@
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .ds-pointer, .ds-editor code, .ds-tree li, .ds-dialog, .ds-dialog-panel, .ds-sign.ds-fresh, .ds-track, .ds-win, .ds-device, .ds-tree li.ds-row-enter-active, .ds-tree li.ds-row-leave-active, .ds-chevron {
+    .ds-pointer, .ds-editor code, .ds-tree li, .ds-dialog, .ds-dialog-panel, .ds-track, .ds-win, .ds-device, .ds-tree li.ds-row-enter-active, .ds-tree li.ds-row-leave-active, .ds-chevron {
       transition: none;
       animation: none;
     }
@@ -1187,6 +1145,22 @@
     display: flex;
     justify-content: flex-end;
     padding-top: 8px;
+  }
+  /* On a code step the button sits right under the window, and moves as the window changes height */
+  .ds-controls.ds-follow {
+    position: absolute;
+    z-index: 3;
+    top: calc(100% + 8px);
+    right: 0;
+    padding: 0;
+    transition: top .5s ease-in-out;
+  }
+  .ds-fit > .ds-controls.ds-follow {
+    top: calc(min(100%, var(--fit)) + 8px);
+  }
+  .ds-play-room {
+    display: block;
+    height: 44px;
   }
   .ds-play {
     width: 44px;

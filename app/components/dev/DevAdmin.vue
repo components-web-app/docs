@@ -1,16 +1,17 @@
 <script setup lang="ts">
 import type { CodeSample } from '#shared/code-samples'
+import { withBase } from 'ufo'
 
 /*
- * What a step's code does, in a browser window drawn in HTML. `json` is the API's answer for a sign.
- * `inline` is Cheese & Co's /cheeses page, made by PrimaryPage.vue, with an empty Sign in place showing
- * its placeholder: the client clicks it, types into it and saves it as a draft. The last three are the
- * Suluguni page, made by ProductPageTemplate.vue from its ProductData, and each starts where the one
- * before ended, so only what's new moves: `add` adds a Sign through the Add dialog, which offers only
- * the Sign, with its icon and description, and the new sign arrives with its starting text; `style`
- * picks its style and saves it as a draft; `publish` changes its text and publishes it, then shows a
- * visitor's window, where the page says it's outdated until they update it. Each window's page is one
- * element, so a recording could go in its place. `t` is the ms since this part of the step began.
+ * What a step's code does, in a browser window. `json` is the API's answer for a sign. `inline` is
+ * Cheese & Co's /cheeses page, made by PrimaryPage.vue, with an empty Sign in place showing its
+ * placeholder: the client clicks it, types into it and saves it as a draft. `add` and `style` are the
+ * Suluguni page, made by ProductPageTemplate.vue from its ProductData: `add` opens the Add dialog, which
+ * offers only the Sign, with its icon and description, and ends with the Sign picked in it; `style`
+ * starts with the sign added, picks Chalkboard, saves the draft and ends with the Style menu open again
+ * on it. Those are drawn in HTML. `publish` is two recordings from the Cheese & Co app on one clock: the
+ * client retypes the sign and publishes it, then a visitor's window, where the page says it's outdated
+ * until they update it. `t` is the ms since this part of the step began.
  */
 const props = defineProps<{
   step: 'json' | 'inline' | 'add' | 'style' | 'publish'
@@ -19,10 +20,27 @@ const props = defineProps<{
   json?: CodeSample
 }>()
 const at = (ms: number) => props.t >= ms
+// The publish step's recordings: both 14s, on the same clock; the visitor's window from 8.6s
+const { baseURL } = useRuntimeConfig().app
+const clip = (name: string) => withBase(`/clips/${name}`, baseURL)
+const VISITOR = 8600
+const CLIP_END = 14
+const videos = useTemplateRef<HTMLVideoElement[]>('videos')
+const still = computed(() => props.t >= 1e9)
+// Each recording shows the step's moment: its time follows `t`, forwards or back
+watchEffect(() => {
+  if (props.step !== 'publish' || still.value) {
+    return
+  }
+  const time = Math.min(CLIP_END - 0.05, Math.max(0, props.t / 1000))
+  for (const video of videos.value ?? []) {
+    if (Math.abs(video.currentTime - time) > 1 / 30) {
+      video.currentTime = time
+    }
+  }
+})
 // The Sign's starting text (its defaultData), on /cheeses and as it's added to a product's page
 const OLD_TEXT = 'Cheese, cut to order'
-// The Suluguni page's banner
-const NEW_TEXT = 'Fresh suluguni today'
 const typed = (text: string, from: number, per = 70) => text.slice(0, Math.max(0, Math.floor((props.t - from) / per)))
 
 type Scene = {
@@ -36,12 +54,10 @@ type Scene = {
   hint?: boolean
   tab?: 'ui'
   list?: boolean
+  hover?: boolean
   text: string
   typing?: boolean
-  selected?: boolean
   visitor?: boolean
-  notice?: boolean
-  seen?: { text: string, sign: 'plain' | 'chalk' }
   placeholder?: string
 }
 
@@ -71,51 +87,36 @@ const scene = computed<Scene>(() => {
     }
   }
   if (props.step === 'add') {
-    // Already in edit mode: the client clicks +, picks the Sign and adds it; it arrives with its starting text
-    const added = at(2500)
+    // Already in edit mode: the client clicks +, and the Add dialog offers only the Sign; it ends there,
+    // the dialog open with the Sign picked and the pointer on it
     return {
-      clicks: [900, 1700, 2500],
-      cursor: !at(300) ? undefined : !at(1000) ? 'plus' : !at(1800) ? 'sign-row' : !at(2600) ? 'add' : undefined,
+      clicks: [900, 1700],
+      cursor: !at(300) ? undefined : !at(1000) ? 'plus' : 'sign-row',
       editing: true,
-      dialog: at(900) && !added,
+      dialog: at(900),
       picked: at(1700),
       hint: at(300) && !at(900),
-      sign: added ? 'plain' : undefined,
-      status: added ? 'new' : undefined,
       text: OLD_TEXT
     }
   }
   if (props.step === 'style') {
-    // The new sign, not saved yet: the client picks Chalkboard, then saves the draft
+    // The new sign, not saved yet: the client picks Chalkboard and saves the draft, then opens the Style
+    // menu again and ends there, the pointer on Chalkboard over the restyled sign
     return {
-      clicks: [700, 1400, 2100, 2900],
-      cursor: !at(300) ? undefined : !at(1000) ? 'tab-ui' : !at(1700) || (at(2100) && !at(2300)) ? 'select' : !at(2100) ? 'chalk' : !at(3200) ? 'draft' : undefined,
+      clicks: [700, 1400, 2100, 2900, 3700],
+      cursor: !at(300) ? undefined : !at(1000) ? 'tab-ui' : !at(1700) || (at(2100) && !at(2300)) ? 'select' : !at(2100) ? 'chalk' : !at(3200) ? 'draft' : !at(4000) ? 'select' : 'chalk',
       editing: true,
       sign: at(2100) ? 'chalk' : 'plain',
       status: at(2900) ? 'Draft' : 'new',
       tab: at(700) ? 'ui' : undefined,
-      list: at(1400) && !at(2100),
+      list: (at(1400) && !at(2100)) || at(3700),
+      hover: at(4000),
       text: OLD_TEXT
     }
   }
-  // The client changes the draft's text and publishes it; then a visitor's window, without the sign
-  const published = at(3300)
-  const visitor = at(4000)
-  return {
-    clicks: [900, 3300, 6400],
-    cursor: !at(400) ? undefined : !at(1300) ? 'text' : !at(2800) ? undefined : !visitor ? 'publish' : !at(5600) ? undefined : 'update',
-    editing: true,
-    sign: 'chalk',
-    status: published ? 'Live' : 'Draft',
-    tab: !published ? 'ui' : undefined,
-    text: at(1300) ? typed(NEW_TEXT, 1300) : OLD_TEXT,
-    typing: at(1300) && !at(1300 + NEW_TEXT.length * 70),
-    selected: at(900) && !at(1300),
-    visitor,
-    notice: at(4900) && !at(6400),
-    // The sign was never published, so the visitor's page has none until they update it
-    seen: at(6400) ? { text: NEW_TEXT, sign: 'chalk' } : undefined
-  }
+  // Two recordings on one clock: the client retypes the draft and publishes it, then (from VISITOR) the
+  // visitor's window, where the page says it's outdated until they update it
+  return { clicks: [], editing: true, visitor: at(VISITOR), text: '' }
 })
 
 const clicking = computed(() => scene.value.clicks.some(ms => props.t >= ms && props.t < ms + 260))
@@ -132,7 +133,7 @@ function place() {
   const rect = target.getBoundingClientRect()
   point.value = { x: rect.left - box.left + Math.min(rect.width / 2, 60), y: rect.top - box.top + rect.height / 2 }
 }
-watch(() => [scene.value.cursor, scene.value.dialog, scene.value.picked, scene.value.tab, scene.value.list, scene.value.status, scene.value.notice, scene.value.sign], () => nextTick(place), { flush: 'post' })
+watch(() => [scene.value.cursor, scene.value.dialog, scene.value.picked, scene.value.tab, scene.value.list, scene.value.hover, scene.value.status, scene.value.sign], () => nextTick(place), { flush: 'post' })
 let observer: ResizeObserver | undefined
 onMounted(() => {
   place()
@@ -180,6 +181,18 @@ onBeforeUnmount(() => observer?.disconnect())
               v-if="part[1] !== undefined"
               :class="`c${part[1]}`"
             >{{ part[0] }}</i><template v-else>{{ part[0] }}</template></template></span></code></pre>
+            <video
+              v-else-if="step === 'publish'"
+              ref="videos"
+              class="ds-clip"
+              muted
+              playsinline
+              preload="auto"
+              width="1280"
+              height="800"
+              :src="still ? undefined : clip(`dev-publish-${who}.mp4`)"
+              :poster="clip(`dev-publish-${who}-${still ? 'end' : 'start'}.webp`)"
+            />
             <template v-else>
               <div
                 v-if="who === 'editor'"
@@ -191,13 +204,6 @@ onBeforeUnmount(() => observer?.disconnect())
                 >{{ scene.editing ? 'Done' : 'Edit' }}</b>
               </div>
               <div class="ds-site">
-                <div
-                  v-if="who === 'visitor' && scene.notice"
-                  class="ds-notice"
-                >
-                  <span>The content on this page is outdated</span>
-                  <b data-c="update">Update</b>
-                </div>
                 <div class="ds-site-head">
                   Cheese &amp; Co
                 </div>
@@ -209,16 +215,8 @@ onBeforeUnmount(() => observer?.disconnect())
                   >
                     {{ page.description }}
                   </p>
-                  <p
-                    v-if="who === 'visitor' && scene.seen"
-                    class="ds-sign"
-                    :class="[`ds-${scene.seen.sign}`, 'ds-fresh']"
-                  >
-                    {{ scene.seen.text }}
-                  </p>
-                  <template v-else-if="who === 'visitor'" />
                   <div
-                    v-else-if="!scene.sign"
+                    v-if="!scene.sign"
                     class="ds-empty"
                     :class="{ 'ds-off': !scene.editing }"
                   >
@@ -237,10 +235,7 @@ onBeforeUnmount(() => observer?.disconnect())
                     <span
                       v-if="!scene.text && scene.placeholder"
                       class="ds-ph"
-                    >{{ scene.placeholder }}</span><span
-                      v-else
-                      :class="{ 'ds-sel': scene.selected }"
-                    >{{ scene.text }}</span><b
+                    >{{ scene.placeholder }}</span><span v-else>{{ scene.text }}</span><b
                       v-if="scene.typing"
                       class="ds-caret"
                     />
@@ -287,7 +282,10 @@ onBeforeUnmount(() => observer?.disconnect())
                     <li :class="{ 'ds-on': scene.sign !== 'chalk' }">
                       Default
                     </li>
-                    <li data-c="chalk">
+                    <li
+                      data-c="chalk"
+                      :class="{ 'ds-on': scene.sign === 'chalk', 'ds-hover': scene.hover }"
+                    >
                       Chalkboard
                     </li>
                   </ul>

@@ -100,15 +100,18 @@ const CONTENT = 'Start with a home page? {d:(edit or delete it in the admin late
 const CONTENTS = [{ label: 'Yes' }, { label: 'No' }]
 const DOCKER = 'Start the Docker stack when the project is ready? {d:(bin/up: starts it, loads fixtures, prints the login)}'
 
+/*
+ * Each terminal opens with its first command already at the prompt, so it's never blank, and shows
+ * only what the step is about: the commands, the answers given, and the lines that say what was made.
+ * Everything else the tools print is cut; nothing is added.
+ */
+
 /** `pnpm create cwa my-project`: create-cwa's prompts (@clack/prompts), then bin/up */
 export const createTerminal: TermEvent[] = [
-  { do: 'print', lines: [SITES], caret: 0, wait: 0 },
-  { do: 'type', text: 'pnpm create cwa my-project' },
-  { do: 'key', key: 'Enter' },
-  { do: 'print', lines: ['{gr:┌}  create-cwa — Components Web App scaffolder', BAR], wait: 500 },
-  { do: 'spin', text: 'Fetching manifest...', done: '{g:◇}  Manifest loaded.', ms: 700 },
+  { do: 'print', lines: [`${SITES}pnpm create cwa my-project`], caret: 0, wait: 0 },
+  { do: 'key', key: 'Enter', wait: 500 },
   // The name given in the command is already filled in
-  { do: 'print', lines: [BAR, '{c:◆}  Project name?', `${ON}  my-project`, END], caret: 1 },
+  { do: 'print', lines: [BAR, '{c:◆}  Project name?', `${ON}  my-project`, END], caret: 1, wait: 400 },
   { do: 'key', key: 'Enter', wait: 700 },
   { do: 'swap', count: 4, lines: answered('Project name?', 'my-project') },
   { do: 'print', lines: select(PIPELINE, PIPELINES, 0), caret: undefined },
@@ -124,19 +127,8 @@ export const createTerminal: TermEvent[] = [
   { do: 'swap', count: 6, lines: answered(CONTENT, 'Yes') },
   { do: 'print', lines: [BAR, `{c:◆}  ${DOCKER}`, `${ON}  {g:●} Yes {d:/ ○ No}`, END] },
   { do: 'key', key: 'Enter', wait: 800 },
-  { do: 'swap', count: 4, lines: [...answered(DOCKER, 'Yes'), BAR] },
-  { do: 'spin', text: 'Checking Docker and ports...', done: '{g:◇}  Docker checked.', ms: 600 },
-  { do: 'print', lines: [BAR] },
-  { do: 'spin', text: 'Configuring project...', done: '{g:◇}  Project created.', ms: 600 },
-  { do: 'print', lines: [BAR, '{g:◇}  Running: bin/up'] },
-  { do: 'print', lines: ['', '{b:==> Starting the stack (docker compose up -d --wait)}', '    The first run builds the images, installs composer and pnpm dependencies and migrates: several minutes.'] },
-  { do: 'print', lines: ['    done in 380s'], wait: 1400 },
-  { do: 'print', lines: ['', '{b:==> Loading fixtures: the admin and the sample pages (--append, only what\'s missing)}'] },
-  { do: 'print', lines: ['    done in 9s'], wait: 700 },
-  { do: 'print', lines: ['', '{b:==> Pre-compiling / and /login}'] },
-  { do: 'print', lines: ['    done in 21s'], wait: 700 },
-  { do: 'print', lines: ['', '{b:Ready in 412s.}', '', '  Site:      https://localhost', '  Sign in:   https://localhost/login', '  Admin:     admin / admin', '  Emails:    http://localhost:8025 (Mailpit catches every email the API sends)'], wait: 400 },
-  { do: 'print', lines: [BAR, '{gr:└}  The site is ready: sign in with the login printed above. Next time: cd my-project && bin/up', '', SITES], wait: 400, caret: 0 }
+  { do: 'swap', count: 4, lines: [...answered(DOCKER, 'Yes'), BAR, '{g:◇}  Project created.', BAR, '{g:◇}  Running: bin/up'] },
+  { do: 'print', lines: ['', '{b:Ready in 412s.}', '', '  Site:      https://localhost', '  Sign in:   https://localhost/login', '  Admin:     admin / admin', '', SITES], wait: 1600, caret: 0 }
 ]
 
 /** A Symfony console yes/no question, as make:api-component asks it */
@@ -144,10 +136,9 @@ const confirm = (question: string, attribute: string, rest: string) => ` {g:${qu
 
 /** The module's generator, then the bundle's maker */
 export const componentTerminal: TermEvent[] = [
-  { do: 'print', lines: [PROJECT], caret: 0, wait: 0 },
-  { do: 'type', text: 'docker compose exec app pnpm exec cwa make:component' },
-  { do: 'key', key: 'Enter' },
-  { do: 'print', lines: ['', '{b:cwa make:component}', '', 'Component name {d:(PascalCase, e.g. BlogPost)}: '], wait: 500, caret: 0 },
+  { do: 'print', lines: [`${PROJECT}docker compose exec app pnpm exec cwa make:component`], caret: 0, wait: 0 },
+  { do: 'key', key: 'Enter', wait: 500 },
+  { do: 'print', lines: ['', 'Component name {d:(PascalCase, e.g. BlogPost)}: '], wait: 400, caret: 0 },
   { do: 'type', text: 'Sign' },
   { do: 'key', key: 'Enter' },
   { do: 'print', lines: ['', 'Component type:', '  {d:1.} Basic  {d:Standard resource component}', '  {d:2.} File  {d:Includes withFile() plugin (uploadable file fields, files map)}', '  {d:3.} Collection  {d:Includes withCollection() plugin (pagination, filters)}', 'Enter 1–3: '], caret: 0 },
@@ -160,35 +151,31 @@ export const componentTerminal: TermEvent[] = [
   { do: 'key', key: 'Enter' },
   { do: 'print', lines: ['Add --uploadable behaviour (file upload)? {d:(y/N)} '], caret: 0 },
   { do: 'key', key: 'Enter', wait: 800 },
-  { do: 'print', lines: ['', '{g:✓} Created {b:app/cwa/components/Sign/Sign.vue}', '', '{b:Next: create the API component}', 'Run in your API project:', '', '  {c:php bin/console make:api-component Sign --publishable}', '', PROJECT], caret: 0 },
+  { do: 'print', lines: ['', '{g:✓} Created {b:app/cwa/components/Sign/Sign.vue}', '', '{b:Next: create the API component}', '  {c:php bin/console make:api-component Sign --publishable}', '', PROJECT], caret: 0 },
   { do: 'type', text: 'docker compose exec php bin/console make:api-component Sign --publishable', wait: 900 },
   { do: 'key', key: 'Enter' },
   { do: 'print', lines: ['', confirm('Add', '#[Timestamped]', 'behaviour (createdAt / modifiedAt)?'), ' > '], wait: 600, caret: 0 },
   { do: 'key', key: 'Enter', wait: 800 },
   { do: 'print', lines: ['', confirm('Add', '#[Uploadable]', 'behaviour (includes a file property)?'), ' > '], caret: 0 },
   { do: 'key', key: 'Enter', wait: 800 },
-  { do: 'print', lines: ['', ' {g:created}: src/Entity/Component/Sign.php', '', '{ok:                    }', '{ok:  Success!          }', '{ok:                    }', '', ' Next: run {y:php bin/console make:migration} to generate the migration for',
-    ' your new component.', ' {y:Always review the generated migration} before running it — adjust column', ' types, lengths, or indexes to match your requirements.', '', PROJECT], wait: 500, caret: 0 }
+  { do: 'print', lines: ['', ' {g:created}: src/Entity/Component/Sign.php', '', PROJECT], wait: 500, caret: 0 }
 ]
 /** Step 4, once Sign.php has its column: the migration, then the API's entry point, which lists the Sign */
 export const migrateTerminal: TermEvent[] = [
-  { do: 'print', lines: [PROJECT], caret: 0, wait: 0 },
-  { do: 'type', text: 'docker compose exec php bin/console make:migration' },
-  { do: 'key', key: 'Enter' },
-  { do: 'print', lines: ['', ' {g:created}: migrations/Version20261209103000.php', '', '{ok:  Success!          }', '', ' Review the new migration then run it with {y:php bin/console doctrine:migrations:migrate}', '', PROJECT], wait: 700, caret: 0 },
+  { do: 'print', lines: [`${PROJECT}docker compose exec php bin/console make:migration`], caret: 0, wait: 0 },
+  { do: 'key', key: 'Enter', wait: 400 },
+  { do: 'print', lines: ['', ' {g:created}: migrations/Version20261209103000.php', '', PROJECT], wait: 600, caret: 0 },
   { do: 'type', text: 'docker compose exec php bin/console doctrine:migrations:migrate' },
   { do: 'key', key: 'Enter' },
-  { do: 'print', lines: ['', ' {y:WARNING!} You are about to execute a migration in database "app" that could result in schema changes and data loss. Are you sure you wish to continue? (yes/no) [{y:yes}]:', ' > '], wait: 600, caret: 0 },
-  { do: 'key', key: 'Enter', wait: 700 },
-  { do: 'print', lines: ['', '{d:[notice]} Migrating up to DoctrineMigrations\\Version20261209103000', '', ' {g:[OK] Successfully migrated to version: DoctrineMigrations\\Version20261209103000}', '', PROJECT], wait: 600, caret: 0 },
+  { do: 'print', lines: ['', ' {g:[OK] Successfully migrated to version: DoctrineMigrations\\Version20261209103000}', '', PROJECT], wait: 900, caret: 0 },
   { do: 'type', text: 'curl -sk https://localhost/_api' },
   { do: 'key', key: 'Enter' },
-  { do: 'print', lines: ['{d:# The API’s entry point lists the Sign’s new address, beside every other resource}', '{', '  "@context": "/_api/contexts/Entrypoint",', '  "@id": "/_api",', '  "@type": "Entrypoint",', '  …', '  "section": "/_api/component/sections",', '  "sign": "/_api/component/signs",', '  "siteConfigParameter": "/_api/_/site_config_parameters",', '  …', '}', '', PROJECT], wait: 600, caret: 0 }
+  { do: 'print', lines: ['{', '  …', '  "sign": "/_api/component/signs",', '  …', '}', '', PROJECT], wait: 600, caret: 0 }
 ]
 
 /** Events of `componentTerminal` after which Sign.vue and then Sign.php exist */
-export const VUE_MADE = 16
-export const PHP_MADE = 23
+export const VUE_MADE = 15
+export const PHP_MADE = 22
 
 /** A line's parts, each with its class: d, b, g, c, y or none */
 export function lineParts(text: string): [string, string?][] {
@@ -302,15 +289,15 @@ export const sideTree: TreeRow[] = [
 export const BOILERPLATE = /^\s*(<!--|\/\/ |<\?php|import |const props = defineProps|defineExpose|<\/?script|<\/?template>|$)/
 
 /*
- * The files the story's code steps type, by sample name. `from` is the file before the step; a `fresh`
- * file is typed from the top, over the generator's `base`. The page template is shown, not typed.
+ * The files the story's code steps type, by sample name. `from` is the file before the step, or for
+ * Sign.vue the generator's `base`; the editor shows what the step adds to it.
  */
 export const STORY_EDITS = {
   php: { from: 'DevSign.gen.php', to: 'DevSign.php', path: 'api/src/Entity/Component/Sign.php' },
-  vue: { base: 'DevSign.gen.vue', to: 'DevSign.vue', fresh: true, path: 'app/app/cwa/components/Sign/Sign.vue' },
-  add: { from: 'DevSign.vue', to: 'DevSign.add.vue', path: 'app/app/cwa/components/Sign/Sign.vue', peek: { to: 'DevProductPage.vue', path: 'app/app/cwa/pages/ProductPageTemplate.vue' } },
+  vue: { base: 'DevSign.gen.vue', to: 'DevSign.vue', path: 'app/app/cwa/components/Sign/Sign.vue' },
+  add: { from: 'DevSign.vue', to: 'DevSign.add.vue', path: 'app/app/cwa/components/Sign/Sign.vue' },
   style: { from: 'DevSign.add.vue', to: 'DevSign.style.vue', path: 'app/app/cwa/components/Sign/Sign.vue' }
-} as Record<string, { from?: string, base?: string, to: string, fresh?: boolean, path: string, peek?: { to: string, path: string } }>
+} as Record<string, { from?: string, base?: string, to: string, path: string }>
 
 /**
  * How many lines each code step has the reader write: lines that aren't in the file before it (or the
@@ -321,19 +308,12 @@ export function storyLines(samples: Record<string, { text: string }> | undefined
   return Object.fromEntries(Object.entries(STORY_EDITS).map(([screen, edit]) => {
     const after = lines(edit.to)
     const added = addedLines(lines(edit.base ?? edit.from), after)
-    return [screen, [...added].filter(index => !BOILERPLATE.test(after[index]!)).length + groupLines(lines(edit.peek?.to))]
+    return [screen, [...added].filter(index => !BOILERPLATE.test(after[index]!)).length]
   }))
 }
 
-/** The page template's component group for the Sign: from <CwaComponentGroup to its /> */
-function groupLines(lines: string[]) {
-  const start = lines.findIndex(line => line.trim().startsWith('<CwaComponentGroup'))
-  const end = lines.findIndex((line, index) => index >= start && line.trim().endsWith('/>'))
-  return start < 0 || end < 0 ? 0 : end - start + 1
-}
-
 /** How long each of DevAdmin.vue's scenes takes to play out, in ms of its `t` */
-export const ADMIN_END = { json: 800, inline: 3600, add: 3400, style: 3800, publish: 7400 } as const
+export const ADMIN_END = { json: 800, inline: 3600, add: 2400, style: 4800, publish: 14000 } as const
 
 /*
  * The story's chapters: the steps that share one pinned screen. A step with an `after` line ends its

@@ -25,6 +25,8 @@ type Screen = typeof SCREENS[number]
 // The longest a file takes to type, in seconds; terminals keep their scripts' cadence, faster
 const TYPE_MAX = 2.5
 const SPEED = 2
+// What a step's code does plays at its own pace, so the client's clicks can be followed
+const RESULT_SPEED = 1
 const TERMINALS: Screen[] = ['term', 'gen']
 const PHONE = '(max-width: 700px)'
 
@@ -104,10 +106,10 @@ const made = computed(() => {
 // Step 2: the two folders open row by row as it scrolls
 const opened = (rows: TreeRow[]) => rows.slice(0, Math.max(1, Math.ceil(rows.length * Math.min(1, t.value / 1000))))
 
-// The file a step types: one file grows, one effect at a time. Step 6 also shows the page template.
+// The file a step types: one file grows, one effect at a time
 const editor = computed(() => {
   const edit = STORY_EDITS[screen.value]
-  return edit && { from: sample(edit.from ?? ''), to: sample(edit.to), path: edit.path, fresh: edit.fresh, peek: edit.peek && { to: sample(edit.peek.to), path: edit.peek.path } }
+  return edit && { from: sample(edit.from ?? edit.base ?? ''), to: sample(edit.to), path: edit.path }
 })
 const migrating = computed(() => screen.value === 'php' && codeEnd.value !== undefined && t.value >= codeEnd.value + MIGRATE)
 const migrateT = computed(() => t.value - typed.value - MIGRATE)
@@ -124,7 +126,9 @@ watch(migrating, (on) => {
 
 // The window fits its file, up to the screen's height; the site uses the same window
 const fit = ref<number>()
-const fitStyle = computed(() => fit.value && !['gen', 'php'].includes(screen.value) ? { '--fit': `${fit.value}px` } : undefined)
+// The code's window fits its file; the result's takes the screen, and the controls follow the window
+const fitStyle = computed(() => fit.value && !['gen', 'php'].includes(screen.value) && !showResult.value ? { '--fit': `${fit.value}px` } : undefined)
+const working = computed(() => !['term', 'lit'].includes(screen.value))
 
 /*
  * Lines left to write: the code steps' new lines, counted from the same files the editor types. The
@@ -197,7 +201,8 @@ function layout(depth = 0) {
   // The screen's own middle: the play button's row under it doesn't count
   const screenHeight = stage.querySelector<HTMLElement>('.ds-screen')?.offsetHeight ?? slotHeight - row
   const middle = phone ? (card + vh) / 2 : slotTop + row + screenHeight / 2
-  const travel = vh * 0.2
+  // As --ds-travel in dev-story.css: how far the text rises past the pinned screen, the time it has to play
+  const travel = vh * 0.35
   const startLine = (index: number) => phone ? card + heights[index]! / 2 + 60 : middle
   const endLine = phone ? card - 10 : middle - travel
   // The screen, and the count's row above it, come up clear of the title: the steps start low
@@ -247,7 +252,8 @@ function layout(depth = 0) {
       const pinEnd = phone ? tops[index]! - card : centre - endLine
       // A chapter's first step opens where the screen moves slots; the next one as it nears the middle
       const from = index === 0 ? Number.NEGATIVE_INFINITY : first ? (railTops[chapter - 1]!.end + railTops[chapter]!.start - vh) / 2 : centre - middle - vh * 0.2
-      const typeStart = first ? pinStart - slotHeight * 0.3 : from
+      // Its script starts only once its screen is pinned and its text is level with it, never before
+      const typeStart = Math.max(from, pinStart)
       return { from, typeStart, pinEnd, height: heights[index]! }
     }),
     travel: {
@@ -329,11 +335,37 @@ watch(remaining, (to) => {
 })
 
 /*
+ * Scrolling on never leaves a step half typed: by 90% of the way through its pin, its typing has
+ * reached at least as far as the scroll has, so the code (and the back-end step's migration) is
+ * written before the screen leaves. What the code does then plays at its own pace. Playing
+ * on its own, it may get there sooner; scrolling back doesn't wind it back.
+ */
+function keepUp(index: number, progress: number) {
+  const timeline = plays[index]
+  const span = spans[index]
+  if (!timeline || !span || ended.value[index] || paused.value[index]) {
+    return
+  }
+  const floor = Math.min(1, progress / 0.9) * span.goal
+  if (floor <= span.from) {
+    return
+  }
+  const time = floor <= span.typing
+    ? span.seconds * (floor - span.from) / Math.max(1, span.typing - span.from)
+    : span.seconds + (floor - span.typing) / 1000 / span.after
+  if (timeline.time() < time) {
+    timeline.time(time)
+  }
+}
+
+/*
  * Each step's script plays once, to the end, the first time its step comes in, and then stays
  * finished: scrolling back and on again shows its end. Scrolling on before it ends finishes it at
  * once. A terminal can be replayed.
  */
 const plays: (ReturnType<typeof Gsap.timeline> | undefined)[] = []
+// Each play's clock: where it started, where its code is written and how long that takes, and the pace after
+const spans: ({ from: number, typing: number, seconds: number, after: number, goal: number } | undefined)[] = []
 // True while the page first measures, so a step the page opens on shows finished
 let booting = true
 const ended = ref<boolean[]>(props.steps.map(() => false))
@@ -375,12 +407,16 @@ function start(index: number, from = 0) {
     }
   })
   // Everything runs at twice its script's pace, its rhythm kept; a file types in 2.5s at most
+  const after = ['vue', 'add', 'style', 'publish'].includes(name) ? RESULT_SPEED : SPEED
+  const whole = Math.min(TERMINALS.includes(name) ? Number.POSITIVE_INFINITY : TYPE_MAX, typing / 1000 / SPEED)
+  const seconds = typing > from ? whole * (typing - from) / typing : 0
+  // The scroll keeps the code up to date; the back-end step's migration too, as it's a terminal
+  spans[index] = { from, typing: Math.max(typing, from), seconds, after, goal: name === 'php' ? total : typing }
   if (typing > from) {
-    const whole = Math.min(TERMINALS.includes(name) ? Number.POSITIVE_INFINITY : TYPE_MAX, typing / 1000 / SPEED)
-    timeline.to(state, { t: typing, duration: whole * (typing - from) / typing, ease: 'none' })
+    timeline.to(state, { t: typing, duration: seconds, ease: 'none' })
   }
   if (total > Math.max(typing, from)) {
-    timeline.to(state, { t: total, duration: (total - Math.max(typing, from)) / 1000 / SPEED, ease: 'none' })
+    timeline.to(state, { t: total, duration: (total - Math.max(typing, from)) / 1000 / after, ease: 'none' })
   }
   plays[index] = timeline
 }
@@ -491,7 +527,8 @@ onMounted(async () => {
         onEnter: () => booting && scrollY > 8 ? finish(index) : play(index),
         // Coming to it from below shows its end. Scrolling on, it keeps playing; the next step's
         // start finishes it, by when its screen has gone
-        onEnterBack: () => finish(index)
+        onEnterBack: () => finish(index),
+        onUpdate: self => keepUp(index, self.progress)
       })
     })
 
@@ -714,18 +751,35 @@ onBeforeUnmount(() => {
                         </div>
                       </Transition>
                     </div>
+                    <div
+                      v-if="!reduced && docked"
+                      class="ds-controls ds-follow"
+                    >
+                      <HomePlayButton
+                        class="ds-play"
+                        :state="control"
+                        :name="steps[active]?.title"
+                        @click="toggle"
+                      />
+                    </div>
                   </div>
                 </Transition>
               </figure>
+              <!-- Under the window on a code step (in the screen, below); here, the row's room, and the button on the others -->
               <div
                 v-if="!reduced && docked"
                 class="ds-controls"
               >
                 <HomePlayButton
+                  v-if="!working"
                   class="ds-play"
                   :state="control"
                   :name="steps[active]?.title"
                   @click="toggle"
+                />
+                <i
+                  v-else
+                  class="ds-play-room"
                 />
               </div>
             </div>
