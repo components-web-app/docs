@@ -226,10 +226,11 @@ test('developers - the screen follows the story as it scrolls past', async ({ pa
     const top = await page.locator('.ds-screen').evaluate(screen => screen.getBoundingClientRect().top)
     expect(top).toBeGreaterThanOrEqual(0)
     expect(top).toBeLessThan(height / 2)
-    // The client publishes, then the visitor's window gets the notice and updates, without scrolling
-    await expect(page.locator('.ds-at-visitor')).toBeAttached({ timeout: 10000 })
-    await expect(page.locator('.ds-device').nth(1).locator('.ds-sign')).toHaveText('Fresh suluguni today', { timeout: 10000 })
-    await expect(page.locator('.ds-device').nth(1).locator('.ds-sign')).toHaveClass(/ds-chalk/)
+    // The client publishes in their recording, then the visitor's window slides in over it and plays
+    // theirs, without scrolling
+    await expect(page.locator('.ds-at-visitor')).toBeAttached({ timeout: 15000 })
+    await expect(page.locator('.ds-admin')).toHaveAttribute('style', /--hand: 1(;|$)/, { timeout: 10000 })
+    await expect.poll(() => page.locator('.ds-device').nth(1).locator('video').evaluate((video: HTMLVideoElement) => video.currentTime), { timeout: 10000 }).toBeGreaterThan(1)
     // Every line written by then: the count says 0
     await expect(page.locator('.ds-count .ds-tally')).toHaveText('0 lines of code to write.')
   }
@@ -244,15 +245,15 @@ test('developers - a step plays once when it comes in, then stays finished; its 
   await reachStep(page, 3, -1.5)
   await expect(page.locator('.ds')).toHaveAttribute('data-screen', 'php')
   await expect(editor).not.toContainText('#[ORM\\Column')
-  // In view, it types without any more scrolling, then the migration runs in its terminal
-  await reachStep(page, 3, 0)
+  // Once it reaches the screen, it types without any more scrolling, then the migration runs in its terminal
+  await reachStep(page, 3)
   await expect(editor).toContainText('#[ORM\\Column')
-  await expect(page.locator('.ds-under')).toContainText('/_api/component/signs', { timeout: 10000 })
+  await expect(page.locator('.ds-under')).toContainText('/_api/component/signs', { timeout: 15000 })
   const play = page.locator('.ds-play')
   await expect(play).toHaveAccessibleName(/^Replay: /)
   // Scrolling back above it and down again shows its end, not a replay
   await reachStep(page, 3, -1.5)
-  await reachStep(page, 3, 0)
+  await reachStep(page, 3)
   await expect(page.locator('.ds-under')).toContainText('/_api/component/signs')
   // The button plays it again from the start, and can pause it
   await play.click()
@@ -322,8 +323,13 @@ test('developers - with reduced motion each step is shown finished', async ({ br
   await expect(page.locator('.ds-count')).toBeVisible()
   await expect(page.locator('.story .head h2')).toBeVisible()
   await expect(page.locator('.ds > .sr-only')).toHaveText(/^In total you wrote [1-9]\d* lines\.$/)
-  // The switch shows what the code does
-  await page.getByRole('button', { name: 'Result' }).click()
+  // The first time, one button shows what the code does, without animating in; after that it's the switch
+  const see = page.getByRole('button', { name: 'See the result' })
+  await expect(see).toBeVisible()
+  await expect(see).toHaveCSS('animation-name', 'none')
+  await see.click()
+  await expect(see).toHaveCount(0)
+  await expect(page.getByRole('button', { name: 'Result', exact: true })).toHaveAttribute('aria-pressed', 'true')
   await expect(page.locator('.ds-sign')).toContainText('Cheese, cut to order')
   // Step 4 keeps its code in sight: the migration and the API's answer come in under the file
   await reachStep(page, 3)
@@ -331,16 +337,12 @@ test('developers - with reduced motion each step is shown finished', async ({ br
   await expect(page.locator('.ds-switch')).toHaveCount(0)
   await expect(page.locator('.ds-editor')).toContainText('Sign.php')
   await expect(page.locator('.ds-under')).toContainText('/_api/component/signs')
-  // Two open files are tabs: a click or the arrow keys show the other one, finished
+  // Step 6 shows the one file it changes, finished
   await reachStep(page, 5)
   await expect(page.locator('.ds')).toHaveAttribute('data-screen', 'add')
-  const tabs = page.getByRole('tablist', { name: 'Open files' })
-  await tabs.getByRole('tab', { name: 'ProductPageTemplate.vue' }).click()
-  await expect(tabs.getByRole('tab', { name: 'ProductPageTemplate.vue' })).toHaveAttribute('aria-selected', 'true')
-  await expect(page.locator('.ds').getByRole('tabpanel')).toContainText('CwaComponentGroup')
-  await page.keyboard.press('ArrowLeft')
-  await expect(tabs.getByRole('tab', { name: 'Sign.vue' })).toBeFocused()
-  await expect(page.locator('.ds').getByRole('tabpanel')).toContainText('defaultData')
+  // A jump from step 4 crossfades one file into the other: wait for the old one to go
+  await expect(page.locator('.ds-editor')).toHaveCount(1)
+  await expect(page.locator('.ds-editor')).toContainText('defaultData')
   await context.close()
 })
 

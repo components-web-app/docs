@@ -109,7 +109,7 @@ function pick(next: Face) {
   })
 }
 // Once the code is written, until the reader has looked, the switch asks them to
-const inviting = computed(() => !!result.value && screen.value !== 'publish' && !looked.value[active.value] && !!done.value[active.value] && face.value === 'code')
+const inviting = computed(() => !!result.value && screen.value !== 'publish' && !looked.value[active.value] && (reduced.value || !!done.value[active.value]) && face.value === 'code')
 const resultT = computed(() => screen.value === 'publish' ? t.value : resultClock.value[active.value] ?? 0)
 const showResult = computed(() => screen.value === 'publish' || (!!result.value && face.value === 'result'))
 
@@ -129,7 +129,8 @@ const editor = computed(() => {
   const edit = STORY_EDITS[screen.value]
   return edit && { from: sample(edit.from ?? edit.base ?? ''), to: sample(edit.to), path: edit.path }
 })
-const migrating = computed(() => screen.value === 'php' && codeEnd.value !== undefined && t.value >= codeEnd.value + MIGRATE)
+// A finished step shows its terminal whether or not its editor has measured yet
+const migrating = computed(() => screen.value === 'php' && (t.value >= 1e9 || (codeEnd.value !== undefined && t.value >= codeEnd.value + MIGRATE)))
 const migrateT = computed(() => t.value - typed.value - MIGRATE)
 // As the file makes room, it scrolls to the end, where the new column is
 const root = useTemplateRef<HTMLElement>('root')
@@ -388,8 +389,15 @@ function keepUp(index: number, progress: number) {
 const plays: (ReturnType<typeof Gsap.timeline> | undefined)[] = []
 // Each play's clock: where it started, where its code is written and how long that takes, and the pace after
 const spans: ({ from: number, typing: number, seconds: number, after: number, goal: number } | undefined)[] = []
-// True while the page first measures, so a step the page opens on shows finished
+/*
+ * True from the start until the reader first scrolls: a page opened already scrolled (a reload, a
+ * link) shows the step in view finished, even when the page measures again later (fonts, pictures)
+ * and only then finds which step that is
+ */
 let booting = true
+const scrolled = () => {
+  booting = false
+}
 const ended = ref<boolean[]>(props.steps.map(() => false))
 const paused = ref<boolean[]>(props.steps.map(() => false))
 // The button at the bottom right of the screen: pause while a step plays, play when paused, replay at its end
@@ -603,13 +611,21 @@ onMounted(async () => {
       finish(index)
     }
   }
-  booting = false
+  // Scrolls until the page has loaded and its fonts are in are the page's own (a restored position);
+  // the next one is the reader's
+  const settled = document.readyState === 'complete' ? Promise.resolve() : new Promise(done => addEventListener('load', () => done(undefined), { once: true }))
+  settled.then(() => document.fonts?.ready).then(() => requestAnimationFrame(() => requestAnimationFrame(() => {
+    if (!unmounted) {
+      addEventListener('scroll', scrolled, { passive: true, once: true })
+    }
+  })))
   requestAnimationFrame(() => {
     ready.value = true
   })
 })
 onBeforeUnmount(() => {
   unmounted = true
+  removeEventListener('scroll', scrolled)
   media?.revert()
   unwatch?.()
   popping?.kill()
@@ -709,18 +725,11 @@ onBeforeUnmount(() => {
                         </button>
                         <button
                           type="button"
-                          :class="{ 'ds-invite': inviting && !reduced }"
                           :aria-pressed="face === 'result'"
-                          :aria-describedby="inviting ? 'ds-see' : undefined"
                           @click="pick('result')"
                         >
                           {{ labels.result }}
                         </button>
-                        <span
-                          v-if="inviting"
-                          id="ds-see"
-                          class="ds-see"
-                        >{{ labels.see ?? 'See what it does' }}</span>
                       </div>
                     </Transition>
                     <div class="ds-win">
@@ -779,6 +788,24 @@ onBeforeUnmount(() => {
                         </div>
                       </Transition>
                     </div>
+                    <!-- The first time a step's code is written, one clear way to its result -->
+                    <Transition
+                      name="ds-see"
+                      type="transition"
+                    >
+                      <button
+                        v-if="inviting"
+                        type="button"
+                        class="ds-see"
+                        @click="pick('result')"
+                      >
+                        {{ labels.see ?? 'See the result' }}
+                        <UIcon
+                          name="i-heroicons-arrow-right-20-solid"
+                          aria-hidden="true"
+                        />
+                      </button>
+                    </Transition>
                     <div
                       v-if="!reduced && docked"
                       class="ds-controls ds-follow"

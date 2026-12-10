@@ -567,14 +567,49 @@
     bottom: 14px;
     left: 14px;
   }
-  /* The publish step's recordings fill the window under the browser bar */
+  /*
+   * A recording's window is the recording's shape, 16:10 under the browser bar: the screen's width,
+   * or narrower when that would be taller than the screen. Nothing is cut off and nothing is left
+   * over: the screen is bare here, so the page shows round it.
+   */
+  .ds-device:has(.ds-clip) {
+    container-type: size;
+    align-items: flex-start;
+    --lw: min(100cqw, (100cqh - 34px) * 1.6);
+    --lh: calc(var(--lw) / 1.6 + 34px);
+  }
+  .ds-win:has(.ds-clip) {
+    border-color: transparent;
+    background: transparent;
+    box-shadow: none;
+  }
+  .ds-win .ds-device:has(.ds-clip) .ds-laptop {
+    flex: none;
+    width: var(--lw);
+    height: auto;
+    border: 1px solid #3f3f46;
+    border-radius: 10px;
+    box-shadow: 0 30px 80px -30px #000;
+  }
+  .ds-win .ds-two .ds-device:last-child:has(.ds-clip) .ds-laptop {
+    box-shadow: -24px 30px 70px -20px #000;
+  }
+  /* The tags stay on the window's corners */
+  .ds-device:has(.ds-clip) .ds-who {
+    right: calc(100cqw - var(--lw) + 12px);
+  }
+  .ds-device:has(.ds-clip) .ds-who.ds-who-visitor {
+    top: var(--lh);
+    right: auto;
+    bottom: auto;
+    translate: 0 calc(-100% - 14px);
+  }
   .ds-window .ds-clip {
     display: block;
-    flex: 1;
-    min-height: 0;
+    flex: none;
     width: 100%;
-    object-fit: contain;
-    object-position: top;
+    aspect-ratio: 1280 / 800;
+    object-fit: cover;
     background: #fff;
   }
   .ds-browser {
@@ -1242,21 +1277,63 @@
     cursor: pointer;
     transition: color .35s;
   }
-  /* Once the code is written, Result asks to be clicked: a soft teal pulse, and a line saying why */
-  .ds-switch button.ds-invite {
-    color: var(--cwa-teal);
-    animation: ds-invite 1.6s ease-in-out infinite;
-  }
+  /* Once a step's code is written and its result not yet seen: one clear button at the window's foot */
   .ds-see {
     position: absolute;
-    top: 50%;
-    right: calc(100% + 12px);
-    font: 600 13px/1.2 var(--cwa-font);
+    right: 14px;
+    bottom: 14px;
+    z-index: 3;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 0 18px;
+    border: 1px solid var(--cwa-teal);
+    background: var(--cwa-teal);
+    box-shadow: 0 6px 24px rgb(0 0 0 / .45);
+    font: 600 15px/1.2 var(--cwa-font);
     white-space: nowrap;
-    color: var(--cwa-teal);
-    translate: 0 -50%;
-    pointer-events: none;
-    animation: ds-see-in .3s ease-out both;
+    color: var(--cwa-on-teal);
+    cursor: pointer;
+    transition: background .2s, border-color .2s;
+    animation: ds-invite 1.6s ease-in-out infinite;
+  }
+  .ds-see:hover {
+    border-color: var(--cwa-teal-hover);
+    background: var(--cwa-teal-hover);
+  }
+  .ds-see:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 3px;
+  }
+  /* On a phone the window is too small to share: the button goes under it, beside the play button */
+  @media (max-width: 700px) {
+    .ds-see {
+      top: calc(100% + 8px);
+      right: auto;
+      bottom: auto;
+      left: 0;
+      min-height: 40px;
+      padding: 0 14px;
+      font-size: 14px;
+    }
+  }
+  .ds-see .iconify {
+    width: 18px;
+    height: 18px;
+  }
+  .ds-see-enter-active {
+    transition: opacity .3s ease-out, translate .3s ease-out;
+  }
+  .ds-see-leave-active {
+    transition: opacity .15s;
+  }
+  .ds-see-enter-from {
+    opacity: 0;
+    translate: 0 8px;
+  }
+  .ds-see-leave-to {
+    opacity: 0;
   }
   .ds-switch button[aria-pressed="true"] {
     color: #fff;
@@ -1267,7 +1344,7 @@
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .ds-switch::before, .ds-win, .ds-face-enter-active, .ds-face-leave-active {
+    .ds-switch::before, .ds-win, .ds-face-enter-active, .ds-face-leave-active, .ds-see, .ds-see-enter-active, .ds-see-leave-active {
       transition: none;
       animation: none;
     }
@@ -1428,11 +1505,6 @@
 @keyframes ds-invite {
   50% {
     box-shadow: 0 0 0 4px rgb(94 234 212 / .25), 0 0 18px rgb(94 234 212 / .45);
-  }
-}
-@keyframes ds-see-in {
-  from {
-    opacity: 0;
   }
 }
 @keyframes ds-row-open {
