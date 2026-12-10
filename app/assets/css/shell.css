@@ -481,6 +481,13 @@ html.menu-open body {
   .site-header {
     gap: 2px;
   }
+  /* 44px to tap: the logo and the icons grow by their padding, not their size */
+  .site-header .logo {
+    padding: 10px 0;
+  }
+  .site-header .icons > :where(a, button) {
+    padding: 12px;
+  }
 }
 @media (min-width: 1120px) {
   .site-panel,
@@ -607,7 +614,7 @@ html.menu-open body {
     min-width: 0;
     height: auto;
     margin: 0 0 0 auto;
-    padding: 8px;
+    padding: 12px;
     border: 0;
     background: none;
   }
