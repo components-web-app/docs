@@ -59,6 +59,10 @@ steps:
     - <b>Email us about your sites.</b> Tell us what you run on CWA and which plan you’re thinking of, at <a href="mailto:hello@cwa.rocks?subject=Support%20plan">hello@cwa.rocks</a>.
     - <b>A call within two working days,</b> to go through your sites and the plan that fits.
     - <b>We send the agreement.</b> Your cover starts when it’s signed.
+# The contact form (components/night/NightContact.vue), shown after the steps when the site has the SES key
+contact:
+  title: Tell us about <em>your sites.</em>
+  intro: What you run on CWA, how many sites, and which plan you’re thinking of. We’ll reply by email to arrange the call.
 times:
   title: How fast <em>we respond.</em>
   description: The time from your report to a person working on it, by how serious the problem is.

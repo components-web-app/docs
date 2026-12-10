@@ -1,6 +1,6 @@
 /**
- * Cloudflare Turnstile for the docs chat (docs #1): one token per question, checked by
- * /api/chat before anything goes to Anthropic. The widget stays invisible unless
+ * Cloudflare Turnstile for the docs chat (docs #1) and the contact form: one token per
+ * question or message, checked by /api/chat or /api/contact (shared/turnstile.ts). The widget stays invisible unless
  * Cloudflare wants the visitor to click it. Without a site key, `token()` gives undefined.
  */
 interface TurnstileOptions {

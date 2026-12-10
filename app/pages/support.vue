@@ -1,9 +1,11 @@
 <script setup lang="ts">
-// The words are in content/support.yml. Signing up is by email: every button is a mailto.
+// The words are in content/support.yml. Signing up is by email: every button is a mailto, and the
+// contact form (NightContact) sits under the plans when the site can send email.
 import '~/assets/css/night/all'
 
 definePageMeta({ colorMode: 'dark' })
 const page = await useNightPage('/support')
+const contactForm = useRuntimeConfig().public.contact.enabled
 useSeoMeta({
   title: page.value.title,
   ogTitle: page.value.title,
@@ -87,6 +89,20 @@ defineOgImage('Docs.satori', {
             </li>
           </ol>
         </div>
+      </div>
+    </section>
+
+    <!-- The contact form, when the site has the SES key; the mailto links stay either way -->
+    <section
+      v-if="contactForm"
+      id="contact"
+      class="contact"
+    >
+      <div class="wrap">
+        <NightContact
+          :title="page.contact.title"
+          :intro="page.contact.intro"
+        />
       </div>
     </section>
 

@@ -1,0 +1,269 @@
+/* The contact form (components/night/NightContact.vue): the words on the left, the form in a panel on the right */
+.cf {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
+  gap: var(--s4, 40px) clamp(40px, 5vw, 96px);
+  align-items: start;
+
+  .cf-intro p {
+    margin-top: var(--s3, 24px);
+    font-size: 1.05em;
+  }
+  .cf-intro .cf-alt {
+    font-size: 16px;
+    color: var(--cwa-muted);
+  }
+  .cf-intro a,
+  .cf-note a {
+    color: var(--cwa-teal);
+    text-decoration: underline;
+    text-decoration-color: var(--cwa-teal-deep);
+    text-underline-offset: .25em;
+  }
+  .cf-intro a:hover,
+  .cf-note a:hover {
+    color: var(--cwa-text);
+  }
+
+  .cf-panel {
+    padding: var(--s4, 40px);
+    border: 1px solid var(--cwa-line);
+    background: var(--cwa-panel);
+  }
+  .cf-panel:focus {
+    outline: none;
+  }
+  .cf-panel:focus-visible {
+    outline: 3px solid var(--cwa-focus);
+    outline-offset: 3px;
+  }
+  .cf-form {
+    display: grid;
+    gap: var(--s3, 24px);
+  }
+  .cf-row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--s3, 24px);
+  }
+  .cf-field {
+    display: grid;
+    gap: 8px;
+    align-content: start;
+  }
+  .cf-field label {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--cwa-text);
+  }
+  .cf-field label span {
+    font-weight: 400;
+    color: var(--cwa-muted);
+  }
+  .cf-field :is(input, select, textarea) {
+    width: 100%;
+    min-height: 52px;
+    padding: 12px 14px;
+    border: 1px solid var(--cwa-line-bold);
+    border-radius: 0;
+    background: var(--cwa-bg);
+    font: 17px/1.5 var(--cwa-font);
+    color: var(--cwa-text);
+    appearance: none;
+  }
+  .cf-field textarea {
+    min-height: 168px;
+    resize: vertical;
+  }
+  .cf-field :is(input, select, textarea):hover {
+    border-color: var(--cwa-muted);
+  }
+  .cf-field :is(input, select, textarea):focus-visible {
+    border-color: var(--cwa-teal);
+    outline: 3px solid var(--cwa-focus);
+    outline-offset: 2px;
+  }
+  .cf-field.bad :is(input, select, textarea) {
+    border-color: var(--cwa-bad);
+    box-shadow: inset 3px 0 0 var(--cwa-bad);
+  }
+  .cf-select {
+    position: relative;
+  }
+  .cf-select select {
+    padding-right: 44px;
+    cursor: pointer;
+  }
+  .cf-select select:invalid {
+    color: var(--cwa-muted);
+  }
+  .cf-select option {
+    background: var(--cwa-raised);
+    color: var(--cwa-text);
+  }
+  .cf-select .iconify {
+    position: absolute;
+    top: 50%;
+    right: 14px;
+    width: 20px;
+    height: 20px;
+    transform: translateY(-50%);
+    color: var(--cwa-muted);
+    pointer-events: none;
+  }
+  .cf-hint,
+  .cf-note {
+    margin: 0;
+    max-width: none;
+    font-size: 15px;
+    line-height: 1.5;
+    color: var(--cwa-muted);
+  }
+  .cf-error {
+    margin: 0;
+    max-width: none;
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1.5;
+    color: var(--cwa-mark-no);
+  }
+  .cf-error-box {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    margin: 0;
+    max-width: none;
+    padding: 14px 16px;
+    border: 1px solid var(--cwa-bad);
+    border-left-width: 4px;
+    background: var(--cwa-bg);
+    font-size: 16px;
+    line-height: 1.5;
+    color: var(--cwa-text);
+  }
+  .cf-error-box .iconify {
+    flex: none;
+    width: 20px;
+    height: 20px;
+    margin-top: 2px;
+    color: var(--cwa-bad);
+  }
+  .cf-error-box:focus {
+    outline: none;
+  }
+  .cf-error-box:focus-visible {
+    outline: 3px solid var(--cwa-focus);
+    outline-offset: 3px;
+  }
+
+  /* Off the screen rather than display: none, which some bots skip */
+  .cf-hp {
+    position: absolute;
+    left: -10000px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+
+  .cf-send {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s2, 16px) var(--s3, 24px);
+    align-items: center;
+  }
+  .cf-submit,
+  .cf-again {
+    display: inline-flex;
+    gap: 10px;
+    align-items: center;
+    justify-content: center;
+    min-height: 56px;
+    padding: 0 1.6em;
+    border: 1px solid var(--cwa-teal);
+    background: var(--cwa-teal);
+    font: 600 17px/1.2 var(--cwa-font);
+    color: var(--cwa-on-teal);
+    cursor: pointer;
+  }
+  .cf-submit:hover,
+  .cf-again:hover {
+    border-color: var(--cwa-teal-hover);
+    background: var(--cwa-teal-hover);
+  }
+  .cf-submit[aria-disabled="true"] {
+    cursor: progress;
+    opacity: .8;
+  }
+  .cf-again {
+    margin-top: var(--s3, 24px);
+    border-color: var(--cwa-line-bold);
+    background: var(--cwa-bg);
+    color: var(--cwa-text);
+  }
+  .cf-again:hover {
+    border-color: var(--cwa-teal);
+    background: var(--cwa-bg);
+  }
+  .cf-submit .iconify {
+    width: 20px;
+    height: 20px;
+  }
+  .cf-spin {
+    animation: cf-spin 1s linear infinite;
+  }
+  .cf-note {
+    flex: 1 1 16em;
+  }
+
+  .cf-thanks {
+    border-color: var(--cwa-teal);
+    box-shadow: inset 0 3px 0 var(--cwa-teal);
+  }
+  .cf-thanks .cf-thanks-icon {
+    width: 40px;
+    height: 40px;
+    color: var(--cwa-teal);
+  }
+  .cf-thanks-title {
+    margin-top: var(--s2, 16px);
+    font-size: clamp(22px, 1.6vw, 30px);
+    font-weight: 700;
+    letter-spacing: -.01em;
+    color: var(--cwa-text);
+  }
+  .cf-thanks p + p {
+    margin-top: 8px;
+  }
+  .cf-thanks b {
+    color: var(--cwa-text);
+  }
+  .cf-off p {
+    margin-bottom: var(--s3, 24px);
+  }
+
+  @media (max-width: 1080px) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  @media (max-width: 700px) {
+    .cf-row {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .cf-panel {
+      padding: var(--s3, 24px) 20px;
+    }
+    .cf-submit {
+      width: 100%;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .cf-spin {
+      animation: none;
+    }
+  }
+}
+
+@keyframes cf-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

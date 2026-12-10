@@ -128,6 +128,12 @@ export default defineNuxtConfig({
         enabled: Boolean(process.env.NUXT_ANTHROPIC_API_KEY || process.env.ANTHROPIC_API_KEY)
           || ['1', 'true'].includes(process.env.NUXT_CHAT_MOCK ?? '')
       },
+      // The contact form (shared/contact/handler.ts). Like the chat, decided at build time: a
+      // deploy without the SES key keeps the mailto links. The key is only read by /api/contact.
+      contact: {
+        enabled: Boolean(process.env.NUXT_CONTACT_AWS_ACCESS_KEY_ID && process.env.NUXT_CONTACT_AWS_SECRET_ACCESS_KEY)
+          || ['1', 'true'].includes(process.env.NUXT_CONTACT_MOCK ?? '')
+      },
       scripts: {
         cloudflareWebAnalytics: {
           // .env

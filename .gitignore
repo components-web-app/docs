@@ -27,3 +27,4 @@ logs
 .history
 .vercel
 scripts/chat/.chat.test.mjs
+scripts/contact/.contact.test.mjs

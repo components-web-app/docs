@@ -82,6 +82,7 @@ export default defineContentConfig({
         plans: z.record(z.string(), z.any()).optional(),
         times: z.record(z.string(), z.any()).optional(),
         covered: z.record(z.string(), z.any()).optional(),
+        contact: z.record(z.string(), z.any()).optional(),
         // content/extensions-and-themes.yml
         how: z.record(z.string(), z.any()).optional(),
         available: z.record(z.string(), z.any()).optional(),

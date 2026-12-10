@@ -41,6 +41,14 @@ Anthropic handles what we send under its commercial terms. It doesn't use it to 
 
 Please don't put personal or confidential details in your questions.
 
+### The contact form
+
+The contact form on [Support Plans](/support) sends us what you type in it: your name, your email address, your company if you give it, what it's about and your message. Our server function on Vercel emails it to us at hello@cwa.rocks through [Amazon SES](https://aws.amazon.com/ses/), Amazon Web Services' email service, in its London region. Your email address is set as the one to reply to, so we can answer you. Amazon handles the email to deliver it, under the [AWS Privacy Notice](https://aws.amazon.com/privacy/).
+
+The site doesn't store your message. It's kept in our inbox like any other email you send us, and we use it only to reply to you. To have it deleted, email [hello@cwa.rocks](mailto:hello@cwa.rocks).
+
+To stop one address sending too many messages, the server function counts your IP address's messages in memory for up to a day, and doesn't write it anywhere. The form also uses Cloudflare Turnstile to keep bots out, as described under [The docs chat assistant](#the-docs-chat-assistant).
+
 ## Trying CWA at trycwa.com
 
 [trycwa.com](https://trycwa.com) gives you a CWA site of your own to try. It's a separate website, also run by us. It runs on Google Cloud in London, behind Cloudflare.

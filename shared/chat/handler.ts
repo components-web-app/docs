@@ -15,6 +15,7 @@
 import type { ChatChunk, ChatEvent, ChatIndex, ChatTurn } from './types'
 import { chunkKey, createRetriever, sourcesOf, type Retriever } from './retrieval'
 import { SYSTEM_PROMPT, buildUserMessage, excerptsOf } from './prompt'
+import { clientIp, verifyTurnstile } from '../turnstile'
 
 export const CHAT_MODEL = 'claude-haiku-5-5'
 
@@ -97,12 +98,6 @@ export function resetRateLimits(): void {
   hits.clear()
 }
 
-function clientIp(request: Request): string {
-  return request.headers.get('x-real-ip')
-    || request.headers.get('x-forwarded-for')?.split(',')[0]?.trim()
-    || 'unknown'
-}
-
 // ---------------------------------------------------------------------------
 // Validation
 
@@ -183,24 +178,8 @@ export function retrievalQuery(turns: ChatTurn[]): string {
 
 export const TURNSTILE_FAILED = 'We couldn\'t confirm this question came from a person. Reload the page and try again.'
 
-export async function turnstilePassed(token: unknown, ip: string, env: ChatEnv): Promise<boolean> {
-  if (!env.turnstileSecret) return true
-  if (typeof token !== 'string' || !token || token.length > 2048) return false
-  const form = new URLSearchParams({ secret: env.turnstileSecret, response: token })
-  if (ip !== 'unknown') form.set('remoteip', ip)
-  try {
-    const response = await fetch(env.turnstileVerifyUrl || 'https://challenges.cloudflare.com/turnstile/v0/siteverify', {
-      method: 'POST',
-      body: form,
-      signal: AbortSignal.timeout(5000)
-    })
-    const result = await response.json() as { 'success'?: boolean, 'error-codes'?: string[] }
-    if (!result.success) console.warn('[chat] Turnstile refused a token', result['error-codes'])
-    return result.success === true
-  } catch (error) {
-    console.error('[chat] could not reach Turnstile', error)
-    return false
-  }
+export function turnstilePassed(token: unknown, ip: string, env: ChatEnv): Promise<boolean> {
+  return verifyTurnstile(token, ip, { secret: env.turnstileSecret, verifyUrl: env.turnstileVerifyUrl }, 'chat')
 }
 
 function json(data: unknown, status = 200): Response {
