@@ -11,8 +11,6 @@ hero:
       to: /getting-started
   film: Two people edit a cheese shop’s page together, then change the headline’s style and publish it.
   filmName: two people editing the cheese shop page
-  # Under the film. The desk scenes further down are filmed, not screen recordings, so it says only what's true of the recordings
-  recorded: 'The screen recordings on this page are real: CWA’s admin, on a demo shop.'
 # Phones show edit, design, phoneDraft and phoneCode.
 # The films are described for people who can't see them; filmName names each one's play button.
 steps:

@@ -15,8 +15,6 @@ groups:
       tall: styles-portrait
       label: The Style menu offering only the shop’s own styles, and the sign changing with each one
       name: picking a style for the sign
-      # Under the page's first clip. The scheduling clip ends on a staged desk scene, so it speaks only of the recordings
-      recorded: 'The screen recordings on this page are real: CWA’s admin, on a demo shop.'
   - id: publish
     title: Publish safely
     description: Get it ready first, then choose when people see it.

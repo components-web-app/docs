@@ -517,13 +517,6 @@
     top: calc(100% + 8px);
     right: 0;
   }
-  /* The page's note that its clips are real (NightRecorded), level with the button, opposite it */
-  .clip .rec {
-    position: absolute;
-    top: calc(100% + 8px);
-    left: 0;
-    right: 60px;
-  }
 
   /* Tabs: text, equal width, a 2px teal underline under the open one */
   .seg {
@@ -1657,10 +1650,6 @@
     /* full width: the button stays inside the page's side margin */
     :is(.top, .feat, .ghead) .clip .pp {
       right: var(--side);
-    }
-    :is(.top, .feat, .ghead) .clip .rec {
-      left: var(--side);
-      right: calc(var(--side) + 60px);
     }
     &.tall-clips .clip video {
       aspect-ratio: 4 / 5;
