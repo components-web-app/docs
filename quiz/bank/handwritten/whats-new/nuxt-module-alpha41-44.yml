@@ -104,7 +104,7 @@ questions:
     author: llm-draft
 
   - id: nuxt.extend.page-data-default-roles
-    version: 1
+    version: 2
     status: live
     level: advanced
     area: nuxt-module
@@ -113,9 +113,9 @@ questions:
     difficulty: 4
     prompt: >-
       A shop extension declares a page data tab and a page data list, both matched to `variants` and neither
-      with a `role`. An editor's only admin role is `ROLE_CMS_ADMIN`. What do they get?
+      with a `role`. A content admin's only admin role is `ROLE_CMS_ADMIN`. What do they get?
     why: >-
-      Content editors can work on an extension's tab inside the page data dialog without being able to open
+      Content admins can work on an extension's tab inside the page data dialog without being able to open
       the extension's own admin area.
     since:
       - { repo: cwa-nuxt-module, version: 2.0.0-alpha.41 }

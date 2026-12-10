@@ -91,7 +91,7 @@ questions:
       - kind: docs
         page: /nuxt-module/cwa-layer/admin-panel
         anchor: edit-mode
-        sectionHash: sha256:580c53f2cfc6f591
+        sectionHash: sha256:7f049620c201866b
         title: Admin Panel Reference › Edit Mode
       - kind: docs
         page: /nuxt-module/building-your-ui/creating-components
@@ -148,7 +148,7 @@ questions:
       - kind: docs
         page: /nuxt-module/cwa-layer/admin-panel
         anchor: edit-mode
-        sectionHash: sha256:580c53f2cfc6f591
+        sectionHash: sha256:7f049620c201866b
         title: Admin Panel Reference › Edit Mode
       - kind: docs
         page: /nuxt-module/component-helpers/images-and-uploads
@@ -199,7 +199,7 @@ questions:
       - kind: docs
         page: /nuxt-module/cwa-layer/admin-panel
         anchor: edit-mode
-        sectionHash: sha256:580c53f2cfc6f591
+        sectionHash: sha256:7f049620c201866b
         title: Admin Panel Reference › Edit Mode
       - kind: docs
         page: /nuxt-module/component-helpers/rich-text-editor
@@ -242,7 +242,7 @@ questions:
       - kind: docs
         page: /nuxt-module/cwa-layer/admin-panel
         anchor: edit-mode
-        sectionHash: sha256:580c53f2cfc6f591
+        sectionHash: sha256:7f049620c201866b
         title: Admin Panel Reference › Edit Mode
       - kind: docs
         page: /nuxt-module/component-helpers/rich-text-editor
@@ -286,12 +286,12 @@ questions:
       - kind: docs
         page: /nuxt-module/cwa-api/auth
         anchor: state
-        sectionHash: sha256:215ef4030ccc5671
+        sectionHash: sha256:7609cb6d43f41961
         title: cwa.auth › State
       - kind: docs
         page: /nuxt-module/authentication
         anchor: reading-auth-state
-        sectionHash: sha256:6051641ffa908e43
+        sectionHash: sha256:08c1de53139e7ef3
         title: Front-End Authentication › Reading Auth State
         block: 1
         blockHash: sha256:aa2f049cd0d90315
@@ -336,7 +336,7 @@ questions:
       - kind: docs
         page: /nuxt-module/cwa-api/auth
         anchor: state
-        sectionHash: sha256:215ef4030ccc5671
+        sectionHash: sha256:7609cb6d43f41961
         title: cwa.auth › State
       - kind: docs
         page: /nuxt-module/authentication

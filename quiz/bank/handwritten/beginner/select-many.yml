@@ -136,12 +136,12 @@ questions:
         f: The layer ships both named middleware. You opt into them on the pages you want to guard.
     sources:
       - { kind: docs, page: /nuxt-module/cwa-layer/overview, anchor: pages-auto-registered, sectionHash: 'sha256:57caf5b0037a3e95', title: 'The CWA Layer › Pages (auto-registered)' }
-      - { kind: docs, page: /nuxt-module/cwa-layer/overview, anchor: layout, sectionHash: 'sha256:6ef67c459e9ac222', title: 'The CWA Layer › Layout' }
+      - { kind: docs, page: /nuxt-module/cwa-layer/overview, anchor: layout, sectionHash: 'sha256:86160ef07d33a1f0', title: 'The CWA Layer › Layout' }
       - { kind: docs, page: /nuxt-module/cwa-layer/overview, anchor: route-middleware, sectionHash: 'sha256:b6fcfbd8e0c2f782', title: 'The CWA Layer › Route Middleware' }
     author: llm-draft
 
   - id: nuxt.admin.admin-pages
-    version: 2
+    version: 3
     status: live
     level: beginner
     area: nuxt-module
@@ -150,7 +150,7 @@ questions:
     difficulty: 2
     prompt: >-
       Most content is edited on the page itself, but the admin pages under `/_cwa` manage content that isn't
-      placed on a page. Which of these can an editor manage there?
+      placed on a page. Which of these are managed there?
     options:
       - { id: a, text: User accounts and their roles }
       - { id: b, text: New component types for the site }
@@ -166,7 +166,7 @@ questions:
         b: A component type is a PHP entity plus Vue files. The admin only adds components of types that already exist.
         d: Vue files are code in your app. The admin's **Page UI** select only picks which page template a page uses.
     sources:
-      - { kind: docs, page: /nuxt-module/cwa-layer/admin-panel, anchor: admin-routes, sectionHash: 'sha256:5c0e468874920844', title: 'Admin Panel Reference › Admin Routes' }
+      - { kind: docs, page: /nuxt-module/cwa-layer/admin-panel, anchor: admin-routes, sectionHash: 'sha256:3fcfbc7292ec0c4d', title: 'Admin Panel Reference › Admin Routes' }
       - { kind: docs, page: /core-concepts/admin-panel, anchor: the-admin-bar, sectionHash: 'sha256:225fac1b18c22daf', title: 'The Admin Panel › The Admin Bar' }
     author: llm-draft
 

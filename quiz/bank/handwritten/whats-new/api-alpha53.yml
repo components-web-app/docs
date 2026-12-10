@@ -135,7 +135,7 @@ questions:
         d: Setting `publishedAt` is publishing (`publish_permission_publish`).
         f: '`/move` needs the publish permission, even for a draft.'
     sources:
-      - { kind: docs, page: /api/users/admin-roles, anchor: drafts-only-editors, sectionHash: 'sha256:88e27d41eed988de', title: 'Admin Roles › Drafts-Only Editors' }
+      - { kind: docs, page: /api/users/admin-roles, anchor: drafts-only-editors, sectionHash: 'sha256:c59ff222ed3fdbaf', title: 'Admin Roles › Drafts-Only Editors' }
       - { kind: docs, page: /api/users/admin-roles, anchor: what-needs-the-publish-permission, sectionHash: 'sha256:408fe0dd452a95f0', title: 'Admin Roles › What Needs the Publish Permission' }
     author: llm-draft
 

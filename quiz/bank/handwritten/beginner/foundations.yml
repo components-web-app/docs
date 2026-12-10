@@ -636,7 +636,7 @@ questions:
         tabs, so content is edited on the page itself.
     sources:
       - { kind: docs, page: /core-concepts/admin-panel, anchor: edit-mode, sectionHash: 'sha256:d9dc23a8363c89f3', title: 'The Admin Panel › Edit Mode' }
-      - { kind: docs, page: /getting-started/key-ideas, anchor: editing, sectionHash: 'sha256:e9004161212507c7', title: 'Key Ideas › Editing' }
+      - { kind: docs, page: /getting-started/key-ideas, anchor: editing, sectionHash: 'sha256:15120813e4e935ca', title: 'Key Ideas › Editing' }
     author: llm-draft
 
   - id: core.data-model.positions-created

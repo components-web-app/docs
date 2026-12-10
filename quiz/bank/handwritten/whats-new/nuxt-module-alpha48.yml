@@ -1,5 +1,5 @@
 # Hand-written What's new questions about the Nuxt module after 2.0.0-alpha.47 (heading for alpha.48):
-# `<CwaSignIn />` and the `method` the signed-in hook gets.
+# `<CwaSignIn />`, the `method` the signed-in hook gets, and content editors who can't publish.
 # Format: quiz/README.md. Run `pnpm quiz:stamp <id>` to fill in or refresh the hashes.
 
 questions:
@@ -98,4 +98,67 @@ questions:
     sources:
       - { kind: docs, page: /nuxt-module/authentication, anchor: the-sign-in-component, sectionHash: 'sha256:ef27d284fdcb9cfe', title: 'Front-End Authentication › The Sign-In Component' }
       - { kind: docs, page: /extending-the-cwa/auth-events, anchor: when-each-is-called, sectionHash: 'sha256:e747cb69bbabdfc4', title: 'Sign-In and Sign-Out Events › When Each Is Called' }
+    author: llm-draft
+
+  - id: nuxt.admin.editor-publish-disabled
+    version: 1
+    status: live
+    level: intermediate
+    area: nuxt-module
+    tags: [admin, auth]
+    type: multiple-choice
+    difficulty: 2
+    prompt: >-
+      A user's only admin role is `ROLE_CMS_EDITOR`, and `/me` says `canPublish: false`. In edit mode they
+      select a draft component and type into it. What do they see on the manager panel's **Publish now**
+      button?
+    why: >-
+      An editor can prepare a change in full and see why it can't go live, instead of meeting an error after
+      clicking.
+    since:
+      - { repo: cwa-nuxt-module, version: 2.0.0-alpha.47, unreleased: true }
+      - { repo: api-components-bundle, version: 2.0.0-alpha.53 }
+    options:
+      - { id: a, text: 'Nothing: the button is hidden from anyone whose `/me` can''t publish' }
+      - { id: b, text: 'Disabled, with the reason "Someone who can publish needs to do this."' }
+      - { id: c, text: 'The button, working, until the API refuses the publish with a `403` error' }
+      - { id: d, text: 'A **Request review** button in its place, which emails a content admin' }
+    answer:
+      correct: b
+      explanation: >-
+        When `canPublish` is `false`, every control that would change the live site stays visible but is
+        disabled, with the reason "Someone who can publish needs to do this." The editor's typing still saves
+        to the draft, and a content admin publishes it.
+    sources:
+      - { kind: docs, page: /core-concepts/admin-panel, anchor: content-editors, sectionHash: 'sha256:fd3c446e47d6df69', title: 'The Admin Panel › Content Editors' }
+    author: llm-draft
+
+  - id: nuxt.auth.can-publish-missing
+    version: 1
+    status: live
+    level: advanced
+    area: nuxt-module
+    tags: [auth]
+    type: multiple-choice
+    difficulty: 3
+    prompt: >-
+      A signed-in content admin's `/me` response has no `canPublish` field. What is
+      `$cwa.auth.canPublish.value`?
+    why: >-
+      Your own components can check `canPublish` before offering anything that would change the live site,
+      so it helps to know what it says when the API doesn't send the field.
+    since:
+      - { repo: cwa-nuxt-module, version: 2.0.0-alpha.47, unreleased: true }
+    options:
+      - { id: a, text: '`true`' }
+      - { id: b, text: '`false`' }
+      - { id: c, text: '`undefined`, until the API sends the field' }
+      - { id: d, text: 'It throws, because `canPublish` needs the field' }
+    answer:
+      correct: a
+      explanation: >-
+        `canPublish` is `true` unless `/me`'s `canPublish` is `false`. A missing field, or no user loaded yet,
+        leaves it `true`, so only an explicit `false` disables the publishing controls.
+    sources:
+      - { kind: docs, page: /nuxt-module/authentication, anchor: reading-auth-state, sectionHash: 'sha256:08c1de53139e7ef3', title: 'Front-End Authentication › Reading Auth State' }
     author: llm-draft

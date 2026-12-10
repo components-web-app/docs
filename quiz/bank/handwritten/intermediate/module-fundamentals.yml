@@ -421,7 +421,7 @@ questions:
         Route middleware is UX, not security. The API enforces access on every request, whatever the front end
         does.
     sources:
-      - { kind: docs, page: /nuxt-module/authentication, anchor: protecting-pages, sectionHash: 'sha256:5f19c1a59dd85eab', title: 'Front-End Authentication › Protecting Pages' }
+      - { kind: docs, page: /nuxt-module/authentication, anchor: protecting-pages, sectionHash: 'sha256:f3e9772c9d157c01', title: 'Front-End Authentication › Protecting Pages' }
     author: llm-draft
 
   - id: nuxt.auth.after-sign-in
@@ -575,12 +575,12 @@ questions:
     answer:
       correct: c
       explanation: >-
-        Once the list is synced to the API (the module does it when a signed-in user loads the page), component
+        Once the list is synced to the API (the module does it when a content admin loads the page), component
         positions (the records that place a component in a group) whose type isn't in `allowedComponents` are
         left out of the response. The Quote silently stops rendering, so the list must name every type already
         in the group.
     sources:
-      - { kind: docs, page: /nuxt-module/cwa-components/cwa-component-group, anchor: allowed-components, sectionHash: 'sha256:6647244bdf3a1e6d', title: '<CwaComponentGroup /> › Allowed Components' }
+      - { kind: docs, page: /nuxt-module/cwa-components/cwa-component-group, anchor: allowed-components, sectionHash: 'sha256:0c96dad8ec2e948f', title: '<CwaComponentGroup /> › Allowed Components' }
     author: llm-draft
 
   - id: nuxt.group.rename-reference

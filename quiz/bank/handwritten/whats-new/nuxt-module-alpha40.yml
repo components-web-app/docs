@@ -60,8 +60,9 @@ questions:
     answer:
       correct: a
       explanation: >-
-        Edit mode and the content admin pages need `ROLE_CMS_ADMIN`, which `ROLE_USER_ADMIN` doesn't include.
+        Edit mode needs `ROLE_CMS_ADMIN` or `ROLE_CMS_EDITOR`, and the content admin pages need `ROLE_CMS_ADMIN`.
+        `ROLE_USER_ADMIN` includes neither.
         The users pages need `ROLE_USER_ADMIN`, so the header shows, and of the content and user areas it offers only **Users** (beside **My profile**).
     sources:
-      - { kind: docs, page: /api/users/admin-roles, anchor: the-role-hierarchy, sectionHash: 'sha256:a8b68a5a44bf6009', title: 'Admin Roles › The Role Hierarchy' }
+      - { kind: docs, page: /api/users/admin-roles, anchor: the-role-hierarchy, sectionHash: 'sha256:bbed832ff06dd0ad', title: 'Admin Roles › The Role Hierarchy' }
     author: llm-draft

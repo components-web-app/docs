@@ -33,7 +33,7 @@ questions:
         a: '`0` isn''t a positive whole number, so the module logs a warning and doesn''t send it.'
         c: '`null` for `allowed-components` allows every type. It has nothing to do with the limit.'
     sources:
-      - { kind: docs, page: /nuxt-module/cwa-components/cwa-component-group, anchor: limiting-the-number-of-components, sectionHash: 'sha256:11ee29862e31fb71', title: '<CwaComponentGroup /> › Limiting the Number of Components' }
+      - { kind: docs, page: /nuxt-module/cwa-components/cwa-component-group, anchor: limiting-the-number-of-components, sectionHash: 'sha256:58774c19e084b7d8', title: '<CwaComponentGroup /> › Limiting the Number of Components' }
     author: llm-draft
 
   - id: nuxt.group.max-components-binding
@@ -67,7 +67,7 @@ questions:
         Without the `:`, Vue passes the string `"1"`. The module only syncs a positive whole number, so it logs
         `[CWA] maxComponents was not synced` and leaves the stored limit unchanged.
     sources:
-      - { kind: docs, page: /nuxt-module/cwa-components/cwa-component-group, anchor: limiting-the-number-of-components, sectionHash: 'sha256:11ee29862e31fb71', title: '<CwaComponentGroup /> › Limiting the Number of Components', block: 0, blockHash: 'sha256:f975d83a1dd787cc' }
+      - { kind: docs, page: /nuxt-module/cwa-components/cwa-component-group, anchor: limiting-the-number-of-components, sectionHash: 'sha256:58774c19e084b7d8', title: '<CwaComponentGroup /> › Limiting the Number of Components', block: 0, blockHash: 'sha256:f975d83a1dd787cc' }
     author: llm-draft
 
   - id: nuxt.resources.reorder-group

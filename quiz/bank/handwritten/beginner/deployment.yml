@@ -71,7 +71,7 @@ questions:
         needs. Without the flag the account gets only `ROLE_USER` and can't open the admin panel.
     sources:
       - { kind: docs, page: /getting-started/installation, anchor: _2-let-binup-start-the-site, sectionHash: 'sha256:8995b3d185058097', title: 'Installation › 2. Let bin/up start the site' }
-      - { kind: docs, page: /getting-started/key-ideas, anchor: editing, sectionHash: 'sha256:e9004161212507c7', title: 'Key Ideas › Editing' }
+      - { kind: docs, page: /getting-started/key-ideas, anchor: editing, sectionHash: 'sha256:15120813e4e935ca', title: 'Key Ideas › Editing' }
     author: llm-draft
 
   - id: deploy.install.admin-url
