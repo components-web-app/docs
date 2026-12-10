@@ -68,7 +68,7 @@ flood:
 # The sites themselves are realSites in app/utils/site.ts
 live:
   title: All built with CWA. <em>No two alike.</em>
-  description: Free and MIT licensed. In the making since 2018: two proofs of concept, then rebuilt from the ground up and hardened.
+  description: 'Free and MIT licensed. In the making since 2018: two proofs of concept, then rebuilt from the ground up and hardened.'
   alt: A dark room with a monitor on the desk, showing a real site built with CWA.
 # Each tile's line is its note in builtForLinks (app/utils/site.ts)
 audience:
