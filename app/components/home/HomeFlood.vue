@@ -1,8 +1,9 @@
 <script setup lang="ts">
 /*
- * A client's requirements for a new website, worked through once when it scrolls into view: each
- * line comes in at the bottom and is ticked, slowly at first, then quicker, while the list moves
- * up. The developer's two lines come in last, the same
+ * A client's requirements for a new website, worked through once when it scrolls into view. Until
+ * then the card shows its first rows written but unticked; once it plays, those are ticked and each
+ * further line comes in at the bottom and is ticked, slowly at first, then quicker, while the list
+ * moves up. The developer's two lines come in last, the same
  * way but unticked, and a line draws across above them. Then the list scrolls, so every line can
  * be read. The lines are the `brief` lines in
  * content/features.yml, so the Features page and this list stay one list. Without JavaScript,
@@ -35,7 +36,9 @@ const end = computed(() => (plan.value.at(-1)?.at ?? 0) + 1000)
 
 // Finished until JavaScript says otherwise
 const elapsed = ref(Number.POSITIVE_INFINITY)
-const shown = computed(() => plan.value.filter(line => line.at <= elapsed.value).length)
+// The client's first rows are written from the start, unticked, so the card is never empty while it waits
+const first = computed(() => Math.min(ROWS, lines.value.length))
+const shown = computed(() => Math.max(first.value, plan.value.filter(line => line.at <= elapsed.value).length))
 const done = computed(() => plan.value.filter((line, i) => !items.value[i]!.yours && line.at + line.write <= elapsed.value).length)
 // The line above the developer's part draws once both are in
 const split = computed(() => shown.value === items.value.length)
