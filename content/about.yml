@@ -16,7 +16,7 @@ story:
   paragraphs:
     - 'I’m Daniel West. I was born the year the web was invented, and I made my first website in 1998, when I was nine: raw HTML, CSS, ASP and Adobe Flash, made and remade for the fun of it. In my teens, someone asked me to build a website for them for the first time.'
     - In January 2010 I started Silverback Web Apps with my brother, a lifelong designer. I grew to love building with PHP. I watched API Platform arrive and Symfony move from one big framework to independent parts, and I was using Nuxt before its first release.
-    - 'In 2018, decoupled websites and my interest in data and abstraction led me to one question: why can’t every website be described by a single data structure, and what could that make possible? CWA is my answer.'
+    - 'In 2018, decoupled websites and my interest in data and abstraction led me to one question: why can’t every website be described by a single data structure, and what could that make possible? CWA is my answer. It started as two proofs of concept, and I rebuilt it from the ground up and hardened it into what it is today.'
 sections:
   - id: what-we-do
     title: What <em>we do.</em>
