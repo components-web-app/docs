@@ -13,7 +13,7 @@ interface Feature {
   code?: { sample: string, caption: string }
   clip?: { wide: string, tall: string, label: string, name: string }
   ill?: { src: string, alt: string }
-  chat?: { ask: string, reply: string, sign: string, draft: string, label: string }
+  chat?: { ask: string, steps: string[], found: string, reply: string, label: string }
   soon?: { title: string, text: string }
 }
 defineProps<{ feature: Feature, samples?: Record<string, CodeSample> }>()

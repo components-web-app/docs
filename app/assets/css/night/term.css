@@ -1,0 +1,165 @@
+/*
+ * The terminal window (DevTerm.vue): near-black, with a centred title, playing a script. The developers
+ * page's story and the content managers' assistant both draw it.
+ */
+:where(.promo) {
+  .ds-term {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    min-width: 0;
+    background: #0a0a0b;
+  }
+  .ds-term .ds-cap {
+    justify-content: flex-start;
+    background: #26262a;
+    border-bottom-color: #000;
+  }
+  .ds-term .ds-cap span {
+    position: absolute;
+    left: 50%;
+    margin: 0;
+    color: #d4d4d8;
+    translate: -50% 0;
+  }
+  .ds-term-wrap {
+    position: relative;
+    flex: 1;
+    min-height: 0;
+  }
+  .ds-scroll {
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: transparent transparent;
+  }
+  .ds-scroll:hover,
+  .ds-scroll:focus-visible {
+    scrollbar-color: #52525b transparent;
+  }
+  .ds-scroll:focus-visible {
+    outline: 2px solid var(--cwa-teal);
+    outline-offset: -2px;
+  }
+  .ds-latest {
+    position: absolute;
+    bottom: 12px;
+    left: 50%;
+    translate: -50% 0;
+    z-index: 2;
+    padding: 5px 12px;
+    border: 1px solid #52525b;
+    border-radius: 99px;
+    background: #27272a;
+    box-shadow: 0 8px 20px -6px #000;
+    font: 600 12px/1.2 var(--cwa-font);
+    color: #fff;
+    cursor: pointer;
+  }
+  .ds-cap {
+    position: relative;
+    display: flex;
+    flex: none;
+    align-items: center;
+    gap: 7px;
+    height: 36px;
+    padding: 0 14px;
+    border-bottom: 1px solid #2a2a2e;
+    background: #18181b;
+    font: 500 12px/1.4 var(--cwa-font);
+    color: var(--cwa-dim);
+  }
+  .ds-cap i {
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    background: #3f3f46;
+  }
+  .ds-cap span {
+    margin-left: 10px;
+  }
+  .ds-term-body {
+    position: relative;
+    height: 100%;
+    padding: 14px 16px;
+    font: 12px/18px var(--cwa-mono);
+    color: #e4e4e7;
+  }
+  .ds-term-body pre {
+    margin: 0;
+    font: inherit;
+  }
+  .ds-key {
+    position: absolute;
+    right: 14px;
+    bottom: 12px;
+    padding: 4px 10px;
+    border: 1px solid #52525b;
+    border-bottom-width: 3px;
+    border-radius: 6px;
+    background: #27272a;
+    font: 600 12px/1.2 var(--cwa-font);
+    color: #fff;
+    animation: ds-press .3s ease-out;
+  }
+  .t-gr {
+    color: #71717a;
+  }
+  .t-m {
+    color: #e879f9;
+  }
+  .t-ok {
+    background: #16a34a;
+    color: #fff;
+  }
+  .ds-term-body .ds-line {
+    display: block;
+    min-height: 20px;
+    color: inherit;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+  .ds-term-body .ds-ans {
+    color: #fff;
+  }
+  .ds-prompt {
+    font-weight: 400;
+    color: var(--cwa-teal);
+  }
+  .t-d {
+    color: #8b8b94;
+  }
+  .t-b {
+    font-weight: 700;
+    color: #fff;
+  }
+  .t-g {
+    color: #4ade80;
+  }
+  .t-c {
+    color: #67e8f9;
+  }
+  .t-y {
+    color: #facc15;
+  }
+  .ds-caret {
+    display: inline-block;
+    width: .6em;
+    height: 1.1em;
+    margin-left: 1px;
+    vertical-align: -.2em;
+    background: currentColor;
+    animation: ds-blink 1s steps(1) infinite;
+  }
+}
+
+@keyframes ds-press {
+  from {
+    opacity: 0;
+    translate: 0 4px;
+  }
+}
+@keyframes ds-blink {
+  50% {
+    opacity: 0;
+  }
+}

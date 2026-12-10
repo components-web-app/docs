@@ -983,55 +983,35 @@
     color: var(--cwa-text);
   }
 
-  /* An assistant's chat beside the page it changed (PromoAssistant.vue) */
+  /* An assistant changing the site (PromoAssistant.vue): its terminal over the page it changed */
   .asst {
     display: grid;
-    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-    align-items: center;
-    gap: 20px;
     margin: 0;
   }
-  .asst-chat {
-    display: grid;
-    gap: 12px;
-    padding: 20px;
-    border: 1px solid var(--cwa-line);
-    border-radius: 12px;
-    background: var(--cwa-panel);
-    font-size: 15px;
-    line-height: 1.5;
-  }
-  .asst-chat p {
-    max-width: none;
-    margin: 0;
-  }
-  .asst-you {
-    justify-self: end;
-    max-width: 90%;
-    padding: 10px 14px;
-    border-radius: 14px 14px 4px 14px;
-    background: var(--cwa-raised);
-    color: var(--cwa-text);
-  }
-  .asst-reply {
-    display: flex;
-    gap: 10px;
-    color: var(--cwa-para);
-  }
-  .asst-mark {
-    flex: none;
-    width: 18px;
-    height: 18px;
-    margin-top: 3px;
-    color: var(--cwa-teal);
+  .asst .asst-term {
+    position: relative;
+    z-index: 1;
+    height: 230px;
+    width: 88%;
+    overflow: hidden;
+    border: 1px solid #3f3f46;
+    border-radius: 10px;
+    box-shadow: 0 24px 60px -24px #000;
   }
   .asst-page {
+    width: 88%;
+    justify-self: end;
+    margin-top: -48px;
     overflow: hidden;
     border: 1px solid #3f3f46;
     border-radius: 10px;
     background: #fff;
     box-shadow: 0 30px 80px -30px #000;
-    color: #1c1917;
+  }
+  .asst-page video {
+    display: block;
+    width: 100%;
+    height: auto;
   }
   .asst-bar {
     display: flex;
@@ -1056,27 +1036,7 @@
     font-size: 12px;
     color: #57534e;
   }
-  .asst-head {
-    display: block;
-    padding: 10px 20px;
-    border-bottom: 1px solid #e7e5e4;
-    font-size: 13px;
-  }
-  .asst-body {
-    display: grid;
-    gap: 12px;
-    padding: 18px 20px 22px;
-  }
-  .asst-body h4 {
-    font-size: 19px;
-    line-height: 1.25;
-  }
-  .asst-body p {
-    max-width: none;
-    margin: 0;
-  }
-  /* The new sign: the assistant's draft, outlined as the admin marks a draft */
-  .asst-sign,
+  /* A block marked as a draft, as the admin marks one */
   .when-block {
     position: relative;
     padding: 12px 16px;
@@ -1084,11 +1044,6 @@
     font-size: 16px;
     color: #fff;
   }
-  .asst-sign {
-    outline: 2px dashed #f97316;
-    outline-offset: 4px;
-  }
-  .asst-sign em,
   .when-block em {
     position: absolute;
     top: -11px;
@@ -1099,12 +1054,6 @@
     font: 600 11px/1.3 var(--cwa-font);
     font-style: normal;
     color: #fff;
-  }
-  .asst-old {
-    padding: 10px 16px;
-    background: #f5f5f4;
-    font-size: 14px;
-    color: #57534e;
   }
 
   /* What waits for Publish and what happens now: two cards, each with a small picture */
@@ -1588,8 +1537,7 @@
   @media (max-width: 900px) {
     .asked .wrap,
     .cards,
-    .when,
-    .asst {
+    .when {
       grid-template-columns: minmax(0, 1fr);
     }
     .cards li {

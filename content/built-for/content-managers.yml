@@ -45,21 +45,21 @@ sections:
     ill:
       src: ill-about-sync.svg
       alt: Three people around a stopwatch, with arrows passing work between them
-  # An AI assistant: ask in plain words, and it leaves a draft. `chat` draws PromoAssistant.vue
+  # An AI assistant: ask in plain words, and it leaves a draft. `chat` draws PromoAssistant.vue, a real session redrawn above a clip of the draft being published
   - title: Edit content with <em>your AI assistant.</em>
     text: Connect an AI assistant such as Claude to your website, then tell it what you want.
     items:
-      - <b>Ask in plain words.</b> “Add a sign saying we’re closed on Monday.” No menus to learn.
+      - <b>Ask in plain words.</b> “Change the sign to say we’re closed on Monday.” No menus to learn.
       - <b>It works as a draft.</b> Visitors see nothing until it’s published.
       - <b>Publishing is your call.</b> It can only publish if you allow it, and it never deletes anything.
       - <b>Every change is in the history.</b> See who changed what, and put back an earlier version.
       - <b>It can only change what you’re allowed to change.</b> And it can’t connect until you approve it.
     chat:
-      ask: Add a sign saying we’re closed on Monday.
-      reply: Done. The sign is on your home page as a draft. Have a look, then publish it when you’re happy.
-      sign: Closed on Monday
-      draft: Draft
-      label: A chat with an assistant asking for a sign saying the shop is closed on Monday, and beside it the shop’s home page with the new sign marked as a draft
+      ask: On the Cheese & Co site, change the sign on the /cheeses page to say we're closed on Monday. Leave it as a draft.
+      steps: [cheese-and-co 5 times, cheese-and-co 2 times]
+      found: Found the sign component; reading it now.
+      reply: I've saved a draft that changes the sign on /cheeses from "Cheese, cut to order" to "Closed on Monday". Visitors will still see the old wording until you publish it.
+      label: A terminal where someone asks an AI assistant to change the shop's sign to say it's closed on Monday, and the assistant replies that it saved a draft. Below, the shop's cheeses page in edit mode, where the editor selects the draft sign and publishes it.
 # Two cards, side by side: what waits for Publish and what happens straight away
 costs:
   title: Some changes wait. <em>Some happen now.</em>

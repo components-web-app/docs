@@ -141,3 +141,5 @@ defineOgImage('Docs.satori', {
 <style src="~/assets/css/night/code.css"></style>
 
 <style src="~/assets/css/night/promo.css"></style>
+
+<style src="~/assets/css/night/term.css"></style>

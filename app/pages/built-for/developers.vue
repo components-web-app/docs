@@ -243,6 +243,8 @@ const tile = (name: string) => `tile-${name.toLowerCase().replace('frankenphp', 
 
 <style src="~/assets/css/night/promo.css"></style>
 
+<style src="~/assets/css/night/term.css"></style>
+
 <style src="~/assets/css/night/dev-story.css"></style>
 
 <style src="~/assets/css/night/dev-hero-split.css"></style>
