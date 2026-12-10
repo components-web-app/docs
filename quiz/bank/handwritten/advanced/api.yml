@@ -893,7 +893,7 @@ questions:
         the same answer on both.
     sources:
       - { kind: docs, page: /api/debugging, anchor: error-status-codes, sectionHash: 'sha256:aac7c35c89fdba69', title: 'Debugging & Errors › Error Status Codes' }
-      - { kind: docs, page: /api/bundle-setup, anchor: prerequisites, sectionHash: 'sha256:345a88c59a0e3bde', title: 'Bundle Setup › Prerequisites' }
+      - { kind: docs, page: /api/bundle-setup, anchor: prerequisites, sectionHash: 'sha256:43b78a06ba4ae694', title: 'Bundle Setup › Prerequisites' }
     author: llm-draft
 
   - id: api.cache.collection-scheduled
