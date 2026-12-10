@@ -1512,11 +1512,15 @@
     },
     "api.real-time.live-topic-object": {
       "status": "live",
-      "version": 1,
+      "version": 2,
       "versions": {
         "1": {
           "fingerprint": "sha256:888adade1029d8cf",
           "docsCommit": "df523ac04c98b7901aa248004a9bbb7c3aa47af1"
+        },
+        "2": {
+          "fingerprint": "sha256:85cd59dcf0604f03",
+          "docsCommit": "5a1538f39818465c7b32146e0e0e4c7674fd701e"
         }
       }
     },
@@ -1576,11 +1580,15 @@
     },
     "api.real-time.secure-subscriptions-object": {
       "status": "live",
-      "version": 1,
+      "version": 2,
       "versions": {
         "1": {
           "fingerprint": "sha256:46bca9ec38c7aac3",
           "docsCommit": "df523ac04c98b7901aa248004a9bbb7c3aa47af1"
+        },
+        "2": {
+          "fingerprint": "sha256:47a17b27fd14e61d",
+          "docsCommit": "5a1538f39818465c7b32146e0e0e4c7674fd701e"
         }
       }
     },
