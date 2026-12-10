@@ -43,7 +43,7 @@ Please don't put personal or confidential details in your questions.
 
 ### The contact form
 
-The contact form on [Contact Us](/contact) and [Support Plans](/support) sends us what you type in it: your name, your email address, your company if you give it, what it's about and your message. Our server function on Vercel emails it to us at hello@cwa.rocks through [Amazon SES](https://aws.amazon.com/ses/), Amazon Web Services' email service, in its London region. Your email address is set as the one to reply to, so we can answer you. Amazon handles the email to deliver it, under the [AWS Privacy Notice](https://aws.amazon.com/privacy/).
+The contact form on [Contact Us](/contact) and [Support Plans](/support) sends us what you type in it: your name, your email address, your company if you give it, what it's about and your message. Our server function on Vercel emails it to us through [Amazon SES](https://aws.amazon.com/ses/), Amazon Web Services' email service, in its London region. Your email address is set as the one to reply to, so we can answer you. Amazon handles the email to deliver it, under the [AWS Privacy Notice](https://aws.amazon.com/privacy/).
 
 The site doesn't store your message. It's kept in our inbox like any other email you send us, and we use it only to reply to you. To have it deleted, ask us through [Contact Us](/contact).
 

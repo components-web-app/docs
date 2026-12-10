@@ -124,6 +124,6 @@ closing:
   title: Not sure which plan? <em>Ask us.</em>
   text: Tell us about your sites and your clients, and we’ll suggest the plan that fits.
   links:
-    - label: Email hello@cwa.rocks
+    - label: Send us a message
       to: /contact
       form: Send us a message
