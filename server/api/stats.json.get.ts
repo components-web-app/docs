@@ -31,19 +31,19 @@ export default defineEventHandler(async () => {
       lingxiankong: {
         username: 'lingxiankong',
         link: 'https://github.com/lingxiankong',
-        image: 'https://avatars.githubusercontent.com/u/4410121?v=4',
+        image: 'https://avatars.githubusercontent.com/u/4410121',
         contributions: 5
       },
       darkweak: {
         username: 'darkweak',
         link: 'https://github.com/darkweak',
-        image: 'https://avatars.githubusercontent.com/u/25440709?v=4',
+        image: 'https://avatars.githubusercontent.com/u/25440709',
         contributions: 3
       },
       p1pchenk0: {
         username: 'p1pchenk0',
         link: 'https://github.com/p1pchenk0',
-        image: 'https://avatars.githubusercontent.com/u/7996276?v=4',
+        image: 'https://avatars.githubusercontent.com/u/7996276',
         contributions: 2
       }
     },
@@ -76,7 +76,9 @@ export default defineEventHandler(async () => {
           contributors[contributor.login] = {
             username: contributor.login,
             link: contributor.html_url,
-            image: contributor.avatar_url,
+            // Without GitHub's `?v=4`: Nuxt Image keeps the query in the resized file's name (`%3Fv=4`),
+            // which a static host decodes back to `?v=4` and then can't find, so every picture 404s
+            image: contributor.avatar_url.split('?')[0],
             contributions: contributor.contributions
           }
         }
