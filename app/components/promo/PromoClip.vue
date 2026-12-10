@@ -2,8 +2,8 @@
 import { withBase } from 'ufo'
 
 /**
- * A clip from public/clips: `wide`, or `tall` on phones. It plays once when half
- * of it is in view, then keeps its last frame, which is also its poster. With reduced motion it
+ * A clip from public/clips: `wide`, or `tall` on phones. It plays once when all
+ * of it is in view (whenSeen), then keeps its last frame, which is also its poster. With reduced motion it
  * shows the last frame and waits for the button, which is named after the clip.
  */
 const props = defineProps<{ wide: string, tall: string, label: string, name: string }>()
@@ -15,7 +15,7 @@ const state = ref<'play' | 'pause' | 'replay'>('play')
 const poster = computed(() => withBase(`/clips/${file.value}-end.webp`, baseURL))
 let held = false
 let done = false
-let observer: IntersectionObserver | undefined
+let stop: (() => void) | undefined
 
 function go() {
   const element = video.value
@@ -59,18 +59,17 @@ onMounted(() => {
   if (!element) {
     return
   }
-  observer = new IntersectionObserver((entries) => {
-    if (entries.at(-1)?.isIntersecting) {
-      if (!held && !done) {
-        go()
-      }
-    } else if (!element.paused) {
+  stop = whenSeen(element, () => {
+    if (!held && !done) {
+      go()
+    }
+  }, () => {
+    if (!element.paused) {
       element.pause()
     }
-  }, { threshold: 0.5 })
-  observer.observe(element)
+  })
 })
-onBeforeUnmount(() => observer?.disconnect())
+onBeforeUnmount(() => stop?.())
 </script>
 
 <template>

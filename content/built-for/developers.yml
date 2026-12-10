@@ -42,7 +42,7 @@ story:
       after: One command creates your component, <em>without typing a line of code.</em>
     - title: Create the back-end
       text: The entity is a Doctrine class. Give it a column for the sign’s text and switch on live updates. Migrate the database, and API Platform gives every sign its own address in the API.
-      after: '<em>{n} lines</em>, and it has an API.'
+      after: '<em>{n} lines</em>, and your component’s data is set up.'
     - title: Create the front-end
       text: <code>useCwaComponent</code> loads the sign’s data. In edit mode your client clicks the empty sign on <code>/cheeses</code> and types straight onto the page, then saves it as a draft.
       after: Now your client can <em>type in it.</em>

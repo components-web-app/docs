@@ -11,6 +11,57 @@ export function prefersStill() {
     || !!(navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData
 }
 
+/**
+ * How much of the element can be seen, from 0 to 1: the part of it on screen below the sticky header, out of
+ * all of it, or out of the screen when it's taller than the screen.
+ */
+export function seenOf(element: Element) {
+  const { top, bottom, height } = element.getBoundingClientRect()
+  const header = Math.max(0, document.querySelector('header')?.getBoundingClientRect().bottom ?? 0)
+  const room = innerHeight - header
+  return height && room > 0 ? Math.max(0, Math.min(bottom, innerHeight) - Math.max(top, header)) / Math.min(height, room) : 0
+}
+
+/** Seen enough to play: nearly all of it, so a visitor scrolling slowly sees it from the start. */
+export const SEEN = 0.9
+/** Seen so little that it stops. */
+export const GONE = 0.15
+
+/**
+ * Calls `on` when the element comes fully into view (seenOf reaches SEEN) and `off` when it has all but left
+ * (below GONE). With `once`, it stops watching after the first `on`. Returns a function that stops watching.
+ */
+export function whenSeen(element: Element, on: () => void, off?: () => void, once = false) {
+  let inside = false
+  let frame = 0
+  function check() {
+    frame = 0
+    const seen = seenOf(element)
+    if (!inside && seen >= SEEN) {
+      inside = true
+      on()
+      if (once) {
+        stop()
+      }
+    } else if (inside && seen < GONE) {
+      inside = false
+      off?.()
+    }
+  }
+  const later = () => {
+    frame ||= requestAnimationFrame(check)
+  }
+  function stop() {
+    cancelAnimationFrame(frame)
+    removeEventListener('scroll', later)
+    removeEventListener('resize', later)
+  }
+  addEventListener('scroll', later, { passive: true })
+  addEventListener('resize', later)
+  later()
+  return stop
+}
+
 /** Calls `run` once, when the element gets within half a window of being seen. */
 export function onceNear(element: Element, run: () => void, options: IntersectionObserverInit = { rootMargin: '50% 0px' }) {
   const observer = new IntersectionObserver((entries) => {
@@ -34,13 +85,13 @@ function choose() {
   let near: Clip | undefined
   let least = Infinity
   for (const clip of clips) {
-    const { top, bottom, height } = clip.element.getBoundingClientRect()
-    const seen = height ? (Math.min(bottom, innerHeight) - Math.max(top, 0)) / Math.min(height, innerHeight) : 0
+    const { top, bottom } = clip.element.getBoundingClientRect()
+    const seen = seenOf(clip.element)
     const far = Math.abs((top + bottom - innerHeight) / 2)
-    if (seen >= 0.6 && far < least) {
+    if (seen >= SEEN && far < least) {
       near = clip
       least = far
-    } else if (seen < 0.15) {
+    } else if (seen < GONE) {
       clip.pause()
     }
   }

@@ -98,7 +98,7 @@ onMounted(() => {
   quick.value = true
   elapsed.value = 0
   requestAnimationFrame(() => quick.value = false)
-  clean.push(onceNear(section.value, () => state.value === 'play' && elapsed.value === 0 && start(), { threshold: 0.5 }))
+  clean.push(whenSeen(section.value, () => state.value === 'play' && elapsed.value === 0 && start(), undefined, true))
 })
 onBeforeUnmount(() => {
   cancelAnimationFrame(frame)

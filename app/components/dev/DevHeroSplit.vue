@@ -133,7 +133,7 @@ watch(playing, (on) => {
     frame = requestAnimationFrame(tick)
   }
 })
-let observer: IntersectionObserver | undefined
+let unseen: (() => void) | undefined
 let resize: ResizeObserver | undefined
 onMounted(() => {
   if (custom) {
@@ -148,17 +148,14 @@ onMounted(() => {
   }
   settle()
   motion.addEventListener('change', settle)
-  observer = new IntersectionObserver(([entry]) => {
-    visible.value = !!entry?.isIntersecting
-  }, { threshold: 0.25 })
-  observer.observe(root.value!)
+  unseen = whenSeen(root.value!, () => visible.value = true, () => visible.value = false)
   resize = new ResizeObserver(measure)
   resize.observe(stage.value!)
   measure()
 })
 onBeforeUnmount(() => {
   cancelAnimationFrame(frame)
-  observer?.disconnect()
+  unseen?.()
   resize?.disconnect()
 })
 const pointer = computed(() => points.value?.[scene.value.cursor])

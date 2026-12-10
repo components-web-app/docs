@@ -60,7 +60,7 @@ watch(playing, (on) => {
     }, EVERY)
   }
 })
-let observer: IntersectionObserver | undefined
+let unseen: (() => void) | undefined
 onMounted(() => {
   if (props.hash) {
     fromHash(true)
@@ -68,16 +68,13 @@ onMounted(() => {
   }
   if (props.compact) {
     still.value = prefersStill()
-    observer = new IntersectionObserver(([entry]) => {
-      visible.value = !!entry?.isIntersecting
-    }, { threshold: 0.25 })
-    observer.observe(root.value!)
+    unseen = whenSeen(root.value!, () => visible.value = true, () => visible.value = false)
   }
 })
 onBeforeUnmount(() => {
   window.removeEventListener('hashchange', onHash)
   clearInterval(timer)
-  observer?.disconnect()
+  unseen?.()
 })
 </script>
 
