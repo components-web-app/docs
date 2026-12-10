@@ -41,7 +41,7 @@ story:
       text: <code>api/</code> is a Symfony app with API Platform, and <code>app/</code> is a Nuxt app. CWA lives in a few folders. Your components’ entities go in <code>api/src/Entity</code>, and their Vue files in <code>app/app/cwa/components</code>, beside your layouts and page templates.
     - title: Generate a component
       text: Run <code>cwa make:component</code> in the app container and the generator asks the name, the type and the behaviours you want. It writes <code>Sign.vue</code> and prints the command that makes <code>Sign.php</code>.
-      after: Scaffold your new component <em>from the CLI.</em>
+      after: New component. <em>No coding yet.</em>
     - title: Create the back-end
       text: The entity is a Doctrine class. Give it a column for the sign’s text and switch on live updates. Migrate the database, and API Platform gives every sign its own address in the API.
       after: '<em>{n} lines</em>, and your component’s data is set up.'
