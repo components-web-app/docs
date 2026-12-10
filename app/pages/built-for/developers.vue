@@ -6,6 +6,11 @@ const { data: samples } = await useCodeSamples()
 // The lines the story's code steps have the reader write
 const written = computed(() => Object.values(storyLines(samples.value ?? undefined)).reduce((total, count) => total + count, 0))
 const { data: extensions } = await useExtensions()
+// The hero's browser half: a recording on the Cheese & Co app, made on DevHeroSplit's beats
+const heroVideo = {
+  wide: { src: '/clips/dev-hero-wide.mp4', poster: '/clips/dev-hero-wide.webp' },
+  tall: { src: '/clips/dev-hero-tall.mp4', poster: '/clips/dev-hero-tall.webp' }
+}
 // The themes and extensions shown small beside Extend it
 const picks = computed(() => (page.value.extend.picks as string[]).map(slug => extensions.value.find(item => item.slug === slug)).filter(item => !!item))
 useSeoMeta({
@@ -37,7 +42,10 @@ const tile = (name: string) => `tile-${name.toLowerCase().replace('frankenphp', 
         </div>
         <NightLinks :links="page.hero.links" />
       </div>
-      <DevHeroSplit :sample="samples?.['DevSign.style.vue']" />
+      <DevHeroSplit
+        :sample="samples?.['DevSign.style.vue']"
+        :video="heroVideo"
+      />
     </NightTop>
 
     <section class="story">

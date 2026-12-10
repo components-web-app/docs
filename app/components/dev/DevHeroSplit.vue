@@ -1,17 +1,19 @@
 <script setup lang="ts">
+import { withBase } from 'ufo'
 import type { CodeSample } from '#shared/code-samples'
 
 /*
  * The hero's picture: Sign.vue on the left, Cheese & Co on the right. A pointer clicks the sign, the text
  * is retyped and the template line that binds it lights up, then Publish now. It loops while it's in
  * view, and stops while the pointer or focus is on it. With less motion asked for it's the last frame.
- * It stands in for a recording: give `video` and the browser half plays that instead. Or give the default slot,
+ * Give `video` and the browser half plays that recording instead (`wide`, or `tall` on phones), recorded on the
+ * same beats: the lit lines follow the video's own clock, and pausing pauses it. Or give the default slot,
  * and the frame holds that alone, with none of the above.
  */
 const props = withDefaults(defineProps<{
   sample?: CodeSample
   path?: string
-  video?: { src: string, poster?: string }
+  video?: Record<'wide' | 'tall', { src: string, poster: string }>
   copy?: { description: string, site: string, address: string, title: string, before: string, after: string, publish: string, published: string, pause: string, play: string }
 }>(), {
   path: 'app/app/cwa/components/Sign/Sign.vue',
@@ -122,10 +124,18 @@ const still = ref(false)
 const playing = computed(() => visible.value && !paused.value && !still.value)
 // Measured again as the pointer sets off, as the page shifts when the admin's bar opens
 watch(() => scene.value.cursor, () => nextTick(measure))
+// The recording, when there is one: wide, or tall in a narrow frame (phones, small tablets), shown whole
+const { baseURL } = useRuntimeConfig().app
+const film = useTemplateRef<HTMLVideoElement>('film')
+const shape = ref<'wide' | 'tall'>()
+// Chosen once mounted, from the frame's width, so only one file loads
+const clip = computed(() => shape.value && props.video?.[shape.value])
 let frame = 0
 let last = 0
 function tick(now: number) {
-  if (last) {
+  if (film.value) {
+    t.value = film.value.currentTime * 1000
+  } else if (last) {
     t.value = (t.value + Math.min(now - last, 100)) % LOOP
   }
   last = now
@@ -137,6 +147,13 @@ watch(playing, (on) => {
   if (on) {
     frame = requestAnimationFrame(tick)
   }
+  if (film.value) {
+    if (on) {
+      film.value.play().catch(() => {})
+    } else {
+      film.value.pause()
+    }
+  }
 })
 let unseen: (() => void) | undefined
 let resize: ResizeObserver | undefined
@@ -144,9 +161,10 @@ onMounted(() => {
   if (custom) {
     return
   }
+  shape.value = stage.value!.clientWidth >= 520 ? 'wide' : 'tall'
   const motion = matchMedia('(prefers-reduced-motion: reduce)')
   const settle = () => {
-    still.value = motion.matches
+    still.value = props.video ? prefersStill() : motion.matches
     if (still.value) {
       t.value = LAST
     }
@@ -190,16 +208,27 @@ const pointer = computed(() => points.value?.[scene.value.cursor])
       class="dh-shot"
       aria-hidden="true"
     >
-      <video
+      <div
         v-if="video"
-        class="dh-video"
-        :src="video.src"
-        :poster="video.poster"
-        autoplay
-        muted
-        loop
-        playsinline
-      />
+        class="dh-window"
+      >
+        <div class="dh-browser">
+          <i /><i /><i />
+          <span class="dh-url">{{ copy.address }}</span>
+        </div>
+        <!-- Started only by `playing`, once it's well in view (whenSeen) -->
+        <video
+          ref="film"
+          class="dh-video"
+          :class="{ 'dh-tall': shape === 'tall' }"
+          :src="clip ? withBase(clip.src, baseURL) : undefined"
+          :poster="clip ? withBase(clip.poster, baseURL) : undefined"
+          preload="metadata"
+          muted
+          loop
+          playsinline
+        />
+      </div>
       <div
         v-else
         class="dh-window"

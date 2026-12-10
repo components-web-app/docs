@@ -120,11 +120,20 @@
     overflow: hidden;
     background: #fff;
   }
+  /* The recording, under the browser's bar, whole: the frame takes the clip's height, and the code beside it
+     scrolls in whatever height that leaves */
+  .dh:has(.dh-video) {
+    grid-template-columns: minmax(0, 1fr) min(654px, 50%);
+    height: auto;
+  }
   .dh-video {
     display: block;
     width: 100%;
-    height: 100%;
-    object-fit: cover;
+    height: auto;
+    aspect-ratio: 1308 / 812;
+  }
+  .dh-video.dh-tall {
+    aspect-ratio: 696 / 616;
   }
   .dh-window {
     display: flex;
@@ -361,6 +370,12 @@
     }
   }
 
+  @media (min-width: 761px) {
+    .dh:has(.dh-video) .dh-editor.cb {
+      contain: size;
+    }
+  }
+
   /* Phones: the page first, then a strip of the template's few lines */
   @media (max-width: 760px) {
     .dh {
@@ -368,6 +383,10 @@
       grid-template-rows: 340px auto;
       height: auto;
       margin-top: 40px;
+    }
+    .dh:has(.dh-video) {
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-rows: auto auto;
     }
     .dh-shot {
       grid-column: 1;
