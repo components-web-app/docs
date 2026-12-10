@@ -2,19 +2,16 @@
 import { withBase } from 'ufo'
 import type { Clip } from '~/utils/clips'
 
-// The clip at the top of the page: it plays by itself while it's in view, over and over, with a pause
-// button and a slider. `name` names the button after the clip.
+// The clip at the top of the page: it plays by itself while it's in view, over and over, with the one
+// play and pause button every clip has, under it at the right. `name` names the button after the clip.
 defineProps<{ label: string, name?: string }>()
 const video = useTemplateRef('video')
 const film = useTemplateRef('film')
 const { baseURL } = useRuntimeConfig().app
 const ready = ref(false)
 const state = ref<'play' | 'pause'>('play')
-const position = ref(0)
-let held = false
 // Paused by the visitor, so it doesn't start by itself
 let stopped = false
-let frame = 0
 let leave: (() => void) | undefined
 let query: MediaQueryList | undefined
 
@@ -34,7 +31,7 @@ const clip: Clip = {
     return film.value as Element
   },
   play() {
-    if (!stopped && !held && video.value?.paused) {
+    if (!stopped && video.value?.paused) {
       play()
     }
   },
@@ -49,44 +46,8 @@ function toggle() {
     video.value?.pause()
   }
 }
-function tick() {
-  const element = video.value
-  if (element?.duration) {
-    position.value = element.currentTime / element.duration
-  }
-  if (element && !element.paused) {
-    frame = requestAnimationFrame(tick)
-  }
-}
 function update() {
   state.value = video.value?.paused ? 'play' : 'pause'
-  cancelAnimationFrame(frame)
-  tick()
-}
-function seek(event: Event) {
-  const element = video.value
-  const to = Number((event.target as HTMLInputElement).value)
-  position.value = to
-  if (!element) {
-    return
-  }
-  load()
-  if (element.duration) {
-    element.currentTime = to * element.duration
-  } else {
-    element.addEventListener('loadedmetadata', () => element.currentTime = to * element.duration, { once: true })
-    element.preload = 'auto'
-  }
-}
-function grab() {
-  held = !video.value?.paused
-  video.value?.pause()
-}
-function drop() {
-  if (held) {
-    play()
-  }
-  held = false
 }
 function turn() {
   const playing = !video.value?.paused
@@ -107,7 +68,6 @@ onMounted(() => {
 onBeforeUnmount(() => {
   leave?.()
   query?.removeEventListener('change', turn)
-  cancelAnimationFrame(frame)
 })
 </script>
 
@@ -140,18 +100,6 @@ onBeforeUnmount(() => {
       </div>
     </div>
     <div class="bar">
-      <input
-        type="range"
-        min="0"
-        max="1"
-        step="any"
-        :value="position"
-        aria-label="Video position"
-        @input="seek"
-        @pointerdown="grab"
-        @pointerup="drop"
-        @pointercancel="drop"
-      >
       <HomePlayButton
         class="cwa-play"
         :state="state"
