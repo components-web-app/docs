@@ -133,7 +133,7 @@ questions:
         b: To-many associations are left out even when their target is a component.
         d: The target must be an API resource.
     sources:
-      - { kind: docs, page: /api/dynamic-pages, anchor: which-properties-hold-a-component, sectionHash: 'sha256:a937472946154692', title: 'Page Data & Nested Pages › Which Properties Hold a Component' }
+      - { kind: docs, page: /api/dynamic-pages, anchor: which-properties-hold-a-component, sectionHash: 'sha256:7560323b1f2d3655', title: 'Page Data & Nested Pages › Which Properties Hold a Component' }
     author: llm-draft
 
   - id: api.realtime.cookie-other-domain

@@ -29,7 +29,7 @@ questions:
       optionNotes:
         a: An anonymous visitor's route response is publicly cacheable.
     sources:
-      - { kind: docs, page: /api/http-caching, anchor: http-cache-safety, sectionHash: 'sha256:8ae0892d056c2ea5', title: 'HTTP Caching › HTTP Cache Safety' }
+      - { kind: docs, page: /api/http-caching, anchor: http-cache-safety, sectionHash: 'sha256:cecb9f69584ad3be', title: 'HTTP Caching › HTTP Cache Safety' }
     author: llm-draft
 
   - id: api.cache.vary-cookie
@@ -55,7 +55,7 @@ questions:
         Varying on the cookie would split the cache for anonymous visitors. It isn't needed either: the
         responses that differ are marked non-cacheable outright, and the anonymous variant carries no cookie.
     sources:
-      - { kind: docs, page: /api/http-caching, anchor: http-cache-safety, sectionHash: 'sha256:8ae0892d056c2ea5', title: 'HTTP Caching › HTTP Cache Safety' }
+      - { kind: docs, page: /api/http-caching, anchor: http-cache-safety, sectionHash: 'sha256:cecb9f69584ad3be', title: 'HTTP Caching › HTTP Cache Safety' }
     author: llm-draft
 
   - id: api.cache.component-save-purge
@@ -163,7 +163,7 @@ questions:
         With no location at all, every check in the component voter abstains, and the voter grants access. Use
         `#[Silverback\Publishable]` or your own security if a component must stay private before it is placed.
     sources:
-      - { kind: docs, page: /api/users/access-control, anchor: component-security, sectionHash: 'sha256:acfa01328748714a', title: 'Access Control › Component Security' }
+      - { kind: docs, page: /api/users/access-control, anchor: component-security, sectionHash: 'sha256:ff39b31526d9086e', title: 'Access Control › Component Security' }
     author: llm-draft
 
   - id: api.security.unrouted-parent
@@ -190,8 +190,8 @@ questions:
         So the parent renders at its depth on the child's URL. It isn't listed in `GET /_/pages`, which only
         lists records with their own live route.
     sources:
-      - { kind: docs, page: /api/users/access-control, anchor: public-access-follows-routes, sectionHash: 'sha256:cd1c23584eb6aead', title: 'Access Control › Public Access Follows Routes' }
-      - { kind: docs, page: /api/users/access-control, anchor: routable_security, sectionHash: 'sha256:40e15322788c3c8a', title: 'Access Control › routablesecurity' }
+      - { kind: docs, page: /api/users/access-control, anchor: public-access-follows-routes, sectionHash: 'sha256:7e019e767bd9ac08', title: 'Access Control › Public Access Follows Routes' }
+      - { kind: docs, page: /api/users/access-control, anchor: routable_security, sectionHash: 'sha256:1db180e26b853304', title: 'Access Control › routablesecurity' }
     author: llm-draft
 
   - id: api.filters.or-where
@@ -357,7 +357,7 @@ questions:
         `kernel.debug` is on, and a hub expecting `__Secure-mercure_access_token` doesn't read it. Pin the name.
     sources:
       - { kind: docs, page: /api/real-time, anchor: mercureyaml, sectionHash: 'sha256:7fed7db4790ddace', title: 'Real-Time Updates (Mercure) › mercure.yaml', block: 0, blockHash: 'sha256:46bd4d8c83cac316' }
-      - { kind: docs, page: /api/real-time, anchor: the-subscriber-cookie, sectionHash: 'sha256:8de38b73d6f63638', title: 'Real-Time Updates (Mercure) › The Subscriber Cookie' }
+      - { kind: docs, page: /api/real-time, anchor: the-subscriber-cookie, sectionHash: 'sha256:8154183febe8be48', title: 'Real-Time Updates (Mercure) › The Subscriber Cookie' }
     author: llm-draft
 
   - id: api.cache.personalised-classes
@@ -390,7 +390,7 @@ questions:
         bundle's own classes are always in the list, so you only add yours, and publishable resources are
         matched without being listed.
     sources:
-      - { kind: docs, page: /api/http-caching, anchor: http-cache-safety, sectionHash: 'sha256:8ae0892d056c2ea5', title: 'HTTP Caching › HTTP Cache Safety' }
+      - { kind: docs, page: /api/http-caching, anchor: http-cache-safety, sectionHash: 'sha256:cecb9f69584ad3be', title: 'HTTP Caching › HTTP Cache Safety' }
     author: llm-draft
 
   - id: api.fixtures.link-iri-page-data

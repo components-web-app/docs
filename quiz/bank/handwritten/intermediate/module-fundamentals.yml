@@ -17,7 +17,7 @@ questions:
       send to the API?
     why: >-
       You don't add a Save button or your own request to an admin tab: the bound model saves for you, and
-      `states.isBusy` is what you show while it does.
+      its `state` (`status` is `'pending'`, then `'saving'`) is what you show while it does.
     options:
       - { id: a, text: 'A `PATCH` for every key press, sent in order' }
       - { id: b, text: 'One `PATCH` of `title`, once the typing pauses' }
@@ -29,7 +29,7 @@ questions:
         Setting `model.value` starts a debounced `PATCH` (250 ms by default), and rapid changes are batched into
         one request.
     sources:
-      - { kind: docs, page: /nuxt-module/composables/admin-manager/use-cwa-resource-model, anchor: return-values, sectionHash: 'sha256:b571d059cb530d4b', title: 'useCwaResourceModel › Return Values' }
+      - { kind: docs, page: /nuxt-module/composables/admin-manager/use-cwa-resource-model, anchor: return-values, sectionHash: 'sha256:33e2347ad7e02322', title: 'useCwaResourceModel › Return Values' }
     author: llm-draft
 
   - id: nuxt.resource-model.iri-argument
@@ -164,7 +164,7 @@ questions:
     author: llm-draft
 
   - id: nuxt.collection.query-change-page
-    version: 1
+    version: 2
     status: live
     level: intermediate
     area: nuxt-module
@@ -172,7 +172,7 @@ questions:
     type: multiple-choice
     difficulty: 3
     prompt: >-
-      A collection component lists articles, with a sort order bound to the URL query by `useQueryBoundModel`.
+      A collection component lists articles, with a sort order bound to the URL query by `useCwaQueryBoundModel`.
       A visitor is on page 3 and changes the sort order. What does the collection do?
     why: >-
       You don't write code to reset the page when a filter or sort changes, and you know why a visitor lands on

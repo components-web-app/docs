@@ -80,7 +80,7 @@ questions:
         There is no separate redirect entity. A redirect is a `Route` whose `redirect` property points at
         another `Route`. The API resolves the chain and exposes the final destination as `redirectPath`.
     sources:
-      - { kind: docs, page: /api/routes, anchor: redirects, sectionHash: 'sha256:15c8819ffb75af0e', title: 'Routes › Redirects' }
+      - { kind: docs, page: /api/routes, anchor: redirects, sectionHash: 'sha256:217fa16e2d40ae84', title: 'Routes › Redirects' }
     author: llm-draft
 
   - id: api.routes.redirect-status
@@ -106,7 +106,7 @@ questions:
         The middleware issues a `308` to the route's `redirectPath`. It holds back while an admin is in edit
         mode, so redirecting routes stay navigable.
     sources:
-      - { kind: docs, page: /api/routes, anchor: redirects, sectionHash: 'sha256:15c8819ffb75af0e', title: 'Routes › Redirects' }
+      - { kind: docs, page: /api/routes, anchor: redirects, sectionHash: 'sha256:217fa16e2d40ae84', title: 'Routes › Redirects' }
     author: llm-draft
 
   - id: api.routes.live-at-null
@@ -132,7 +132,7 @@ questions:
         `null` means not live: visitors get a 404, while the route keeps its path, its redirects and its
         children. Admins can still preview and edit the page.
     sources:
-      - { kind: docs, page: /api/routes, anchor: scheduling-and-taking-routes-offline, sectionHash: 'sha256:3eeeb72cc7bce284', title: 'Routes › Scheduling and Taking Routes Offline' }
+      - { kind: docs, page: /api/routes, anchor: scheduling-and-taking-routes-offline, sectionHash: 'sha256:df7b93242f081550', title: 'Routes › Scheduling and Taking Routes Offline' }
     author: llm-draft
 
   - id: api.routes.live-at-inheritance

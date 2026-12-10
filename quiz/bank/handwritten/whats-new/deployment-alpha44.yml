@@ -16,7 +16,7 @@ questions:
     why: >-
       Every fixture load resets the super admin's password to `ADMIN_PASSWORD`, so a deployed site must never
       fall back to the development login `admin`.
-    since: [{ repo: components-web-app, version: '2.0.0-alpha.64', unreleased: true }]
+    since: [{ repo: components-web-app, version: '2.0.0-alpha.65' }]
     options:
       - { id: a, text: 'It warns that anyone can sign in as super admin, and deploys anyway' }
       - { id: b, text: 'It refuses to deploy until the variable is set' }

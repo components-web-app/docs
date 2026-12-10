@@ -163,14 +163,14 @@ questions:
     author: llm-draft
 
   - id: deploy.origin.query-allowlist
-    version: 2
+    version: 3
     status: live
     level: advanced
     area: deployment
     tags: [page-caching, deployment]
     type: multiple-choice
     difficulty: 4
-    prompt: A page template filters a collection by `?category=`, read with `useQueryBoundModel('category')`. On the server render, `category` is always empty. What do you change?
+    prompt: A page template filters a collection by `?category=`, read with `useCwaQueryBoundModel('category')`. On the server render, `category` is always empty. What do you change?
     why: >-
       Until you list it, every `?category=` value shares the cached entry for the unfiltered page, so the
       server-rendered HTML ignores the filter.
@@ -187,7 +187,7 @@ questions:
       optionNotes:
         c: Never add `cwa_force`. Made-up values would all miss the cache.
     sources:
-      - { kind: docs, page: /deployment/origin-protection, anchor: query-parameters-on-pages, sectionHash: 'sha256:2d2621d1a7bb717e', title: 'Origin Protection › Query Parameters on Pages' }
+      - { kind: docs, page: /deployment/origin-protection, anchor: query-parameters-on-pages, sectionHash: 'sha256:fe807a1490413ad4', title: 'Origin Protection › Query Parameters on Pages' }
     author: llm-draft
 
   - id: deploy.origin.rate-limit-counts
@@ -213,5 +213,5 @@ questions:
         The limit runs inside the cache, so cache hits are never counted or refused. Over the limit, a visitor
         gets a `429` with `Retry-After`.
     sources:
-      - { kind: docs, page: /deployment/origin-protection, anchor: rate-limit-on-cache-misses, sectionHash: 'sha256:2ba5fc1b86c97846', title: 'Origin Protection › Rate Limit on Cache Misses' }
+      - { kind: docs, page: /deployment/origin-protection, anchor: rate-limit-on-cache-misses, sectionHash: 'sha256:5a07f73b08b5c98f', title: 'Origin Protection › Rate Limit on Cache Misses' }
     author: llm-draft

@@ -35,7 +35,7 @@ questions:
         d: A draft component gets the handle; being a draft only adds the orange dot.
         e: The handle is missing only on the part you aren't editing. While you edit the layout, its components can be moved.
     sources:
-      - { kind: docs, page: /core-concepts/admin-panel, anchor: reordering, sectionHash: 'sha256:3af2d32904d5fbce', title: 'The Admin Panel › Reordering' }
+      - { kind: docs, page: /core-concepts/admin-panel, anchor: reordering, sectionHash: 'sha256:2c2ad79228c07884', title: 'The Admin Panel › Reordering' }
     author: llm-draft
 
   - id: nuxt.admin.draft-dot
@@ -66,7 +66,7 @@ questions:
         this version.*, or when it's scheduled to go live. The selected component has no dot, because the manager
         panel already shows its status.
     sources:
-      - { kind: docs, page: /core-concepts/admin-panel, anchor: edit-mode, sectionHash: 'sha256:d9dc23a8363c89f3', title: 'The Admin Panel › Edit Mode' }
+      - { kind: docs, page: /core-concepts/admin-panel, anchor: edit-mode, sectionHash: 'sha256:e810c1a45f363c92', title: 'The Admin Panel › Edit Mode' }
     author: llm-draft
 
   - id: nuxt.admin.editing-attribute
@@ -128,7 +128,7 @@ questions:
         template, put `:data-cwa-page="ownPageIri"` (from `cwa.resources.pageIriAtDepth()`) on the element or
         around it, so the click opens the parent's settings.
     sources:
-      - { kind: docs, page: /nuxt-module/building-your-ui/creating-page-templates, anchor: opening-page-settings-from-the-page, sectionHash: 'sha256:8af66b7bb2af15ff', title: 'Page Templates › Opening Page Settings From the Page' }
+      - { kind: docs, page: /nuxt-module/building-your-ui/creating-page-templates, anchor: opening-page-settings-from-the-page, sectionHash: 'sha256:0bd0a98ca36ab409', title: 'Page Templates › Opening Page Settings From the Page' }
     author: llm-draft
 
   - id: nuxt.auth.login-path-other-pages
@@ -159,7 +159,7 @@ questions:
         `loginPath` is one path. If a site has more login pages, add the route rule
         `{ appMiddleware: { 'cwa-login': true } }` to each of the others.
     sources:
-      - { kind: docs, page: /nuxt-module/authentication, anchor: moving-the-login-page, sectionHash: 'sha256:c503f9db0ae37ff0', title: 'Front-End Authentication › Moving the Login Page' }
+      - { kind: docs, page: /nuxt-module/authentication, anchor: moving-the-login-page, sectionHash: 'sha256:ad4744fbb8a262e2', title: 'Front-End Authentication › Moving the Login Page' }
     author: llm-draft
 
   - id: nuxt.group.hide-component-search

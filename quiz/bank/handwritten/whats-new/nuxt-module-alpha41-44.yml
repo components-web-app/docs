@@ -131,12 +131,12 @@ questions:
         list is a page of the extension's area, so it defaults to `ROLE_ADMIN`, as admin pages do, and
         `ROLE_CMS_ADMIN` alone doesn't include that.
     sources:
-      - { kind: docs, page: /extending-the-cwa/page-data-tabs-and-lists, anchor: a-tab-in-the-page-data-dialog, sectionHash: 'sha256:9ed54d9e1d423c50', title: 'Page Data Tabs and Lists › A Tab in the Page Data Dialog' }
-      - { kind: docs, page: /extending-the-cwa/page-data-tabs-and-lists, anchor: a-list-of-page-data-in-the-extensions-area, sectionHash: 'sha256:9c7bd31de61972de', title: 'Page Data Tabs and Lists › A List of Page Data in the Extension''s Area' }
+      - { kind: docs, page: /extending-the-cwa/page-data-tabs-and-lists, anchor: a-tab-in-the-page-data-dialog, sectionHash: 'sha256:0920b72b68e56b5e', title: 'Page Data Tabs and Lists › A Tab in the Page Data Dialog' }
+      - { kind: docs, page: /extending-the-cwa/page-data-tabs-and-lists, anchor: a-list-of-page-data-in-the-extensions-area, sectionHash: 'sha256:241549596a906059', title: 'Page Data Tabs and Lists › A List of Page Data in the Extension''s Area' }
     author: llm-draft
 
   - id: nuxt.extend.hide-page-data-tab
-    version: 1
+    version: 2
     status: live
     level: intermediate
     area: nuxt-module
@@ -155,18 +155,19 @@ questions:
     options:
       - { id: a, text: 'A `role` on the tab, set so that book editors don''t have it' }
       - { id: b, text: 'Rename the property, since tabs match the type''s name' }
-      - { id: c, text: '`cwa.pageData.BookPageData.hideExtensionTabs: [''formats'']` in `nuxt.config`' }
+      - { id: c, text: '`hideExtensionTabs: [''formats'']` in the `BookPageData` page data file' }
       - { id: d, text: 'Nothing it can change: tabs follow the API property alone, on every type' }
     answer:
       correct: c
       explanation: >-
         Tabs are matched by property, so every type with `variants` gets it. The site turns it off for one
-        type with `hideExtensionTabs` in that type's `pageData` config.
+        type with `hideExtensionTabs` in that type's own file,
+        `app/app/cwa/page-data/BookPageData/BookPageData.ts`.
       optionNotes:
         a: 'The tab''s `role` is set by the extension and applies to every type, not one.'
         b: 'Tabs are matched by the property named in `forTypesWithProperty`, never by the type''s name.'
     sources:
-      - { kind: docs, page: /extending-the-cwa/page-data-tabs-and-lists, anchor: hiding-a-tab-for-one-type, sectionHash: 'sha256:ead42ae2ba426c3d', title: 'Page Data Tabs and Lists › Hiding a Tab for One Type' }
+      - { kind: docs, page: /extending-the-cwa/page-data-tabs-and-lists, anchor: hiding-a-tab-for-one-type, sectionHash: 'sha256:a24de9f73709746e', title: 'Page Data Tabs and Lists › Hiding a Tab for One Type' }
     author: llm-draft
 
   - id: nuxt.admin.top-bar-choice
@@ -203,7 +204,7 @@ questions:
         b: 'Lists aren''t merged. The first one set is used as it is.'
         c: 'The built-in default applies only when neither the admin nor the site has set a list.'
     sources:
-      - { kind: docs, page: /nuxt-module/cwa-layer/admin-panel, anchor: the-admin-top-bar, sectionHash: 'sha256:f053d0508f7d6d08', title: 'Admin Panel Reference › The Admin Top Bar' }
+      - { kind: docs, page: /nuxt-module/cwa-layer/admin-panel, anchor: the-admin-top-bar, sectionHash: 'sha256:c94794ffc1af3465', title: 'Admin Panel Reference › The Admin Top Bar' }
     author: llm-draft
 
   - id: nuxt.admin.top-bar-new-extension
@@ -237,5 +238,5 @@ questions:
       optionNotes:
         d: 'The site''s `cwa.admin.topBar` can name an extension too, as `ext:<area>`.'
     sources:
-      - { kind: docs, page: /nuxt-module/cwa-layer/admin-panel, anchor: the-admin-top-bar, sectionHash: 'sha256:f053d0508f7d6d08', title: 'Admin Panel Reference › The Admin Top Bar' }
+      - { kind: docs, page: /nuxt-module/cwa-layer/admin-panel, anchor: the-admin-top-bar, sectionHash: 'sha256:c94794ffc1af3465', title: 'Admin Panel Reference › The Admin Top Bar' }
     author: llm-draft

@@ -136,7 +136,7 @@ questions:
         Pointing at a component shows a dashed outline and a handle to drag. On a phone, or with a keyboard, use
         **Move up** and **Move down** in the component's **Order** tab instead.
     sources:
-      - { kind: docs, page: /core-concepts/admin-panel, anchor: reordering, sectionHash: 'sha256:3af2d32904d5fbce', title: 'The Admin Panel › Reordering' }
+      - { kind: docs, page: /core-concepts/admin-panel, anchor: reordering, sectionHash: 'sha256:2c2ad79228c07884', title: 'The Admin Panel › Reordering' }
     author: llm-draft
 
   - id: core.caching.save-refreshes-pages

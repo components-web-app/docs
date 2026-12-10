@@ -1,4 +1,4 @@
-# Hand-written What's new questions about deployment: template changes on `main` after 2.0.0-alpha.64.
+# Hand-written What's new questions about deployment: template 2.0.0-alpha.65.
 # Each one has a `since` naming the release that brought the change in.
 # Format: quiz/README.md. Run `pnpm quiz:stamp <id>` to fill in or refresh the hashes.
 
@@ -14,7 +14,7 @@ questions:
     prompt: >-
       You deploy a new site to Kubernetes without setting `ADMIN_PASSWORD`, then load the fixtures. How do you
       find the password to sign in as the admin?
-    since: [{ repo: components-web-app, version: '2.0.0-alpha.64', unreleased: true }]
+    since: [{ repo: components-web-app, version: '2.0.0-alpha.65' }]
     options:
       - { id: a, text: 'Run the `kubectl` command that the deploy log printed' }
       - { id: b, text: 'Copy it from the deploy log, which prints it in full' }
@@ -45,7 +45,7 @@ questions:
     why: >-
       The template asks every admin-type account for two-factor sign-in, so a public demo login needs that
       requirement lifted as well as the known password.
-    since: [{ repo: components-web-app, version: '2.0.0-alpha.64', unreleased: true }]
+    since: [{ repo: components-web-app, version: '2.0.0-alpha.65' }]
     options:
       - { id: a, text: '`CWA_API_TWO_FACTOR_ENFORCED=false`' }
       - { id: b, text: '`ADMIN_USERNAME=admin`' }
@@ -78,7 +78,7 @@ questions:
     why: >-
       A new password restarts the database pod, and without persistence that empties it, so the change is left
       for you to make on purpose.
-    since: [{ repo: components-web-app, version: '2.0.0-alpha.64', unreleased: true }]
+    since: [{ repo: components-web-app, version: '2.0.0-alpha.65' }]
     options:
       - { id: a, text: 'Keeps the password and warns on every deploy' }
       - { id: b, text: 'Replaces it with a random 32-character password' }
@@ -110,7 +110,7 @@ questions:
     why: >-
       It explains why `admin` / `admin` signs straight in on your machine but a deployed site asks the admin to set
       up an authenticator on the first sign-in.
-    since: [{ repo: components-web-app, version: '2.0.0-alpha.64', unreleased: true }]
+    since: [{ repo: components-web-app, version: '2.0.0-alpha.65' }]
     options:
       - { id: a, text: 'The local development stack' }
       - { id: b, text: 'The PHP tests, with `api/.env.test`' }
@@ -143,7 +143,7 @@ questions:
       it write to?
     why: >-
       The production image runs as `www-data`, not root, so a write anywhere else fails with `Permission denied`.
-    since: [{ repo: components-web-app, version: '2.0.0-alpha.64', unreleased: true }]
+    since: [{ repo: components-web-app, version: '2.0.0-alpha.65' }]
     options:
       - { id: a, text: '`var/`' }
       - { id: b, text: '`src/`' }
@@ -172,7 +172,7 @@ questions:
     why: >-
       The Nuxt pod's root filesystem is read-only, so any file a server route writes must go to the one writable
       folder, which is small and held in memory.
-    since: [{ repo: components-web-app, version: '2.0.0-alpha.64', unreleased: true }]
+    since: [{ repo: components-web-app, version: '2.0.0-alpha.65' }]
     options:
       - { id: a, text: '`/tmp`, a 64Mi in-memory volume' }
       - { id: b, text: '`.output/public`, beside the built files' }
@@ -201,7 +201,7 @@ questions:
     why: >-
       A patch run takes in operating system and runtime fixes without a code change, and its commit check stops it
       deploying code someone pushed after it started.
-    since: [{ repo: components-web-app, version: '2.0.0-alpha.64', unreleased: true }]
+    since: [{ repo: components-web-app, version: '2.0.0-alpha.65' }]
     options:
       - { id: a, text: 'Every image is built again, with no cache' }
       - { id: b, text: 'Production deploys without the manual click, once builds and tests pass' }
@@ -235,7 +235,7 @@ questions:
     why: >-
       Backups must never be able to reach the media bucket, so they don't share the identity the API uses for
       media.
-    since: [{ repo: components-web-app, version: '2.0.0-alpha.64', unreleased: true }]
+    since: [{ repo: components-web-app, version: '2.0.0-alpha.65' }]
     options:
       - { id: a, text: 'With their own key, `CWA_CI_DATABASE_BACKUP_GCLOUD_JSON`, as before' }
       - { id: b, text: 'Through the same Workload Identity account as media' }
@@ -264,7 +264,7 @@ questions:
       beside your site at `www.example.com`. What do you add for that host?
     why: >-
       Files from the bucket skip Caddy, so a stored HTML or SVG file could otherwise run as a page of your own site.
-    since: [{ repo: components-web-app, version: '2.0.0-alpha.64', unreleased: true }]
+    since: [{ repo: components-web-app, version: '2.0.0-alpha.65' }]
     options:
       - { id: a, text: 'An edge rule adding `Content-Security-Policy: sandbox` and `nosniff`' }
       - { id: b, text: 'Nothing, because Caddy adds the headers to every stored file' }
@@ -294,7 +294,7 @@ questions:
       Why?
     why: >-
       Knowing the wait is by design stops you chasing a slow page or raising a test timeout for the wrong reason.
-    since: [{ repo: components-web-app, version: '2.0.0-alpha.64', unreleased: true }]
+    since: [{ repo: components-web-app, version: '2.0.0-alpha.65' }]
     options:
       - { id: a, text: 'Each 30-second code works once, so it waits for the next' }
       - { id: b, text: 'The fixtures load again before each sign-in' }

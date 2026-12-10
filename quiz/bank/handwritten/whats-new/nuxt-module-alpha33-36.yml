@@ -58,7 +58,7 @@ questions:
         `defineCwaConfig` takes one object literal in one call. A variable, a spread or a computed key makes the
         build warn and ignore the file's config, so the component appears under its folder name with no icon.
     sources:
-      - { kind: docs, page: /nuxt-module/building-your-ui/creating-components, anchor: configuring-a-component, sectionHash: 'sha256:6d348eddd3d4498f', title: 'Component Files › Configuring a Component' }
+      - { kind: docs, page: /nuxt-module/building-your-ui/creating-components, anchor: configuring-a-component, sectionHash: 'sha256:7bc9348a52adb85a', title: 'Component Files › Configuring a Component' }
     author: llm-draft
 
   - id: nuxt.upload.held-file

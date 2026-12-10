@@ -364,7 +364,7 @@ questions:
         The bundle prefixes every component endpoint with `/component/`, and API Platform makes the plural,
         snake_case path from the class name.
     sources:
-      - { kind: docs, page: /core-concepts/architecture, anchor: naming-conventions, sectionHash: 'sha256:9eb798eab29bda22', title: 'How It All Works › Naming Conventions' }
+      - { kind: docs, page: /core-concepts/architecture, anchor: naming-conventions, sectionHash: 'sha256:4113309f698e5431', title: 'How It All Works › Naming Conventions' }
       - { kind: docs, page: /api/components/creating-components, anchor: url-prefix-convention, sectionHash: 'sha256:743ed3871d0aada5', title: 'Creating Components › URL Prefix Convention' }
     author: llm-draft
 
@@ -391,7 +391,7 @@ questions:
       optionNotes:
         d: A folder of its own makes a new component type named `AltHtmlContent`, not a variant of `HtmlContent`.
     sources:
-      - { kind: docs, page: /core-concepts/architecture, anchor: naming-conventions, sectionHash: 'sha256:9eb798eab29bda22', title: 'How It All Works › Naming Conventions' }
+      - { kind: docs, page: /core-concepts/architecture, anchor: naming-conventions, sectionHash: 'sha256:4113309f698e5431', title: 'How It All Works › Naming Conventions' }
     author: llm-draft
 
   - id: core.naming.admin-tab-folder
@@ -415,7 +415,7 @@ questions:
         Each admin tab is one file in the component's `admin/` folder. The `ui/` folder holds alternative
         templates.
     sources:
-      - { kind: docs, page: /core-concepts/architecture, anchor: naming-conventions, sectionHash: 'sha256:9eb798eab29bda22', title: 'How It All Works › Naming Conventions' }
+      - { kind: docs, page: /core-concepts/architecture, anchor: naming-conventions, sectionHash: 'sha256:4113309f698e5431', title: 'How It All Works › Naming Conventions' }
     author: llm-draft
 
   - id: core.naming.page-template-name
@@ -511,7 +511,7 @@ questions:
       explanation: >-
         The bundle prefixes its own tables with `_acb_` by default (its `table_prefix` setting). Your component entities get tables of their own.
     sources:
-      - { kind: docs, page: /core-concepts/architecture, anchor: naming-conventions, sectionHash: 'sha256:9eb798eab29bda22', title: 'How It All Works › Naming Conventions' }
+      - { kind: docs, page: /core-concepts/architecture, anchor: naming-conventions, sectionHash: 'sha256:4113309f698e5431', title: 'How It All Works › Naming Conventions' }
     author: llm-draft
 
   - id: core.naming.layout-file-suffix
@@ -596,7 +596,7 @@ questions:
         falls back to the default layout and logs that the layout component cannot be resolved.
     sources:
       - { kind: docs, page: /nuxt-module/building-your-ui/creating-layouts, anchor: how-uicomponent-names-resolve, sectionHash: 'sha256:7cfcf6390a43aa12', title: 'Layouts › How uiComponent Names Resolve' }
-      - { kind: docs, page: /nuxt-module/building-your-ui/creating-layouts, anchor: renaming-or-deleting-a-layout, sectionHash: 'sha256:a66804030913aff5', title: 'Layouts › Renaming or Deleting a Layout' }
+      - { kind: docs, page: /nuxt-module/building-your-ui/creating-layouts, anchor: renaming-or-deleting-a-layout, sectionHash: 'sha256:43e00385522aa433', title: 'Layouts › Renaming or Deleting a Layout' }
     author: llm-draft
 
   - id: core.naming.component-empty-ui-component

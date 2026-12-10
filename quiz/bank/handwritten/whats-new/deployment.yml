@@ -93,7 +93,7 @@ questions:
         In production, Symfony writes its log to stderr as JSON, in Google Cloud's structured logging format, so
         nothing is lost when the container restarts.
     sources:
-      - { kind: docs, page: /deployment/kubernetes, anchor: logs, sectionHash: 'sha256:081003dd58efa758', title: 'Kubernetes & Helm › Logs' }
+      - { kind: docs, page: /deployment/kubernetes, anchor: logs, sectionHash: 'sha256:0406d50c1777a34f', title: 'Kubernetes & Helm › Logs' }
     author: llm-draft
 
   - id: deploy.k8s.error-mail-sender
@@ -184,5 +184,5 @@ questions:
       optionNotes:
         d: '`check-all-ran.mjs` fails a run when a listed test was skipped or didn''t run.'
     sources:
-      - { kind: docs, page: /deployment/browser-tests, anchor: what-they-check, sectionHash: 'sha256:2604bbab10c2a8b2', title: 'Browser Tests › What they check' }
+      - { kind: docs, page: /deployment/browser-tests, anchor: what-they-check, sectionHash: 'sha256:58eb6cc1d0cd8cca', title: 'Browser Tests › What they check' }
     author: llm-draft

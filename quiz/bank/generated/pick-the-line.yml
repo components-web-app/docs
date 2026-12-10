@@ -337,7 +337,7 @@ questions:
       - kind: docs
         page: /nuxt-module/building-your-ui/creating-components
         anchor: configuring-a-component
-        sectionHash: sha256:6d348eddd3d4498f
+        sectionHash: sha256:7bc9348a52adb85a
         title: Component Files › Configuring a Component
         block: 0
         blockHash: sha256:b8d4ba4b20cfafa6

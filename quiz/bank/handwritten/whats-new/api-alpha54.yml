@@ -31,7 +31,7 @@ questions:
         A new password needs at least 15 characters by default (`Use at least 15 characters.`). Only a password
         being set is checked, so a shorter stored password still signs in until it's changed.
     sources:
-      - { kind: docs, page: /api/users/passwords-and-sign-in-limits, anchor: the-password-policy, sectionHash: 'sha256:f24f80f56c5fb953', title: 'Passwords and Sign-In Limits › The Password Policy' }
+      - { kind: docs, page: /api/users/passwords-and-sign-in-limits, anchor: the-password-policy, sectionHash: 'sha256:dc0ea5f6a1a7907e', title: 'Passwords and Sign-In Limits › The Password Policy' }
     author: llm-draft
 
   - id: api.two-factor.required-roles

@@ -87,7 +87,7 @@ questions:
         The API works out which article is being viewed from the `path` header. It holds the page's route path,
         such as `/blog/first-post`, or the article's IRI (its API path). The Nuxt module sends it for you.
     sources:
-      - { kind: docs, page: /api/dynamic-pages, anchor: component-positions-from-pagedata, sectionHash: 'sha256:4a98dbe1d13a5b58', title: 'Page Data & Nested Pages › Component Positions from PageData' }
+      - { kind: docs, page: /api/dynamic-pages, anchor: component-positions-from-pagedata, sectionHash: 'sha256:2b2e616c89b26d2f', title: 'Page Data & Nested Pages › Component Positions from PageData' }
     author: llm-draft
 
   - id: api.page-data.per-field-filter
@@ -115,7 +115,7 @@ questions:
         `?search=news`.
     sources:
       - { kind: docs, page: /api/dynamic-pages, anchor: searching-and-sorting, sectionHash: 'sha256:c23d2d696d80d8c8', title: 'Page Data & Nested Pages › Searching and Sorting' }
-      - { kind: docs, page: /nuxt-module/component-helpers/collections-and-pagination, anchor: user-controlled-sorting-and-filtering, sectionHash: 'sha256:89340b68d293e3c4', title: 'Collections & Pagination › User-Controlled Sorting and Filtering' }
+      - { kind: docs, page: /nuxt-module/component-helpers/collections-and-pagination, anchor: user-controlled-sorting-and-filtering, sectionHash: 'sha256:08e287763a657e2d', title: 'Collections & Pagination › User-Controlled Sorting and Filtering' }
     author: llm-draft
 
   - id: api.nested.explicit-path
@@ -253,7 +253,7 @@ questions:
       explanation: >-
         Changing a route's `path` with `PUT` or `PATCH` creates a redirect from the old path to the route.
     sources:
-      - { kind: docs, page: /api/routes, anchor: redirects, sectionHash: 'sha256:15c8819ffb75af0e', title: 'Routes › Redirects' }
+      - { kind: docs, page: /api/routes, anchor: redirects, sectionHash: 'sha256:217fa16e2d40ae84', title: 'Routes › Redirects' }
     author: llm-draft
 
   - id: api.fixtures.template-argument

@@ -153,7 +153,7 @@ questions:
       - kind: docs
         page: /nuxt-module/component-helpers/images-and-uploads
         anchor: display-component
-        sectionHash: sha256:459248b5c9ef6e93
+        sectionHash: sha256:4161acf9a27a733d
         title: Images & Media › Display Component
         block: 0
         blockHash: sha256:d169471af0dd0ea6
@@ -161,7 +161,7 @@ questions:
       name: spot-the-mistake
       ref: is-editing-value
   - id: gen.mistake.is-editing-value.1
-    version: 2
+    version: 3
     status: live
     level: intermediate
     area: nuxt-module
@@ -178,7 +178,7 @@ questions:
       text: |-
         <template>
           <article>
-            <TipTapHtmlEditor v-if="$cwa.admin.isEditing.value" :model="resourceModel" :iri="iri" />
+            <TipTapHtmlEditor v-if="$cwa.admin.isEditing.value" :model="resourceModel" :iri="iri" field="html" />
             <div v-else ref="container" v-cwa-html="content" class="prose" />
           </article>
         </template>
@@ -192,7 +192,7 @@ questions:
         </script>
     answer:
       line: 3
-      fix: '    <TipTapHtmlEditor v-if="$cwa.admin.isEditing" :model="resourceModel" :iri="iri" />'
+      fix: '    <TipTapHtmlEditor v-if="$cwa.admin.isEditing" :model="resourceModel" :iri="iri" field="html" />'
       explanation: "`$cwa.admin.isEditing` is a plain boolean on a reactive object, not a ref. Reading `.value` on
         it gives `undefined`, so the check never sees edit mode."
     sources:
@@ -204,53 +204,10 @@ questions:
       - kind: docs
         page: /nuxt-module/component-helpers/rich-text-editor
         anchor: loading-an-editor-lazily
-        sectionHash: sha256:a90bace9db7c8229
+        sectionHash: sha256:478a395bbffc6741
         title: Rich-Text Editor › Loading an Editor Lazily
         block: 0
-        blockHash: sha256:fc7b4d926d603034
-    generator:
-      name: spot-the-mistake
-      ref: is-editing-value
-  - id: gen.mistake.is-editing-value.2
-    version: 2
-    status: live
-    level: intermediate
-    area: nuxt-module
-    tags:
-      - cwa-api
-      - admin
-    type: spot-the-mistake
-    family: mistake:is-editing-value
-    prompt: One line in this code is wrong. Click it.
-    why: Read `$cwa.admin.isEditing` with `.value` and your edit-only UI never appears, with no error to tell you
-      why.
-    code:
-      lang: vue
-      text: |-
-        <TipTapHtmlEditor
-          v-if="$cwa.admin.isEditing.value"
-          :model="resourceModel"
-          :iri="iri"
-          :config="{ h1: false, h2: false, underline: false, bulletList: false }"
-        />
-    answer:
-      line: 2
-      fix: '  v-if="$cwa.admin.isEditing"'
-      explanation: "`$cwa.admin.isEditing` is a plain boolean on a reactive object, not a ref. Reading `.value` on
-        it gives `undefined`, so the check never sees edit mode."
-    sources:
-      - kind: docs
-        page: /nuxt-module/cwa-layer/admin-panel
-        anchor: edit-mode
-        sectionHash: sha256:7f049620c201866b
-        title: Admin Panel Reference › Edit Mode
-      - kind: docs
-        page: /nuxt-module/component-helpers/rich-text-editor
-        anchor: choosing-the-editors-buttons
-        sectionHash: sha256:8613799c63afe3d4
-        title: Rich-Text Editor › Choosing the Editor's Buttons
-        block: 0
-        blockHash: sha256:8db892a9f7899e3c
+        blockHash: sha256:f71cbdff85c80458
     generator:
       name: spot-the-mistake
       ref: is-editing-value
@@ -290,7 +247,7 @@ questions:
       - kind: docs
         page: /nuxt-module/component-helpers/rich-text-editor
         anchor: typing-at-the-same-time
-        sectionHash: sha256:89101653984144dd
+        sectionHash: sha256:f114c1047a01b5ce
         title: Rich-Text Editor › Typing at the Same Time
         block: 0
         blockHash: sha256:c3adb4a218015a36
@@ -520,7 +477,7 @@ questions:
       name: spot-the-mistake
       ref: script-dollar-cwa
   - id: gen.mistake.script-dollar-cwa.3
-    version: 2
+    version: 3
     status: live
     level: beginner
     area: nuxt-module
@@ -537,8 +494,11 @@ questions:
         const cwa = $cwa
 
         const siteName = computed(() => cwa.siteConfig.config.siteName)
-        const isMaintenanceMode = computed(() => cwa.siteConfig.config.maintenanceModeEnabled)
-        const sitemapEnabled = computed(() => cwa.siteConfig.config.sitemapEnabled)
+
+        onMounted(async () => {
+            await cwa.siteConfig.loadConfig()
+            console.log(cwa.siteConfig.config.sitemapEnabled)
+        })
     answer:
       line: 1
       fix: const cwa = useCwa()
@@ -553,10 +513,10 @@ questions:
       - kind: docs
         page: /nuxt-module/configuration/site-config-and-seo
         anchor: accessing-site-config
-        sectionHash: sha256:215d8c27f98b85ef
+        sectionHash: sha256:2085be2a776745dc
         title: Site Config & SEO › Accessing Site Config
         block: 0
-        blockHash: sha256:7d90bce438918da9
+        blockHash: sha256:f40da593a4c3743f
     generator:
       name: spot-the-mistake
       ref: script-dollar-cwa
@@ -634,7 +594,7 @@ questions:
       - kind: docs
         page: /nuxt-module/building-your-ui/creating-page-templates
         anchor: dynamic-pages-accessing-page-data
-        sectionHash: sha256:1ad16d755073ee03
+        sectionHash: sha256:b7b7496761a054e3
         title: "Page Templates › Dynamic Pages: Accessing Page Data"
         block: 0
         blockHash: sha256:9e192dd721110c8e
@@ -684,7 +644,7 @@ questions:
       - kind: docs
         page: /nuxt-module/building-your-ui/creating-page-templates
         anchor: opening-page-settings-from-the-page
-        sectionHash: sha256:8af66b7bb2af15ff
+        sectionHash: sha256:0bd0a98ca36ab409
         title: Page Templates › Opening Page Settings From the Page
         block: 1
         blockHash: sha256:ea9d140202c8204e
@@ -2111,7 +2071,7 @@ questions:
       - kind: docs
         page: /nuxt-module/component-helpers/images-and-uploads
         anchor: display-component
-        sectionHash: sha256:459248b5c9ef6e93
+        sectionHash: sha256:4161acf9a27a733d
         title: Images & Media › Display Component
         block: 0
         blockHash: sha256:d169471af0dd0ea6
@@ -3469,7 +3429,7 @@ questions:
       - kind: docs
         page: /nuxt-module/building-your-ui/creating-components
         anchor: configuring-a-component
-        sectionHash: sha256:6d348eddd3d4498f
+        sectionHash: sha256:7bc9348a52adb85a
         title: Component Files › Configuring a Component
         block: 0
         blockHash: sha256:b8d4ba4b20cfafa6
@@ -4208,6 +4168,51 @@ questions:
     generator:
       name: spot-the-mistake
       ref: publish-group-name
+  - id: gen.mistake.is-editing-value.2
+    version: 2
+    status: retired
+    level: intermediate
+    area: nuxt-module
+    tags:
+      - cwa-api
+      - admin
+    family: mistake:is-editing-value
+    prompt: One line in this code is wrong. Click it.
+    why: Read `$cwa.admin.isEditing` with `.value` and your edit-only UI never appears, with no error to tell you
+      why.
+    sources:
+      - kind: docs
+        page: /nuxt-module/cwa-layer/admin-panel
+        anchor: edit-mode
+        sectionHash: sha256:7f049620c201866b
+        title: Admin Panel Reference › Edit Mode
+      - kind: docs
+        page: /nuxt-module/component-helpers/rich-text-editor
+        anchor: choosing-the-editors-buttons
+        sectionHash: sha256:8613799c63afe3d4
+        title: Rich-Text Editor › Choosing the Editor's Buttons
+        block: 0
+        blockHash: sha256:8db892a9f7899e3c
+    generator:
+      name: spot-the-mistake
+      ref: is-editing-value
+    type: spot-the-mistake
+    code:
+      lang: vue
+      text: |-
+        <TipTapHtmlEditor
+          v-if="$cwa.admin.isEditing.value"
+          :model="resourceModel"
+          :iri="iri"
+          :config="{ h1: false, h2: false, underline: false, bulletList: false }"
+        />
+    answer:
+      line: 2
+      fix: '  v-if="$cwa.admin.isEditing"'
+      explanation: "`$cwa.admin.isEditing` is a plain boolean on a reactive object, not a ref. Reading `.value` on
+        it gives `undefined`, so the check never sees edit mode."
+    retired:
+      reason: "stale-source: the source block is gone or no longer matches the catalogue entry"
   - id: gen.mistake.cwa-disabled-false.1
     version: 1
     status: retired

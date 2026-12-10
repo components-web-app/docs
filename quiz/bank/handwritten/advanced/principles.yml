@@ -172,7 +172,7 @@ questions:
         public update goes out. The signed-in view is sent privately on `?draft=1`, which only admins' cookies
         grant, whatever `secure_subscriptions` says.
     sources:
-      - { kind: docs, page: /api/real-time, anchor: secure-subscriptions, sectionHash: 'sha256:95fcade367482f0f', title: 'Real-Time Updates (Mercure) › Secure Subscriptions' }
+      - { kind: docs, page: /api/real-time, anchor: secure-subscriptions, sectionHash: 'sha256:18db9944630b61c4', title: 'Real-Time Updates (Mercure) › Secure Subscriptions' }
     author: llm-draft
 
   - id: api.orphans.delete-rescan
