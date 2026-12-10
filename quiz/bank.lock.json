@@ -2926,11 +2926,15 @@
     },
     "deploy.admin.password-warning": {
       "status": "live",
-      "version": 1,
+      "version": 2,
       "versions": {
         "1": {
           "fingerprint": "sha256:7c709e5964eec5bc",
           "docsCommit": "f1e07aec791e8244e4df03720af68fc29e9221c8"
+        },
+        "2": {
+          "fingerprint": "sha256:8ef34374ca876865",
+          "docsCommit": "a625fba562230cfa105bd9aa500051828716421d"
         }
       }
     },
@@ -3754,11 +3758,15 @@
     },
     "deploy.secrets.kept": {
       "status": "live",
-      "version": 1,
+      "version": 2,
       "versions": {
         "1": {
           "fingerprint": "sha256:733be0816428941a",
           "docsCommit": "1984a1d83320370662bb4776d633766972cc18e9"
+        },
+        "2": {
+          "fingerprint": "sha256:f832c7948ea480b9",
+          "docsCommit": "a625fba562230cfa105bd9aa500051828716421d"
         }
       }
     },
