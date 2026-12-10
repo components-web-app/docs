@@ -4,6 +4,10 @@ import '~/assets/css/night/all'
 
 definePageMeta({ colorMode: 'dark' })
 const page = await useNightPage('/about')
+// Talk to us goes to the contact form on /support when the site has one, else it emails us
+const { toForm } = useContactLinks()
+const heroLinks = computed(() => toForm(page.value.hero.links))
+const closingLinks = computed(() => toForm(page.value.closing.links))
 useSeoMeta({
   title: page.value.title,
   ogTitle: page.value.title,
@@ -27,7 +31,7 @@ defineOgImage('Docs.satori', {
         <p>{{ page.hero.description }}</p>
       </div>
       <div class="act">
-        <NightLinks :links="page.hero.links" />
+        <NightLinks :links="heroLinks" />
       </div>
     </NightTop>
 
@@ -101,7 +105,7 @@ defineOgImage('Docs.satori', {
           <p>{{ page.closing.text }}</p>
         </div>
         <div class="act">
-          <NightLinks :links="page.closing.links" />
+          <NightLinks :links="closingLinks" />
         </div>
       </div>
     </section>

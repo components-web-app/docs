@@ -7,11 +7,7 @@ import { CONTACT_TOPICS } from '#shared/contact/fields'
 
 definePageMeta({ colorMode: 'dark' })
 const page = await useNightPage('/support')
-const contactForm = useRuntimeConfig().public.contact.enabled
-
-type Link = { label: string, to: string, form?: string }
-/** A link with a `form` label goes to the form under that label, when there is one. */
-const toForm = (links: Link[]) => links.map(link => contactForm && link.form ? { label: link.form, to: '/support#contact' } : link)
+const { enabled: contactForm, toForm } = useContactLinks()
 const heroLinks = computed(() => toForm(page.value.hero.links))
 const closingLinks = computed(() => toForm(page.value.closing.links))
 const planLink = (plan: { name: string, to: string }) => ({

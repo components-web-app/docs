@@ -8,6 +8,7 @@ hero:
   links:
     - label: Talk to us
       to: mailto:hello@cwa.rocks?subject=Hello
+      form: Talk to us
     - label: Support plans
       to: /support
 story:
@@ -43,3 +44,4 @@ closing:
   links:
     - label: Email hello@cwa.rocks
       to: mailto:hello@cwa.rocks?subject=Hello
+      form: Send us a message
