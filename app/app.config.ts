@@ -105,6 +105,8 @@ export default defineAppConfig({
       }
     },
     prose: {
+      // vscode-icons has no `file-type-sh`, the name Nuxt UI guesses from a `.sh` file name
+      codeIcon: { sh: 'i-vscode-icons-file-type-shell' },
       p: { base: 'my-5 leading-(--cwa-leading) max-w-(--cwa-measure)' },
       ul: { base: 'my-5 ps-6 max-w-(--cwa-measure) marker:text-(--cwa-line-bold)' },
       ol: { base: 'my-5 ps-6 max-w-(--cwa-measure) marker:text-(--cwa-muted)' },
