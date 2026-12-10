@@ -599,7 +599,7 @@ questions:
     author: llm-draft
 
   - id: api.real-time.live-topic-object
-    version: 1
+    version: 2
     status: live
     level: advanced
     area: api
@@ -611,25 +611,26 @@ questions:
       to its author, you set `mercure_live_topic_security` to `"is_granted('ROLE_USER') and object.author ==
       user"`. Who receives its updates?
     why: >-
-      The grant is worked out when the subscriber cookie is made, with no record to check, so a per-record rule
-      silently sends nothing; scope by role instead.
+      The grant is decided when the subscriber cookie is made, with no record to check, so a rule that needs the
+      record never grants; scope by role instead.
     options:
       - { id: a, text: 'Each notice''s author, as the expression says' }
       - { id: b, text: 'Every signed-in user with `ROLE_USER`' }
       - { id: c, text: 'Users with the draft permission, as for CWA content' }
-      - { id: d, text: 'Nobody: an expression that uses `object` grants no one' }
+      - { id: d, text: 'Nobody, as the expression never grants' }
     answer:
       correct: d
       explanation: >-
-        The live topic security is checked when the cookie is made, so there's no record to check against: an
-        expression that uses `object` or `subject`, or fails to evaluate, grants nobody. A class that isn't CWA
-        content has no draft grant to fall back on.
+        The live topic security is decided when the cookie is made, with no record to check against. The
+        `object.author == user` part can't be decided, and with `and` the role alone can't grant, so it grants
+        nobody. (`is_granted('ROLE_USER') or object.author == user` would grant every `ROLE_USER` holder.) A class
+        that isn't CWA content has no draft grant to fall back on.
     sources:
-      - { kind: docs, page: /api/real-time, anchor: private-updates-on-the-live-topic, sectionHash: 'sha256:574d55faeb4a14ff', title: 'Real-Time Updates (Mercure) › Private updates on the live topic' }
+      - { kind: docs, page: /api/real-time, anchor: private-updates-on-the-live-topic, sectionHash: 'sha256:7a3ab3169204d610', title: 'Real-Time Updates (Mercure) › Private updates on the live topic' }
     author: llm-draft
 
   - id: api.real-time.secure-subscriptions-object
-    version: 1
+    version: 2
     status: live
     level: advanced
     area: api
@@ -637,27 +638,27 @@ questions:
     type: multiple-choice
     difficulty: 5
     prompt: >-
-      `mercure.secure_subscriptions` is on. A publishable component class has the security expression
-      `"is_granted('ROLE_CMS_EDITOR') and object.owner == user"`. Which signed-in users get its draft topics in
-      their subscriber cookie?
+      `mercure.secure_subscriptions` is on. A publishable component class keeps the default draft permission,
+      `ROLE_CMS_EDITOR`, and has the security expression `"is_granted('ROLE_MEMBER') and object.owner == user"`.
+      Which signed-in users get its draft topics in their subscriber cookie?
     why: >-
-      Secure subscriptions narrow by role, never by record, so a per-record rule needs another way to keep one
-      user's drafts from another.
+      The expression is decided without a record, so its role part still counts while its record part can't.
     options:
-      - { id: a, text: 'Users granted the class''s drafts, whoever owns each component' }
-      - { id: b, text: 'Users granted the class''s drafts who own at least one component' }
-      - { id: c, text: 'No one, as the expression can''t be checked without a component' }
-      - { id: d, text: 'Every signed-in user, as the expression is skipped' }
+      - { id: a, text: 'Editors who also hold `ROLE_MEMBER`, whoever owns each component' }
+      - { id: b, text: 'Editors who own at least one component, with or without `ROLE_MEMBER`' }
+      - { id: c, text: 'No one, as the expression can''t be decided without a component' }
+      - { id: d, text: 'Every editor with `ROLE_CMS_EDITOR`, as the expression is skipped' }
     answer:
       correct: a
       explanation: >-
-        `secure_subscriptions` checks each resource's own `security` when the cookie is issued. An expression
-        that references `object` can't be checked then, so the class's topics stay in the cookie of everyone
-        the draft grant allows. You can scope by role, not by record.
+        `secure_subscriptions` decides each resource's own `security` when the cookie is issued, without a
+        record. The `object.owner == user` part can't be decided, so `is_granted('ROLE_MEMBER')` decides: the
+        topics are left out for anyone without `ROLE_MEMBER`, and kept for every holder the draft grant allows.
+        You can scope by role, not by record.
       optionNotes:
-        d: The topics still need a grant first. `secure_subscriptions` only narrows the grants; it never adds one.
+        c: Only an expression that refuses outright leaves the topics out. One that depends on the record is left to the grants.
     sources:
-      - { kind: docs, page: /api/real-time, anchor: secure-subscriptions, sectionHash: 'sha256:e5a73e72a3be5b8b', title: 'Real-Time Updates (Mercure) › Secure Subscriptions' }
+      - { kind: docs, page: /api/real-time, anchor: secure-subscriptions, sectionHash: 'sha256:c0acf869c3005e4c', title: 'Real-Time Updates (Mercure) › Secure Subscriptions' }
     author: llm-draft
 
   - id: api.security.opt-out-without-security
@@ -745,7 +746,7 @@ questions:
         The bundle sends a resource's public and private updates as one `PublishMercureUpdatesMessage`, so they
         go out together and in order. Route it beside `Update`.
     sources:
-      - { kind: docs, page: /api/real-time, anchor: public-and-admin-updates, sectionHash: 'sha256:ceb94c66dfa02726', title: 'Real-Time Updates (Mercure) › Public and Admin Updates', block: 0, blockHash: 'sha256:487ba68dda04aa58' }
+      - { kind: docs, page: /api/real-time, anchor: public-and-admin-updates, sectionHash: 'sha256:2671e88767fc0c36', title: 'Real-Time Updates (Mercure) › Public and Admin Updates', block: 0, blockHash: 'sha256:487ba68dda04aa58' }
     author: llm-draft
 
   - id: api.symfony.compile-time-options

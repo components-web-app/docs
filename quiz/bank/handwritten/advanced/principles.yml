@@ -186,8 +186,8 @@ questions:
         a: '`secure_subscriptions` only narrows the grants. It never adds a topic to the cookie.'
         b: The draft permission grants the topics of CWA content, site config and publishable classes only.
     sources:
-      - { kind: docs, page: /api/real-time, anchor: secure-subscriptions, sectionHash: 'sha256:e5a73e72a3be5b8b', title: 'Real-Time Updates (Mercure) › Secure Subscriptions' }
-      - { kind: docs, page: /api/real-time, anchor: private-updates-of-your-own-resources, sectionHash: 'sha256:1e4ca80b4ae56e9b', title: 'Real-Time Updates (Mercure) › Private updates of your own resources' }
+      - { kind: docs, page: /api/real-time, anchor: secure-subscriptions, sectionHash: 'sha256:c0acf869c3005e4c', title: 'Real-Time Updates (Mercure) › Secure Subscriptions' }
+      - { kind: docs, page: /api/real-time, anchor: private-updates-of-your-own-resources, sectionHash: 'sha256:df5b0b19a2e0fdc3', title: 'Real-Time Updates (Mercure) › Private updates of your own resources' }
     author: llm-draft
 
   - id: api.orphans.delete-rescan
