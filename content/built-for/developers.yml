@@ -45,7 +45,7 @@ story:
       after: '<em>{n} lines</em>, and your component’s data is set up.'
     - title: Create the front-end
       text: <code>useCwaComponent</code> loads the sign’s data. In edit mode your client clicks the empty sign on <code>/cheeses</code> and types straight onto the page, then saves it as a draft.
-      after: Now your client can <em>type in it.</em>
+      after: '<em>{n} lines</em> to enable a full CMS.'
     - title: Ready for every product
       text: <code>defineCwaConfig</code> gives the Sign a name, icon and description in the Add dialog, and the text a new one starts with. The product page template’s component group allows only a Sign, so on Suluguni’s page that’s all your client can add.
       after: Now every product can <em>have a sign.</em>
