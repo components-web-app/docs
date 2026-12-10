@@ -268,10 +268,14 @@ test('developers - a step plays once when it comes in, then stays finished; its 
 
 test('developers - a step the page opens on shows finished', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 })
-  // Scrolled there before the story's script starts, as a reload there would be
-  await page.goto('/built-for/developers', { waitUntil: 'domcontentloaded' })
-  await reachStep(page, 3)
+  // Reloaded part-way down: the browser puts the page back where it was, and no step plays
+  await page.goto('/built-for/developers')
   await page.waitForLoadState('networkidle')
+  await reachStep(page, 3, -1.5)
+  await reachStep(page, 3)
+  await page.reload()
+  await page.waitForLoadState('networkidle')
+  expect(await page.evaluate(() => scrollY)).toBeGreaterThan(1000)
   await expect(page.locator('.ds-under')).toContainText('/_api/component/signs', { timeout: 1500 })
 })
 
@@ -330,7 +334,8 @@ test('developers - with reduced motion each step is shown finished', async ({ br
   await see.click()
   await expect(see).toHaveCount(0)
   await expect(page.getByRole('button', { name: 'Result', exact: true })).toHaveAttribute('aria-pressed', 'true')
-  await expect(page.locator('.ds-sign')).toContainText('Cheese, cut to order')
+  // Step 5's result is its recording, at its end with reduced motion
+  await expect(page.locator('.ds-clip')).toHaveAttribute('poster', /dev-inline-end\.webp$/)
   // Step 4 keeps its code in sight: the migration and the API's answer come in under the file
   await reachStep(page, 3)
   await expect(page.locator('.ds')).toHaveAttribute('data-screen', 'php')

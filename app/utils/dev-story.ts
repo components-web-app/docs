@@ -318,6 +318,12 @@ export function storyLines(samples: Record<string, { text: string }> | undefined
  * when (ms) the visitor's window comes in. A scene without a recording is drawn in HTML.
  */
 export const RECORDED: Partial<Record<'json' | 'inline' | 'add' | 'style' | 'publish', { file: string, seconds: number, visitorFile?: string, visitor?: number }>> = {
+  // /cheeses: the empty Sign is clicked, typed into and saved as a draft
+  inline: { file: 'dev-inline', seconds: 5.77 },
+  // /cheeses' signs group: + then Add to end; it ends on the Add dialog, the pointer on the Sign
+  add: { file: 'dev-add', seconds: 5.63 },
+  // Suluguni's sign: UI, Style, Chalkboard; it ends with the Style menu open again on Chalkboard
+  style: { file: 'dev-style', seconds: 9.8 },
   publish: { file: 'dev-publish-editor', seconds: 14, visitorFile: 'dev-publish-visitor', visitor: 8600 }
 }
 

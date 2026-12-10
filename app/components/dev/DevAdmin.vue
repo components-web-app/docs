@@ -35,12 +35,20 @@ const hand = computed(() => {
   const at = recorded.value?.visitor
   return at === undefined ? 0 : Math.min(1, Math.max(0, (props.t - at + 450) / 900))
 })
+/*
+ * A step shown finished from the start (reduced motion, a page opened past it) never loads its clip:
+ * the -end still is its poster. Once a clip has played it stays, and finishing seeks it to its end,
+ * so its last frame never gives way to a poster.
+ */
+const played = ref(false)
+const loads = computed(() => !still.value || played.value)
 // Each recording shows the step's moment: its time follows `t`, forwards or back
 watchEffect(() => {
   const take = recorded.value
-  if (!take || still.value) {
+  if (!take || !loads.value) {
     return
   }
+  played.value = true
   const time = Math.min(take.seconds - 0.05, Math.max(0, props.t / 1000))
   for (const video of videos.value ?? []) {
     if (Math.abs(video.currentTime - time) > 1 / 30) {
@@ -71,7 +79,8 @@ type Scene = {
 }
 
 // One site, Cheese & Co: /cheeses for the first, the Suluguni product page for the rest
-const product = computed(() => !['json', 'inline'].includes(props.step))
+// Steps 5 and 6 are on /cheeses (its signs group gives the real Add dialog); 7 and 8 on Suluguni's page
+const product = computed(() => !['json', 'inline', 'add'].includes(props.step))
 const page = computed(() => product.value
   ? { path: '/products/suluguni', title: 'Suluguni', description: 'Mild, salty and stretchy. The cheese that melts into khachapuri.' }
   : { path: '/cheeses', title: 'Our cheeses' })
@@ -203,8 +212,8 @@ onBeforeUnmount(() => observer?.disconnect())
               preload="auto"
               width="1280"
               height="800"
-              :src="still ? undefined : clip(`${who === 'visitor' ? recorded.visitorFile : recorded.file}.mp4`)"
-              :poster="clip(`${who === 'visitor' ? recorded.visitorFile : recorded.file}-${still ? 'end' : 'start'}.webp`)"
+              :src="!loads ? undefined : clip(`${who === 'visitor' ? recorded.visitorFile : recorded.file}.mp4`)"
+              :poster="clip(`${who === 'visitor' ? recorded.visitorFile : recorded.file}-${loads ? 'start' : 'end'}.webp`)"
             />
             <template v-else>
               <div

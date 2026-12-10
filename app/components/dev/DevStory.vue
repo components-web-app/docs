@@ -44,8 +44,8 @@ const reduced = ref(false)
 const clock = ref<number[]>(props.steps.map(() => 0))
 const done = ref<boolean[]>(props.steps.map(() => false))
 const screen = computed<Screen>(() => SCREENS[active.value] ?? 'term')
-// The result's window crossfades only when its page changes: /cheeses (step 5), then the Suluguni product page (steps 6 to 8)
-const scene = computed(() => result.value === 'inline' ? 'cheeses' : 'product')
+// The result's window crossfades only when its page changes: /cheeses (steps 5 and 6), then the Suluguni product page (steps 7 and 8)
+const scene = computed(() => result.value === 'inline' || result.value === 'add' ? 'cheeses' : 'product')
 const sample = (name: string) => props.samples[name]
 
 /*
@@ -395,8 +395,12 @@ const spans: ({ from: number, typing: number, seconds: number, after: number, go
  * and only then finds which step that is
  */
 let booting = true
+const READER = ['wheel', 'touchstart', 'keydown', 'pointerdown'] as const
 const scrolled = () => {
   booting = false
+  for (const type of [...READER, 'scroll']) {
+    removeEventListener(type, scrolled, { capture: true })
+  }
 }
 const ended = ref<boolean[]>(props.steps.map(() => false))
 const paused = ref<boolean[]>(props.steps.map(() => false))
@@ -611,12 +615,17 @@ onMounted(async () => {
       finish(index)
     }
   }
-  // Scrolls until the page has loaded and its fonts are in are the page's own (a restored position);
-  // the next one is the reader's
+  // The reader's hand on the wheel, screen, keys or scrollbar ends it at once
+  for (const type of READER) {
+    addEventListener(type, scrolled, { passive: true, capture: true })
+  }
+  // Opened at the top, once the page has loaded and its fonts are in, any scroll is the reader's (a
+  // script's too). Opened part-way down, only the reader's hand counts: the browser restores a reload's
+  // place without one. Caught on the way down, before the story's own scroll handling sees it
   const settled = document.readyState === 'complete' ? Promise.resolve() : new Promise(done => addEventListener('load', () => done(undefined), { once: true }))
   settled.then(() => document.fonts?.ready).then(() => requestAnimationFrame(() => requestAnimationFrame(() => {
-    if (!unmounted) {
-      addEventListener('scroll', scrolled, { passive: true, once: true })
+    if (!unmounted && booting && scrollY <= 8) {
+      addEventListener('scroll', scrolled, { passive: true, capture: true })
     }
   })))
   requestAnimationFrame(() => {
@@ -625,7 +634,7 @@ onMounted(async () => {
 })
 onBeforeUnmount(() => {
   unmounted = true
-  removeEventListener('scroll', scrolled)
+  scrolled()
   media?.revert()
   unwatch?.()
   popping?.kill()
