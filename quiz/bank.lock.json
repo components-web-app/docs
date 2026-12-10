@@ -3922,7 +3922,7 @@
     },
     "deploy.origin.query-allowlist": {
       "status": "live",
-      "version": 2,
+      "version": 3,
       "versions": {
         "1": {
           "fingerprint": "sha256:8d2c08559dc129f2",
@@ -3931,6 +3931,10 @@
         "2": {
           "fingerprint": "sha256:bf4508f672492f5f",
           "docsCommit": "f65104ac0970aedb4cebc20251242458be940444+dirty"
+        },
+        "3": {
+          "fingerprint": "sha256:c2971f1af6fe21f6",
+          "docsCommit": "1087385531412e3c976d3643135f01915059c69b"
         }
       }
     },
@@ -4420,7 +4424,7 @@
     },
     "gen.mistake.is-editing-value.1": {
       "status": "live",
-      "version": 2,
+      "version": 3,
       "versions": {
         "1": {
           "fingerprint": "sha256:f3eaa6ed8ef4c6bd",
@@ -4429,11 +4433,15 @@
         "2": {
           "fingerprint": "sha256:3340fc0514df690e",
           "docsCommit": "4fd8ae35a7b840e26a1fd46d6c9b49d570ff2cd2+dirty"
+        },
+        "3": {
+          "fingerprint": "sha256:d693cb00de989b72",
+          "docsCommit": "1087385531412e3c976d3643135f01915059c69b"
         }
       }
     },
     "gen.mistake.is-editing-value.2": {
-      "status": "live",
+      "status": "retired",
       "version": 2,
       "versions": {
         "1": {
@@ -4852,11 +4860,15 @@
     },
     "gen.mistake.script-dollar-cwa.3": {
       "status": "live",
-      "version": 2,
+      "version": 3,
       "versions": {
         "2": {
           "fingerprint": "sha256:1bd8a3d1ab72d6f8",
           "docsCommit": "52428f4f633480572077f2ac32607e2c801e37aa+dirty"
+        },
+        "3": {
+          "fingerprint": "sha256:a2c7c331b5dd843e",
+          "docsCommit": "1087385531412e3c976d3643135f01915059c69b"
         }
       }
     },
@@ -6680,11 +6692,15 @@
     },
     "nuxt.collection.query-change-page": {
       "status": "live",
-      "version": 1,
+      "version": 2,
       "versions": {
         "1": {
           "fingerprint": "sha256:880e1429fd215f9a",
           "docsCommit": "5a77f55ee091789ec3f314638209e92ca359558c"
+        },
+        "2": {
+          "fingerprint": "sha256:c1dcb4aa1286a19f",
+          "docsCommit": "1087385531412e3c976d3643135f01915059c69b"
         }
       }
     },
@@ -7030,11 +7046,15 @@
     },
     "nuxt.extend.hide-page-data-tab": {
       "status": "live",
-      "version": 1,
+      "version": 2,
       "versions": {
         "1": {
           "fingerprint": "sha256:8277836d80cb834b",
           "docsCommit": "769d52fc711ba88ab60e307dbb36a5585e71e99e"
+        },
+        "2": {
+          "fingerprint": "sha256:ec632ba49c566b56",
+          "docsCommit": "1087385531412e3c976d3643135f01915059c69b"
         }
       }
     },
