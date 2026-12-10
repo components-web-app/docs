@@ -55,6 +55,16 @@ export function firstSentence(text: string): string {
 
 const plain = (term: string) => term.replace(/`/g, '').toLowerCase()
 
+/** The same words in any order, such as "Page template" and "Template page". */
+const wordsKey = (term: string) => plain(term).split(/\s+/).sort().join(' ')
+
+/**
+ * Glossary questions stop at intermediate: naming a term from its definition is vocabulary, not the
+ * judgement advanced and expert questions test.
+ */
+const LEVEL_CAP = 'intermediate'
+const capLevel = (level: typeof LEVELS[number]) => LEVELS.indexOf(level) > LEVELS.indexOf(LEVEL_CAP) ? LEVEL_CAP : level
+
 export function generateGlossary(pages: Map<string, DocsPage>): GeneratedDraft[] {
   const catalogue = loadGlossaryCatalogue()
   const page = pages.get(GLOSSARY_PAGE)
@@ -79,13 +89,18 @@ export function generateGlossary(pages: Map<string, DocsPage>): GeneratedDraft[]
         .filter(t => t !== term && !catalogue.terms[t.title]?.exclude)
         .filter(t => !definition.toLowerCase().includes(plain(t.title)) && !plain(term.title).includes(plain(t.title)))
         .sort((a, b) => Math.abs(len(a) - len(term)) - Math.abs(len(b) - len(term)) || hash53(`${term.title}|${a.title}`) - hash53(`${term.title}|${b.title}`))
+        // Two wrong options with the same words ("Page template", "Template page") make the question a
+        // word puzzle: keep the first. As the right answer's partner, one of them is the point.
+        .filter((t, n, all) => all.findIndex(o => wordsKey(o.title) === wordsKey(t.title)) === n)
         .slice(0, 3)
       if (others.length < 3) continue
       const lengths = others.map(len).sort((a, b) => a - b)
       if (len(term) > 1.5 * lengths[1]) continue
       // Option ids follow a hashed order, so the right answer's id is spread over a to d.
       const ordered = [term, ...others].sort((a, b) => hash53(`order|${term.title}|${a.title}`) - hash53(`order|${term.title}|${b.title}`))
-      const options = ordered.map((t, n) => ({ id: 'abcd'[n], text: t.title }))
+      // Plain text for every option: a term in code formatting, such as `uiComponent`, stands out as the
+      // answer (or as the odd one out) when the others are words.
+      const options = ordered.map((t, n) => ({ id: 'abcd'[n], text: t.title.replace(/`/g, '') }))
       const correct = options[ordered.indexOf(term)].id
       out.push({
         ref: term.anchor,
@@ -93,7 +108,7 @@ export function generateGlossary(pages: Map<string, DocsPage>): GeneratedDraft[]
         anchor: term.anchor,
         block: -1,
         question: {
-          level: settings.level,
+          level: capLevel(settings.level),
           area: settings.area,
           tags: settings.tags,
           type: 'multiple-choice',

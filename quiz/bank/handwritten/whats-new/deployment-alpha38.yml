@@ -135,11 +135,12 @@ questions:
   - id: deploy.review.storage-path
     version: 2
     status: live
-    level: intermediate
+    level: advanced
     area: deployment
     tags: [deployment, uploads]
     type: multiple-choice
     difficulty: 3
+    family: storage-path-prefix
     prompt: >-
       App A shares a bucket with other apps, and its `GCLOUD_PATH_PREFIX` is `site-a/`. Stopping a review app
       normally deletes its uploads. As a backstop, you add a bucket lifecycle rule that deletes any of A's
@@ -167,7 +168,8 @@ questions:
 
   - id: deploy.review.lifecycle-age
     version: 1
-    status: live
+    status: retired
+    retired: { reason: "trivia: how a Cloud Storage lifecycle rule counts age, not CWA (quiz panel, 2026-12-10)" }
     level: advanced
     area: deployment
     tags: [deployment, uploads]
@@ -228,7 +230,7 @@ questions:
     author: llm-draft
 
   - id: deploy.k8s.warm-two-passes
-    version: 1
+    version: 2
     status: live
     level: advanced
     area: deployment
@@ -243,8 +245,8 @@ questions:
       server-side renders are fast.
     since: [{ repo: components-web-app, version: '2.0.0-alpha.38' }]
     options:
-      - { id: a, text: 'A `gzip` entry is served only once its `br` copy has been stored' }
-      - { id: b, text: 'The first pass warms only routes, and the second their components' }
+      - { id: a, text: 'A `gzip` entry is served once its `br` copy has been stored' }
+      - { id: b, text: 'The first pass warms the routes, and the second their components' }
       - { id: c, text: 'The cache keeps one entry per encoding, and browsers read the `br` ones' }
       - { id: d, text: 'The second pass refills entries the first pass''s own purge removed' }
     answer:

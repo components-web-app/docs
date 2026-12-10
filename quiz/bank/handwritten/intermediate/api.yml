@@ -135,32 +135,6 @@ questions:
       - { kind: docs, page: /api/routes, anchor: scheduling-and-taking-routes-offline, sectionHash: 'sha256:df7b93242f081550', title: 'Routes › Scheduling and Taking Routes Offline' }
     author: llm-draft
 
-  - id: api.routes.live-at-inheritance
-    version: 2
-    status: live
-    level: intermediate
-    area: api
-    tags: [routes]
-    type: multiple-choice
-    difficulty: 4
-    prompt: A parent route's `liveAt` (go-live date) is 1 November, still in the future. Its child route's own `liveAt` has already passed. When does the child route go live?
-    why: >-
-      If a page you set live still 404s for visitors, look at its parent routes: one that is scheduled or not
-      live holds it back.
-    options:
-      - { id: a, text: 'Now, from its own date' }
-      - { id: b, text: 'On 1 November, with its parent' }
-      - { id: c, text: Only once its own date is changed }
-      - { id: d, text: When an editor publishes the parent }
-    answer:
-      correct: b
-      explanation: >-
-        The effective date is the latest of the route's own `liveAt` and those of its routed ancestors, so a
-        scheduled parent holds back its whole subtree.
-    sources:
-      - { kind: docs, page: /api/routes, anchor: inheritance, sectionHash: 'sha256:b28ad3bd609d710b', title: 'Routes › Inheritance' }
-    author: llm-draft
-
   - id: api.routes.cascade-child-paths
     version: 2
     status: live
@@ -341,7 +315,7 @@ questions:
     author: llm-draft
 
   - id: api.real-time.draft-updates
-    version: 1
+    version: 2
     status: live
     level: intermediate
     area: api
@@ -355,8 +329,8 @@ questions:
     options:
       - { id: a, text: 'Everyone who has the page open, visitors too' }
       - { id: b, text: 'Signed-in users who may see drafts' }
-      - { id: c, text: 'Nobody: drafts are never sent in real time' }
-      - { id: d, text: 'Only the browser of the editor who saved it' }
+      - { id: c, text: 'Visitors whose open page already shows the component' }
+      - { id: d, text: 'The editor who saved it, in their other tabs' }
     answer:
       correct: b
       explanation: >-
@@ -364,4 +338,383 @@ questions:
         receive it. Visitors get the change once it is published.
     sources:
       - { kind: docs, page: /api/components/annotations/publishable, anchor: interaction-with-mercure, sectionHash: 'sha256:2117062c85a6c4a1', title: 'Publishable › Interaction with Mercure' }
+    author: llm-draft
+
+  - id: api.privacy.breach-check-sent
+    version: 1
+    status: live
+    level: intermediate
+    area: api
+    tags: [privacy, security]
+    type: multiple-choice
+    difficulty: 3
+    prompt: >-
+      The breached password check is on, as it is by default. A user sets a new password. What does the API
+      send to Have I Been Pwned?
+    why: >-
+      A privacy notice has to say what leaves the site. Here no password or full hash does, so the check is
+      safe to leave on.
+    options:
+      - { id: a, text: 'The first five characters of the password''s SHA-1 hash' }
+      - { id: b, text: 'The whole SHA-1 hash of the password, over HTTPS' }
+      - { id: c, text: 'The password, encrypted with the site''s `APP_SECRET`' }
+      - { id: d, text: 'A hash of the username and the password together' }
+    answer:
+      correct: a
+      explanation: >-
+        The bundle asks Have I Been Pwned's range API, which takes the first five characters of the SHA-1 hash
+        and answers with the hashes that share them, with padding requested. The API compares the rest itself,
+        so the password and the rest of the hash never leave the server.
+    sources:
+      - { kind: docs, page: /api/users/passwords-and-sign-in-limits, anchor: the-breached-password-check, sectionHash: 'sha256:242b94746f2baa9d', title: 'Passwords and Sign-In Limits › The breached password check' }
+      - { kind: docs, page: /deployment/privacy-facts, anchor: what-leaves-the-site, sectionHash: 'sha256:25039a76d3af1d7b', title: 'Privacy Facts › What Leaves the Site' }
+    author: llm-draft
+
+  - id: api.privacy.change-history-retention
+    version: 1
+    status: live
+    level: intermediate
+    area: api
+    tags: [privacy]
+    type: multiple-choice
+    difficulty: 3
+    prompt: >-
+      A site runs the bundle with its default change history settings. How long is an editor's content change
+      kept in the change history, and what removes it?
+    why: >-
+      Content history holds who changed what, so a privacy notice must give its retention, and it only holds
+      if the purge command is scheduled.
+    options:
+      - { id: a, text: '30 days, once `purge-change-history` is scheduled to run daily' }
+      - { id: b, text: '365 days, like the audit log, removed by `purge-audit-log`' }
+      - { id: c, text: '30 days, removed by the bundle on the next `PATCH`' }
+      - { id: d, text: 'Until the editor''s account is deleted with `POST /me/delete`' }
+    answer:
+      correct: a
+      explanation: >-
+        `change_history.max_age_days` is 30 by default (1 to 60). `silverback:api-components:purge-change-history`
+        deletes older entries, but the bundle never runs it on its own: schedule it daily. The template does, on
+        production. Deleting an account keeps its edits, under a pseudonym.
+    sources:
+      - { kind: docs, page: /api/console-commands, anchor: purge-change-history, sectionHash: 'sha256:b8e04a351973d59b', title: 'Console Commands › purge-change-history' }
+      - { kind: docs, page: /deployment/privacy-facts, anchor: the-change-history, sectionHash: 'sha256:5f520f755b2437f0', title: 'Privacy Facts › The Change History' }
+    author: llm-draft
+
+  - id: api.privacy.deleted-user-change-history
+    version: 1
+    status: live
+    level: intermediate
+    area: api
+    tags: [privacy, security]
+    type: multiple-choice
+    difficulty: 3
+    prompt: >-
+      An editor's account is deleted. They made content edits last week, which are in the change history.
+      What happens to those entries?
+    why: >-
+      Deleting a person doesn't undo or lose their work: you can still restore content they changed, and the
+      history no longer names them.
+    options:
+      - { id: a, text: 'They''re deleted with the account, so a `restore` can''t bring them back' }
+      - { id: b, text: 'They''re kept, under a `deleted-user-…` pseudonym, and still restorable' }
+      - { id: c, text: 'They''re kept under the editor''s `username` until the 30-day purge' }
+      - { id: d, text: 'They''re kept, but their `before` and `after` snapshots are cleared' }
+    answer:
+      correct: b
+      explanation: >-
+        The change history keeps every edit. The link to the user is cleared, the recorded username becomes the
+        same pseudonym their audit log entries get, and the content stays restorable. Forgetting the user also
+        clears values in the snapshots that equal one of their names.
+    sources:
+      - { kind: docs, page: /api/users/deleting-and-forgetting-users, anchor: what-deleting-a-user-does, sectionHash: 'sha256:7dd56d79a7017384', title: 'Deleting and Forgetting Users › What Deleting a User Does' }
+    author: llm-draft
+
+  - id: api.roles.assign-higher-role
+    version: 1
+    status: live
+    level: intermediate
+    area: api
+    tags: [security]
+    type: multiple-choice
+    difficulty: 3
+    prompt: >-
+      A user admin, whose only admin role is `ROLE_USER_ADMIN`, edits a plain `ROLE_USER` account and adds
+      `ROLE_SUPER_ADMIN` to its `roles`. What does the API answer?
+    why: >-
+      A user admin can't hand out more power than they hold, so a support team can manage accounts without
+      being able to create a super admin.
+    options:
+      - { id: a, text: 'A `422` on `roles`: "You may not assign the role(s) ROLE_SUPER_ADMIN."' }
+      - { id: b, text: 'A `200`, with `ROLE_SUPER_ADMIN` dropped from `roles`' }
+      - { id: c, text: 'A `403`, as the account outranks a user admin once it''s saved' }
+      - { id: d, text: 'A `200`, and the change waits for a super admin to approve it' }
+    answer:
+      correct: a
+      explanation: >-
+        A caller can only add a role they reach themselves; any other is a `422` on `roles`. Removing a role
+        isn't checked, and nor is a change made with no one signed in, such as `user:create` or a fixture load.
+    sources:
+      - { kind: docs, page: /api/users/admin-roles, anchor: assigning-roles, sectionHash: 'sha256:b6b1eb3e4a370aaf', title: 'Admin Roles › Assigning Roles' }
+    author: llm-draft
+
+  - id: api.security.component-collection-read
+    version: 1
+    status: live
+    level: intermediate
+    area: api
+    tags: [security, from-symfony]
+    type: multiple-choice
+    difficulty: 3
+    prompt: >-
+      A `Testimonial` component class uses API Platform's default operations. An anonymous visitor's browser
+      requests `GET /_api/component/testimonials`. What happens?
+    why: >-
+      A component list would show drafts and components no live page uses, so it's closed by default; open one
+      class's list on purpose if a page needs it.
+    options:
+      - { id: a, text: 'A public list of every published testimonial' }
+      - { id: b, text: 'A list of the testimonials on live pages' }
+      - { id: c, text: 'It''s refused: the list needs the draft permission' }
+      - { id: d, text: 'An empty list, as visitors read components by IRI' }
+    answer:
+      correct: c
+      explanation: >-
+        `GET` on a component class's collection needs the draft permission, like writing drafts, and is
+        `private, no-store`. Reading one component by its IRI is unaffected. To make one class's list public, set
+        the `publishable_permission` extra property to `false` on its `GetCollection`.
+    sources:
+      - { kind: docs, page: /api/users/access-control, anchor: lists-count-only-what-you-may-read, sectionHash: 'sha256:e70cbe98240ce25a', title: 'Access Control › Lists Count Only What You May Read' }
+    author: llm-draft
+
+  - id: api.symfony.operations-replace-defaults
+    version: 1
+    status: live
+    level: intermediate
+    area: api
+    tags: [from-symfony, on-call]
+    type: multiple-choice
+    difficulty: 3
+    prompt: >-
+      To make the `Testimonial` list public, a developer adds `#[GetCollection(extraProperties:
+      [ContentWriteSecurityResourceMetadataCollectionFactory::OPT_OUT_EXTRA_PROPERTY => false])]` beside
+      `#[ApiResource]`. After the deploy, the admin can't load or save a single testimonial. Why?
+    why: >-
+      A missing `Get` or `Patch` after adding one operation looks like a permissions bug, but it's API Platform
+      dropping the defaults.
+    options:
+      - { id: a, text: 'Declaring an operation replaces API Platform''s defaults, so `Get` and `Patch` are gone' }
+      - { id: b, text: 'The opt-out applies to every operation of the class, so they lost their security' }
+      - { id: c, text: 'A public list makes the bundle mark each item response `private, no-store`' }
+      - { id: d, text: 'The admin reads testimonials through the list, which is now cached for visitors' }
+    answer:
+      correct: a
+      explanation: >-
+        As anywhere in API Platform, declaring `#[GetCollection]` replaces the default operations. List every
+        operation the class needs (`Get`, `Post`, `Patch`, `Delete` and so on) beside it.
+      optionNotes:
+        b: The extra property on `GetCollection` opts out that operation only.
+    sources:
+      - { kind: docs, page: /api/users/access-control, anchor: lists-count-only-what-you-may-read, sectionHash: 'sha256:e70cbe98240ce25a', title: 'Access Control › Lists Count Only What You May Read' }
+    author: llm-draft
+
+  - id: api.symfony.decorate-not-extend
+    version: 1
+    status: live
+    level: intermediate
+    area: api
+    tags: [from-symfony]
+    type: multiple-choice
+    difficulty: 3
+    prompt: >-
+      You want to change how one of the bundle's normalizers writes its output. It isn't one of the classes the
+      bundle lists to extend. What's the supported way?
+    why: >-
+      The bundle's wiring is `final` or `@internal` and can change in any release, so code that extends it
+      breaks on an update; a decorator keeps working.
+    options:
+      - { id: a, text: 'Extend its class and alias the service id to yours' }
+      - { id: b, text: 'Decorate its service id with `#[AsDecorator]`' }
+      - { id: c, text: 'Copy the class into `src/` under the bundle''s namespace' }
+      - { id: d, text: 'Patch the class in `vendor/` with a Composer patch' }
+    answer:
+      correct: b
+      explanation: >-
+        Its commands, listeners, normalizers, providers, processors and metadata factories are `final` or
+        `@internal`. Decorate the service id with a class of your own that calls the inner service for
+        everything you don't change. `bin/console debug:container silverback` lists the ids.
+    sources:
+      - { kind: docs, page: /api/extension-points, anchor: changing-anything-else, sectionHash: 'sha256:0ec1216cecccd175', title: 'Extension Points › Changing Anything Else' }
+      - { kind: docs, page: /api/extension-points, anchor: what-you-can-build-on, sectionHash: 'sha256:94f21bd489e14509', title: 'Extension Points › What You Can Build On' }
+    author: llm-draft
+
+  - id: api.symfony.user-put
+    version: 1
+    status: live
+    level: intermediate
+    area: api
+    tags: [from-symfony, auth]
+    type: multiple-choice
+    difficulty: 3
+    prompt: >-
+      Your `api_platform` config sets `standard_put: true` as the default. A client sends `PUT` to a user with
+      only `emailAddress` in the body. What happens to the user's password hash and roles?
+    why: >-
+      A full-replace `PUT` on a user could wipe a password or roles by leaving them out, so the bundle never
+      lets it.
+    options:
+      - { id: a, text: 'They''re cleared, as a standard `PUT` replaces the whole user' }
+      - { id: b, text: 'The request is a `422`, as a `PUT` must send every field' }
+      - { id: c, text: 'They keep their stored values, as a user `PUT` merges' }
+      - { id: d, text: 'The request is a `405`, as users accept `PATCH` alone' }
+    answer:
+      correct: c
+      explanation: >-
+        The bundle sets `standard_put: false` on every `Put` operation of an `AbstractUser` resource, overriding
+        your default and the operation's own setting. `PUT` and `PATCH` both change only the fields in the body.
+    sources:
+      - { kind: docs, page: /api/users/authentication, anchor: updating-a-user, sectionHash: 'sha256:d971931108e71034', title: 'API Authentication › Updating a User' }
+    author: llm-draft
+
+  - id: api.symfony.makers-need-maker-bundle
+    version: 1
+    status: live
+    level: intermediate
+    area: api
+    tags: [from-symfony, on-call]
+    type: multiple-choice
+    difficulty: 2
+    prompt: >-
+      In the production API container, `bin/console make:api-component` answers `There are no commands defined
+      in the "make" namespace.` It works locally. Why?
+    why: >-
+      Generate components in development and commit the files; production images leave dev dependencies out.
+    options:
+      - { id: a, text: 'The bundle registers its makers only when MakerBundle is installed' }
+      - { id: b, text: 'Maker commands need `APP_DEBUG=1`, which production turns off' }
+      - { id: c, text: 'The command is called `silverback:make:api-component` in production' }
+      - { id: d, text: 'The cache was warmed before the bundle was enabled' }
+    answer:
+      correct: a
+      explanation: >-
+        The `make:` commands use Symfony MakerBundle and are only registered when it's installed, which is a dev
+        dependency in most projects. Run them where the dev dependencies are, then commit what they write.
+    sources:
+      - { kind: docs, page: /api/console-commands, anchor: maker-commands, sectionHash: 'sha256:62683011f614d9c0', title: 'Console Commands › Maker Commands' }
+    author: llm-draft
+
+  - id: api.symfony.graphql
+    version: 1
+    status: live
+    level: intermediate
+    area: api
+    tags: [from-symfony, on-call]
+    type: multiple-choice
+    difficulty: 3
+    prompt: >-
+      You add a package that depends on `webonyx/graphql-php`. Now the API's container fails to compile. You
+      don't use GraphQL. What's the fix?
+    why: >-
+      API Platform turns GraphQL on by itself when the library is present, and the bundle's rules only cover
+      HTTP operations, so it refuses to compile rather than leave GraphQL unguarded.
+    options:
+      - { id: a, text: 'Set `api_platform.graphql.enabled: false`' }
+      - { id: b, text: 'Add `graphql` to the bundle''s `enabled_components`' }
+      - { id: c, text: 'Give every resource a `graphQlOperations` list' }
+      - { id: d, text: 'Run `cache:clear` so API Platform finds the schema' }
+    answer:
+      correct: a
+      explanation: >-
+        GraphQL isn't supported, because the bundle's rules apply to API Platform's HTTP operations only. Turn
+        GraphQL off in `api_platform.yaml` when something else needs the package.
+    sources:
+      - { kind: docs, page: /api/bundle-setup, anchor: prerequisites, sectionHash: 'sha256:43b78a06ba4ae694', title: 'Bundle Setup › Prerequisites' }
+    author: llm-draft
+
+  - id: api.symfony.access-control-first
+    version: 1
+    status: live
+    level: intermediate
+    area: api
+    tags: [from-symfony, security, on-call]
+    type: multiple-choice
+    difficulty: 3
+    prompt: >-
+      In the template, a `Comment` component's `Post` is opted out with `publishable_permission: false` and
+      `security: "is_granted('PUBLIC_ACCESS')"`. Anonymous visitors still get a `401` when they post. Why?
+    why: >-
+      Symfony's `access_control` runs before API Platform, so a resource opened in PHP can still be closed by a
+      path rule in `security.yaml`.
+    options:
+      - { id: a, text: 'The opt-out needs `ROLE_USER` in the expression to take effect' }
+      - { id: b, text: 'The template''s `access_control` requires a signed-in user for every `POST`' }
+      - { id: c, text: 'The bundle adds the publish permission back to every component `POST`' }
+      - { id: d, text: 'Anonymous writes need the API''s CORS settings to allow `POST`' }
+    answer:
+      correct: b
+      explanation: >-
+        The template's `security.yaml` has `{ path: ^/, roles: IS_AUTHENTICATED_FULLY, methods: [POST, PUT,
+        PATCH, DELETE] }`, checked before API Platform runs. Add an `access_control` rule for the comment path
+        above it, as the template does for form submissions.
+    sources:
+      - { kind: docs, page: /api/users/non-admin-users, anchor: your-access-rules-still-run-first, sectionHash: 'sha256:6ce1c7399a1dc259', title: 'Sites with Non-Admin Users › Your Access Rules Still Run First' }
+      - { kind: docs, page: /api/users/non-admin-users, anchor: opening-a-resource-to-signed-in-users, sectionHash: 'sha256:23948c34187b8f07', title: 'Sites with Non-Admin Users › Opening a Resource to Signed-In Users' }
+    author: llm-draft
+
+  - id: api.symfony.security-adds-to-permission
+    version: 1
+    status: live
+    level: intermediate
+    area: api
+    tags: [from-symfony, security]
+    type: multiple-choice
+    difficulty: 3
+    prompt: >-
+      A component class gives its `Patch` operation `security: "is_granted('ROLE_USER')"`, with no extra
+      properties. A signed-in user with `ROLE_USER` and no admin role sends a `PATCH`. What happens?
+    why: >-
+      An operation's `security` can only narrow who edits CWA content, so giving one never opens an editor's
+      write to members by accident.
+    options:
+      - { id: a, text: 'It''s saved, as the operation''s own `security` replaces the bundle''s' }
+      - { id: b, text: 'It''s a `403`: the caller needs the publish permission and the expression' }
+      - { id: c, text: 'It''s saved as a draft, for an editor to publish' }
+      - { id: d, text: 'It''s a `401`, as `ROLE_USER` isn''t a signed-in role' }
+    answer:
+      correct: b
+      explanation: >-
+        When an operation has its own `security`, the bundle combines the two: the caller must pass the draft or
+        publish permission and the expression. Only `publishable_permission: false` lets the operation's own
+        `security` apply alone.
+    sources:
+      - { kind: docs, page: /api/users/non-admin-users, anchor: an-operations-own-security-adds-to-the-permission, sectionHash: 'sha256:cc01a7a40a562877', title: 'Sites with Non-Admin Users › An Operation''s Own security Adds to the Permission' }
+    author: llm-draft
+
+  - id: api.cache.flush-502
+    version: 1
+    status: live
+    level: intermediate
+    area: api
+    tags: [http-caching, on-call]
+    type: multiple-choice
+    difficulty: 3
+    prompt: >-
+      An admin clicks **Purge all cached data** and the request to `POST /_/http_cache/purge` comes back
+      `502`. What does that tell you?
+    why: >-
+      The status tells you whether to look at the cache or at the configuration: a `502` is the cache, a `501`
+      is a site with no purger set up.
+    options:
+      - { id: a, text: 'The cache refused the flush or couldn''t be reached' }
+      - { id: b, text: 'The purger isn''t Souin, or no invalidation URL is set' }
+      - { id: c, text: 'The admin lacks `ROLE_CMS_ADMIN` for the flush' }
+      - { id: d, text: 'The flush worked, but the warm after it failed' }
+    answer:
+      correct: a
+      explanation: >-
+        A `502` means the cache refused the flush or couldn't be reached; the command exits `1` in the same case.
+        A purger that isn't Souin, or no invalidation URL, is a `501`. Fix the cache and flush again.
+      optionNotes:
+        b: That's a `501`, and the command exits `0`, saying it flushed nothing.
+    sources:
+      - { kind: docs, page: /api/http-caching, anchor: flushing-the-whole-http-cache, sectionHash: 'sha256:237107efa003b598', title: 'HTTP Caching › Flushing the Whole HTTP Cache' }
     author: llm-draft

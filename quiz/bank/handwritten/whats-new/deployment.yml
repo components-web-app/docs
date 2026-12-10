@@ -68,11 +68,11 @@ questions:
     author: llm-draft
 
   - id: deploy.k8s.api-logs
-    version: 2
+    version: 3
     status: live
-    level: intermediate
+    level: beginner
     area: deployment
-    tags: [kubernetes]
+    tags: [kubernetes, on-call]
     type: multiple-choice
     difficulty: 2
     prompt: >-
@@ -85,7 +85,7 @@ questions:
     options:
       - { id: a, text: 'With `kubectl logs`, or the cluster''s log explorer' }
       - { id: b, text: 'In `var/log/prod.log` inside the php container' }
-      - { id: c, text: 'In the admin panel''s settings, under Logs' }
+      - { id: c, text: 'In the deploy job''s log in your CI' }
       - { id: d, text: 'In the ingress controller''s access log' }
     answer:
       correct: a
@@ -97,92 +97,95 @@ questions:
     author: llm-draft
 
   - id: deploy.k8s.error-mail-sender
-    version: 2
+    version: 3
     status: live
     level: advanced
     area: deployment
-    tags: [kubernetes, deployment]
+    tags: [kubernetes, deployment, on-call]
     type: multiple-choice
     difficulty: 4
     prompt: >-
-      To be emailed when the API fails, you set the CI variable `CWA_API_ERROR_MAIL_TO` and a working
-      `MAILER_DSN`. After the deploy, the API returns its first `500`, and no email arrives. What is the likely
-      cause?
+      On Kubernetes, you set `CWA_API_ERROR_MAIL_TO` and a working `MAILER_DSN`, but no `MAILER_EMAIL`. After
+      the deploy, the API returns its first `500`. What happens?
     why: >-
       The error mail fails silently, so without a sender you never hear about the API's `5xx` errors. Set
       `MAILER_EMAIL` with the other two variables.
     since: [{ repo: components-web-app, version: '2.0.0-alpha.34' }]
     options:
-      - { id: a, text: 'Only uncaught exceptions send it, not a `500`' }
-      - { id: b, text: '`MAILER_EMAIL` is unset, so it has no sender' }
-      - { id: c, text: 'The CI variable must be named `ERROR_MAIL_TO`' }
-      - { id: d, text: 'Errors are collected and mailed once an hour' }
+      - { id: a, text: 'No email goes, and nothing in the log says why' }
+      - { id: b, text: 'An email goes from the DSN''s own username' }
+      - { id: c, text: 'The log gets a line saying the mail had no sender' }
+      - { id: d, text: 'The errors are mailed together once an hour' }
     answer:
-      correct: b
+      correct: a
       explanation: >-
-        The mail is sent from `MAILER_EMAIL`, and with none set nothing is sent. A mail that can't be sent is
-        dropped without an error, so the log is the reliable record.
+        The mail is sent from `MAILER_EMAIL`, so with none set nothing is sent, and a mail that can't be sent is
+        dropped without an error. The log still has the failing request's lines, so it's the reliable record.
       optionNotes:
-        c: php reads it as `ERROR_MAIL_TO`, but the CI variable is `CWA_API_ERROR_MAIL_TO`.
         d: It sends one email per unique error per hour, so the first one goes at once.
     sources:
       - { kind: docs, page: /deployment/kubernetes, anchor: error-mail, sectionHash: 'sha256:fbaa2d603d255ea9', title: 'Kubernetes & Helm › Error mail' }
+      - { kind: docs, page: /deployment/troubleshooting, anchor: no-error-mail-arrives, sectionHash: 'sha256:2a58675eb5108fcc', title: 'Troubleshooting › No error mail arrives' }
     author: llm-draft
 
   - id: deploy.browser-tests.turning-on
-    version: 1
+    version: 2
     status: live
-    level: beginner
+    level: intermediate
     area: deployment
     tags: [deployment]
     type: multiple-choice
     difficulty: 2
-    prompt: You want the template's Playwright browser tests to run in your pipeline. What do you do?
+    prompt: >-
+      You set the CI variable `CWA_CI_E2E_ENABLED` to `"true"` on a GitLab project. What changes in its
+      pipelines?
     why: >-
       Once they're on, a build that breaks logging in or publishing never reaches a site, and every deploy waits
       for the run.
     since: [{ repo: components-web-app, version: '2.0.0-alpha.34' }]
     options:
-      - { id: a, text: 'Nothing, because they run in the test stage by default' }
-      - { id: b, text: 'Add a `browser tests` job to your own CI file' }
-      - { id: c, text: 'Set the CI variable `CWA_CI_TEST_DISABLED` to `"false"`' }
-      - { id: d, text: 'Set the CI variable `CWA_CI_E2E_ENABLED` to `"true"`' }
+      - { id: a, text: 'A browser tests job runs after the builds, and the deploy jobs wait for it' }
+      - { id: b, text: 'The tests run against production after it deploys, and a failure rolls it back' }
+      - { id: c, text: 'The tests run beside the deploys, and a failure only turns the pipeline orange' }
+      - { id: d, text: 'The tests run once a night against staging, outside the deploy pipelines' }
     answer:
-      correct: d
+      correct: a
       explanation: >-
-        The browser tests are opt-in, and nothing runs until `CWA_CI_E2E_ENABLED` is `"true"`. Then review,
-        staging, canary and production wait for them, and a failed run stops those deploys.
+        The `browser tests` job runs in the test stage after `build api` and `build app`. The review, staging,
+        canary and production jobs `needs:` it, so a failed run stops them. Nothing runs until the variable is
+        `"true"`, and `CWA_CI_TEST_DISABLED="true"` skips them with the other tests.
     sources:
       - { kind: docs, page: /deployment/browser-tests, anchor: turning-them-on, sectionHash: 'sha256:6894c1579fbbbb7a', title: 'Browser Tests › Turning them on' }
     author: llm-draft
 
   - id: deploy.browser-tests.hidden-server-error
-    version: 1
+    version: 2
     status: live
     level: advanced
     area: deployment
-    tags: [deployment]
+    tags: [deployment, on-call]
     type: multiple-choice
     difficulty: 4
     prompt: >-
-      With browser tests on, a run fails although every test's assertions passed. The API had answered one request
-      with a `500` that the page hid. How did the run catch it?
+      A browser tests run fails with `The API answered with a server error during the run`, though every test
+      passed. What do you look at first?
     why: >-
-      A failed run with green tests points at a server error the UI swallowed. Look in the php log for the failing
-      request, not in the tests.
+      A failed run with green tests points at a server error the UI swallowed, which a visitor would hit too.
     since: [{ repo: components-web-app, version: '2.0.0-alpha.34' }]
     options:
-      - { id: a, text: 'Playwright fails a test on any `5xx` response' }
-      - { id: b, text: 'The JUnit report counts the `500` as a failure' }
-      - { id: c, text: 'The API sent an error mail, which fails the run' }
-      - { id: d, text: '`check-all-ran.mjs` found the failed request' }
+      - { id: a, text: 'The php log the job prints, for the request that got a `5xx`' }
+      - { id: b, text: 'The Playwright report''s screenshots of the failed tests' }
+      - { id: c, text: 'The `--grep` filter, which may have left a test out' }
+      - { id: d, text: 'The JUnit report, for the test that counted the `500`' }
     answer:
-      correct: c
+      correct: a
       explanation: >-
-        The test stack catches every email in Mailpit. A run fails when the API sent an error mail, which it does
-        for a `5xx` the UI may have hidden. An API write that gets a `405`, `406` or `415` fails it too.
+        The test stack catches every email in Mailpit, and the run fails when the API sent an error mail, which
+        it does for a `5xx` the UI may have hidden. Find the request in the php log the job prints, or keep the
+        stack with `E2E_KEEP_STACK=true` and read its log.
       optionNotes:
-        d: '`check-all-ran.mjs` fails a run when a listed test was skipped or didn''t run.'
+        c: A skipped or filtered-out test fails the run with `Not every test ran and passed` instead.
     sources:
+      - { kind: docs, page: /deployment/troubleshooting, anchor: the-browser-tests-fail-with-the-api-answered-with-a-server-error-during-the-run, sectionHash: 'sha256:091b2b3c1422fa0b', title: 'Troubleshooting › The browser tests fail with The API answered with a server error during the run' }
       - { kind: docs, page: /deployment/browser-tests, anchor: what-they-check, sectionHash: 'sha256:58eb6cc1d0cd8cca', title: 'Browser Tests › What they check' }
     author: llm-draft

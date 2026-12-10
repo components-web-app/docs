@@ -180,3 +180,86 @@ questions:
       - { kind: docs, page: /nuxt-module/composables/component/use-cwa-component, anchor: style-variants, sectionHash: 'sha256:56a62308d341ff56', title: 'useCwaComponent › Style Variants' }
       - { kind: docs, page: /api/components/creating-components, anchor: what-abstractcomponent-gives-you, sectionHash: 'sha256:0d66b1a463ed2bc6', title: 'Creating Components › What AbstractComponent Gives You' }
     author: llm-draft
+
+  - id: nuxt.admin.new-component-draft
+    version: 1
+    status: live
+    level: beginner
+    area: nuxt-module
+    tags: [admin, draft-and-publish]
+    type: multiple-choice
+    difficulty: 2
+    prompt: >-
+      An editor adds a Quote to a page, fills in its tabs and clicks **+ Draft**. They don't click **Publish
+      now**. A visitor opens the page. What does the visitor see where the Quote was added?
+    options:
+      - { id: a, text: 'The Quote, because it was saved' }
+      - { id: b, text: 'No Quote: it''s a draft until it''s published' }
+      - { id: c, text: 'The Quote, greyed out with a Draft label' }
+      - { id: d, text: 'An error, until the Quote is published' }
+    answer:
+      correct: b
+      explanation: >-
+        **+ Draft** saves the component as a draft. Changes in the admin apply to the draft, and visitors see a
+        component once an editor clicks **Publish now**. The rest of the page shows as usual.
+    sources:
+      - { kind: docs, page: /core-concepts/admin-panel, anchor: adding-a-component, sectionHash: 'sha256:1f351f6650fb73f7', title: 'The Admin Panel › Adding a Component' }
+      - { kind: docs, page: /core-concepts/admin-panel, anchor: the-manager-panel, sectionHash: 'sha256:a18a98a5e63aae13', title: 'The Admin Panel › The Manager Panel' }
+    author: llm-draft
+
+  - id: nuxt.styling.global-element
+    version: 1
+    status: live
+    level: beginner
+    area: nuxt-module
+    family: styling-global-elements
+    tags: [admin, layouts-and-pages]
+    type: multiple-choice
+    difficulty: 2
+    prompt: >-
+      Your site's global stylesheet has `h2 { font-size: 3rem; color: hotpink; }`, with no class or layer around
+      it. An editor signs in and opens the admin. What else does the rule change?
+    options:
+      - { id: a, text: 'The admin''s own `h2` headings, which turn big and pink' }
+      - { id: b, text: 'The `h2` headings on visitors'' pages, and those alone' }
+      - { id: c, text: 'The headings in admin tabs, which use a shadow DOM' }
+      - { id: d, text: 'The text of stored rich text, rewritten on save' }
+    answer:
+      correct: a
+      explanation: >-
+        The admin renders inside your app's page, and its styles sit in a cascade layer, which loses to an
+        unlayered rule. So a bare element selector restyles the admin too. Scope global element styles to a
+        wrapper or `.prose`, or put them in a `@layer` of your own.
+      optionNotes:
+        c: The admin doesn't use a shadow DOM. It's in the same page as your styles.
+    sources:
+      - { kind: docs, page: /nuxt-module/cwa-layer/styling, anchor: the-one-gotcha-unscoped-global-element-styles, sectionHash: 'sha256:351853e57a06f962', title: 'Styling & CSS Isolation › The one gotcha: unscoped global element styles' }
+    author: llm-draft
+
+  - id: nuxt.component.resource-before-data
+    version: 1
+    status: live
+    level: beginner
+    area: nuxt-module
+    tags: [components, composables]
+    type: multiple-choice
+    difficulty: 2
+    prompt: >-
+      A component's template shows `{{ resource.data.title }}`, with `resource` from `useCwaComponent(props)`.
+      Sometimes the page throws `Cannot read properties of undefined`. Why?
+    options:
+      - { id: a, text: 'The title is empty in the API, so `data` is `undefined`' }
+      - { id: b, text: '`resource` has no `data` until the fetch for it resolves' }
+      - { id: c, text: '`useCwaComponent` must be called inside a `computed`' }
+      - { id: d, text: 'The template should read `props.data.title` instead' }
+    answer:
+      correct: b
+      explanation: >-
+        `resource.value` is `undefined` before the store has an entry, and an object without `data` while the
+        fetch is in progress or after it failed. Read `resource?.data?.title`, or wrap the markup in
+        `v-if="resource?.data"`.
+      optionNotes:
+        a: An empty title is `null` inside `data`. It doesn't remove `data` itself.
+    sources:
+      - { kind: docs, page: /nuxt-module/composables/component/use-cwa-component, anchor: example, sectionHash: 'sha256:df121ccdabd91158', title: 'useCwaComponent › Example' }
+    author: llm-draft

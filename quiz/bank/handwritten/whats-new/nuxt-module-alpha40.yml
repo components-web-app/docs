@@ -4,7 +4,7 @@
 
 questions:
   - id: nuxt.setup.cwa-layout-by-reference
-    version: 2
+    version: 3
     status: live
     level: intermediate
     area: nuxt-module
@@ -21,7 +21,7 @@ questions:
       - { repo: api-components-bundle, version: 2.0.0-alpha.47 }
     options:
       - { id: a, text: 'The layout with `reference` `main`, and its groups' }
-      - { id: b, text: 'Nothing: a page of your own loads nothing from the API' }
+      - { id: b, text: 'The route at the page''s path, with no layout' }
       - { id: c, text: 'The route at the page''s path, then the `main` layout' }
       - { id: d, text: 'The Nuxt layout named `main`' }
     answer:
@@ -38,7 +38,7 @@ questions:
     author: llm-draft
 
   - id: nuxt.admin.user-admin-only
-    version: 1
+    version: 2
     status: live
     level: intermediate
     area: nuxt-module
@@ -54,8 +54,8 @@ questions:
       - { repo: api-components-bundle, version: 2.0.0-alpha.46 }
     options:
       - { id: a, text: 'The admin header with only Users, and no edit mode' }
-      - { id: b, text: 'Everything: any admin role opens the whole admin' }
-      - { id: c, text: 'Nothing: the admin opens only for `ROLE_ADMIN`' }
+      - { id: b, text: 'The whole admin, as it opens for an admin role' }
+      - { id: c, text: 'No admin header, as it needs `ROLE_ADMIN`' }
       - { id: d, text: 'Edit mode, but no Users page' }
     answer:
       correct: a

@@ -1,11 +1,11 @@
 /**
  * Pick-the-line questions from the line-target catalogue and real docs code blocks.
  * quiz/DESIGN.md section 6. A block qualifies when `match` hits exactly one line and the block has
- * at least 4 non-blank lines.
+ * at least 4 non-blank lines. At most MAX_VARIANTS blocks per entry, spread over pages (chooseSpread).
  */
 import type { LineTarget } from '../../../quiz/schema.ts'
 import type { DocsPage } from '../lib/docs.ts'
-import { blockQualifies, isComment, matchingLines, normaliseLang, stripTrailingComment, visitBlocks, windowFor, type GeneratedDraft } from './common.ts'
+import { blockQualifies, chooseSpread, isComment, matchingLines, normaliseLang, stripTrailingComment, visitBlocks, windowFor, type GeneratedDraft } from './common.ts'
 import { readMoreSource } from './sources.ts'
 
 export function generatePickTheLine(targets: LineTarget[], pages: Map<string, DocsPage>): GeneratedDraft[] {
@@ -14,9 +14,8 @@ export function generatePickTheLine(targets: LineTarget[], pages: Map<string, Do
   for (const entry of targets) {
     if (entry.status !== 'live') continue
     const pattern = new RegExp(entry.match)
-    let made = 0
+    const candidates: { v: typeof visits[number], draft: GeneratedDraft }[] = []
     for (const v of visits) {
-      if (made >= entry.limit) break
       if (!blockQualifies(entry, v)) continue
       const hits = matchingLines(v.block.display, pattern)
       if (hits.length !== 1) continue
@@ -28,7 +27,7 @@ export function generatePickTheLine(targets: LineTarget[], pages: Map<string, Do
       const block = readMoreSource(v, true)
       const rule = entry.readMore && readMoreSource(entry.readMore, false, pages)
       const sources = rule && !(rule.page === v.page.path && rule.anchor === v.section.anchor) ? [rule, block] : [block]
-      out.push({
+      candidates.push({ v, draft: {
         ref: entry.id,
         page: v.page.path,
         anchor: v.section.anchor,
@@ -47,9 +46,9 @@ export function generatePickTheLine(targets: LineTarget[], pages: Map<string, Do
           sources,
           generator: { name: 'pick-the-line', ref: entry.id }
         }
-      })
-      made++
+      } })
     }
+    out.push(...chooseSpread(candidates, entry.limit, entry.level).map(c => c.draft))
   }
   return out
 }

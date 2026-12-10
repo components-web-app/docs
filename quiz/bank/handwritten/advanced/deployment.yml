@@ -2,35 +2,10 @@
 # Format: quiz/README.md. Run `pnpm quiz:stamp <id>` to fill in or refresh the hashes.
 
 questions:
-  - id: deploy.k8s.php-replicas
-    version: 3
-    status: live
-    level: advanced
-    area: deployment
-    tags: [kubernetes, http-caching]
-    type: multiple-choice
-    difficulty: 4
-    prompt: Why does the Helm chart keep php at one replica by default?
-    why: >-
-      With a second php pod, saves in the admin seem to work but some visitors keep seeing old content. The
-      template's scaled mode moves the cache to a shared Redis and Mercure to a hub pod.
-    options:
-      - { id: a, text: FrankenPHP can only run one worker per cluster }
-      - { id: b, text: The database accepts one connection per release }
-      - { id: c, text: Kubernetes can't balance traffic across php pods }
-      - { id: d, text: 'Its HTTP cache and Mercure state live in the pod' }
-    answer:
-      correct: d
-      explanation: >-
-        Souin's cache store and Mercure's `bolt` transport are local to the pod. A purge only reaches its own
-        pod, so a second pod would keep serving stale responses.
-    sources:
-      - { kind: docs, page: /deployment/kubernetes, anchor: php-stays-at-one-replica, sectionHash: 'sha256:7aec8b9c572356e4', title: 'Kubernetes & Helm › php stays at one replica' }
-    author: llm-draft
-
   - id: deploy.k8s.nuxt-hpa-target
     version: 3
-    status: live
+    status: retired
+    retired: { reason: "trivia: how Kubernetes reads an HPA target over 100%, not CWA (quiz panel, 2026-12-10)" }
     level: advanced
     area: deployment
     tags: [kubernetes]
@@ -54,32 +29,6 @@ questions:
       - { kind: docs, page: /deployment/kubernetes, anchor: nuxt-scales-out, sectionHash: 'sha256:9a01ca5e1e490528', title: 'Kubernetes & Helm › Nuxt scales out' }
     author: llm-draft
 
-  - id: deploy.cicd.purge-after-deploy
-    version: 2
-    status: live
-    level: advanced
-    area: deployment
-    tags: [deployment, page-caching]
-    type: multiple-choice
-    difficulty: 3
-    prompt: Why does every deploy of the template purge the cached page HTML?
-    why: >-
-      If visitors see unstyled pages straight after a release, suspect a cached page from the previous build
-      first.
-    options:
-      - { id: a, text: Souin can't read pages that an older php image cached on disk }
-      - { id: b, text: 'Cached pages link to the old build''s files, which are gone' }
-      - { id: c, text: Every release gives the API's resources new IRIs }
-      - { id: d, text: The new Nuxt pods need the cache empty to start }
-    answer:
-      correct: b
-      explanation: >-
-        A new front-end build renames its JavaScript and CSS files and deletes the old ones. Cached pages would
-        point at files that no longer exist, so visitors would get an unstyled page.
-    sources:
-      - { kind: docs, page: /deployment/ci-cd, anchor: why-every-deploy-clears-the-page-cache, sectionHash: 'sha256:efa29d03b6a2e05d', title: 'CI/CD › Why every deploy clears the page cache' }
-    author: llm-draft
-
   - id: deploy.cicd.purge-waits-for-rollout
     version: 3
     status: live
@@ -88,6 +37,7 @@ questions:
     tags: [deployment, page-caching]
     type: multiple-choice
     difficulty: 4
+    family: deploy-page-purge
     prompt: A deploy purges the cached page HTML only once the new Nuxt pods have replaced the old ones. Why does it wait?
     why: >-
       If you write your own deploy steps, purge only once the rollout has finished, or unstyled pages can come
@@ -163,17 +113,20 @@ questions:
     author: llm-draft
 
   - id: deploy.origin.query-allowlist
-    version: 3
+    version: 4
     status: live
     level: advanced
     area: deployment
-    tags: [page-caching, deployment]
+    tags: [page-caching, deployment, on-call]
     type: multiple-choice
     difficulty: 4
-    prompt: A page template filters a collection by `?category=`, read with `useCwaQueryBoundModel('category')`. On the server render, `category` is always empty. What do you change?
+    prompt: >-
+      A page template filters a collection by `?category=`, read with `useCwaQueryBoundModel('category')`.
+      Signed in, a fresh load of `/shop?category=hats` shows only hats. Signed out, the same URL's server
+      render shows every product. What do you change?
     why: >-
-      Until you list it, every `?category=` value shares the cached entry for the unfiltered page, so the
-      server-rendered HTML ignores the filter.
+      Until you list it, every `?category=` value shares the cached entry for the unfiltered page, so visitors'
+      server-rendered HTML ignores the filter while admins never see the problem.
     options:
       - { id: a, text: Add `category` to `CACHE_QUERY_ALLOWLIST` }
       - { id: b, text: Add `category` to `pageCache` in `nuxt.config` }
@@ -183,7 +136,8 @@ questions:
       correct: a
       explanation: >-
         The template's Caddyfile keeps only the listed query parameters on cacheable pages, `page search order`
-        by default, and drops the rest before the cache and Nuxt see the request.
+        by default, and drops the rest before the cache and Nuxt see the request. Requests with a login cookie or
+        an `Authorization` header skip the allowlist, which is why only signed-out visitors lost the filter.
       optionNotes:
         c: Never add `cwa_force`. Made-up values would all miss the cache.
     sources:
@@ -191,27 +145,401 @@ questions:
     author: llm-draft
 
   - id: deploy.origin.rate-limit-counts
-    version: 1
+    version: 2
     status: live
     level: advanced
     area: deployment
     tags: [deployment, http-caching]
     type: multiple-choice
     difficulty: 3
-    prompt: Which requests count towards the template's per-visitor rate limit in Caddy?
+    prompt: Which of these requests counts towards the template's per-visitor rate limit in Caddy?
     why: >-
       When you size `RATE_LIMIT_EVENTS`, think about signed-in editors and visitors sharing an office address,
       because their requests miss the cache. Cached browsing costs nothing.
     options:
-      - { id: a, text: 'Every request, cache hits included' }
-      - { id: b, text: Only requests from signed-in users }
-      - { id: c, text: Only requests that reach php or Nuxt }
-      - { id: d, text: Only requests for `/_nuxt/*` files }
+      - { id: a, text: 'A visitor''s second view of a page the cache already holds' }
+      - { id: b, text: 'A signed-in editor''s page view, from the office''s public address' }
+      - { id: c, text: 'A visitor''s request for a JavaScript file under `/_nuxt/`' }
+      - { id: d, text: 'An API call that server-side rendering makes from inside the cluster' }
     answer:
-      correct: c
+      correct: b
       explanation: >-
-        The limit runs inside the cache, so cache hits are never counted or refused. Over the limit, a visitor
-        gets a `429` with `Retry-After`.
+        The limit runs inside the cache, so only requests that reach php or Nuxt count: misses, and requests the
+        cache doesn't store, such as a signed-in editor's. Cache hits, `/_nuxt/*`, Mercure and private addresses
+        (server-side rendering, the warm, the probes) are never counted. Over the limit, a visitor gets a `429`
+        with `Retry-After`.
     sources:
       - { kind: docs, page: /deployment/origin-protection, anchor: rate-limit-on-cache-misses, sectionHash: 'sha256:5a07f73b08b5c98f', title: 'Origin Protection › Rate Limit on Cache Misses' }
+    author: llm-draft
+
+  - id: deploy.oncall.window-failed-restore
+    version: 1
+    status: live
+    level: advanced
+    area: deployment
+    tags: [deployment, on-call]
+    type: multiple-choice
+    difficulty: 4
+    prompt: >-
+      A production deploy with a maintenance window stops at `MIGRATIONS FAILED`. The log ends with
+      `!!!! MAINTENANCE MODE IS ON …` and lists `gcloud storage cp` and `pg_restore` commands for the backup it
+      took. What is the safe next step?
+    why: >-
+      Restoring replaces the database, so reach for it only when a migration ran and did damage, never because
+      one failed.
+    options:
+      - { id: a, text: 'Fix the migration and deploy again, which ends the window' }
+      - { id: b, text: 'Run the printed `pg_restore` commands, then deploy again' }
+      - { id: c, text: 'Run `helm rollback`, which turns maintenance mode off' }
+      - { id: d, text: 'Wait, as GitLab runs the failed deploy once more by itself' }
+    answer:
+      correct: a
+      explanation: >-
+        The migrations run in one transaction (`--all-or-nothing`), so PostgreSQL rolled the whole set back, and
+        a restore would only lose what was written since the backup. Any production deploy finds the window's
+        marker and turns maintenance off after its rollout. Restore only when a migration succeeded but did the
+        wrong thing.
+      optionNotes:
+        c: Maintenance mode is a site setting in the database, so a rollback leaves it on.
+        d: GitLab retries the job only when CI itself failed, such as a lost runner.
+    sources:
+      - { kind: docs, page: /deployment/migrations-and-backups, anchor: restoring-a-backup, sectionHash: 'sha256:39e9be8f70899770', title: 'Migrations and Backups › Restoring a backup' }
+      - { kind: docs, page: /deployment/migrations-and-backups, anchor: when-the-window-fails, sectionHash: 'sha256:45499c30eab5cc79', title: 'Migrations and Backups › When the window fails' }
+      - { kind: docs, page: /deployment/troubleshooting, anchor: the-deploy-stops-with-migrations-plan-failed-database-backup-failed-or-migrations-failed, sectionHash: 'sha256:7324e77e6e61ac7c', title: 'Troubleshooting › The deploy stops with MIGRATIONS PLAN FAILED, DATABASE BACKUP FAILED or MIGRATIONS FAILED' }
+    author: llm-draft
+
+  - id: deploy.oncall.window-marker-left
+    version: 1
+    status: live
+    level: advanced
+    area: deployment
+    tags: [deployment, on-call]
+    type: multiple-choice
+    difficulty: 4
+    family: maintenance-window-marker
+    prompt: >-
+      After a failed maintenance window, you turned maintenance off by hand but left the
+      `<fullname>-maintenance-window` ConfigMap. A week later an admin turns maintenance on for planned work, and
+      someone runs a production deploy. What happens to maintenance mode?
+    why: >-
+      A leftover marker lets a routine deploy end maintenance that someone turned on on purpose, so delete it
+      whenever you end a window by hand.
+    options:
+      - { id: a, text: 'The deploy finds the marker and turns it off after the rollout' }
+      - { id: b, text: 'It stays on, because an admin turned it on this time' }
+      - { id: c, text: 'The deploy refuses to run until the marker is deleted' }
+      - { id: d, text: 'The deploy turns it off before the rollout starts' }
+    answer:
+      correct: a
+      explanation: >-
+        Every production deploy looks for the marker. When it's there, the deploy rolls out, flushes, warms and
+        turns maintenance off, whoever turned it on. Maintenance an admin turns on leaves no marker of its own, so
+        without the leftover the deploy would have left it alone.
+    sources:
+      - { kind: docs, page: /deployment/migrations-and-backups, anchor: when-the-window-fails, sectionHash: 'sha256:45499c30eab5cc79', title: 'Migrations and Backups › When the window fails' }
+    author: llm-draft
+
+  - id: deploy.oncall.redis-not-shared-visitors
+    version: 1
+    status: live
+    level: advanced
+    area: deployment
+    tags: [deployment, http-caching, on-call]
+    type: multiple-choice
+    difficulty: 4
+    family: scaled-deploy-cache-check
+    prompt: >-
+      A scaled production deploy succeeds, but its log shows `!!!! SCALED MODE: THE API CACHE IS NOT SHARED IN
+      REDIS !!!!`. What may visitors notice, and what fixes it?
+    why: >-
+      The deploy carries on because the release is already live, so the banner is the only sign that purges may
+      miss pods.
+    options:
+      - { id: a, text: 'Edits on some refreshes only: fix Redis, then **Purge all cached data**' }
+      - { id: b, text: 'Missing live updates only: restart the Mercure hub''s pod' }
+      - { id: c, text: 'A `503` on every page: roll the release back with `helm rollback`' }
+      - { id: d, text: 'Slower pages only: raise `CWA_CI_API_REDIS_MEMORY` and deploy' }
+    answer:
+      correct: a
+      explanation: >-
+        Until the pods share Redis, a purge on one pod can leave another pod's copy stale, so an edit shows on
+        some refreshes and not others. Read the Redis pod's log with the `kubectl logs` command the banner
+        prints, look for Redis errors in the php pods' logs, then press **Purge all cached data** once Redis
+        answers.
+    sources:
+      - { kind: docs, page: /deployment/troubleshooting, anchor: a-scaled-deploy-prints-the-api-cache-is-not-shared-in-redis, sectionHash: 'sha256:bd8165f046e523a1', title: 'Troubleshooting › A scaled deploy prints THE API CACHE IS NOT SHARED IN REDIS' }
+      - { kind: docs, page: /deployment/scaled-mode, anchor: checking-the-cache-is-shared, sectionHash: 'sha256:f51241595b51c32b', title: 'Scaled Mode › Checking the cache is shared' }
+    author: llm-draft
+
+  - id: deploy.oncall.edge-purge-dropped
+    version: 1
+    status: live
+    level: advanced
+    area: deployment
+    tags: [cloudflare, on-call]
+    type: multiple-choice
+    difficulty: 4
+    prompt: >-
+      With Cloudflare edge caching (Option B), an editor's change doesn't show at the edge. php's log has
+      `Cloudflare purge of 3 tags failed with status 403: … [tags]`. What happened, and what do you do?
+    why: >-
+      Purge failures never show in the admin, because the save still succeeds, so php's log is where an edge
+      that won't update gets explained.
+    options:
+      - { id: a, text: 'It was dropped: fix the token, then deploy, which purges the zone' }
+      - { id: b, text: 'It''s queued: wait for `Retry-After`, and it goes through' }
+      - { id: c, text: 'Too many tags: raise `CLOUDFLARE_PURGE_REQUESTS` and deploy' }
+      - { id: d, text: 'Souin kept its copy: press **Purge all cached data** in the admin' }
+    answer:
+      correct: a
+      explanation: >-
+        A `429`, a `5xx` or a connection error is retried. Any other failure, such as a token without **Zone →
+        Cache Purge** on the zone, is dropped and logged. Fix the token in `CADDY_CACHE_CDN_CONFIG` and deploy:
+        each deploy purges everything in the zone.
+      optionNotes:
+        d: That purge goes to Cloudflare with the same token, so it fails the same way.
+    sources:
+      - { kind: docs, page: /deployment/cloudflare, anchor: checking-purges, sectionHash: 'sha256:87c2539ac083c92d', title: 'Cloudflare › Checking purges' }
+      - { kind: docs, page: /deployment/troubleshooting, anchor: an-edit-doesnt-show-at-the-edge, sectionHash: 'sha256:829413295ece2e57', title: 'Troubleshooting › An edit doesn''t show at the edge' }
+    author: llm-draft
+
+  - id: deploy.oncall.uninstall-signs-out
+    version: 1
+    status: live
+    level: advanced
+    area: deployment
+    tags: [deployment, security, on-call]
+    type: multiple-choice
+    difficulty: 4
+    family: kept-secrets
+    prompt: >-
+      To clear a stuck release, you uninstall production with `CWA_CI_HELM_UNINSTALL` and deploy again. No JWT
+      CI variables are set. Client says: "Everyone was signed out." Why?
+    why: >-
+      A new JWT key pair signs every user out, so secrets you can't afford to lose belong in CI variables, not
+      only in the release.
+    options:
+      - { id: a, text: 'The uninstall deleted the Secret, so the deploy made new keys' }
+      - { id: b, text: 'The deploy''s migrations emptied the refresh tokens table' }
+      - { id: c, text: 'The new pods'' clocks drifted, so every token looked expired' }
+      - { id: d, text: 'The new release uses another cookie name for the token' }
+    answer:
+      correct: a
+      explanation: >-
+        A deploy keeps `APP_SECRET`, the JWT key pair and the admin password from the release's live Secret, and
+        generates new ones only when there's none. An uninstall deletes the Secret, so tokens signed with the old
+        key stop verifying. Set them as protected, masked CI variables to keep them through an uninstall.
+    sources:
+      - { kind: docs, page: /deployment/variables, anchor: secrets, sectionHash: 'sha256:ad0c8c15c28e4ba1', title: 'CI/CD Variables › Secrets' }
+    author: llm-draft
+
+  - id: deploy.scaled.planned-spike
+    version: 1
+    status: live
+    level: advanced
+    area: deployment
+    tags: [deployment, kubernetes]
+    type: multiple-choice
+    difficulty: 3
+    prompt: >-
+      A site in scaled mode, on the defaults, expects a product launch at 10:00 on Friday with several times its
+      usual traffic. What do you do beforehand?
+    why: >-
+      Autoscaling reacts after the load arrives, so a spike you know about needs the pods in place first.
+    options:
+      - { id: a, text: 'Raise `CWA_CI_API_AUTOSCALE_MIN` and deploy, then lower it after' }
+      - { id: b, text: 'Lower `CWA_CI_API_AUTOSCALE_CPU_PERCENT`, so the HPA reacts sooner' }
+      - { id: c, text: 'Run `kubectl scale` on the API Deployment at 09:30' }
+      - { id: d, text: 'Raise `CWA_CI_API_WARM_SURGE`, which adds pods under load' }
+    answer:
+      correct: a
+      explanation: >-
+        The HPA takes up to a minute to see the CPU, then about half a minute for each pod, and minutes if the
+        cluster needs a new node. Pods already running at 10:00 skip that wait. The deploy sets the HPA, so its
+        minimum stays in step with your CI variables.
+      optionNotes:
+        b: The HPA still has to see the CPU and then start each pod, so it lags behind a sudden spike.
+        c: The HPA owns the replica count, so it scales back to its minimum.
+        d: The surge adds pods only for a deploy's flush and warm.
+    sources:
+      - { kind: docs, page: /deployment/scaled-mode, anchor: what-can-go-wrong, sectionHash: 'sha256:860b2ca0c08bce2e', title: 'Scaled Mode › What can go wrong' }
+      - { kind: docs, page: /deployment/scaled-mode, anchor: turning-it-on, sectionHash: 'sha256:061a15111fcb362a', title: 'Scaled Mode › Turning it on' }
+    author: llm-draft
+
+  - id: deploy.oncall.frame-ancestors-empty
+    version: 1
+    status: live
+    level: advanced
+    area: deployment
+    tags: [deployment, security, on-call]
+    type: multiple-choice
+    difficulty: 4
+    prompt: >-
+      Client says: "Our partner shows our page in an iframe, and the frame is blank." On Kubernetes, you set
+      `CWA_API_CADDY_FRAME_ANCESTORS` to an empty value to drop the restriction, and deploy. The frame is still
+      blank. Why?
+    why: >-
+      An empty value means "the default" on Kubernetes and "no header" on one server, so name the sites you
+      allow instead of clearing the setting.
+    options:
+      - { id: a, text: 'An empty `CWA_API_` value is left out, so `''self''` stays' }
+      - { id: b, text: 'On Kubernetes the variable is `CADDY_FRAME_ANCESTORS`' }
+      - { id: c, text: 'The partner''s own policy blocks the frame, not yours' }
+      - { id: d, text: 'Clearing it also needs `X-Frame-Options` set to `ALLOW`' }
+    answer:
+      correct: a
+      explanation: >-
+        A Kubernetes deploy leaves out every empty site setting, so Caddy keeps `frame-ancestors 'self'` and
+        `X-Frame-Options: SAMEORIGIN`. Set the sites you allow, such as `'self' https://partner.example`, and
+        deploy. On one server, an empty value in `.env.prod` turns the header off instead.
+    sources:
+      - { kind: docs, page: /deployment/variables, anchor: security-headers, sectionHash: 'sha256:05c796663a6a839b', title: 'CI/CD Variables › Security headers' }
+      - { kind: docs, page: /deployment/troubleshooting, anchor: another-site-cant-show-your-pages-in-an-iframe, sectionHash: 'sha256:d8b0b27c8227db20', title: 'Troubleshooting › Another site can''t show your pages in an iframe' }
+    author: llm-draft
+
+  - id: deploy.oncall.patch-run-sha-mismatch
+    version: 1
+    status: live
+    level: advanced
+    area: deployment
+    tags: [deployment, on-call]
+    type: multiple-choice
+    difficulty: 3
+    family: patch-run
+    prompt: >-
+      Your weekly GitLab patch run fails in its first job with `❌ Patch run for 4f2a…, but this pipeline is
+      9c1d…: nothing was built or deployed.` A developer merged to `main` this morning. What is production running?
+    why: >-
+      The check keeps a patch run, which deploys without the manual click, from shipping code nobody released.
+    options:
+      - { id: a, text: 'The same build as before: no job built or deployed anything' }
+      - { id: b, text: 'This morning''s commit, deployed without the manual click' }
+      - { id: c, text: 'Rebuilt images of its commit, deployed once the tests passed' }
+      - { id: d, text: 'The maintenance page, until a patch run with the right commit' }
+    answer:
+      correct: a
+      explanation: >-
+        `setup.sh` stops every job when the pipeline's commit isn't `CWA_CI_PATCH_EXPECTED_SHA`. Release the new
+        commit the usual way, then start the next patch run with production's new commit.
+    sources:
+      - { kind: docs, page: /deployment/ci-cd, anchor: patch-runs, sectionHash: 'sha256:833bccf07ba06b85', title: 'CI/CD › Patch runs' }
+    author: llm-draft
+
+  - id: deploy.oncall.console-job-137
+    version: 1
+    status: live
+    level: advanced
+    area: deployment
+    tags: [deployment, kubernetes, fixtures, on-call]
+    type: multiple-choice
+    difficulty: 3
+    prompt: >-
+      The Kubernetes fixture job fails, and the line before its failure banner says
+      `Console Job <name> exited 137`. What happened, and what do you do?
+    why: >-
+      Heavy loads run in Jobs so that an out-of-memory kill can't take the serving API down with them.
+    options:
+      - { id: a, text: 'The Job hit its own limit: raise `CWA_CI_CONSOLE_MEMORY`' }
+      - { id: b, text: 'The API pod was OOM-killed: wait for its restart, then rerun' }
+      - { id: c, text: 'The cache was flushed halfway: press **Purge all cached data**' }
+      - { id: d, text: 'The load half-wrote: rerun with `CWA_CI_FIXTURES_PURGE="true"`' }
+    answer:
+      correct: a
+      explanation: >-
+        The load runs in a one-off Job from the `<release>-console` CronJob, under its own memory limit
+        (`CWA_CI_CONSOLE_MEMORY`, 512Mi), so the API pods weren't affected. A failed load flushes nothing. Raise
+        the limit and run the job again; the failed Job's log stays for a day.
+      optionNotes:
+        d: '`"true"` purges review apps only. An appending load creates only what''s missing, so run it again as it is.'
+    sources:
+      - { kind: docs, page: /deployment/troubleshooting, anchor: the-fixture-load-fails-in-its-console-job, sectionHash: 'sha256:4a60b5c311b6d523', title: 'Troubleshooting › The fixture load fails in its console Job' }
+    author: llm-draft
+
+  - id: deploy.oncall.backup-protected-key
+    version: 1
+    status: live
+    level: advanced
+    area: deployment
+    tags: [deployment, on-call]
+    type: multiple-choice
+    difficulty: 4
+    prompt: >-
+      On GitLab, a production deploy with backups on stops with `DATABASE BACKUP FAILED`: it needs
+      `CWA_CI_DATABASE_BACKUP_GCLOUD_JSON`. The variable is set and marked Protected, and `main` isn't protected.
+      What's wrong, and what is the live site doing?
+    why: >-
+      Protecting a secret only works when the branch that deploys is protected too, or the deploy never sees it.
+    options:
+      - { id: a, text: 'The job never got the key; the site runs as before' }
+      - { id: b, text: 'The key reached the job but expired; the site is in maintenance' }
+      - { id: c, text: 'The bucket is public; the deploy migrated without a backup' }
+      - { id: d, text: 'The key is the media account''s; Helm rolled the release back' }
+    answer:
+      correct: a
+      explanation: >-
+        GitLab gives a Protected variable only to pipelines on protected branches and tags. Unprotect the key, or
+        protect `main`. A failed backup stops the deploy before anything migrates, so the live site is unchanged.
+    sources:
+      - { kind: docs, page: /deployment/migrations-and-backups, anchor: the-backup-bucket, sectionHash: 'sha256:3f7a2931d684ce21', title: 'Migrations and Backups › The backup bucket' }
+      - { kind: docs, page: /deployment/migrations-and-backups, anchor: a-backup-before-migrating, sectionHash: 'sha256:2471ba858b69ae24', title: 'Migrations and Backups › A backup before migrating' }
+    author: llm-draft
+
+  - id: deploy.oncall.two-entry-stylesheets
+    version: 1
+    status: live
+    level: advanced
+    area: deployment
+    tags: [cloudflare, on-call]
+    type: multiple-choice
+    difficulty: 4
+    family: cloudflare-nuxt-files
+    prompt: >-
+      Behind Cloudflare, a page loads fine, but after you follow a link the layout breaks, and
+      `document.styleSheets` lists two `entry.*.css` files. What is the cause?
+    why: >-
+      A layout that breaks only after client-side navigation points at an old front-end file, not at your CSS.
+    options:
+      - { id: a, text: 'Cloudflare served a `/_nuxt` file from an earlier build' }
+      - { id: b, text: 'Souin served page HTML tagged `cwa-html` from before the deploy' }
+      - { id: c, text: 'Two `cwa-pwa` pods run different builds behind one Service' }
+      - { id: d, text: 'The admin''s styles in `@layer cwa` leak into the page' }
+    answer:
+      correct: a
+      explanation: >-
+        Cloudflare keeps `/_nuxt` files for up to a year, and a file that kept its name brought the earlier
+        build's CSS with it. Set up the deploy purge (`CADDY_CACHE_CDN_CONFIG` with `provider cloudflare`) or
+        purge everything once by hand, and keep `experimental.entryImportMap: false` in `app/nuxt.config.ts`.
+    sources:
+      - { kind: docs, page: /deployment/troubleshooting, anchor: layouts-break-after-client-side-navigation-and-the-page-has-two-entry-stylesheets, sectionHash: 'sha256:8245b6bf10daa7f7', title: 'Troubleshooting › Layouts break after client-side navigation, and the page has two entry stylesheets' }
+      - { kind: docs, page: /deployment/cloudflare, anchor: the-deploy-purge, sectionHash: 'sha256:e76c0ede5aba4357', title: 'Cloudflare › The deploy purge' }
+    author: llm-draft
+
+  - id: deploy.oncall.fixture-flush-error
+    version: 1
+    status: live
+    level: advanced
+    area: deployment
+    tags: [deployment, kubernetes, fixtures, on-call]
+    type: multiple-choice
+    difficulty: 3
+    prompt: >-
+      A Kubernetes fixture load succeeds, but the console Job's own log ends with an error about flushing the
+      HTTP cache. What does that error mean?
+    why: >-
+      Reading that line as a failure leads to needless manual flushes. `FIXTURES NOT LOADED` is the line that
+      means the load failed.
+    options:
+      - { id: a, text: 'It''s expected: the Job can''t reach Souin, so the job flushes from an API pod' }
+      - { id: b, text: 'The load was rolled back, because its own flush failed at the end' }
+      - { id: c, text: 'The site serves the old pages until someone flushes by hand' }
+      - { id: d, text: 'Souin is down, so every page now renders without the cache' }
+    answer:
+      correct: a
+      explanation: >-
+        The load runs in a Job, which can't reach Souin, so its own flush logs an error and the load still exits
+        `0`. After a successful load, the fixture job flushes the whole HTTP cache in a ready API pod, then warms
+        `/_api`.
+    sources:
+      - { kind: docs, page: /deployment/ci-cd, anchor: fixtures-on-a-deploy, sectionHash: 'sha256:862c98d37539d178', title: 'CI/CD › Fixtures on a deploy' }
+      - { kind: docs, page: /deployment/troubleshooting, anchor: the-fixture-load-fails-in-its-console-job, sectionHash: 'sha256:4a60b5c311b6d523', title: 'Troubleshooting › The fixture load fails in its console Job' }
     author: llm-draft

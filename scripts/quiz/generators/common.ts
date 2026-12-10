@@ -47,8 +47,55 @@ export function visitBlocks(pages: Map<string, DocsPage>): BlockVisit[] {
 export function blockQualifies(entry: Mistake | LineTarget, v: BlockVisit): boolean {
   if (!entry.langs.includes(normaliseLang(v.block.lang) as never)) return false
   if (entry.pages?.length && !entry.pages.some(p => v.page.path === p || v.page.path.startsWith(p + '/'))) return false
-  if (entry.exclude?.includes(`${v.page.path}#${v.section.anchor}/${v.block.index}`)) return false
+  if (entry.exclude?.includes(blockKey(v))) return false
+  // A beginner reads code the way the guides write it: `useCwaComponent(props)`, not the lower-level
+  // `useCwaResource(toRef(...))`.
+  if (entry.level === 'beginner' && /\buseCwaResource\(/.test(v.block.display)) return false
   return true
+}
+
+export function blockKey(v: BlockVisit): string {
+  return `${v.page.path}#${v.section.anchor}/${v.block.index}`
+}
+
+/**
+ * The most variants one catalogue entry makes, whatever its `limit`. More than three questions on one
+ * fact crowd a level (one entry once made 20 of a level's 71 generated questions).
+ */
+export const MAX_VARIANTS = 3
+
+/**
+ * Blocks a code question already uses, per level, across both code generators (they run in one
+ * process, spot-the-mistake first). A block shown in two questions of a level reads as a repeat.
+ */
+const usedBlocks = new Set<string>()
+
+/**
+ * Chooses up to `limit` (at most MAX_VARIANTS) of an entry's candidate blocks, in file order, spread
+ * out: first blocks no other question of the level uses, one per page; then other unused blocks;
+ * then any. Deterministic, since candidates come in file order and entries in catalogue order.
+ */
+export function chooseSpread<T extends { v: BlockVisit }>(candidates: T[], limit: number, level: string): T[] {
+  const max = Math.min(limit, MAX_VARIANTS)
+  const key = (c: T) => `${level}|${blockKey(c.v)}`
+  const picked: T[] = []
+  const pages = new Set<string>()
+  const passes: ((c: T) => boolean)[] = [
+    c => !usedBlocks.has(key(c)) && !pages.has(c.v.page.path),
+    c => !usedBlocks.has(key(c)),
+    () => true
+  ]
+  for (const pass of passes) {
+    for (const c of candidates) {
+      if (picked.length >= max) break
+      if (picked.includes(c) || !pass(c)) continue
+      picked.push(c)
+      pages.add(c.v.page.path)
+    }
+  }
+  for (const c of picked) usedBlocks.add(key(c))
+  // Back in file order, so the output reads in the same order as before.
+  return candidates.filter(c => picked.includes(c))
 }
 
 /** A whole-line comment in any of the languages the docs use. PHP attributes (`#[...]`) are code. */

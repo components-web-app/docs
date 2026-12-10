@@ -78,7 +78,7 @@ questions:
     author: llm-draft
 
   - id: nuxt.page-data.read-in-computed
-    version: 3
+    version: 4
     status: live
     level: intermediate
     area: nuxt-module
@@ -86,24 +86,25 @@ questions:
     type: multiple-choice
     difficulty: 3
     prompt: >-
-      A page template's `<script setup>` reads the blog article the visitor is viewing (the current page data)
-      from `cwa.resources.pageData.value`. Why read it inside a `computed`?
+      A page template's `<script setup>` has `const article = cwa.resources.pageData.value`. A visitor follows
+      a link from one blog article to another that uses the same template page, and the page still shows the
+      first article. Why?
     why: >-
-      This bites on client-side navigation: move from one article to another and a setup-time read still shows
-      the first article's data.
+      Keep the ref, or read `.value` inside a `computed`, whenever a value can change after setup: page data,
+      the page, the layout and auth state all do.
     options:
-      - { id: a, text: '`useCwa()` only works when it''s called inside a `computed`' }
-      - { id: b, text: 'A direct read sends a second request for the page data on every render' }
-      - { id: c, text: 'It changes after setup, and a setup-time read keeps the first value' }
-      - { id: d, text: 'Values read outside a `computed` can''t be edited in the admin' }
+      - { id: a, text: '`useCwa()` returns fresh data only when it''s called inside a `computed`' }
+      - { id: b, text: 'The module caches page data per template page until a full reload' }
+      - { id: c, text: '`.value` was read once at setup, so `article` is a copy that never updates' }
+      - { id: d, text: 'Nuxt reuses the previous article''s payload for a client-side navigation' }
     answer:
       correct: c
       explanation: >-
-        `pageData` is empty until the page data fetch resolves, and it changes on client-side navigation between
-        articles that share the template page, which reuses the component. A setup-time read keeps the first
-        value; a `computed` follows it.
+        Nuxt keeps the page component when only the page data changes, so setup doesn't run again. Reading
+        `.value` at setup copies whatever was there then (often `undefined`, before the fetch resolves). Use
+        `computed(() => cwa.resources.pageData.value)`, or keep the ref and read `.value` in the template.
     sources:
-      - { kind: docs, page: /core-concepts/dynamic-pages, anchor: reading-pagedata-in-your-vue-component, sectionHash: 'sha256:76c2ecae76dda115', title: 'Dynamic Pages › Reading PageData in Your Vue Component' }
+      - { kind: docs, page: /core-concepts/dynamic-pages, anchor: reading-pagedata-in-your-vue-component, sectionHash: 'sha256:5c1a511a3c93396f', title: 'Dynamic Pages › Reading PageData in Your Vue Component' }
     author: llm-draft
 
   - id: nuxt.auth.ssr-safe-state
@@ -126,10 +127,12 @@ questions:
     answer:
       correct: a
       explanation: >-
-        `signedIn` and `status` come from a cookie, so the server can render them. `isAdmin`, `user` and `roles`
-        need the user loaded from `/me`, so wrap UI that reads them in `<ClientOnly>`.
+        `signedIn` and `status` come from the module's `cwa_auth` cookie, which the server reads with the
+        request. The user behind `isAdmin`, `user` and `roles` is loaded from `/me` in the browser, so wrap UI
+        that reads them in `<ClientOnly>`, or the server and the browser render different HTML.
     sources:
       - { kind: docs, page: /nuxt-module/building-your-ui/creating-layouts, anchor: auth-conditional-ui, sectionHash: 'sha256:d00d8d10438fee63', title: 'Layouts › Auth-Conditional UI' }
+      - { kind: docs, page: /nuxt-module/authentication, anchor: reading-auth-state, sectionHash: 'sha256:08c1de53139e7ef3', title: 'Front-End Authentication › Reading Auth State' }
     author: llm-draft
 
   - id: nuxt.auth.roles-access
@@ -270,7 +273,7 @@ questions:
     author: llm-draft
 
   - id: nuxt.admin.instant-add
-    version: 3
+    version: 4
     status: live
     level: intermediate
     area: nuxt-module
@@ -283,8 +286,8 @@ questions:
       is better added unsaved, so they can fill it in first.
     options:
       - { id: a, text: 'It''s saved on **Add now**, with nothing to fill in first' }
-      - { id: b, text: 'It can go in any component group, whatever its allowed list' }
-      - { id: c, text: It's added to every new page automatically }
+      - { id: b, text: 'It can go in a component group whatever its allowed list' }
+      - { id: c, text: It's added to new pages automatically }
       - { id: d, text: The component is published as soon as it's added }
     answer:
       correct: a
@@ -298,7 +301,7 @@ questions:
     author: llm-draft
 
   - id: nuxt.real-time.visitor-notice
-    version: 2
+    version: 3
     status: live
     level: intermediate
     area: nuxt-module
@@ -314,7 +317,7 @@ questions:
     options:
       - { id: a, text: 'The component re-renders with the new content at once' }
       - { id: b, text: 'A notice that the content is outdated, with an Update button' }
-      - { id: c, text: 'Nothing changes until they reload the page themselves' }
+      - { id: c, text: 'The new content shows once they reload the page' }
       - { id: d, text: 'The page reloads itself, and keeps their scroll position' }
     answer:
       correct: b
@@ -327,4 +330,299 @@ questions:
     sources:
       - { kind: docs, page: /nuxt-module/component-helpers/real-time-updates, anchor: the-visitor-notification, sectionHash: 'sha256:10fd30b86ef2648c', title: 'Real-Time Updates in Components › The Visitor Notification' }
       - { kind: docs, page: /nuxt-module/component-helpers/real-time-updates, anchor: how-it-works, sectionHash: 'sha256:94d6d6b22665528b', title: 'Real-Time Updates in Components › How It Works' }
+    author: llm-draft
+
+  - id: nuxt.routing.bare-iri-symptom
+    version: 1
+    status: live
+    level: intermediate
+    area: nuxt-module
+    family: internal-resource-link
+    tags: [routes, composables]
+    type: multiple-choice
+    difficulty: 3
+    prompt: >-
+      A button runs `navigateTo(article['@id'])` for a page data record that has no route yet. The address bar
+      doesn't change, and the screen is replaced by a 404. What causes it?
+    why: >-
+      A link to a resource with no route must go through CWA's resource page. Anything else is read as a site
+      path and asked of the API as a route.
+    options:
+      - { id: a, text: 'The IRI is read as a site path, so the module asks the API for a route at it' }
+      - { id: b, text: 'Records without a route are private, so the API answers `404` to everyone' }
+      - { id: c, text: '`navigateTo()` refuses paths that start with `/page_data/` in the browser' }
+      - { id: d, text: 'The record''s template page isn''t published, so the API hides it' }
+    answer:
+      correct: a
+      explanation: >-
+        A bare IRI matches one of the module's catch-all pages, so the module fetches `/_/routes/` plus the IRI,
+        which can only 404. Use `navigateTo(getInternalResourceLink(iri))`, which targets the `/_cwa/:cwaPage0`
+        resource page, or `getResourceRoute()` to prefer the record's own path.
+    sources:
+      - { kind: docs, page: /nuxt-module/composables/utilities/use-cwa-resource-route, anchor: getinternalresourcelinkiri, sectionHash: 'sha256:d4de9b25c7d7a7ff', title: 'useCwaResourceRoute › getInternalResourceLink(iri)' }
+    author: llm-draft
+
+  - id: nuxt.seam.admin-client-only
+    version: 1
+    status: live
+    level: intermediate
+    area: nuxt-module
+    tags: [admin, architecture]
+    type: multiple-choice
+    difficulty: 3
+    prompt: >-
+      An admin opens `/_cwa/pages` with a full page load and views the page source. Where is the admin page
+      rendered: on the server, in the browser, or both?
+    why: >-
+      Code you add to an admin page, such as an extension's tab, runs in the browser alone, so it can use
+      `window` and never shows in server logs.
+    options:
+      - { id: a, text: 'On the server, like the site''s pages, then hydrated' }
+      - { id: b, text: 'In the browser, as server rendering is off for the admin' }
+      - { id: c, text: 'On the server for the first load, in the browser after that' }
+      - { id: d, text: 'On the server, with the result cached for each admin' }
+    answer:
+      correct: b
+      explanation: >-
+        The module adds the route rule `ssr: false` (and `robots: false`) for `/_cwa/**`, so the server sends
+        Nuxt's empty app shell and the admin page renders in the browser.
+    sources:
+      - { kind: docs, page: /nuxt-module/cwa-layer/admin-panel, anchor: admin-routes, sectionHash: 'sha256:1de3b00803312e79', title: 'Admin Panel Reference › Admin Routes' }
+    author: llm-draft
+
+  - id: nuxt.seam.own-page-root-layout
+    version: 1
+    status: live
+    level: intermediate
+    area: nuxt-module
+    tags: [module-setup, layouts-and-pages]
+    type: multiple-choice
+    difficulty: 3
+    prompt: >-
+      Your own `app/app/pages/status.vue` sets no `layout` in `definePageMeta`, yet a signed-in admin sees the
+      admin header on it. What gives the page `cwa-root-layout`?
+    why: >-
+      To keep a page of your own bare, with no admin header around it, set `layout: false` on that page.
+    options:
+      - { id: a, text: 'A `/**` route rule from the module that sets `appLayout`' }
+      - { id: b, text: 'The layer''s `app.vue`, which wraps every page in it' }
+      - { id: c, text: 'The route middleware, which asks the API for a layout' }
+      - { id: d, text: 'A `layouts/default.vue` file that the layer ships' }
+    answer:
+      correct: a
+      explanation: >-
+        The module adds the route rule `{ appLayout: 'cwa-root-layout' }` for `/**`, so a page that names no
+        layout of its own gets it. Naming it in `definePageMeta` only makes that visible.
+      optionNotes:
+        c: The middleware loads nothing for a page of your own, unless it sets `cwa.fetch` or `cwa.layout`.
+    sources:
+      - { kind: docs, page: /nuxt-module/module-setup, anchor: use-the-cwa-root-layout-on-your-own-page, sectionHash: 'sha256:970300899bafc620', title: 'Module Setup › Use the CWA Root Layout on Your Own Page' }
+    author: llm-draft
+
+  - id: nuxt.seam.me-first-load
+    version: 1
+    status: live
+    level: intermediate
+    area: nuxt-module
+    tags: [auth, architecture]
+    type: multiple-choice
+    difficulty: 3
+    prompt: >-
+      A visitor who has never signed in opens the home page with a full page load. You watch the API's access
+      log and the browser's network tab. Where, and when, is `/me` requested?
+    why: >-
+      A visitor's first page never waits for the session check, so don't build server-rendered markup that
+      depends on `user` or `roles`.
+    options:
+      - { id: a, text: 'On the server, before the page renders' }
+      - { id: b, text: 'In the browser, once the page has hydrated' }
+      - { id: c, text: 'On the server, and again in the browser' }
+      - { id: d, text: 'In the browser, before the page hydrates' }
+    answer:
+      correct: b
+      explanation: >-
+        `init()` runs in the browser on the first navigation. Without the `cwa_auth` cookie, it waits until the
+        page has hydrated, so the first load never waits for `/me`. With the cookie, the first navigation waits
+        for it, for 3 seconds at most.
+    sources:
+      - { kind: docs, page: /nuxt-module/cwa-api/auth, anchor: init, sectionHash: 'sha256:45a1911cd45c6801', title: 'cwa.auth › init()' }
+    author: llm-draft
+
+  - id: nuxt.seam.component-names-source
+    version: 1
+    status: live
+    level: intermediate
+    area: nuxt-module
+    tags: [components, module-setup]
+    type: multiple-choice
+    difficulty: 3
+    prompt: >-
+      A page template has `:allowed-components="[CwaComponentNames.Quote]"`. You delete the folder
+      `app/app/cwa/components/Quote/`. What tells you about the stale entry?
+    why: >-
+      Use `CwaComponentNames` instead of strings, and type checking finds every group that still lists a
+      component you removed.
+    options:
+      - { id: a, text: 'The API, which answers `422` when the group syncs' }
+      - { id: b, text: '`vue-tsc`, as `Quote` is no longer in the generated names' }
+      - { id: c, text: 'The admin, which greys the entry out in the add dialog' }
+      - { id: d, text: 'The add dialog, when an editor next opens the group' }
+    answer:
+      correct: b
+      explanation: >-
+        The module generates `CwaComponentNames` from the folders that have a matching `<Name>/<Name>.vue`, so
+        the entry no longer type-checks. At runtime an `undefined` entry logs a warning, and the group's stored
+        list is left unchanged.
+      optionNotes:
+        d: The add dialog lists the components that exist. The type check fails before any editor looks.
+    sources:
+      - { kind: docs, page: /nuxt-module/cwa-components/cwa-component-group, anchor: allowed-components, sectionHash: 'sha256:0c96dad8ec2e948f', title: '<CwaComponentGroup /> › Allowed Components' }
+    author: llm-draft
+
+  - id: nuxt.seam.client-navigation-old-page
+    version: 1
+    status: live
+    level: intermediate
+    area: nuxt-module
+    tags: [architecture, layouts-and-pages]
+    type: multiple-choice
+    difficulty: 3
+    prompt: >-
+      The app has `<CwaLoadingIndicator />` in `app.vue`. A visitor clicks a link from one CWA page to another,
+      and the API is slow. What is on screen while the new page's resources load?
+    why: >-
+      Hooks on `page:loading:end`, such as an analytics page view, run when the new CWA page is on screen, not
+      when the URL changes.
+    options:
+      - { id: a, text: 'A blank page under the loading bar, until the route arrives' }
+      - { id: b, text: 'The old page, with the bar filling; the new page then replaces it' }
+      - { id: c, text: 'The new page''s layout at once, with its groups filling in' }
+      - { id: d, text: 'The old page, frozen, as navigation waits for every request' }
+    answer:
+      correct: b
+      explanation: >-
+        The bar shows how much of the new page's content has loaded. The module holds Nuxt's
+        `page:loading:end` until the new CWA page shows, so the bar finishes, and the page scrolls to the top,
+        when it's on screen.
+    sources:
+      - { kind: docs, page: /nuxt-module/building-your-ui/creating-page-templates, anchor: loading-bar, sectionHash: 'sha256:25b667cbdd41c32a', title: 'Page Templates › Loading Bar' }
+    author: llm-draft
+
+  - id: nuxt.link.code-address
+    version: 1
+    status: live
+    level: intermediate
+    area: nuxt-module
+    tags: [security, components]
+    type: multiple-choice
+    difficulty: 3
+    prompt: >-
+      An editor types `javascript:alert(1)` into a link field. Component A renders it with
+      `<CwaLink :to="url">`, and component B with `<a :href="url">`. A signed-out visitor clicks each link. What
+      happens?
+    why: >-
+      Render any address an editor types through `<CwaLink>`. The admin's **Unsafe link** warning protects only
+      admins.
+    options:
+      - { id: a, text: 'Both run the code, as the API stores what it''s sent' }
+      - { id: b, text: 'Neither runs it, as the module cleans every `href` on the page' }
+      - { id: c, text: 'A does nothing, as it has no `href`; B runs the code' }
+      - { id: d, text: 'A runs the code; B does nothing, as the browser blocks it' }
+    answer:
+      correct: c
+      explanation: >-
+        Nuxt's link leaves out the `href` for a `javascript:`, `vbscript:`, `data:` or `blob:` address, so
+        `<CwaLink>` renders a link that does nothing. A plain `<a :href>` in your own component isn't checked,
+        so visitors get whatever address is stored.
+    sources:
+      - { kind: docs, page: /nuxt-module/cwa-components/cwa-link, anchor: addresses-that-run-code, sectionHash: 'sha256:2821cbcb76bcc299', title: '<CwaLink /> › Addresses That Run Code' }
+    author: llm-draft
+
+  - id: nuxt.cwa-api.composable-access
+    version: 1
+    status: live
+    level: intermediate
+    area: nuxt-module
+    family: 'mistake:script-dollar-cwa'
+    tags: [cwa-api, composables]
+    type: multiple-choice
+    difficulty: 2
+    prompt: >-
+      You write a composable, `useBasketCount()`, that needs the signed-in user from the CWA API. Templates use
+      `$cwa`. How does the composable reach the same object?
+    why: >-
+      `$cwa` is only in scope where Nuxt exposes its helpers, so plain TypeScript needs the composable.
+    options:
+      - { id: a, text: 'Call `useCwa()` inside the composable' }
+      - { id: b, text: 'Read the global `$cwa`, as templates do' }
+      - { id: c, text: 'Import `cwa` from `@cwa/nuxt/runtime/cwa`' }
+      - { id: d, text: 'Call `inject(''$cwa'')` inside the composable' }
+    answer:
+      correct: a
+      explanation: >-
+        The module's plugin provides `$cwa`, and templates expose it. In `<script setup>`, composables or
+        middleware, call `useCwa()`.
+      optionNotes:
+        b: There's no global `$cwa` in a TypeScript file. Templates get it from Nuxt's provided helpers.
+        c: The package exports its root entry alone, so `@cwa/nuxt/runtime/*` doesn't resolve. Use `#cwa/…` for types.
+    sources:
+      - { kind: docs, page: /core-concepts/dynamic-pages, anchor: reading-pagedata-in-your-vue-component, sectionHash: 'sha256:5c1a511a3c93396f', title: 'Dynamic Pages › Reading PageData in Your Vue Component' }
+    author: llm-draft
+
+  - id: nuxt.styling.scope-fix
+    version: 1
+    status: live
+    level: intermediate
+    area: nuxt-module
+    family: styling-global-elements
+    tags: [admin, layouts-and-pages]
+    type: multiple-choice
+    difficulty: 3
+    prompt: >-
+      Your global stylesheet's bare `a { color: hotpink; }` turns the admin's links pink. Visitors' pages
+      should keep pink links. What's the best fix?
+    why: >-
+      Scoped element styles also keep your site's look out of any embedded widget, not just the CWA admin.
+    options:
+      - { id: a, text: 'Scope it to your content, such as `.prose a`, or a `@layer` of your own' }
+      - { id: b, text: 'Add `!important` to the admin''s own link colour in your stylesheet' }
+      - { id: c, text: 'Hide the admin header while editors browse the site' }
+      - { id: d, text: 'Load the stylesheet after the admin''s styles, in `nuxt.config`' }
+    answer:
+      correct: a
+      explanation: >-
+        The admin's styles sit in the `cwa` cascade layer, and an unlayered rule beats every layer, whatever
+        the load order. A selector scoped to your content, or a layer of your own, leaves the admin alone.
+      optionNotes:
+        d: Load order doesn't matter here. Unlayered styles beat layered ones wherever they load.
+    sources:
+      - { kind: docs, page: /nuxt-module/cwa-layer/styling, anchor: best-practice-scope-your-global-element-styles, sectionHash: 'sha256:f8c1c0becc9b4bd6', title: 'Styling & CSS Isolation › Best practice: scope your global element styles' }
+    author: llm-draft
+
+  - id: nuxt.real-time.client-loads-late
+    version: 1
+    status: live
+    level: intermediate
+    area: nuxt-module
+    tags: [real-time, architecture]
+    type: multiple-choice
+    difficulty: 3
+    prompt: >-
+      You open a CWA page with a full page load and watch the network tab. When does the module open its
+      Mercure connection for real-time updates?
+    why: >-
+      Real-time costs a visitor's first load nothing, so you can leave `mercure: true` on every class that
+      should update live.
+    options:
+      - { id: a, text: 'Once the page has hydrated, from a client loaded on its own' }
+      - { id: b, text: 'Before hydration, from the entry bundle, so no update is missed' }
+      - { id: c, text: 'On the server, which passes the stream to the browser' }
+      - { id: d, text: 'At the first navigation, which waits for the connection' }
+    answer:
+      correct: a
+      explanation: >-
+        Once the page has hydrated, the module loads its Mercure client and opens one `EventSource` to
+        `MERCURE_PUBLIC_URL`. The client isn't in a visitor's entry bundle, and navigation never waits for it.
+    sources:
+      - { kind: docs, page: /nuxt-module/component-helpers/real-time-updates, anchor: no-front-end-code-needed, sectionHash: 'sha256:6426c35789c9055b', title: 'Real-Time Updates in Components › No Front-End Code Needed' }
     author: llm-draft

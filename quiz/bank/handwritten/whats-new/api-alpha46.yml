@@ -4,7 +4,7 @@
 
 questions:
   - id: api.groups.allowed-component-ui
-    version: 1
+    version: 2
     status: live
     level: intermediate
     area: api
@@ -21,9 +21,9 @@ questions:
     since: [{ repo: api-components-bundle, version: '2.0.0-alpha.46' }]
     options:
       - { id: a, text: 'Refuses the change with a 422 on `uiComponent`' }
-      - { id: b, text: 'Saves it, and the first group hides the Quote' }
-      - { id: c, text: 'Saves it, as only placing a Quote is checked' }
-      - { id: d, text: 'Removes the Quote from the first group' }
+      - { id: b, text: 'Saves it, and the first group''s `allowedComponentUi` hides the Quote' }
+      - { id: c, text: 'Saves it, as `allowedComponentUi` is checked when a Quote is placed' }
+      - { id: d, text: 'Deletes the Quote''s `ComponentPosition` in the first group' }
     answer:
       correct: a
       explanation: >-

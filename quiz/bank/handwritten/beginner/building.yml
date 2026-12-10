@@ -28,7 +28,7 @@ questions:
     author: llm-draft
 
   - id: core.guides.layout-then-page-template
-    version: 2
+    version: 3
     status: live
     level: beginner
     area: core-concepts
@@ -37,10 +37,10 @@ questions:
     difficulty: 1
     prompt: You've written a layout's Vue file and created the layout in the API. Why can't you see it on the site yet?
     options:
-      - { id: a, text: Layouts only show after the next deploy }
+      - { id: a, text: Layouts show up after the next deploy }
       - { id: b, text: 'Nothing uses it yet: no page is assigned to it' }
       - { id: c, text: It must be published before anyone sees it }
-      - { id: d, text: Layouts are only shown to signed-in editors }
+      - { id: d, text: Layouts are shown to signed-in editors first }
     answer:
       correct: b
       explanation: >-
@@ -51,7 +51,7 @@ questions:
     author: llm-draft
 
   - id: nuxt.page-template.two-groups
-    version: 2
+    version: 3
     status: live
     level: beginner
     area: nuxt-module
@@ -63,9 +63,9 @@ questions:
       references `main` and `aside`, both with `:location="props.iri"`. What does each page that uses it get?
     options:
       - { id: a, text: 'One shared list of components, shown in both places' }
-      - { id: b, text: Two groups that every page using the template shares }
+      - { id: b, text: Two groups shared by the pages that use the template }
       - { id: c, text: 'Two separate component groups, saved on that page' }
-      - { id: d, text: 'One group, because a page can only own one' }
+      - { id: d, text: 'One group, as a page can own just one' }
     answer:
       correct: c
       explanation: >-
@@ -159,7 +159,7 @@ questions:
     author: llm-draft
 
   - id: nuxt.layout.style-key-stored
-    version: 1
+    version: 2
     status: live
     level: beginner
     area: nuxt-module
@@ -167,18 +167,19 @@ questions:
     type: multiple-choice
     difficulty: 2
     prompt: >-
-      A layout declares `styles: { muted: { label: 'Muted Background', classes: 'bg-stone-100' } }`. An editor
-      picks **Muted Background**. What does the layout save in its `uiClassNames`?
+      A layout declares `styles: { muted: { label: 'Muted Background', classes: 'bg-stone-100' } }`, and
+      editors have picked it on several layouts. Which part must you keep as it is, because it's what each
+      layout saves?
     options:
-      - { id: a, text: '`style:muted`' }
-      - { id: b, text: '`bg-stone-100`' }
-      - { id: c, text: '`Muted Background`' }
-      - { id: d, text: '`muted: bg-stone-100`' }
+      - { id: a, text: 'The key, `muted`' }
+      - { id: b, text: 'The classes, `bg-stone-100`' }
+      - { id: c, text: 'The label, `Muted Background`' }
+      - { id: d, text: 'Its place in the list of styles' }
     answer:
       correct: a
       explanation: >-
-        It saves the style's key as `style:muted`. The module looks up the classes when the page renders, so you
-        can change a label or its classes later, but not the key.
+        The layout saves the key, as `style:muted` in its `uiClassNames`. The module looks up the label and
+        the classes from your code, so you can change those at any time and every layout picks up the change.
       optionNotes:
         b: The classes aren't saved. That's why changing them in code changes every layout using the style.
     sources:
@@ -289,7 +290,7 @@ questions:
     author: llm-draft
 
   - id: nuxt.layout.default-style
-    version: 2
+    version: 3
     status: live
     level: beginner
     area: nuxt-module
@@ -300,10 +301,10 @@ questions:
       A layout's `defineCwaConfig` declares one style, `muted`. Editors should also be able to choose no style
       at all. What do you add to `styles`?
     options:
-      - { id: a, text: 'Nothing: a **Default** option is added for you' }
-      - { id: b, text: 'A `default` style whose `classes` is an empty string' }
-      - { id: c, text: 'A `none` style whose `classes` is `null`' }
-      - { id: d, text: 'An `optional: true` key beside `styles`' }
+      - { id: a, text: 'Nothing: the admin adds a **Default** option' }
+      - { id: b, text: 'A default style whose classes are an empty string' }
+      - { id: c, text: 'A none style whose classes are null' }
+      - { id: d, text: 'An optional flag beside the styles' }
     answer:
       correct: a
       explanation: >-
@@ -339,7 +340,7 @@ questions:
     author: llm-draft
 
   - id: core.guides.fixtures-for-development
-    version: 2
+    version: 3
     status: live
     level: beginner
     area: core-concepts
@@ -350,10 +351,10 @@ questions:
       You can create the guides' layouts and pages in the admin, or with fixtures (PHP code that seeds the
       database). Why do the docs recommend fixtures during development?
     options:
-      - { id: a, text: 'Content made in the admin is deleted on every deploy' }
+      - { id: a, text: 'Content made in the admin is deleted when you deploy' }
       - { id: b, text: 'They give a consistent, repeatable starting state' }
-      - { id: c, text: 'The admin can only edit content, not create it' }
-      - { id: d, text: 'Fixtures are the only way to set a `uiComponent`' }
+      - { id: c, text: 'The admin can edit content but can''t create it' }
+      - { id: d, text: 'The admin can''t set a page''s `uiComponent`' }
     answer:
       correct: b
       explanation: >-
@@ -361,31 +362,6 @@ questions:
         or set up a new environment.
     sources:
       - { kind: docs, page: /guides/your-first-layout, anchor: via-fixtures, sectionHash: 'sha256:addc381965f5dafb', title: 'Your First Layout › Via fixtures' }
-    author: llm-draft
-
-  - id: core.guides.append-existing-group
-    version: 2
-    status: live
-    level: beginner
-    area: core-concepts
-    tags: [fixtures, layouts-and-pages]
-    type: multiple-choice
-    difficulty: 3
-    prompt: >-
-      You opened `/landing` while signed in as an admin. Later, your fixtures add a Quote to that page's
-      `main` component group, and you run `doctrine:fixtures:load --append`. The Quote doesn't appear. Why?
-    options:
-      - { id: a, text: 'The Quote has no route of its own, so the page can''t show it' }
-      - { id: b, text: 'The page needs a fresh deploy before new components can show' }
-      - { id: c, text: 'Opening the page created `main`, and `--append` keeps it as it is' }
-      - { id: d, text: '`--append` loads only layouts and pages, never any components' }
-    answer:
-      correct: c
-      explanation: >-
-        The module creates a page's groups the first time a signed-in admin opens it, and `--append` never adds
-        to a group that already exists. Add the quote in the admin, or reload from empty without `--append`.
-    sources:
-      - { kind: docs, page: /guides/your-first-component, anchor: via-fixtures, sectionHash: 'sha256:2771d99d3894fbc1', title: 'Your First Component › Via fixtures' }
     author: llm-draft
 
   - id: nuxt.cli.where-to-run
@@ -610,7 +586,7 @@ questions:
     author: llm-draft
 
   - id: nuxt.component.ui-registration
-    version: 2
+    version: 3
     status: live
     level: beginner
     area: nuxt-module
@@ -618,18 +594,18 @@ questions:
     type: multiple-choice
     difficulty: 2
     prompt: >-
-      You've written `app/app/cwa/components/NavigationLink/ui/YouTube.vue`. What else must you do before
-      editors can pick it?
+      You've written `app/app/cwa/components/Quote/ui/Card.vue`, a second look for the Quote component. What
+      else must you do before editors can pick it?
     options:
-      - { id: a, text: 'Add it under the component in `nuxt.config`' }
-      - { id: b, text: 'Add a `YouTube` option to the PHP entity' }
-      - { id: c, text: 'Nothing: the module finds it by its location' }
+      - { id: a, text: 'List `Card` under the Quote in `nuxt.config`' }
+      - { id: b, text: 'Add a `Card` option to the Quote''s PHP entity' }
+      - { id: c, text: 'Nothing more: the module finds it in `ui/`' }
       - { id: d, text: 'Run `pnpm exec cwa make:component` for the variant' }
     answer:
       correct: c
       explanation: >-
-        The module finds `ui/YouTube.vue` from where it is and offers it in the component's **UI** tab. When an
-        editor selects it, it renders instead of `NavigationLink.vue`.
+        The module finds `ui/Card.vue` from where it is and offers it in the Quote's **UI** tab. When an
+        editor picks it, the Quote renders through `Card.vue` instead of `Quote.vue`.
     sources:
       - { kind: docs, page: /guides/alternative-ui-variants, anchor: the-ui-file, sectionHash: 'sha256:3ccdcbd518123273', title: 'Alternative UI Variants › The ui/ file' }
     author: llm-draft
@@ -692,7 +668,7 @@ questions:
     author: llm-draft
 
   - id: core.dynamic.position-shows
-    version: 2
+    version: 3
     status: live
     # The glossary question on "dynamic component position" tests the same fact.
     family: term:2a7460
@@ -706,10 +682,10 @@ questions:
       `quote` property. (A position places one component in a group.) A visitor opens one article. What
       does that position show?
     options:
-      - { id: a, text: The component in this article's `quote` property }
-      - { id: b, text: 'The newest article''s quote, on every article' }
+      - { id: a, text: The component in this article's quote property }
+      - { id: b, text: 'The newest article''s quote, whichever article is open' }
       - { id: c, text: The quote an editor placed on the template page }
-      - { id: d, text: 'Every article''s quote, as a list' }
+      - { id: d, text: 'A list of the quotes from the articles' }
     answer:
       correct: a
       explanation: >-
@@ -745,7 +721,7 @@ questions:
     author: llm-draft
 
   - id: core.dynamic.component-field-type
-    version: 2
+    version: 3
     status: live
     level: beginner
     area: core-concepts
@@ -756,10 +732,10 @@ questions:
       Your news article page data class has a `quote` property. A position on the template page shows it.
       What type must the property have?
     options:
-      - { id: a, text: 'A string holding the quote''s text' }
+      - { id: a, text: 'A `string` holding the quote''s text' }
       - { id: b, text: 'The IRI of a component position' }
       - { id: c, text: 'A component class, such as `Quote`' }
-      - { id: d, text: 'JSON copied from a component' }
+      - { id: d, text: 'A `json` copy of a component' }
     answer:
       correct: c
       explanation: >-

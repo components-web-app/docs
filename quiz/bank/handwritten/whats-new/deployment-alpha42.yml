@@ -4,7 +4,7 @@
 
 questions:
   - id: deploy.k8s.no-php-hpa
-    version: 3
+    version: 4
     status: live
     level: intermediate
     area: deployment
@@ -19,7 +19,7 @@ questions:
       php HPA is expected, not a failed deploy.
     since: [{ repo: components-web-app, version: '2.0.0-alpha.42' }]
     options:
-      - { id: a, text: 'The deploy failed to create it and should be re-run' }
+      - { id: a, text: 'The `helm upgrade` failed to create it, so deploy again' }
       - { id: b, text: 'php scales by memory, which an HPA can''t measure' }
       - { id: c, text: 'The chart skips it while `autoscaling.maxReplicas` is 1' }
       - { id: d, text: 'php is a StatefulSet, which an HPA can''t target' }
@@ -30,7 +30,7 @@ questions:
         `autoscaling.minReplicas` pods. A `maxReplicas` above 1 brings it back, but the API's cache lives in each pod, so
         more than one API pod needs scaled mode, which shares the cache in Redis.
     sources:
-      - { kind: docs, page: /deployment/kubernetes, anchor: php-stays-at-one-replica, sectionHash: 'sha256:7aec8b9c572356e4', title: 'Kubernetes & Helm › php stays at one replica' }
+      - { kind: docs, page: /deployment/kubernetes, anchor: php-stays-at-one-replica, sectionHash: 'sha256:38e8eeccf8b41925', title: 'Kubernetes & Helm › php stays at one replica' }
     author: llm-draft
 
   - id: deploy.browser-tests.sitemap-pages
@@ -63,7 +63,7 @@ questions:
     author: llm-draft
 
   - id: deploy.cicd.warm-after-fixtures
-    version: 3
+    version: 4
     status: live
     level: advanced
     area: deployment
@@ -78,8 +78,8 @@ questions:
       once.
     since: [{ repo: components-web-app, version: '2.0.0-alpha.42' }]
     options:
-      - { id: a, text: 'Nothing: the cache refills as visitors arrive' }
-      - { id: b, text: 'Renders every page in the sitemap to warm the HTML' }
+      - { id: a, text: 'Leaves the cache to refill as visitors arrive' }
+      - { id: b, text: 'Renders every page in `sitemap.xml` to warm the HTML' }
       - { id: c, text: 'Warms the `/_api` responses, but not the pages' }
       - { id: d, text: 'Restarts php so its cache starts empty' }
     answer:

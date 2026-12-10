@@ -131,29 +131,6 @@ questions:
       - { kind: docs, page: /core-concepts/architecture, anchor: the-request-lifecycle, sectionHash: 'sha256:733ab70568b630bf', title: 'How It All Works › The Request Lifecycle' }
     author: llm-draft
 
-  - id: core.request.concurrent-fetch
-    version: 2
-    status: live
-    level: beginner
-    area: core-concepts
-    tags: [architecture]
-    type: multiple-choice
-    difficulty: 3
-    prompt: How does the module load a page's layout, page and components from the API?
-    options:
-      - { id: a, text: 'One at a time, each waiting for the one before it' }
-      - { id: b, text: 'In one request that returns the whole page as HTML' }
-      - { id: c, text: 'Concurrently, updating its store as each one arrives' }
-      - { id: d, text: 'Only the page on the server; the rest in the browser' }
-    answer:
-      correct: c
-      explanation: >-
-        Everything is fetched at the same time, helped by a manifest from the API that lists everything the
-        page needs. The module's Pinia store updates reactively as the data arrives.
-    sources:
-      - { kind: docs, page: /core-concepts/architecture, anchor: the-request-lifecycle, sectionHash: 'sha256:733ab70568b630bf', title: 'How It All Works › The Request Lifecycle' }
-    author: llm-draft
-
   - id: core.data-model.chain-order
     version: 2
     status: live
@@ -182,7 +159,7 @@ questions:
     author: llm-draft
 
   - id: core.data-model.position-holds
-    version: 3
+    version: 4
     status: live
     level: beginner
     area: core-concepts
@@ -193,9 +170,9 @@ questions:
       A component position places a component in a component group (a named list of components, such as
       `main`). What can one position hold?
     options:
-      - { id: a, text: 'Any number of components, in their order' }
+      - { id: a, text: 'Several components, in their order' }
       - { id: b, text: 'One component, or a binding to a page data property' }
-      - { id: c, text: One whole component group and all of its components }
+      - { id: c, text: One whole component group with its components }
       - { id: d, text: A route and the page that it points to }
     answer:
       correct: b
@@ -234,7 +211,7 @@ questions:
     author: llm-draft
 
   - id: core.components.child-group
-    version: 2
+    version: 3
     status: live
     level: beginner
     area: core-concepts
@@ -248,7 +225,7 @@ questions:
       - { id: a, text: Add a list of child component IDs to the Accordion's PHP class }
       - { id: b, text: Give the Accordion its own page and route }
       - { id: c, text: Declare a `<CwaComponentGroup>` in the Accordion's Vue file }
-      - { id: d, text: 'Put the children in the page''s group, straight after the Accordion' }
+      - { id: d, text: 'Put the children in the page''s `main` group, after the Accordion' }
     answer:
       correct: c
       explanation: >-
@@ -796,7 +773,7 @@ questions:
     author: llm-draft
 
   - id: core.dynamic.when-to-use
-    version: 2
+    version: 3
     status: live
     level: beginner
     area: core-concepts
@@ -807,8 +784,8 @@ questions:
     options:
       - { id: a, text: 'A single home page with hand-placed content' }
       - { id: b, text: 'Repeating items, each with its own URL' }
-      - { id: c, text: 'The header and footer on every page' }
-      - { id: d, text: 'One page that lists every user account' }
+      - { id: c, text: 'The header and footer that frame the site' }
+      - { id: d, text: 'One page that lists the site''s user accounts' }
     answer:
       correct: b
       explanation: >-
@@ -820,7 +797,7 @@ questions:
     author: llm-draft
 
   - id: core.draft.publish-one
-    version: 1
+    version: 2
     status: live
     level: beginner
     area: core-concepts
@@ -831,9 +808,9 @@ questions:
       An editor changes three publishable components on one page, then publishes only one of them. What do
       visitors see?
     options:
-      - { id: a, text: 'All three changes, because they share a page' }
-      - { id: b, text: 'None of them, until all three are published' }
-      - { id: c, text: 'Only the newest of the three changes' }
+      - { id: a, text: 'The three changes, because they share a page' }
+      - { id: b, text: 'None of them, until the three are published' }
+      - { id: c, text: 'The newest of the three changes' }
       - { id: d, text: 'The published change; the others stay drafts' }
     answer:
       correct: d

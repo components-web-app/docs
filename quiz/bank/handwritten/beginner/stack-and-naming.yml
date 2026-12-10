@@ -128,24 +128,26 @@ questions:
     author: llm-draft
 
   - id: core.stack.whose-docs-vue
-    version: 1
+    version: 2
     status: live
     level: beginner
     area: core-concepts
     tags: [architecture]
     type: multiple-choice
     difficulty: 2
-    prompt: Inside one of your components you want a `computed` value that formats a date. CWA doesn't change how this works. Whose docs do you read?
+    prompt: A component in the template uses `<UButton>`, and you want the button in a different colour. CWA doesn't change how this works. Whose docs do you read?
     options:
       - { id: a, text: Vue's }
       - { id: b, text: Nuxt UI's }
       - { id: c, text: Tailwind CSS's }
       - { id: d, text: Pinia's }
     answer:
-      correct: a
+      correct: b
       explanation: >-
-        Your components are ordinary Vue single-file components, so Vue's own docs apply to everything CWA
-        doesn't change, such as `computed`.
+        `<UButton>` is a Nuxt UI component, which the template uses for its own components and forms. Its
+        `color` prop and the other options are in Nuxt UI's docs.
+      optionNotes:
+        c: Tailwind classes can restyle it, but the button's own `color` options are Nuxt UI's.
     sources:
       - { kind: docs, page: /core-concepts/architecture, anchor: what-cwa-is-built-on, sectionHash: 'sha256:5a1b8352e317b360', title: 'How It All Works › What CWA Is Built On' }
     author: llm-draft
@@ -175,7 +177,9 @@ questions:
 
   - id: core.stack.sign-in
     version: 1
-    status: live
+    status: retired
+    retired:
+      reason: 'trivia: tests the name of a Symfony bundle, not how CWA works'
     level: beginner
     area: core-concepts
     tags: [architecture, auth]
@@ -243,15 +247,15 @@ questions:
     author: llm-draft
 
   - id: core.stack.api-resource-attribute
-    version: 1
+    version: 2
     status: live
     level: beginner
     area: core-concepts
-    family: stack-entity-attributes
+    family: stack-abstract-component
     tags: [architecture, components]
     type: pick-the-line
     difficulty: 2
-    prompt: This is a component's PHP entity. Which attribute line makes API Platform serve the class as a REST resource?
+    prompt: This is a component's PHP entity. Which line makes the class a CWA component, with an id, a `uiComponent` and component positions it can be placed by?
     code:
       lang: php
       text: |-
@@ -269,12 +273,14 @@ questions:
             public ?string $title = null;
         }
     answer:
-      lines: [7]
+      lines: [8]
       explanation: >-
-        `#[ApiResource]` comes from API Platform and gives the class its REST endpoints. `#[ORM\Entity]` is
-        Doctrine's, and maps the class to the database.
+        Every component extends `AbstractComponent`, which gives it the `id`, `uiComponent`, `uiClassNames`,
+        the component groups it owns and the component positions that place it. Don't redefine those
+        properties. `#[ApiResource]` and `#[ORM\Entity]` make it an API resource and a database entity.
     sources:
       - { kind: docs, page: /api/components/creating-components, anchor: step-1-create-the-entity, sectionHash: 'sha256:fd6680f4797a3457', title: 'Creating Components › Step 1: Create the Entity', block: 0, blockHash: 'sha256:8eee9ab76bc59a52' }
+      - { kind: docs, page: /api/components/creating-components, anchor: what-abstractcomponent-gives-you, sectionHash: 'sha256:0d66b1a463ed2bc6', title: 'Creating Components › What AbstractComponent Gives You' }
       - { kind: docs, page: /core-concepts/architecture, anchor: what-cwa-is-built-on, sectionHash: 'sha256:5a1b8352e317b360', title: 'How It All Works › What CWA Is Built On' }
     author: llm-draft
 
@@ -543,7 +549,7 @@ questions:
     author: llm-draft
 
   - id: core.naming.page-short-name
-    version: 2
+    version: 3
     status: live
     level: intermediate
     area: core-concepts
@@ -558,7 +564,7 @@ questions:
     options:
       - { id: a, text: '`BlogDetail`, exactly as sent' }
       - { id: b, text: '`CwaPageBlogDetail`, with the prefix added' }
-      - { id: c, text: 'Nothing, because the write is refused with a 422' }
+      - { id: c, text: 'The write is refused with a 422 on `uiComponent`' }
       - { id: d, text: '`CwaComponentBlogDetail`, with the component prefix' }
     answer:
       correct: b
@@ -600,7 +606,7 @@ questions:
     author: llm-draft
 
   - id: core.naming.component-empty-ui-component
-    version: 2
+    version: 3
     status: live
     level: intermediate
     area: core-concepts
@@ -612,7 +618,7 @@ questions:
       A new component type renders with no setup beyond its display file, and when that file is missing or
       misnamed the module warns that the component cannot be resolved.
     options:
-      - { id: a, text: 'None: it renders nothing until an editor picks a variant' }
+      - { id: a, text: 'A blank space, until an editor picks a variant' }
       - { id: b, text: '`CwaComponentTitle`, found from its `@type`' }
       - { id: c, text: 'The first file in the `Title/ui/` folder, by name' }
       - { id: d, text: 'A placeholder from the layout, until one is set' }

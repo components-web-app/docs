@@ -38,7 +38,7 @@ questions:
       name: glossary
       ref: layout
   - id: gen.term.content-structure.2
-    version: 2
+    version: 3
     status: live
     level: beginner
     area: core-concepts
@@ -52,7 +52,7 @@ questions:
       - id: a
         text: Template page
       - id: b
-        text: "`uiComponent`"
+        text: uiComponent
       - id: c
         text: Dynamic position
       - id: d
@@ -71,7 +71,7 @@ questions:
       name: glossary
       ref: page-template
   - id: gen.term.content-structure.3
-    version: 3
+    version: 4
     status: live
     level: intermediate
     area: core-concepts
@@ -85,7 +85,7 @@ questions:
       - id: a
         text: Component group
       - id: b
-        text: "`uiComponent`"
+        text: uiComponent
       - id: c
         text: Template page
       - id: d
@@ -107,7 +107,7 @@ questions:
       name: glossary
       ref: template-page
   - id: gen.term.content-structure.4
-    version: 2
+    version: 3
     status: live
     level: beginner
     area: core-concepts
@@ -123,7 +123,7 @@ questions:
       - id: b
         text: Layout
       - id: c
-        text: "`uiComponent`"
+        text: uiComponent
       - id: d
         text: Page data
     answer:
@@ -141,7 +141,7 @@ questions:
       name: glossary
       ref: page-data
   - id: gen.term.content-structure.5
-    version: 3
+    version: 4
     status: live
     level: beginner
     area: core-concepts
@@ -155,7 +155,7 @@ questions:
       - id: a
         text: Layout
       - id: b
-        text: "`uiComponent`"
+        text: uiComponent
       - id: c
         text: Route
       - id: d
@@ -175,7 +175,7 @@ questions:
       name: glossary
       ref: route
   - id: gen.term.content-structure.6
-    version: 1
+    version: 2
     status: live
     level: beginner
     area: core-concepts
@@ -192,7 +192,7 @@ questions:
       - id: c
         text: Layout
       - id: d
-        text: "`uiComponent`"
+        text: uiComponent
     answer:
       correct: b
       explanation: One piece of content, such as a title, a quote or an image. A component type is a PHP entity that
@@ -208,7 +208,7 @@ questions:
       name: glossary
       ref: component
   - id: gen.term.content-structure.7
-    version: 2
+    version: 3
     status: live
     level: beginner
     area: core-concepts
@@ -220,7 +220,7 @@ questions:
       belongs to a layout, page or component.”
     options:
       - id: a
-        text: Template page
+        text: Component position
       - id: b
         text: Dynamic position
       - id: c
@@ -245,7 +245,7 @@ questions:
       name: glossary
       ref: component-group
   - id: gen.term.content-structure.8
-    version: 3
+    version: 5
     status: live
     level: beginner
     area: core-concepts
@@ -257,9 +257,9 @@ questions:
       where it comes in the group's order.”
     options:
       - id: a
-        text: Dynamic position
+        text: uiComponent
       - id: b
-        text: Page template
+        text: Dynamic position
       - id: c
         text: Template page
       - id: d
@@ -280,7 +280,7 @@ questions:
       name: glossary
       ref: component-position
   - id: gen.term.content-structure.9
-    version: 3
+    version: 5
     status: live
     level: intermediate
     area: core-concepts
@@ -294,13 +294,13 @@ questions:
       - id: a
         text: Page template
       - id: b
-        text: Component group
+        text: uiComponent
       - id: c
-        text: Dynamic position
+        text: Component group
       - id: d
-        text: Template page
+        text: Dynamic position
     answer:
-      correct: c
+      correct: d
       explanation: "A component position with no component of its own: it shows a component from the current page
         data item instead, such as each article's body. It sits in a component group on a template page, so
         every item shown through that template page shows its own component there. See [Dynamic
@@ -315,7 +315,7 @@ questions:
       name: glossary
       ref: dynamic-position
   - id: gen.term.content-structure.10
-    version: 2
+    version: 4
     status: live
     level: intermediate
     area: core-concepts
@@ -331,9 +331,9 @@ questions:
       - id: b
         text: Page data
       - id: c
-        text: "`uiComponent`"
+        text: uiComponent
       - id: d
-        text: Template page
+        text: Component group
     answer:
       correct: c
       explanation: The name of the Vue file that displays a layout, page or component, saved with it in the
@@ -487,7 +487,7 @@ questions:
   - id: gen.term.caching-and-deployment.1
     version: 1
     status: live
-    level: advanced
+    level: intermediate
     area: deployment
     tags:
       - page-caching
@@ -584,7 +584,7 @@ questions:
   - id: gen.term.caching-and-deployment.4
     version: 1
     status: live
-    level: advanced
+    level: intermediate
     area: deployment
     tags:
       - deployment

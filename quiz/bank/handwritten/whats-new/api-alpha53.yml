@@ -102,7 +102,7 @@ questions:
     author: llm-draft
 
   - id: api.roles.drafts-only-editor
-    version: 1
+    version: 2
     status: live
     level: intermediate
     area: api
@@ -122,7 +122,7 @@ questions:
       - { id: b, text: 'Reorder a component group with `PATCH <group IRI>/order`' }
       - { id: c, text: Add a new component to a group as a never-published draft }
       - { id: d, text: 'Set a draft''s `publishedAt` to `now`' }
-      - { id: e, text: Read a page that no live route reaches }
+      - { id: e, text: '`GET` a page whose route isn''t live yet' }
       - { id: f, text: 'Move a component with `POST {component}/move`' }
     answer:
       correct: [a, c, e]
@@ -176,7 +176,7 @@ questions:
   - id: api.sso.no-account
     version: 1
     status: live
-    level: beginner
+    level: intermediate
     area: api
     tags: [auth, security]
     type: multiple-choice
@@ -271,7 +271,7 @@ questions:
     author: llm-draft
 
   - id: api.audit-log.readers
-    version: 1
+    version: 2
     status: live
     level: intermediate
     area: api
@@ -289,8 +289,8 @@ questions:
     options:
       - { id: a, text: 'Users who reach `ROLE_USER_ADMIN`' }
       - { id: b, text: 'Users who reach `ROLE_CMS_ADMIN`' }
-      - { id: c, text: 'Every signed-in user, for entries about themselves' }
-      - { id: d, text: 'Nobody: the log is read only from the console' }
+      - { id: c, text: 'Signed-in users, for the entries about themselves' }
+      - { id: d, text: 'Users who have turned on two-factor sign-in' }
     answer:
       correct: a
       explanation: >-
@@ -427,7 +427,7 @@ questions:
     author: llm-draft
 
   - id: api.privacy.export-another-user
-    version: 1
+    version: 2
     status: live
     level: intermediate
     area: api
@@ -445,8 +445,8 @@ questions:
     options:
       - { id: a, text: 'Sam''s own password, with Sam''s second factor' }
       - { id: b, text: 'The user admin''s own, with their second factor' }
-      - { id: c, text: 'None: being a user admin who can manage Sam is enough' }
-      - { id: d, text: 'None: Sam approves the export from a link in an email' }
+      - { id: c, text: 'A one-time code emailed to the user admin, in place of a password' }
+      - { id: d, text: 'Sam''s approval, from a link the API emails to Sam' }
     answer:
       correct: b
       explanation: >-
@@ -457,7 +457,7 @@ questions:
     author: llm-draft
 
   - id: api.privacy.deleted-user-entries
-    version: 1
+    version: 2
     status: live
     level: intermediate
     area: api
@@ -473,7 +473,7 @@ questions:
     since:
       - { repo: api-components-bundle, version: 2.0.0-alpha.53 }
     options:
-      - { id: a, text: 'Nothing: they are deleted with the account' }
+      - { id: a, text: 'They are removed along with the account' }
       - { id: b, text: 'Sam''s username, until the audit log purge removes them' }
       - { id: c, text: 'A `deleted-user-…` pseudonym, with no client address' }
       - { id: d, text: '`forgotten-user`, the same for every deleted account' }

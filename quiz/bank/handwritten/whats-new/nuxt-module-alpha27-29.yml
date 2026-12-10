@@ -35,7 +35,7 @@ questions:
     author: llm-draft
 
   - id: nuxt.presence.own-field-editor
-    version: 1
+    version: 2
     status: live
     level: intermediate
     area: nuxt-module
@@ -50,7 +50,7 @@ questions:
       Without it, two admins can work in the same custom field without either knowing.
     since: [{ repo: cwa-nuxt-module, version: '2.0.0-alpha.28' }]
     options:
-      - { id: a, text: 'Nothing: any control bound to `model.value` reports its own focus' }
+      - { id: a, text: 'A `v-model` on `model.value`, which reports the picker''s focus' }
       - { id: b, text: 'A `presence` event sent with `useCwaRealtime` each time it gets focus' }
       - { id: c, text: 'A `<CwaUiFieldPresence :model>` wrapper binding `focusListeners`' }
       - { id: d, text: 'An `onRemoteChange` handler on the component''s own IRI' }

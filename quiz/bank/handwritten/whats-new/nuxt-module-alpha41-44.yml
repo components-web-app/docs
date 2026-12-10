@@ -136,7 +136,7 @@ questions:
     author: llm-draft
 
   - id: nuxt.extend.hide-page-data-tab
-    version: 2
+    version: 3
     status: live
     level: intermediate
     area: nuxt-module
@@ -156,7 +156,7 @@ questions:
       - { id: a, text: 'A `role` on the tab, set so that book editors don''t have it' }
       - { id: b, text: 'Rename the property, since tabs match the type''s name' }
       - { id: c, text: '`hideExtensionTabs: [''formats'']` in the `BookPageData` page data file' }
-      - { id: d, text: 'Nothing it can change: tabs follow the API property alone, on every type' }
+      - { id: d, text: 'Ask the extension to list its types, as tabs follow the API property' }
     answer:
       correct: c
       explanation: >-
@@ -171,7 +171,7 @@ questions:
     author: llm-draft
 
   - id: nuxt.admin.top-bar-choice
-    version: 4
+    version: 5
     status: live
     level: intermediate
     area: nuxt-module
@@ -179,9 +179,9 @@ questions:
     type: multiple-choice
     difficulty: 3
     prompt: >-
-      A site's `nuxt.config` sets `cwa.admin.topBar: ['pages', 'routes']`. One admin, who has both
-      `ROLE_CMS_ADMIN` and `ROLE_USER_ADMIN`, has saved **Users** then **Pages** on **My profile › Quick
-      links**. Which quick links follow the Dashboard icon in their top bar?
+      A site's `nuxt.config` sets `cwa.admin.topBar: ['pages', 'routes']`. One admin, who can open every
+      admin area, has turned on **Users** then **Pages** on **My profile › Quick links**. Which quick links
+      follow the Dashboard icon in their top bar?
     why: >-
       Each admin can arrange the top bar for the work they do, while the site's list is only the starting
       point.
@@ -207,8 +207,41 @@ questions:
       - { kind: docs, page: /nuxt-module/cwa-layer/admin-panel, anchor: the-admin-top-bar, sectionHash: 'sha256:c94794ffc1af3465', title: 'Admin Panel Reference › The Admin Top Bar' }
     author: llm-draft
 
+  - id: nuxt.admin.top-bar-roles
+    version: 1
+    status: live
+    level: intermediate
+    area: nuxt-module
+    tags: [admin, security]
+    type: multiple-choice
+    difficulty: 3
+    prompt: >-
+      A site's `nuxt.config` sets `cwa.admin.topBar: ['pages', 'routes', 'users']`. An editor has
+      `ROLE_CMS_ADMIN` only and hasn't chosen quick links of their own. Which quick links are in their top
+      bar?
+    why: >-
+      You can give every admin one site list: each of them sees only the areas their roles open, so nobody is
+      offered a link that turns them away.
+    since:
+      - { repo: cwa-nuxt-module, version: 2.0.0-alpha.44 }
+    options:
+      - { id: a, text: 'Pages, Routes and Users, with Users greyed out' }
+      - { id: b, text: 'Pages and Routes' }
+      - { id: c, text: 'Pages, Routes and Users' }
+      - { id: d, text: 'Pages, Data, Routes and Layouts' }
+    answer:
+      correct: b
+      explanation: >-
+        Each admin sees only the quick links their roles can open. The users pages need `ROLE_USER_ADMIN`, so
+        an editor with `ROLE_CMS_ADMIN` alone gets Pages and Routes from the site's list.
+      optionNotes:
+        d: 'The site''s list is complete, so the built-in default isn''t used, and it doesn''t name Data or Layouts.'
+    sources:
+      - { kind: docs, page: /nuxt-module/cwa-layer/admin-panel, anchor: the-admin-top-bar, sectionHash: 'sha256:c94794ffc1af3465', title: 'Admin Panel Reference › The Admin Top Bar' }
+    author: llm-draft
+
   - id: nuxt.admin.top-bar-new-extension
-    version: 3
+    version: 4
     status: live
     level: advanced
     area: nuxt-module
@@ -217,26 +250,28 @@ questions:
     difficulty: 4
     prompt: >-
       A site sets `cwa.admin.topBar: ['pages', 'routes']`. Later it installs a shop extension that registers
-      with an `icon`, admin pages and `topBar: true`. An admin who has never saved their own top bar can open
-      the shop's pages. Is the shop in their top bar?
+      with an `icon`, admin pages and `topBar: true`. An admin can open Pages, Routes and the shop's pages,
+      and has never saved quick links of their own. Which quick links are in their top bar?
     why: >-
       Installing an extension doesn't change a top bar the site has already chosen, so add its id to the
       list if editors should see it.
     since:
       - { repo: cwa-nuxt-module, version: 2.0.0-alpha.44 }
     options:
-      - { id: a, text: 'Yes: an extension with an icon is always in the top bar' }
-      - { id: b, text: 'No: the site''s list leaves out anything it doesn''t name' }
-      - { id: c, text: 'Yes: `topBar: true` adds it after the listed quick links' }
-      - { id: d, text: 'No: extensions can only be added from My profile' }
+      - { id: a, text: 'Pages and Routes' }
+      - { id: b, text: 'Pages, Routes and the shop' }
+      - { id: c, text: 'Pages, the shop and Routes' }
+      - { id: d, text: 'Pages, Data, the shop, Routes, Layouts and Users' }
     answer:
-      correct: b
+      correct: a
       explanation: >-
         A list, the admin's or the site's, is complete: a quick link it doesn't name stays off, including an
         extension installed later. `topBar: true` only puts the extension in the built-in default, which a
         site list replaces. Add `ext:shop` to the list to show it.
       optionNotes:
-        d: 'The site''s `cwa.admin.topBar` can name an extension too, as `ext:<area>`.'
+        c: 'That''s where `topBar: true` places it in the built-in default, which the site''s list replaces.'
+        d: 'That''s the built-in default, used only when neither the admin nor the site has a list.'
     sources:
       - { kind: docs, page: /nuxt-module/cwa-layer/admin-panel, anchor: the-admin-top-bar, sectionHash: 'sha256:c94794ffc1af3465', title: 'Admin Panel Reference › The Admin Top Bar' }
     author: llm-draft
+

@@ -6,7 +6,7 @@ questions:
   - id: nuxt.auth.signed-in-method
     version: 1
     status: live
-    level: intermediate
+    level: advanced
     area: nuxt-module
     tags: [auth]
     type: multiple-choice
@@ -36,7 +36,7 @@ questions:
     author: llm-draft
 
   - id: nuxt.auth.own-login-two-factor
-    version: 1
+    version: 2
     status: live
     level: intermediate
     area: nuxt-module
@@ -54,7 +54,7 @@ questions:
       - { repo: cwa-nuxt-module, version: 2.0.0-alpha.48 }
       - { repo: api-components-bundle, version: 2.0.0-alpha.53 }
     options:
-      - { id: a, text: 'Nothing: `signIn()` opens the code step on its own' }
+      - { id: a, text: 'An `await` on `signIn()`, which opens the code step itself' }
       - { id: b, text: '`<CwaSignIn />`, or each step built from `useCwaLogin`''s `step`' }
       - { id: c, text: 'The `cwa-auth` middleware on the login page' }
       - { id: d, text: 'A link to the layer''s `/login` for those accounts' }
@@ -69,7 +69,7 @@ questions:
     author: llm-draft
 
   - id: nuxt.auth.sign-in-event-provider
-    version: 1
+    version: 2
     status: live
     level: advanced
     area: nuxt-module
@@ -78,30 +78,30 @@ questions:
     difficulty: 4
     prompt: >-
       A login page uses `<CwaSignIn @signed-in="trackSignIn" />`. A user without two-factor sign-in signs in
-      with GitHub. Does `trackSignIn` run?
+      with GitHub. When does `trackSignIn` run?
     why: >-
       Sign-in tracking that hangs off the component misses every provider sign-in, so put it in the hook.
     since:
       - { repo: cwa-nuxt-module, version: 2.0.0-alpha.48 }
       - { repo: api-components-bundle, version: 2.0.0-alpha.53 }
     options:
-      - { id: a, text: 'Yes, when GitHub sends the user back to the login page' }
-      - { id: b, text: 'Yes, just before the browser leaves for GitHub' }
-      - { id: c, text: 'No: use the `cwa:auth:signed-in` hook to hear it' }
-      - { id: d, text: 'No: provider sign-ins are reported only on the API' }
+      - { id: a, text: 'When GitHub sends the user back to the login page' }
+      - { id: b, text: 'Just before the browser leaves for GitHub' }
+      - { id: c, text: 'Never, as the user comes back to the page they asked for' }
+      - { id: d, text: 'Once the API has linked the GitHub account to the user' }
     answer:
       correct: c
       explanation: >-
         A provider sign-in that needs no code goes straight back to the page the user asked for, never to the
         login page, so the component's `signed-in` event doesn't hear it. The `cwa:auth:signed-in` hook is
-        called once for every sign-in, on whichever page the user returns to.
+        called once for every sign-in, on whichever page the user returns to, so put tracking there.
     sources:
       - { kind: docs, page: /nuxt-module/authentication, anchor: the-sign-in-component, sectionHash: 'sha256:ef27d284fdcb9cfe', title: 'Front-End Authentication › The Sign-In Component' }
       - { kind: docs, page: /extending-the-cwa/auth-events, anchor: when-each-is-called, sectionHash: 'sha256:e747cb69bbabdfc4', title: 'Sign-In and Sign-Out Events › When Each Is Called' }
     author: llm-draft
 
   - id: nuxt.admin.editor-publish-disabled
-    version: 1
+    version: 2
     status: live
     level: intermediate
     area: nuxt-module
@@ -119,7 +119,7 @@ questions:
       - { repo: cwa-nuxt-module, version: 2.0.0-alpha.48 }
       - { repo: api-components-bundle, version: 2.0.0-alpha.53 }
     options:
-      - { id: a, text: 'Nothing: the button is hidden from anyone whose `/me` can''t publish' }
+      - { id: a, text: 'No button: it''s hidden when `/me` says `canPublish: false`' }
       - { id: b, text: 'Disabled, with the reason "Someone who can publish needs to do this."' }
       - { id: c, text: 'The button, working, until the API refuses the publish with a `403` error' }
       - { id: d, text: 'A **Request review** button in its place, which emails a content admin' }
@@ -164,7 +164,7 @@ questions:
     author: llm-draft
 
   - id: nuxt.account.two-factor-becomes-required
-    version: 1
+    version: 2
     status: live
     level: intermediate
     area: nuxt-module
@@ -183,7 +183,7 @@ questions:
       - { repo: api-components-bundle, version: 2.0.0-alpha.54 }
     options:
       - { id: a, text: 'They''re signed out at once, and the edit not saved yet is lost' }
-      - { id: b, text: 'Nothing changes until their next sign-in, which asks for the setup' }
+      - { id: b, text: 'The request goes through; their next sign-in asks for the setup' }
       - { id: c, text: 'A notice links to My profile, to set it up when they''re ready' }
       - { id: d, text: 'The setup covers the page, and the edit is saved after they sign in again' }
     answer:
@@ -261,7 +261,7 @@ questions:
     author: llm-draft
 
   - id: nuxt.account.idle-own-time
-    version: 1
+    version: 2
     status: live
     level: intermediate
     area: nuxt-module
@@ -279,8 +279,8 @@ questions:
     options:
       - { id: a, text: 'A time up to 30 minutes, the site''s time' }
       - { id: b, text: '2 hours, since their own time wins over the site''s' }
-      - { id: c, text: '**Never**, which turns idle sign-out off for them' }
-      - { id: d, text: 'Nothing: only a user admin sets anyone''s time' }
+      - { id: c, text: '**Off**, which turns idle sign-out off for them' }
+      - { id: d, text: 'No choice: a user admin sets their time for them' }
     answer:
       correct: a
       explanation: >-
@@ -360,7 +360,7 @@ questions:
     author: llm-draft
 
   - id: nuxt.account.download-their-data
-    version: 1
+    version: 2
     status: live
     level: advanced
     area: nuxt-module
@@ -379,7 +379,7 @@ questions:
     options:
       - { id: a, text: 'The other user''s password, and a code emailed to them' }
       - { id: b, text: 'The user admin''s own password and code' }
-      - { id: c, text: 'None: a user admin downloads without confirming' }
+      - { id: c, text: 'A code emailed to the user admin, with no password' }
       - { id: d, text: 'The other user''s password and their authenticator code' }
     answer:
       correct: b
@@ -423,7 +423,7 @@ questions:
     author: llm-draft
 
   - id: nuxt.auth.password-rules-field
-    version: 1
+    version: 2
     status: live
     level: intermediate
     area: nuxt-module
@@ -441,7 +441,7 @@ questions:
       - { repo: cwa-nuxt-module, version: 2.0.0-alpha.48 }
       - { repo: api-components-bundle, version: 2.0.0-alpha.53 }
     options:
-      - { id: a, text: 'Nothing: every `type="password"` input lists them already' }
+      - { id: a, text: 'Keep `type="password"`, which makes the input list them' }
       - { id: b, text: 'Fetch `/_/password_policy` and pass it as `:rules`' }
       - { id: c, text: 'Add `validate-password` to read them from the API docs' }
       - { id: d, text: 'Add `password-rules` to the `<CwaUiInput>`' }
@@ -455,7 +455,7 @@ questions:
     author: llm-draft
 
   - id: nuxt.html.directive-attributes
-    version: 1
+    version: 2
     status: live
     level: advanced
     area: nuxt-module
@@ -463,8 +463,8 @@ questions:
     type: select-many
     difficulty: 3
     prompt: >-
-      A rich-text component renders HTML from the API with `v-cwa-html`. Which of these attributes in that HTML
-      reach the page? Choose every one.
+      A rich-text component renders HTML from the API with `v-cwa-html`. After the directive cleans that HTML,
+      which of these attributes are still on the page? Choose every one.
     why: >-
       Styling that leans on an `id` or inline `style` in the stored HTML silently stops working, so style rich
       text with classes or element selectors.
@@ -524,7 +524,7 @@ questions:
     author: llm-draft
 
   - id: nuxt.html.link-text-cleaned
-    version: 1
+    version: 2
     status: live
     level: advanced
     area: nuxt-module
@@ -541,7 +541,7 @@ questions:
       - { repo: cwa-nuxt-module, version: 2.0.0-alpha.48 }
     options:
       - { id: a, text: 'It''s copied as it is, since the directive cleaned it already' }
-      - { id: b, text: 'It''s replaced by the plain text of the link''s address' }
+      - { id: b, text: 'It''s replaced by the plain text of the link''s `href`' }
       - { id: c, text: 'Its tags are escaped, so they show on the page as text' }
       - { id: d, text: 'It''s cleaned to the same allow-list as `v-cwa-html`' }
     answer:

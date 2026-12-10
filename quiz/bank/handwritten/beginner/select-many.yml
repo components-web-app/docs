@@ -105,7 +105,7 @@ questions:
     author: llm-draft
 
   - id: nuxt.layer.provides
-    version: 1
+    version: 2
     status: live
     family: cwa-provides-vs-you-write
     level: beginner
@@ -118,10 +118,10 @@ questions:
       so you don't create them?
     options:
       - { id: a, text: 'The `/login` and password reset pages' }
-      - { id: b, text: A Vue file for each of your layouts }
+      - { id: b, text: 'The Vue files for your layouts, in `app/app/cwa/layouts/`' }
       - { id: c, text: 'The admin pages under `/_cwa`' }
       - { id: d, text: 'The `cwa-root-layout` Nuxt layout' }
-      - { id: e, text: The display file for each component type }
+      - { id: e, text: 'The display file of a component type, `ui/` variants included' }
       - { id: f, text: 'The `cwa-auth` and `cwa-admin` middleware' }
     answer:
       correct: [a, c, d, f]
@@ -171,7 +171,7 @@ questions:
     author: llm-draft
 
   - id: core.admin.edit-mode-effects
-    version: 1
+    version: 2
     status: live
     level: beginner
     area: core-concepts
@@ -182,7 +182,7 @@ questions:
     options:
       - { id: a, text: 'Visitors see a publishable component''s edits as they''re typed' }
       - { id: b, text: An empty component group shows a **+** to add a component }
-      - { id: c, text: Changes are saved only when the editor clicks **Done** }
+      - { id: c, text: Changes wait to be saved until the editor clicks **Done** }
       - { id: d, text: Clicking a component selects it and opens the manager panel }
     answer:
       correct: [b, d]

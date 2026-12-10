@@ -34,7 +34,7 @@ questions:
     author: llm-draft
 
   - id: nuxt.admin.move-into-full-property
-    version: 3
+    version: 4
     status: live
     level: intermediate
     area: nuxt-module
@@ -53,7 +53,7 @@ questions:
       - { id: a, text: '**Use here**, warning that it replaces the other component' }
       - { id: b, text: '**Use here** disabled: a move cannot replace it' }
       - { id: c, text: '**Use here**, which swaps the two components' }
-      - { id: d, text: 'Nothing: moves into page data aren''t supported' }
+      - { id: d, text: 'A prompt to empty the property first, then **Use here**' }
     answer:
       correct: b
       explanation: >-

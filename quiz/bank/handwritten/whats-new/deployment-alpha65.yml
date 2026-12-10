@@ -4,31 +4,36 @@
 
 questions:
   - id: deploy.admin.read-generated-password
-    version: 1
+    version: 2
     status: live
-    level: beginner
+    level: intermediate
     area: deployment
     tags: [deployment, kubernetes]
     type: multiple-choice
     difficulty: 2
+    family: admin-first-sign-in
     prompt: >-
       You deploy a new site to Kubernetes without setting `ADMIN_PASSWORD`, then load the fixtures. How do you
-      find the password to sign in as the admin?
+      find the admin's password?
+    why: >-
+      The password never appears in a log, so knowing where it lives saves a reset on a site's first day.
     since: [{ repo: components-web-app, version: '2.0.0-alpha.65' }]
     options:
-      - { id: a, text: 'Run the `kubectl` command that the deploy log printed' }
-      - { id: b, text: 'Copy it from the deploy log, which prints it in full' }
-      - { id: c, text: 'Sign in with `admin`, then change it in the admin' }
-      - { id: d, text: 'Open the email the deploy sends to `ADMIN_EMAIL`' }
+      - { id: a, text: 'Run the command the deploy printed, which reads the release''s Secret' }
+      - { id: b, text: 'Copy it from the deploy log, which prints the password in full' }
+      - { id: c, text: 'Run `user:create --admin` in the API pod, which prints a new one' }
+      - { id: d, text: 'Sign in with `admin`, then change it in your account settings' }
     answer:
       correct: a
       explanation: >-
         The deploy never prints the password. When it generates one, it prints a `kubectl get secret` command
-        that reads the `admin-password` key from the release's Secret. Later deploys keep that password.
+        that reads the `admin-password` key from the release's Secret, and later deploys keep that password.
+        Sign in with it, then set up an authenticator app: admins must use two-factor sign-in.
       optionNotes:
-        c: '`admin` is the development login only. A deploy with `ADMIN_PASSWORD` unset keeps or generates a long random password.'
+        d: '`admin` is the development login only. A deploy with `ADMIN_PASSWORD` unset keeps or generates a long random password.'
     sources:
       - { kind: docs, page: /deployment/variables, anchor: the-admin-password, sectionHash: 'sha256:cd2a76e4750cdd97', title: 'CI/CD Variables › The admin password' }
+      - { kind: docs, page: /deployment/variables, anchor: two-factor-sign-in, sectionHash: 'sha256:df631b121a57ce65', title: 'CI/CD Variables › Two-factor sign-in' }
     author: llm-draft
 
   - id: deploy.admin.demo-login
@@ -67,9 +72,9 @@ questions:
   - id: deploy.postgres.default-password
     version: 1
     status: live
-    level: advanced
+    level: intermediate
     area: deployment
-    tags: [deployment, kubernetes]
+    tags: [deployment, kubernetes, on-call]
     type: multiple-choice
     difficulty: 3
     prompt: >-
@@ -195,6 +200,7 @@ questions:
     tags: [deployment]
     type: select-many
     difficulty: 4
+    family: patch-run
     prompt: >-
       You start a GitLab patch run with `CWA_CI_PATCH_RUN=true` and `CWA_CI_PATCH_EXPECTED_SHA`. Which of these
       happen in it? Tick every one.
@@ -252,13 +258,15 @@ questions:
     author: llm-draft
 
   - id: deploy.media.own-domain-headers
-    version: 1
+    version: 2
     status: live
     level: advanced
     area: deployment
     tags: [deployment, uploads, cloudflare]
     type: multiple-choice
     difficulty: 4
+    # Shown often across tracks, so it is shown half as often.
+    exposure: { weight: 0.5 }
     prompt: >-
       Your media is stored in Google Cloud Storage and served from `GCLOUD_PUBLIC_URL`, `https://cdn.example.com`,
       beside your site at `www.example.com`. What do you add for that host?
@@ -267,9 +275,9 @@ questions:
     since: [{ repo: components-web-app, version: '2.0.0-alpha.65' }]
     options:
       - { id: a, text: 'An edge rule adding `Content-Security-Policy: sandbox` and `nosniff`' }
-      - { id: b, text: 'Nothing, because Caddy adds the headers to every stored file' }
-      - { id: c, text: 'An edge rule that sends `Cache-Control: no-store` with every file' }
-      - { id: d, text: 'Nothing, because only `storage.googleapis.com` needs such a rule' }
+      - { id: b, text: 'A `/uploads/` route in Caddy that proxies the media host' }
+      - { id: c, text: 'An edge rule that sends `Cache-Control: no-store` with each file' }
+      - { id: d, text: 'A CORS rule on the bucket that allows `www.example.com`' }
     answer:
       correct: a
       explanation: >-

@@ -3,7 +3,7 @@
 
 questions:
   - id: nuxt.page-cache.lifetime
-    version: 1
+    version: 2
     status: live
     level: advanced
     area: nuxt-module
@@ -16,14 +16,15 @@ questions:
       responses it used before you look at the module's settings.
     options:
       - { id: a, text: 'One hour, the module''s fixed lifetime for pages' }
-      - { id: b, text: The lowest `s-maxage` of the API responses it used }
-      - { id: c, text: The `s-maxage` of the page's route response alone }
-      - { id: d, text: 'Nothing: pages stay until the next deploy' }
+      - { id: b, text: The shortest lifetime among the API responses it used }
+      - { id: c, text: The lifetime of the page's route response alone }
+      - { id: d, text: 'The next deploy, which purges and warms the pages' }
     answer:
       correct: b
       explanation: >-
-        A page's `s-maxage` is the lowest of the API responses' lifetimes (and the time to any `Expires`),
-        capped by `sharedMaxAge` if you set it. Only when nothing supplies a value is it one hour.
+        Each API response's lifetime is its `s-maxage` (else its `max-age`), shortened by the time to its
+        `Expires`. The page takes the lowest, capped by `sharedMaxAge` if you set it, and gets one hour only
+        when nothing supplies a value. A page that used no CWA resources gets no cache headers.
       optionNotes:
         a: One hour applies only when no API response supplies a lifetime.
     sources:
@@ -31,7 +32,7 @@ questions:
     author: llm-draft
 
   - id: nuxt.page-cache.max-age-zero
-    version: 1
+    version: 2
     status: live
     level: advanced
     area: nuxt-module
@@ -44,8 +45,8 @@ questions:
       cached would load it blank.
     options:
       - { id: a, text: 'A browser cache can''t be purged, and old pages load old builds' }
-      - { id: b, text: Browsers refuse to cache any HTML that carries a `Surrogate-Key` header }
-      - { id: c, text: It makes Souin ask Nuxt to re-render every page }
+      - { id: b, text: Browsers won't cache HTML that carries a `Surrogate-Key` header }
+      - { id: c, text: It makes Souin ask Nuxt to re-render the page }
       - { id: d, text: Cloudflare needs it to pass purges on to the edge }
     answer:
       correct: a
@@ -57,7 +58,7 @@ questions:
     author: llm-draft
 
   - id: nuxt.page-cache.shared-max-age-when
-    version: 1
+    version: 2
     status: live
     level: advanced
     area: nuxt-module
@@ -69,8 +70,8 @@ questions:
       Add it as soon as a page renders something from outside CWA, such as a `useAsyncData` call to another
       API, not after visitors report stale data.
     options:
-      - { id: a, text: 'Always, or pages are never stored by the shared cache' }
-      - { id: b, text: Only when the site runs behind Cloudflare's edge cache }
+      - { id: a, text: 'Whenever page caching is on, or pages aren''t stored' }
+      - { id: b, text: When the site runs behind Cloudflare's edge cache }
       - { id: c, text: When pages render data the API doesn't provide }
       - { id: d, text: When the API responses carry no `Expires` header }
     answer:
@@ -84,33 +85,40 @@ questions:
     author: llm-draft
 
   - id: nuxt.page-cache.unpublished-component
-    version: 2
+    version: 3
     status: live
     level: advanced
     area: nuxt-module
     tags: [page-caching, draft-and-publish]
     type: multiple-choice
     difficulty: 5
-    prompt: A component position on a live page holds a component that has never been published. An anonymous visitor loads the page. Does the shared cache store the page?
+    prompt: >-
+      A component position on a live page holds a component that has never been published. A signed-out
+      visitor loads the page, and the shared cache stores it. Later an editor publishes the component. Which
+      tag on the cached page makes the publish drop it?
     why: >-
-      You can prepare a component on a live page ahead of time without losing the page cache, and publishing
-      it is all you need to do to show it.
+      You can prepare a component on a live page ahead of time without losing the page cache. When a page
+      doesn't refresh after a publish, purge the position's IRI, not the component's.
     options:
-      - { id: a, text: 'No: any `private` API response makes the page `no-store`' }
-      - { id: b, text: 'Yes, and the component appears once it is published' }
-      - { id: c, text: 'No: a `404` from the API marks the page as failed' }
-      - { id: d, text: 'Yes, and it shows only after a purge by hand' }
+      - { id: a, text: 'The component''s IRI, because the page placed the component' }
+      - { id: b, text: 'The component position''s IRI, which the publish purges' }
+      - { id: c, text: '`cwa-html`, which every publish purges' }
+      - { id: d, text: 'The route''s IRI, which the publish purges' }
     answer:
       correct: b
       explanation: >-
-        The API leaves the unpublished component out of the visitor's position, so the module renders nothing
-        there and requests nothing. The page carries the component's tag, so publishing it drops the page.
+        The API leaves the unpublished component out of the visitor's position, so the module never fetches
+        it and the page isn't tagged with it. A change to `publishedAt` purges every position holding the
+        component, and the page carries the position's tag.
+      optionNotes:
+        a: The module tags a page only with the resources it fetched. The component was never fetched.
+        c: Only writes to site config (and classes you add to `purge_rendered_html_classes`) purge `cwa-html`.
     sources:
-      - { kind: docs, page: /nuxt-module/page-caching, anchor: when-a-page-is-not-cached, sectionHash: 'sha256:40ac808d33541d02', title: 'Page Caching › When a Page Is Not Cached' }
+      - { kind: docs, page: /nuxt-module/page-caching, anchor: when-a-page-is-not-cached, sectionHash: 'sha256:987ccb6f0d4a1be8', title: 'Page Caching › When a Page Is Not Cached' }
     author: llm-draft
 
   - id: nuxt.setup.load-by-iri-public
-    version: 4
+    version: 5
     status: live
     level: advanced
     area: nuxt-module
@@ -125,7 +133,7 @@ questions:
       - { id: a, text: 'Add `cwa: { layout: ''main'' }` to the Nuxt page''s meta' }
       - { id: b, text: Request the page with `?published=true` }
       - { id: c, text: Add a `route_security` rule for its path }
-      - { id: d, text: Turn on **Public without a route** for the CWA page }
+      - { id: d, text: 'Set `isReachableWithoutRoute` on the CWA page' }
     answer:
       correct: d
       explanation: >-
@@ -168,4 +176,247 @@ questions:
     sources:
       - { kind: docs, page: /nuxt-module/module-setup, anchor: disable-cwa-route-fetching, sectionHash: 'sha256:77a3225a04f34a98', title: 'Module Setup › Disable CWA Route Fetching' }
       - { kind: docs, page: /nuxt-module/module-setup, anchor: mixing-your-own-pages-with-cwa, sectionHash: 'sha256:11fa74bdaf5b73ae', title: 'Module Setup › Mixing Your Own Pages with CWA' }
+    author: llm-draft
+
+  - id: nuxt.seam.route-rule-no-page-cache
+    version: 1
+    status: live
+    level: advanced
+    area: nuxt-module
+    tags: [page-caching]
+    type: multiple-choice
+    difficulty: 3
+    prompt: >-
+      `nuxt.config` has the route rule `'/my-orders': { cwa: { pageCache: false } }`. A signed-out visitor loads
+      `/my-orders`, and the page renders with a `200`. Which headers does the page response carry?
+    why: >-
+      Use this rule for any page that shows something different to each visitor, such as a basket, so the next
+      visitor never gets it.
+    options:
+      - { id: a, text: '`Cache-Control: private, no-store`, and no `Surrogate-Key`' }
+      - { id: b, text: '`public, max-age=0, s-maxage=…`, without the `cwa-html` key' }
+      - { id: c, text: 'No `Cache-Control`, so the shared cache uses its default' }
+      - { id: d, text: '`public, s-maxage=0`, with the usual `Surrogate-Key`' }
+    answer:
+      correct: a
+      explanation: >-
+        The module's server plugin reads the route rule. A page under `cwa: { pageCache: false }` is sent
+        `private, no-store` with no `Surrogate-Key`, as is any response that isn't a `200`.
+    sources:
+      - { kind: docs, page: /extending-the-cwa/registering-an-extension, anchor: paths-the-page-cache-skips, sectionHash: 'sha256:d1c9fdcea9a70c08', title: 'Registering an Extension › Paths the Page Cache Skips' }
+      - { kind: docs, page: /nuxt-module/page-caching, anchor: when-a-page-is-not-cached, sectionHash: 'sha256:987ccb6f0d4a1be8', title: 'Page Caching › When a Page Is Not Cached' }
+    author: llm-draft
+
+  - id: nuxt.seam.signed-in-render
+    version: 1
+    status: live
+    level: advanced
+    area: nuxt-module
+    tags: [page-caching, auth]
+    type: multiple-choice
+    difficulty: 4
+    prompt: >-
+      An admin with the `cwa_auth` cookie loads a page with a full page load. The server renders it before
+      `/me` has run anywhere. How does the module mark the page response, and from what?
+    why: >-
+      The server never loads the user, so anything it decides for a signed-in visitor comes from the cookie.
+      That's why `signedIn` is safe in server-rendered markup and `roles` isn't.
+    options:
+      - { id: a, text: '`private, no-store`, because the cookie says someone is signed in' }
+      - { id: b, text: 'Cacheable, because the user isn''t loaded until the browser runs' }
+      - { id: c, text: '`private, no-store`, once the server has checked the admin''s roles' }
+      - { id: d, text: 'Cacheable, with `Vary: Cookie` so the admin gets their own copy' }
+    answer:
+      correct: a
+      explanation: >-
+        `signedIn` comes from the `cwa_auth` cookie, which the server reads with the request. When it's set,
+        the page cache plugin marks the page unstorable, whatever its API responses said. The module sends no
+        `Vary: Cookie`.
+      optionNotes:
+        d: '`Vary: Cookie` would ruin the hit rate. The shared cache skips requests with the auth cookie instead.'
+    sources:
+      - { kind: docs, page: /nuxt-module/page-caching, anchor: when-a-page-is-not-cached, sectionHash: 'sha256:987ccb6f0d4a1be8', title: 'Page Caching › When a Page Is Not Cached' }
+      - { kind: docs, page: /nuxt-module/authentication, anchor: reading-auth-state, sectionHash: 'sha256:08c1de53139e7ef3', title: 'Front-End Authentication › Reading Auth State' }
+    author: llm-draft
+
+  - id: nuxt.seam.me-signed-in-wait
+    version: 1
+    status: live
+    level: advanced
+    area: nuxt-module
+    tags: [auth, architecture]
+    type: multiple-choice
+    difficulty: 4
+    prompt: >-
+      An admin with the `cwa_auth` cookie opens the site with a full page load, and the API's `/me` is slow.
+      How long does the browser's first navigation wait for `/me`?
+    why: >-
+      A slow `/me` delays a signed-in admin's first page by up to 3 seconds and never a visitor's, so look there
+      when only signed-in users report a slow start.
+    options:
+      - { id: a, text: 'Until `/me` answers, however long it takes' }
+      - { id: b, text: 'Up to 3 seconds, then it carries on without it' }
+      - { id: c, text: 'It doesn''t wait: `/me` runs after hydration' }
+      - { id: d, text: 'Up to 10 seconds, the server''s resource timeout' }
+    answer:
+      correct: b
+      explanation: >-
+        With the cookie, the first navigation waits for `init()` to load the user, for 3 seconds at most.
+        Without the cookie, `/me` runs once the page has hydrated, so the first load never waits.
+      optionNotes:
+        c: That's for a visitor without the `cwa_auth` cookie.
+    sources:
+      - { kind: docs, page: /nuxt-module/cwa-api/auth, anchor: init, sectionHash: 'sha256:45a1911cd45c6801', title: 'cwa.auth › init()' }
+    author: llm-draft
+
+  - id: nuxt.seam.public-api-url
+    version: 1
+    status: live
+    level: advanced
+    area: nuxt-module
+    tags: [module-setup, security]
+    type: multiple-choice
+    difficulty: 4
+    prompt: >-
+      A deploy sets only `NUXT_PUBLIC_CWA_API_URL=http://php.internal/_api`, and no private API URL. Pages render.
+      What is wrong?
+    why: >-
+      Set the server's URL with `NUXT_CWA_API_URL`, and the browser's with `NUXT_PUBLIC_CWA_API_URL_BROWSER`, so
+      the internal address stays private.
+    options:
+      - { id: a, text: 'The internal URL is in every page, and the server logs a warning' }
+      - { id: b, text: 'The server can''t start, as the private URL is required' }
+      - { id: c, text: 'Server renders use the browser''s URL and go out over the internet' }
+      - { id: d, text: 'The admin panel can''t reach the API, as it needs the private URL' }
+    answer:
+      correct: a
+      explanation: >-
+        The server reads the private `cwa.apiUrl` first and falls back to `public.cwa.apiUrl`, with a deprecation
+        warning, because a public value is published in every page. The browser also falls back to it when no
+        `apiUrlBrowser` is set, so it would try the internal address.
+    sources:
+      - { kind: docs, page: /nuxt-module/configuration/nuxt-config, anchor: runtime-config, sectionHash: 'sha256:9d3370c64c839364', title: 'Nuxt Config › Runtime Config' }
+    author: llm-draft
+
+  - id: nuxt.seam.static-render
+    version: 1
+    status: live
+    level: advanced
+    area: nuxt-module
+    tags: [page-caching, module-setup]
+    type: multiple-choice
+    difficulty: 4
+    prompt: >-
+      A site adds the route rule `'/news/**': { isr: 3600 }`. Besides the build warning about the page cache,
+      what does the module do differently for those pages in the browser?
+    why: >-
+      HTML from Nitro's cache can be older than the API's data, so the browser fetches the resources again
+      rather than trusting the payload.
+    options:
+      - { id: a, text: 'It re-fetches the payload''s resources once the page mounts' }
+      - { id: b, text: 'It skips hydration and renders the page again in the browser' }
+      - { id: c, text: 'It turns off real-time updates for those pages' }
+      - { id: d, text: 'It drops the admin header from those pages' }
+    answer:
+      correct: a
+      explanation: >-
+        The module detects `isr`, `swr` and `prerender` route rules at build and sets `staticRender`, so
+        resources that came in the payload are fetched again on mount. You set `staticRender` yourself only to
+        override the detection.
+    sources:
+      - { kind: docs, page: /nuxt-module/configuration/nuxt-config, anchor: config-key-reference, sectionHash: 'sha256:1ff4cb11ca1c3d9d', title: 'Nuxt Config › Config Key Reference' }
+    author: llm-draft
+
+  - id: nuxt.seam.server-or-browser
+    version: 1
+    status: live
+    level: advanced
+    area: nuxt-module
+    tags: [architecture, page-caching]
+    type: select-many
+    difficulty: 4
+    prompt: >-
+      A visitor opens a CWA page with a full page load, then stays on it. Which of these happen in the browser
+      alone, never on the server? Choose every one.
+    why: >-
+      Knowing which side runs each step tells you where to look: the server's logs for a render, the network
+      tab for the rest.
+    options:
+      - { id: a, text: 'Loading the signed-in user from `/me`' }
+      - { id: b, text: 'Opening the Mercure `EventSource` for real-time updates' }
+      - { id: c, text: 'Setting the page''s `Cache-Control` and `Surrogate-Key`' }
+      - { id: d, text: 'Fetching the route and resources for the first render' }
+      - { id: e, text: 'Rendering an admin page under `/_cwa`' }
+    answer:
+      correct: [a, b, e]
+      explanation: >-
+        `/me` is loaded in the browser, and the Mercure client loads once the page has hydrated. `/_cwa` pages
+        have server rendering turned off. The page's cache headers are set on the server response, and the
+        first render's route and resources are fetched on the server, which the browser then hydrates.
+      optionNotes:
+        c: Headers belong to the HTML response, which the server sends.
+        d: On a full page load the server fetches them, and hydration doesn't fetch the route again.
+    sources:
+      - { kind: docs, page: /nuxt-module/cwa-api/auth, anchor: init, sectionHash: 'sha256:45a1911cd45c6801', title: 'cwa.auth › init()' }
+      - { kind: docs, page: /nuxt-module/component-helpers/real-time-updates, anchor: no-front-end-code-needed, sectionHash: 'sha256:6426c35789c9055b', title: 'Real-Time Updates in Components › No Front-End Code Needed' }
+      - { kind: docs, page: /nuxt-module/cwa-layer/admin-panel, anchor: admin-routes, sectionHash: 'sha256:1de3b00803312e79', title: 'Admin Panel Reference › Admin Routes' }
+    author: llm-draft
+
+  - id: nuxt.page-cache.admin-gets-cached-page
+    version: 1
+    status: live
+    level: advanced
+    area: nuxt-module
+    tags: [page-caching, on-call]
+    type: multiple-choice
+    difficulty: 4
+    prompt: >-
+      After a change to the proxy in front of the site, an admin reports that some pages show no admin bar
+      and no drafts until they reload a few times. Visitors see nothing wrong. What should you check first?
+    why: >-
+      A cached page is always an anonymous one, so this leaks nothing, but admins can't edit. Check the cache
+      rules before the module.
+    options:
+      - { id: a, text: 'That the cache skips requests with an `api_component` cookie' }
+      - { id: b, text: 'That the module sends `Vary: Cookie` on each page' }
+      - { id: c, text: 'That `pageCache.sharedMaxAge` is set to an hour or less' }
+      - { id: d, text: 'That the admin''s `cwa_auth` cookie is sent with `SameSite=None`' }
+    answer:
+      correct: a
+      explanation: >-
+        The module sends no `Vary: Cookie`, so the shared cache must skip requests that carry the auth cookie.
+        A cache that doesn't serves the admin the anonymous copy, with no admin controls or draft content.
+      optionNotes:
+        b: 'The module sends no `Vary: Cookie` on purpose, because it would ruin the hit rate.'
+    sources:
+      - { kind: docs, page: /nuxt-module/page-caching, anchor: deployment-requirements, sectionHash: 'sha256:534b41949291678a', title: 'Page Caching › Deployment Requirements' }
+    author: llm-draft
+
+  - id: nuxt.page-cache.redirect-response
+    version: 1
+    status: live
+    level: advanced
+    area: nuxt-module
+    tags: [page-caching, routes]
+    type: multiple-choice
+    difficulty: 3
+    prompt: >-
+      `/old-offers` is a route that redirects to `/offers`. A signed-out visitor opens `/old-offers` with a full
+      page load. What does the page response carry?
+    why: >-
+      A redirect is never stored in the shared cache, so renaming a page can't leave a stale redirect behind
+      in it.
+    options:
+      - { id: a, text: 'A `308` with `Cache-Control: private, no-store`' }
+      - { id: b, text: 'A `301`, cached with the route''s `Surrogate-Key`' }
+      - { id: c, text: 'A `200` with the `/offers` page, cached under `/old-offers`' }
+      - { id: d, text: 'A `308`, cached for the route''s `s-maxage`' }
+    answer:
+      correct: a
+      explanation: >-
+        The route middleware sends a `308` to the route's `redirectPath`. The module gives any page response
+        other than a `200` `private, no-store`, so a shared cache never stores it.
+    sources:
+      - { kind: docs, page: /core-concepts/admin-panel, anchor: redirects, sectionHash: 'sha256:6519a431f3928415', title: 'The Admin Panel › Redirects' }
+      - { kind: docs, page: /nuxt-module/page-caching, anchor: when-a-page-is-not-cached, sectionHash: 'sha256:987ccb6f0d4a1be8', title: 'Page Caching › When a Page Is Not Cached' }
     author: llm-draft

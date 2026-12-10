@@ -3,7 +3,7 @@
 
 questions:
   - id: api.cache.drop-every-page
-    version: 1
+    version: 2
     status: live
     family: cwa-html-purge
     level: advanced
@@ -11,7 +11,9 @@ questions:
     tags: [http-caching, page-caching]
     type: select-many
     difficulty: 3
-    prompt: In the template's setup, with Souin as the HTTP cache, which of these drop every cached page at once?
+    prompt: >-
+      In the template's setup, Souin caches both API responses and the pages Nuxt renders. Which of these
+      remove every cached page in one go, so the next visitor to any page gets a fresh render?
     why: >-
       Each of these sends all traffic to Nuxt at the same moment, so they belong to rare admin actions and
       deploys, and an ordinary edit only drops the pages that used what changed.
@@ -36,86 +38,89 @@ questions:
         d: A load flushes the whole HTTP cache once at the end, API responses and pages together.
     sources:
       - { kind: docs, page: /api/http-caching, anchor: purging-every-rendered-page, sectionHash: 'sha256:1d0f9c0ce794f05e', title: 'HTTP Caching › Purging Every Rendered Page' }
-      - { kind: docs, page: /api/http-caching, anchor: flushing-the-whole-http-cache, sectionHash: 'sha256:184455a9ac713993', title: 'HTTP Caching › Flushing the Whole HTTP Cache' }
+      - { kind: docs, page: /api/http-caching, anchor: flushing-the-whole-http-cache, sectionHash: 'sha256:237107efa003b598', title: 'HTTP Caching › Flushing the Whole HTTP Cache' }
       - { kind: docs, page: /api/http-caching, anchor: purging-one-page-or-tag, sectionHash: 'sha256:3ffbc94ad3aca208', title: 'HTTP Caching › Purging One Page or Tag' }
     author: llm-draft
 
   - id: api.cache.private-responses
-    version: 1
+    version: 2
     status: live
     family: http-cache-safety
     level: advanced
     area: api
-    tags: [http-caching]
+    tags: [http-caching, security]
     type: select-many
     difficulty: 4
     prompt: >-
-      With the bundle's default `personalised_resource_classes`, which of these `GET` responses come back
-      `Cache-Control: private, no-store`?
+      With the bundle's default `personalised_resource_classes`, which of these `GET` responses does the API
+      mark `Cache-Control: private, no-store`?
     why: >-
-      A resource of your own that differs per signed-in user isn't in the affected set unless you add its
-      class, so a shared cache could serve one user's response to the public.
+      The template's Caddy skips its cache for requests with a cookie or `Authorization` header; this header
+      is what a CDN in front has to go on. Add any class of your own that differs per user.
     options:
       - { id: a, text: 'A signed-in admin''s request for a layout' }
       - { id: b, text: 'A signed-in admin''s request for `/_/routes//about-us`' }
       - { id: c, text: 'An anonymous visitor''s request for `/_/routes//about-us`' }
-      - { id: d, text: 'A signed-in admin''s request for a component position' }
+      - { id: d, text: 'A signed-in customer with no admin role requesting a blog article''s page data' }
       - { id: e, text: 'An anonymous visitor''s request for a resource manifest' }
       - { id: f, text: 'A signed-in admin''s request for a publishable component' }
     answer:
       correct: [b, d, f]
       explanation: >-
-        The bundle marks a `GET` or `HEAD` private, no-store when the user is authenticated and the resource is
-        in the affected set: `Route`, `ResourceManifest`, `ComponentPosition`, `Page`, `AbstractPageData` and every
-        Publishable resource. It also strips `s-maxage`. Anonymous requests and resources outside the set, such as a layout, stay
-        publicly cacheable.
+        The bundle marks a `GET` or `HEAD` private, no-store when the request carries a signed-in user, of any
+        role, and the resource is in the affected set: `Route`, `ResourceManifest`, `ComponentPosition`, `Page`,
+        `AbstractPageData` and every Publishable resource. It also strips `s-maxage`. Anonymous requests and
+        resources outside the set, such as a layout, keep their public headers.
       optionNotes:
-        a: A layout isn't in the affected set, so it stays public even for an admin.
+        a: A layout isn't in the affected set, so the API leaves it public even for an admin. The template's Caddy still doesn't cache it, because the request has a cookie.
         c: Anonymous responses are left alone. They're the published view, which a shared cache may hold.
-        e: The manifest class is in the set, but only authenticated requests are marked.
+        d: The check is for a signed-in user, not an admin role, and `AbstractPageData` is in the set.
+        e: The manifest class is in the set, but the API marks it private for signed-in requests, not anonymous ones.
         f: Every Publishable resource is matched without being listed, because an admin's view can be the draft.
     sources:
-      - { kind: docs, page: /api/http-caching, anchor: http-cache-safety, sectionHash: 'sha256:cecb9f69584ad3be', title: 'HTTP Caching › HTTP Cache Safety' }
+      - { kind: docs, page: /api/http-caching, anchor: http-cache-safety, sectionHash: 'sha256:163b4dcebd43ab82', title: 'HTTP Caching › HTTP Cache Safety' }
     author: llm-draft
 
   - id: deploy.secrets.kept
-    version: 2
+    version: 3
     status: live
     family: kept-secrets
     level: advanced
     area: deployment
-    tags: [deployment]
+    tags: [deployment, security, on-call]
     type: select-many
     difficulty: 3
     prompt: >-
-      A production release is deployed again, with no secrets set as CI variables. Which of these values does
-      the deploy keep from the release's live Secret?
+      A production site's secrets (`APP_SECRET`, the JWT key pair, `MERCURE_JWT_SECRET`, `ADMIN_PASSWORD`) aren't
+      set as CI variables, so each deploy reads them back from the release's live Secret. Which of these are
+      true?
     why: >-
-      Kept secrets are why logins, signed URLs and Mercure cookies survive a deploy, and pods on either side
-      of a rollout agree.
+      Knowing which actions keep the secrets and which replace them tells you in advance when a deploy will
+      sign everyone out. Set them as protected, masked CI variables for production so a reinstall keeps them.
     options:
-      - { id: a, text: '`APP_SECRET`' }
-      - { id: b, text: '`ADMIN_PASSWORD`' }
-      - { id: c, text: '`MERCURE_JWT_SECRET`' }
-      - { id: d, text: '`CORS_ALLOW_ORIGIN`' }
-      - { id: e, text: '`MAILER_DSN`' }
-      - { id: f, text: '`JWT_SECRET_KEY` and `JWT_PASSPHRASE`' }
+      - { id: a, text: Users who were signed in before a deploy are still signed in after it }
+      - { id: b, text: 'An admin''s open page reconnects to private real-time updates with the cookie it already has' }
+      - { id: c, text: The super admin's password is unchanged by the next fixture load }
+      - { id: d, text: 'Deleting the `APP_SECRET` CI variable and deploying gives the site a new one' }
+      - { id: e, text: Uninstalling the release and deploying it again keeps users signed in }
+      - { id: f, text: 'Setting a new `JWT_SECRET_KEY` and `JWT_PASSPHRASE` keeps users signed in' }
     answer:
-      correct: [a, b, c, f]
+      correct: [a, b, c]
       explanation: >-
         For each secret that isn't a CI variable, `deploy_secrets` reads the value from the release's live
-        Secret, and generates one only when the release has none yet. That covers `APP_SECRET`,
-        `ADMIN_PASSWORD`, `MERCURE_JWT_SECRET` and the JWT key, which is kept together with
-        its passphrase.
-        The other settings come from their CI variable or their default.
+        Secret and generates one only when the release has none. So login tokens, Mercure cookies and the
+        admin password carry over, and pods on either side of a rollout agree. An uninstalled release loses
+        its Secret and gets new values. To rotate a value, set a new one as a CI variable: a new JWT key pair
+        signs every user out.
       optionNotes:
-        b: 'The admin password is kept too, so the super admin''s login survives a deploy and a fixture load.'
-        e: '`MAILER_DSN` comes from its CI variable each deploy; it isn''t read back from the Secret.'
-        d: '`CORS_ALLOW_ORIGIN` is derived from the release''s hosts unless you set it.'
-        f: The JWT key is kept with its own passphrase, and the public key is derived from the pair.
+        b: '`MERCURE_JWT_SECRET` signs the subscriber cookie and is kept, so a cookie issued before the deploy still verifies at the hub.'
+        c: '`ADMIN_PASSWORD` is kept, and a fixture load resets the admin to that same value.'
+        d: Removing the variable doesn't rotate it. The deploy reads the live Secret's value back.
+        e: An uninstalled release loses its Secret, so the next deploy generates a new JWT key pair and everyone signs in again.
+        f: Tokens signed with the old key no longer verify, so a new key pair signs every user out.
     sources:
       - { kind: docs, page: /deployment/variables, anchor: secrets, sectionHash: 'sha256:ad0c8c15c28e4ba1', title: 'CI/CD Variables › Secrets' }
-      - { kind: docs, page: /deployment/variables, anchor: application, sectionHash: 'sha256:21e26f63901c3a9e', title: 'CI/CD Variables › Application' }
+      - { kind: docs, page: /deployment/variables, anchor: the-admin-password, sectionHash: 'sha256:cd2a76e4750cdd97', title: 'CI/CD Variables › The admin password' }
     author: llm-draft
 
   - id: api.cache.manifest-purge-writes

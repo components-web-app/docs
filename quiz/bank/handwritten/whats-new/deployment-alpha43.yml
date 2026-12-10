@@ -62,7 +62,7 @@ questions:
     author: llm-draft
 
   - id: deploy.db.window-steps
-    version: 2
+    version: 3
     status: live
     level: advanced
     area: deployment
@@ -79,8 +79,8 @@ questions:
       - { id: a, text: 'Migrates in a Job, even with `CWA_CI_MIGRATIONS_JOB_DISABLED="true"`' }
       - { id: b, text: 'Rolls out the new release, then flushes the cache and warms `/_api`' }
       - { id: c, text: 'Backs up, if `CWA_CI_DATABASE_BACKUP_PRODUCTION` is `"true"`' }
-      - { id: d, text: 'Deploys staging first, to test the migration against a copy' }
-      - { id: e, text: 'Restores the backup automatically when a migration fails' }
+      - { id: d, text: 'Deploys `staging` first, to test the migration against a copy' }
+      - { id: e, text: 'Restores the backup with `pg_restore` when a migration fails' }
     answer:
       correct: [a, b, c]
       explanation: >-
@@ -152,35 +152,35 @@ questions:
     author: llm-draft
 
   - id: deploy.db.backup-key
-    version: 1
+    version: 2
     status: live
     level: intermediate
     area: deployment
-    tags: [deployment]
+    tags: [deployment, privacy]
     type: multiple-choice
-    difficulty: 2
+    difficulty: 3
     prompt: >-
-      A project turns on `CWA_CI_DATABASE_BACKUP_PRODUCTION`. Which credentials upload the backup to the
-      backup bucket?
+      To save setting up another account, a project sets `CWA_CI_DATABASE_BACKUP_GCLOUD_JSON` to a key of the
+      same service account as `GCLOUD_JSON`, the media key. What happens on the next production deploy with
+      migrations pending?
     why: >-
-      A key that can reach the backups must never sit in the API pods, which run the site's code and hold the
-      media key.
+      A dump holds every user's email address and password hash, so the key that writes it must never sit in
+      the API pods, which run the site's code and hold the media key.
     since: [{ repo: components-web-app, version: '2.0.0-alpha.43' }]
     options:
-      - { id: a, text: '`CWA_CI_DATABASE_BACKUP_GCLOUD_JSON`, a key for this project''s folder only' }
-      - { id: b, text: '`GCLOUD_JSON`, the same key the API uses to store uploaded media files' }
-      - { id: c, text: 'The default service account of the node that the backup Job runs on' }
-      - { id: d, text: 'None, because the backup bucket accepts any write from inside the cluster' }
+      - { id: a, text: 'The backup refuses the key, and the deploy stops before migrating' }
+      - { id: b, text: 'The backup is written to the media bucket, under `backups/`' }
+      - { id: c, text: 'The backup runs, and the API pods get the backup key too' }
+      - { id: d, text: 'The deploy warns, takes the backup and migrates as usual' }
     answer:
       correct: a
       explanation: >-
-        Backups use a key of their own, which can only create, get, list and delete objects in the project's
-        folder. The deploy refuses a key for the media key's service account, and the Job gets the key in a
-        Secret of its own that is deleted when it finishes.
-      optionNotes:
-        b: 'Backups never use `GCLOUD_JSON`, the media key the API pods hold. The deploy refuses a backup key for the same service account.'
+        Backups never use the media credentials, and the deploy refuses a backup key that belongs to the same
+        service account. A failed backup stops the deploy before anything migrates, so the live site is
+        unchanged. Give backups their own service account, limited to the project's folder.
     sources:
       - { kind: docs, page: /deployment/migrations-and-backups, anchor: the-backup-bucket, sectionHash: 'sha256:3f7a2931d684ce21', title: 'Migrations and Backups › The backup bucket' }
+      - { kind: docs, page: /deployment/migrations-and-backups, anchor: a-backup-before-migrating, sectionHash: 'sha256:2471ba858b69ae24', title: 'Migrations and Backups › A backup before migrating' }
 
   - id: deploy.cicd.failed-rollout-tag
     version: 1
@@ -276,6 +276,7 @@ questions:
     tags: [deployment]
     type: multiple-choice
     difficulty: 3
+    family: maintenance-window-marker
     prompt: >-
       A production deploy's maintenance window failed and left maintenance on. You fix the migration and run a
       normal production deploy, without `CWA_CI_MAINTENANCE_DURING_MIGRATIONS`. What happens to maintenance mode?
@@ -300,24 +301,23 @@ questions:
       - { kind: docs, page: /deployment/migrations-and-backups, anchor: when-the-window-fails, sectionHash: 'sha256:45499c30eab5cc79', title: 'Migrations and Backups › When the window fails' }
 
   - id: deploy.db.review-production-database
-    version: 2
+    version: 3
     status: live
-    level: intermediate
+    level: advanced
     area: deployment
     tags: [deployment]
     type: multiple-choice
     difficulty: 3
     prompt: >-
-      On GitLab, production uses an external database: `DATABASE_URL` points at it, and
-      `CWA_CI_POSTGRES_ENABLED` is `"false"`. Both variables are scoped to All environments, so review apps get
-      them too. What happens on the next review app deploy?
+      On GitLab, production's external `DATABASE_URL` and `CWA_CI_POSTGRES_ENABLED="false"` are scoped to All
+      environments. What happens on the next review app deploy?
     why: >-
       A review app migrating production's database would change the live schema from an unreviewed branch, so
       the deploy stops it.
     since: [{ repo: components-web-app, version: '2.0.0-alpha.43' }]
     options:
       - { id: a, text: 'It''s refused with `REVIEW APP NOT DEPLOYED` before Helm runs' }
-      - { id: b, text: 'It deploys and migrates production''s database first' }
+      - { id: b, text: 'It deploys, running `doctrine:migrations:migrate` on production''s database' }
       - { id: c, text: 'It deploys, but its pods skip migrations as staging''s do' }
       - { id: d, text: 'It deploys with an in-cluster database of its own instead' }
     answer:

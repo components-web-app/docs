@@ -4,6 +4,7 @@
 #
 # Terms are keyed by their heading exactly as written, backticks included. A term not listed here
 # uses `defaults`. Set `exclude: true` to leave a term out, and say why in a comment.
+# `level` is beginner or intermediate: the generator caps glossary questions at intermediate.
 
 defaults: { level: beginner, area: core-concepts, tags: [architecture] }
 
@@ -31,10 +32,10 @@ terms:
   Edit mode: { tags: [admin] }
   Layer: { level: intermediate, area: nuxt-module, tags: [module-setup] }
   Scaffold: { level: intermediate, area: api, tags: [fixtures] }
-  Souin: { level: advanced, area: deployment, tags: [page-caching] }
-  Cache tag: { level: advanced, area: api, tags: [http-caching] }
+  Souin: { level: intermediate, area: deployment, tags: [page-caching] }
+  Cache tag: { level: intermediate, area: api, tags: [http-caching] }
   # A cache tag itself, so as an option it is a second right answer to "Cache tag".
   '`cwa-html`': { exclude: true }
   Purge: { level: intermediate, tags: [http-caching] }
   Mercure: { level: intermediate, tags: [real-time] }
-  Track: { level: advanced, area: deployment, tags: [deployment] }
+  Track: { level: intermediate, area: deployment, tags: [deployment] }

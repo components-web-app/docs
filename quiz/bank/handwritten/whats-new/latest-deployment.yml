@@ -4,32 +4,32 @@
 
 questions:
   - id: deploy.storage.shared-bucket
-    version: 2
+    version: 3
     status: live
-    level: beginner
+    level: intermediate
     area: deployment
     tags: [deployment, uploads]
     type: multiple-choice
-    difficulty: 2
+    difficulty: 3
     prompt: >-
-      Two sites built from the template store their uploads in the same Google Cloud Storage bucket. What should
-      each site set?
+      Two sites built from the template share one Google Cloud Storage bucket. Site A sets
+      `GCLOUD_PATH_PREFIX` to `site-a/`; site B sets none. An admin on site B deletes every orphaned file. What
+      happens?
     why: >-
-      An app at the bucket root sees the other apps' files as its own orphans, and deleting every orphan removes
-      them.
+      An app at the bucket root sees the other apps' files as its own orphans, so give every app on a shared
+      bucket its own prefix.
     since: [{ repo: components-web-app, version: '2.0.0-alpha.37' }]
     options:
-      - { id: a, text: 'Its own `GCLOUD_PATH_PREFIX`, such as `site-a/`' }
-      - { id: b, text: 'Its own `CWA_API_GCLOUD_PATH_PREFIX`' }
-      - { id: c, text: 'Its own `GCLOUD_PUBLIC_URL` for the bucket' }
-      - { id: d, text: 'Its own `GCLOUD_JSON` service account key' }
+      - { id: a, text: 'Site A''s uploads are deleted too, because B scans the whole bucket' }
+      - { id: b, text: 'Just B''s orphans, because B skips paths under a prefix' }
+      - { id: c, text: 'Nothing goes, because the scan stops when it finds another site''s files' }
+      - { id: d, text: 'B''s orphans, as the scan ignores files with another site''s ids' }
     answer:
       correct: a
       explanation: >-
-        `GCLOUD_PATH_PREFIX` keeps an app's uploads and variants in one path of the bucket, and the orphaned files
-        scan lists only that path. Set it as its own CI variable.
-      optionNotes:
-        b: '`GCLOUD_PATH_PREFIX` is reserved, so `CWA_API_GCLOUD_PATH_PREFIX` fails the deploy.'
+        `GCLOUD_PATH_PREFIX` keeps an app's uploads and variants in one path, and the orphaned files scan lists
+        only that path. Unset, B stores at the root and scans the whole bucket. A's files have the bundle's
+        stored names, so they count as orphaned. Set a prefix for B as well, as its own CI variable.
     sources:
       - { kind: docs, page: /deployment/variables, anchor: storage-path-prefix, sectionHash: 'sha256:62eaf628ee629c1c', title: 'CI/CD Variables › Storage path prefix' }
     author: llm-draft
@@ -37,11 +37,12 @@ questions:
   - id: deploy.storage.prefix-media-urls
     version: 1
     status: live
-    level: intermediate
+    level: advanced
     area: deployment
     tags: [deployment, uploads]
     type: multiple-choice
     difficulty: 3
+    family: storage-path-prefix
     prompt: >-
       You set `GCLOUD_PATH_PREFIX` to `site-a/`, and change `GCLOUD_PUBLIC_URL` to
       `https://cdn.example.com/site-a/` to match. New uploads save, but their media links 404. Why?
@@ -66,13 +67,14 @@ questions:
     author: llm-draft
 
   - id: deploy.storage.prefix-live-app
-    version: 2
+    version: 3
     status: live
-    level: intermediate
+    level: advanced
     area: deployment
     tags: [deployment, uploads]
     type: multiple-choice
     difficulty: 3
+    family: storage-path-prefix
     prompt: >-
       A live site has stored its uploads at the bucket root for a year. You want its uploads under `site-a/`.
       What do you do before the deploy that sets `GCLOUD_PATH_PREFIX`?
@@ -83,7 +85,7 @@ questions:
     options:
       - { id: a, text: 'Run `delete-stored-files` on the bucket root' }
       - { id: b, text: 'Copy the objects under `site-a/`, keeping paths' }
-      - { id: c, text: 'Nothing, because the API moves each file on read' }
+      - { id: c, text: 'Deploy first: the API moves each file when it''s first read' }
       - { id: d, text: 'Run `generate-fixtures` to capture the uploads' }
     answer:
       correct: b

@@ -53,30 +53,33 @@ questions:
     author: llm-draft
 
   - id: api.components.endpoint-prefix
-    version: 2
+    version: 3
     status: live
     level: beginner
     area: api
     tags: [components]
     type: multiple-choice
     difficulty: 1
-    prompt: You add a `Title` component class to the API. At which path does the API serve Title components?
+    prompt: >-
+      You add a `Title` component class to the API. Leaving out the template's `/_api` prefix, at which path
+      does the API list Title components?
     options:
-      - { id: a, text: '`/titles`, from the class name alone' }
+      - { id: a, text: '`/titles`' }
       - { id: b, text: '`/component/titles`' }
       - { id: c, text: '`/_/components/title`' }
-      - { id: d, text: '`/api/title`, set in the entity' }
+      - { id: d, text: '`/components/Title`' }
     answer:
       correct: b
       explanation: >-
-        The bundle puts every component's endpoints under `/component/`, so `Title` is at `/component/titles`.
-        You don't set a route prefix yourself.
+        The bundle puts every component's endpoints under `/component/`, and API Platform makes the rest from
+        the class name, plural and in snake_case. So `Title` is at `/component/titles`, and `HtmlContent` at
+        `/component/html_contents`. You don't set a route prefix yourself.
     sources:
       - { kind: docs, page: /api/components/creating-components, anchor: url-prefix-convention, sectionHash: 'sha256:743ed3871d0aada5', title: 'Creating Components › URL Prefix Convention' }
     author: llm-draft
 
   - id: api.components.migrations
-    version: 3
+    version: 4
     status: live
     level: beginner
     area: api
@@ -85,17 +88,17 @@ questions:
     difficulty: 2
     prompt: You've written the PHP class for a new component type. What must you run before the API can save components of that type?
     options:
-      - { id: a, text: 'Nothing: the bundle creates its table when the API boots' }
+      - { id: a, text: 'Restart the php container, so the bundle creates the table' }
       - { id: b, text: '`cache:clear`, so the API reads the new class' }
       - { id: c, text: '`doctrine:migrations:diff`, then `doctrine:migrations:migrate`' }
       - { id: d, text: '`make:api-component` again, to register the class' }
     answer:
       correct: c
       explanation: >-
-        The diff writes a migration that creates the component's table, and `migrate` runs it. Review it first,
-        and delete its `down()`: CWA's migrations only go up.
+        The diff writes a migration that creates the component's table, and `migrate` runs it. Review it first.
+        The template keeps its migrations upward-only, so delete the generated `down()`.
     sources:
-      - { kind: docs, page: /api/components/creating-components, anchor: step-2-run-migrations, sectionHash: 'sha256:e27d0731cdaf6bc9', title: 'Creating Components › Step 2: Run Migrations' }
+      - { kind: docs, page: /api/components/creating-components, anchor: step-2-run-migrations, sectionHash: 'sha256:4a1f146f4f1f6d5c', title: 'Creating Components › Step 2: Run Migrations' }
     author: llm-draft
 
   - id: api.components.inherited-properties
@@ -145,4 +148,27 @@ questions:
         Publishing copies the draft over the live version. Real-time updates come from `mercure: true`.
     sources:
       - { kind: docs, page: /core-concepts/draft-and-publish, anchor: how-it-works, sectionHash: 'sha256:bafa42963b5d779b', title: 'Draft & Publish Workflow › How It Works' }
+    author: llm-draft
+
+  - id: api.privacy.no-telemetry
+    version: 1
+    status: live
+    level: beginner
+    area: api
+    tags: [privacy]
+    type: multiple-choice
+    difficulty: 1
+    prompt: What does a CWA site send to the CWA project's authors about its visitors and editors?
+    options:
+      - { id: a, text: 'Anonymous usage counts, once a day' }
+      - { id: b, text: 'Error reports from the API''s log' }
+      - { id: c, text: 'The site''s domain, when the admin first opens' }
+      - { id: d, text: 'Nothing: no part of CWA reports to its authors' }
+    answer:
+      correct: d
+      explanation: >-
+        No part of CWA reports usage, errors or data to its authors, and none of the bundle, the module or the
+        template adds analytics, a tracking pixel or an advertising cookie.
+    sources:
+      - { kind: docs, page: /deployment/privacy-facts, anchor: nothing-by-default, sectionHash: 'sha256:846d171768d60c10', title: 'Privacy Facts › Nothing by Default' }
     author: llm-draft

@@ -4,7 +4,7 @@
 
 questions:
   - id: nuxt.resource-model.saving
-    version: 2
+    version: 3
     status: live
     level: intermediate
     area: nuxt-module
@@ -21,7 +21,7 @@ questions:
     options:
       - { id: a, text: 'A `PATCH` for every key press, sent in order' }
       - { id: b, text: 'One `PATCH` of `title`, once the typing pauses' }
-      - { id: c, text: 'Nothing until the editor clicks **Publish**' }
+      - { id: c, text: 'One `PATCH`, sent when the editor clicks **Publish**' }
       - { id: d, text: 'A `PUT` of the whole component when the tab closes' }
     answer:
       correct: b
@@ -248,7 +248,7 @@ questions:
     author: llm-draft
 
   - id: nuxt.resources.leaf-page
-    version: 1
+    version: 2
     status: live
     level: intermediate
     area: nuxt-module
@@ -265,7 +265,7 @@ questions:
       - { id: a, text: 'The `/events/2024/conference` page itself' }
       - { id: b, text: 'The `/events` page, at the top of the hierarchy' }
       - { id: c, text: 'An array of the three pages, from the top down' }
-      - { id: d, text: 'Nothing, because nested pages are read with `pageAtDepth()`' }
+      - { id: d, text: '`undefined`, as nested pages are read with `pageAtDepth()`' }
     answer:
       correct: a
       explanation: >-
@@ -334,7 +334,7 @@ questions:
     author: llm-draft
 
   - id: nuxt.setup.own-page-meta
-    version: 1
+    version: 2
     status: live
     level: intermediate
     area: nuxt-module
@@ -349,7 +349,7 @@ questions:
       CWA meta to copy onto it.
     since: [{ repo: cwa-nuxt-module, version: '2.0.0-alpha.45' }]
     options:
-      - { id: a, text: 'None: CWA asks the API for no route on it' }
+      - { id: a, text: 'None: CWA asks the API for no route on `/status`' }
       - { id: b, text: '`cwa: { fetch: true }`, so the route middleware skips it' }
       - { id: c, text: '`cwa: { layout: ''cwa-root-layout'' }`, or it gets no layout' }
       - { id: d, text: 'A route for `/status` made in the admin, or it shows the error page' }
@@ -397,7 +397,7 @@ questions:
     author: llm-draft
 
   - id: nuxt.auth.middleware-and-api
-    version: 1
+    version: 2
     status: live
     level: intermediate
     area: nuxt-module
@@ -413,7 +413,7 @@ questions:
     options:
       - { id: a, text: 'The API, which checks access on every request' }
       - { id: b, text: 'The `cwa-auth` middleware, which also runs on the API' }
-      - { id: c, text: 'Nothing: the middleware only protects the page' }
+      - { id: c, text: 'The API answers, since the middleware guards the page' }
       - { id: d, text: 'The `cwa_auth` cookie, which the API reads as a role' }
     answer:
       correct: a

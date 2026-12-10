@@ -4,11 +4,11 @@
 
 questions:
   - id: api.concurrency.stale-if-match
-    version: 1
+    version: 2
     status: live
     level: intermediate
     area: api
-    tags: [components]
+    tags: [components, from-symfony]
     type: multiple-choice
     difficulty: 2
     prompt: >-
@@ -18,7 +18,7 @@ questions:
       A client that sends `If-Match` must handle the 412, or an editor's change is lost without them knowing.
     since: [{ repo: api-components-bundle, version: '2.0.0-alpha.36' }]
     options:
-      - { id: a, text: '`409`, with an empty body' }
+      - { id: a, text: '`409`, with a Problem Details error as the body' }
       - { id: b, text: '`200`, and the change replaces the other admin''s save' }
       - { id: c, text: '`412`, with the component as it is now as the body' }
       - { id: d, text: '`422`, with a violation on `_metadata.version`' }
@@ -26,8 +26,8 @@ questions:
       correct: c
       explanation: >-
         The version in `If-Match` isn't the component's current version, so nothing is written. Every 412 has the
-        current resource as its body, in the shape a `GET` of the same URL returns, so the client can show both
-        versions or apply its change again with version 5.
+        current resource as its body, not a Problem Details error, in the shape a `GET` of the same URL returns,
+        so the client can show both versions or apply its change again with version 5.
     sources:
       - { kind: docs, page: /api/versions-and-conflicts, anchor: what-a-412-contains, sectionHash: 'sha256:5270daa6ae5606ad', title: 'Versions & Conflicts › What a 412 contains' }
     author: llm-draft

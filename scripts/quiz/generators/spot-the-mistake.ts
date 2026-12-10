@@ -1,10 +1,11 @@
 /**
  * Spot-the-mistake questions from the mistake catalogue and real docs code blocks.
- * quiz/DESIGN.md section 6. No randomness: blocks are visited in file order.
+ * quiz/DESIGN.md section 6. No randomness: blocks are visited in file order, and at most MAX_VARIANTS
+ * of an entry's blocks are used, spread over pages (chooseSpread).
  */
 import type { Mistake } from '../../../quiz/schema.ts'
 import type { DocsPage } from '../lib/docs.ts'
-import { blockQualifies, isComment, matchingLines, normaliseLang, stripTrailingComment, visitBlocks, windowFor, type GeneratedDraft } from './common.ts'
+import { blockQualifies, chooseSpread, isComment, matchingLines, normaliseLang, stripTrailingComment, visitBlocks, windowFor, type GeneratedDraft } from './common.ts'
 import { readMoreSource } from './sources.ts'
 
 export function generateSpotTheMistake(mistakes: Mistake[], pages: Map<string, DocsPage>): GeneratedDraft[] {
@@ -13,9 +14,8 @@ export function generateSpotTheMistake(mistakes: Mistake[], pages: Map<string, D
   for (const entry of mistakes) {
     if (entry.status !== 'live') continue
     const pattern = new RegExp(entry.match)
-    let made = 0
+    const candidates: { v: typeof visits[number], draft: GeneratedDraft }[] = []
     for (const v of visits) {
-      if (made >= entry.limit) break
       if (!blockQualifies(entry, v)) continue
       const hits = matchingLines(v.block.display, pattern)
       if (hits.length !== 1) continue
@@ -36,7 +36,7 @@ export function generateSpotTheMistake(mistakes: Mistake[], pages: Map<string, D
       const block = readMoreSource(v, true)
       const rule = entry.readMore && readMoreSource(entry.readMore, false, pages)
       const sources = rule && !(rule.page === v.page.path && rule.anchor === v.section.anchor) ? [rule, block] : [block]
-      out.push({
+      candidates.push({ v, draft: {
         ref: entry.id,
         page: v.page.path,
         anchor: v.section.anchor,
@@ -54,9 +54,9 @@ export function generateSpotTheMistake(mistakes: Mistake[], pages: Map<string, D
           sources,
           generator: { name: 'spot-the-mistake', ref: entry.id }
         }
-      })
-      made++
+      } })
     }
+    out.push(...chooseSpread(candidates, entry.limit, entry.level).map(c => c.draft))
   }
   return out
 }

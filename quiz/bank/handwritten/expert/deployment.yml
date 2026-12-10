@@ -4,7 +4,7 @@
 
 questions:
   - id: deploy.internals.cloudflare-flush
-    version: 5
+    version: 6
     status: live
     level: expert
     area: deployment
@@ -13,32 +13,31 @@ questions:
     difficulty: 3
     docsCoverage: documented
     prompt: >-
-      You cache `/_api` responses at Cloudflare's edge. After a release, Cloudflare keeps serving old API
-      responses, because the deploy purged only the rendered pages (the `cwa-html` tag). What makes a deploy
-      also purge everything at Cloudflare?
+      A site that isn't in scaled mode deploys with `provider cloudflare` in `CADDY_CACHE_CDN_CONFIG`. Once the
+      Nuxt and API rollouts finish, what does `purge_rendered_html` do?
     why: >-
-      If you cache `/_api` at Cloudflare's edge without that setting, a release that changes API output
-      keeps serving old responses until someone purges by hand.
+      Cloudflare can hold `/_api` responses and `/_nuxt` files that the `cwa-html` tag doesn't cover, so the
+      deploy empties the edge while keeping the new pod's warm cache.
     options:
-      - { id: a, text: '`CADDY_CACHE_CDN_CONFIG` contains `provider cloudflare`' }
-      - { id: b, text: '`CLOUDFLARE_API_TOKEN` is set for the deploy job' }
-      - { id: c, text: 'The deploy is to production, not to a review app' }
-      - { id: d, text: 'The release ran a database migration this time' }
+      - { id: a, text: 'Purges the rendered pages, then everything at Cloudflare, keeping the warm `/_api` cache' }
+      - { id: b, text: 'Flushes the whole HTTP cache, which also purges Cloudflare, then waits for visitors' }
+      - { id: c, text: 'Purges only the rendered pages, and leaves Cloudflare to expire its copies' }
+      - { id: d, text: 'Purges the `cwa-html` tag at Cloudflare, and leaves Souin''s cache alone' }
     answer:
       correct: a
       explanation: >-
-        `purge_rendered_html` looks for `provider cloudflare` in `CADDY_CACHE_CDN_CONFIG`. It then purges the
-        rendered pages and runs `app:edge-cache:purge-everything`, which purges the whole zone through Cloudflare's
-        API and keeps the new pod's warm `/_api` cache. If that fails, it flushes the whole HTTP cache instead.
+        It runs `purge-rendered-html`, then the template's `app:edge-cache:purge-everything`, which purges the
+        whole zone through Cloudflare's API and leaves the new pod's warm `/_api` cache alone. Only if either
+        command fails does it flush the whole HTTP cache instead, and then it warms `/_api` again.
       optionNotes:
-        b: The deploy decides on the CDN config, and the purge uses the token written in it.
+        b: That's the fallback when the edge-only purge fails, and it warms `/_api` again afterwards.
     sources:
-      - { kind: code, repo: components-web-app, path: bin/devops/k8s.sh, lines: [1860, 1877], commit: 4d98027b4869bc6f005fb6f778fdd539374830ee, linesHash: 'sha256:57262d81213ff43c' }
+      - { kind: code, repo: components-web-app, path: bin/devops/k8s.sh, lines: [1860, 1877], commit: 6b7e0abca24bf13e776a869eb68f35ffb1b03731, linesHash: 'sha256:57262d81213ff43c' }
       - { kind: docs, page: /deployment/ci-cd, anchor: why-every-deploy-clears-the-page-cache, sectionHash: 'sha256:efa29d03b6a2e05d', title: 'CI/CD › Why every deploy clears the page cache' }
     author: llm-draft
 
   - id: deploy.internals.fixtures-purge-production
-    version: 2
+    version: 3
     status: live
     level: expert
     area: deployment
@@ -53,22 +52,22 @@ questions:
       One setting can't wipe a live site's content by mistake. If you really mean to wipe
       production, you have to say so with `"force"`.
     options:
-      - { id: a, text: 'Empties every table, then loads the fixtures' }
-      - { id: b, text: 'Fails, because production can never be purged' }
-      - { id: c, text: 'Appends, and says production needs `"force"`' }
-      - { id: d, text: 'Skips the load, because the database has data' }
+      - { id: a, text: 'Empties the tables, then loads the fixtures' }
+      - { id: b, text: 'Fails, because production is refused outright' }
+      - { id: c, text: 'Appends, and logs that production needs `"force"`' }
+      - { id: d, text: 'Skips the load, because the `user` table has data' }
     answer:
       correct: c
       explanation: >-
         `"true"` purges review apps only. On production the job logs that it needs `"force"`, and loads
         with `--append`, keeping existing content.
     sources:
-      - { kind: code, repo: components-web-app, path: bin/devops/k8s.sh, lines: [1785, 1799], commit: 4d98027b4869bc6f005fb6f778fdd539374830ee, linesHash: 'sha256:3f9ddbfc0a66f94f' }
+      - { kind: code, repo: components-web-app, path: bin/devops/k8s.sh, lines: [1785, 1799], commit: 6b7e0abca24bf13e776a869eb68f35ffb1b03731, linesHash: 'sha256:3f9ddbfc0a66f94f' }
       - { kind: docs, page: /deployment/ci-cd, anchor: purging-before-a-load, sectionHash: 'sha256:bec843d848a1ae81', title: 'CI/CD › Purging before a load' }
     author: llm-draft
 
   - id: deploy.internals.php-memory-budget
-    version: 2
+    version: 3
     status: live
     level: expert
     area: deployment
@@ -77,31 +76,31 @@ questions:
     difficulty: 4
     docsCoverage: documented
     prompt: >-
-      Before it deploys, the template adds up the memory php needs and fails if too little of the pod's limit
-      is left for Go, which runs FrankenPHP itself. With the defaults (a `1Gi` limit, 4 workers at `128Mi`, an
-      imagine limit of `320Mi` and `160Mi` reserved), how much is left for Go?
+      Before it deploys, the template checks php's memory budget: workers × PHP memory limit + (imagine limit −
+      PHP memory limit) + reserved, and Go (FrankenPHP itself) gets what's left of the pod's limit. On the
+      defaults (`1Gi` limit, `128Mi` per worker, `320Mi` imagine limit, `160Mi` reserved), you raise
+      `CWA_CI_API_WORKERS` from 4 to 6. What happens?
     why: >-
-      Adding workers or raising the imagine limit without raising the pod's memory limit can fail the
-      deploy. This sum tells you how much room you have.
+      Adding workers or raising the imagine limit without raising the pod's memory limit fails the deploy, so
+      do the sum before you change either.
     options:
-      - { id: a, text: '`32Mi`, so the deploy fails' }
-      - { id: b, text: '`64Mi`, the least it allows' }
-      - { id: c, text: '`160Mi`' }
-      - { id: d, text: '`352Mi`' }
+      - { id: a, text: 'It fails before changing anything: Go would get under `64Mi`' }
+      - { id: b, text: 'It deploys, and Go still gets `160Mi`, as on the defaults' }
+      - { id: c, text: 'It deploys, and the pod is OOM-killed once traffic arrives' }
+      - { id: d, text: 'It deploys, with the imagine limit lowered so the sum fits' }
     answer:
-      correct: c
+      correct: a
       explanation: >-
-        Workers × the PHP limit, plus the imagine limit above one worker's (320 − 128 = 192), plus the
-        reserve: 512 + 192 + 160 = 864Mi, leaving 160Mi of 1024Mi. Below 64Mi the deploy fails.
-      optionNotes:
-        d: That leaves out the imagine headroom. One request at a time may use the imagine limit in place of a worker's.
+        6 × 128 + (320 − 128) + 160 = 1120Mi, more than the 1024Mi limit, so nothing is left for Go. The deploy
+        fails when Go would get under 64Mi, and the log shows the sum. Raise `CWA_CI_API_MEMORY_LIMIT` with the
+        workers.
     sources:
-      - { kind: code, repo: components-web-app, path: bin/devops/k8s.sh, lines: [1151, 1182], commit: 4d98027b4869bc6f005fb6f778fdd539374830ee, linesHash: 'sha256:0fbedb863b5d2572' }
+      - { kind: code, repo: components-web-app, path: bin/devops/k8s.sh, lines: [1151, 1182], commit: 6b7e0abca24bf13e776a869eb68f35ffb1b03731, linesHash: 'sha256:0fbedb863b5d2572' }
       - { kind: docs, page: /deployment/variables, anchor: php-memory-budget, sectionHash: 'sha256:4e39ed971f73ef07', title: 'CI/CD Variables › php memory budget' }
     author: llm-draft
 
   - id: deploy.internals.fixtures-mercure
-    version: 2
+    version: 3
     status: live
     level: expert
     area: deployment
@@ -110,24 +109,26 @@ questions:
     difficulty: 4
     docsCoverage: undocumented
     prompt: >-
-      A deploy loads fixtures into a site that people have open in their browsers. The fixture command runs
-      with `SKIP_MERCURE_PUBLISH=true`. What does that change?
+      A deploy's fixture load creates 200 pages while editors have the admin open. Your project's own Doctrine
+      listener publishes a Mercure update through Symfony's default hub for every new page. What do the open
+      browsers receive during the load?
     why: >-
-      The bundle already publishes nothing during a load. The template's flag also silences anything else that
-      publishes through the hub in that process, such as your own listeners.
+      The bundle already publishes nothing during a load. The template's hub wrapper also silences anything
+      else that publishes through the default hub in that process, such as your own listeners.
     options:
-      - { id: a, text: 'The API stops publishing to Mercure until the next deploy' }
-      - { id: b, text: 'Updates are queued and published once the load finishes' }
-      - { id: c, text: 'The load sends no real-time updates to open browsers' }
-      - { id: d, text: 'The load skips purging the HTTP cache after it runs' }
+      - { id: a, text: 'Your listener''s 200 updates, and none from the bundle' }
+      - { id: b, text: 'Every update at once, published when the load finishes' }
+      - { id: c, text: 'No updates: every publish in that process is skipped' }
+      - { id: d, text: 'All 200 updates from both, as the load writes them' }
     answer:
       correct: c
       explanation: >-
-        The template wraps the Mercure hub, and its `publish()` sends nothing while the variable is
-        `true`. It's set only on the fixture command, so the running API still publishes as usual.
+        The fixture command runs with `SKIP_MERCURE_PUBLISH=true`, and the template's `SkipAwareMercureHub`
+        decorates the default hub so its `publish()` sends nothing while that is `true`. It's set only on the
+        fixture command, so the running API still publishes as usual.
     sources:
-      - { kind: code, repo: components-web-app, path: api/src/Mercure/SkipAwareMercureHub.php, lines: [65, 72], commit: 4d98027b4869bc6f005fb6f778fdd539374830ee, linesHash: 'sha256:b5324028cac06d5d' }
-      - { kind: code, repo: components-web-app, path: bin/devops/k8s.sh, lines: [1808, 1808], commit: 4d98027b4869bc6f005fb6f778fdd539374830ee, linesHash: 'sha256:bb55b7fe584634eb' }
+      - { kind: code, repo: components-web-app, path: api/src/Mercure/SkipAwareMercureHub.php, lines: [65, 72], commit: 6b7e0abca24bf13e776a869eb68f35ffb1b03731, linesHash: 'sha256:b5324028cac06d5d' }
+      - { kind: code, repo: components-web-app, path: bin/devops/k8s.sh, lines: [1808, 1808], commit: 6b7e0abca24bf13e776a869eb68f35ffb1b03731, linesHash: 'sha256:bb55b7fe584634eb' }
     author: llm-draft
 
   - id: deploy.internals.jwt-from-live-secret

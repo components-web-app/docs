@@ -87,7 +87,7 @@ questions:
     author: llm-draft
 
   - id: api.internals.persist-before-flush
-    version: 2
+    version: 3
     status: live
     level: expert
     area: api
@@ -105,8 +105,8 @@ questions:
     options:
       - { id: a, text: 'Straight away, before any of the pages' }
       - { id: b, text: 'During `flush()`, after the pages and page data' }
-      - { id: c, text: 'Never: `persist()` throws outside a flush' }
-      - { id: d, text: 'Never: it is only counted in the summary' }
+      - { id: c, text: 'When you call the entity manager''s own `flush()`' }
+      - { id: d, text: 'At the end of `load()`, after `flush()` returns' }
     answer:
       correct: b
       explanation: >-
@@ -118,7 +118,7 @@ questions:
     author: llm-draft
 
   - id: api.internals.authenticated-layout-headers
-    version: 3
+    version: 4
     status: live
     level: expert
     area: api
@@ -135,9 +135,9 @@ questions:
       be shared is a response that could carry drafts, and those are the ones marked private.
     options:
       - { id: a, text: 'Marks it `private, no-store`' }
-      - { id: b, text: Caps `s-maxage` at the next route go-live }
-      - { id: c, text: Removes `s-maxage` but keeps it public }
-      - { id: d, text: Leaves them as they are }
+      - { id: b, text: 'Caps `s-maxage` at the next route go-live' }
+      - { id: c, text: 'Removes `s-maxage` but keeps it `public`' }
+      - { id: d, text: 'Leaves its `Cache-Control` as it is' }
     answer:
       correct: d
       explanation: >-
@@ -205,7 +205,7 @@ questions:
     author: llm-draft
 
   - id: api.internals.route-name-conflict
-    version: 3
+    version: 4
     status: live
     level: expert
     area: api
@@ -220,9 +220,9 @@ questions:
       A new page can get `/my-post-1` although `/my-post` looks free. When a generated URL has a number
       you didn't expect, look for a route with that name.
     options:
-      - { id: a, text: '`/my-post`, since only the name clashed' }
+      - { id: a, text: '`/my-post`, sharing the name `my-post`' }
       - { id: b, text: '`/my-post-2`, skipping the clashing number' }
-      - { id: c, text: 'None: generation fails with a 422' }
+      - { id: c, text: '`/my-post`, with the name `my-post-1`' }
       - { id: d, text: '`/my-post-1`, with the name `my-post-1`' }
     answer:
       correct: d

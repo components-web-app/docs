@@ -57,7 +57,7 @@ questions:
     author: llm-draft
 
   - id: core.admin.delete-one-version
-    version: 3
+    version: 4
     status: live
     level: intermediate
     area: core-concepts
@@ -73,7 +73,7 @@ questions:
       - { id: a, text: The draft and the live version together }
       - { id: b, text: Only the draft; the live version stays }
       - { id: c, text: The component and its position }
-      - { id: d, text: Nothing until the editor publishes }
+      - { id: d, text: 'The draft, once the editor publishes' }
     answer:
       correct: b
       explanation: >-
@@ -140,7 +140,7 @@ questions:
     author: llm-draft
 
   - id: core.caching.save-refreshes-pages
-    version: 2
+    version: 3
     status: live
     family: page-tag-purge
     level: intermediate
@@ -153,10 +153,10 @@ questions:
       It's why you don't purge by hand after an edit, and why anything a page renders that isn't CWA data (a
       third-party fetch, the date) needs `pageCache.sharedMaxAge` instead.
     options:
-      - { id: a, text: 'Nothing: they wait until their `s-maxage` runs out' }
-      - { id: b, text: The next deploy clears every page }
+      - { id: a, text: 'They wait until their `s-maxage` runs out' }
+      - { id: b, text: The next deploy clears the page cache }
       - { id: c, text: The API purges the cache tag for its IRI }
-      - { id: d, text: The browser reloads them every minute }
+      - { id: d, text: The browser reloads them each minute }
     answer:
       correct: c
       explanation: >-
@@ -167,7 +167,7 @@ questions:
     author: llm-draft
 
   - id: core.caching.editors-get-fresh-pages
-    version: 1
+    version: 2
     status: live
     level: intermediate
     area: core-concepts
@@ -180,8 +180,8 @@ questions:
       what the cache holds.
     options:
       - { id: a, text: They browse the site on a separate admin hostname }
-      - { id: b, text: Their browser adds `?nocache` to every request }
-      - { id: c, text: The whole cache is switched off for everyone while any editor is signed in }
+      - { id: b, text: Their browser adds `?nocache` to its requests }
+      - { id: c, text: The cache is switched off for everyone while an editor is signed in }
       - { id: d, text: 'Their responses can hold drafts, so they''re marked `private, no-store`' }
     answer:
       correct: d
@@ -218,4 +218,60 @@ questions:
         name. It is rendered as stored, so `Landing` wouldn't resolve.
     sources:
       - { kind: docs, page: /nuxt-module/building-your-ui/creating-layouts, anchor: how-uicomponent-names-resolve, sectionHash: 'sha256:7cfcf6390a43aa12', title: 'Layouts › How uiComponent Names Resolve' }
+    author: llm-draft
+
+  - id: core.request.concurrent-fetch
+    version: 2
+    status: live
+    level: intermediate
+    area: core-concepts
+    tags: [architecture]
+    type: multiple-choice
+    difficulty: 3
+    prompt: How does the module load a page's layout, page and components from the API?
+    why: >-
+      In the network tab you'll see many small API requests at once for a page, not a chain. That's normal,
+      and each one can be cached and purged on its own.
+    options:
+      - { id: a, text: 'One at a time, each waiting for the one before it' }
+      - { id: b, text: 'In one request that returns the whole page as HTML' }
+      - { id: c, text: 'Concurrently, updating its store as each one arrives' }
+      - { id: d, text: 'Only the page on the server; the rest in the browser' }
+    answer:
+      correct: c
+      explanation: >-
+        Everything is fetched at the same time, helped by a manifest from the API that lists everything the
+        page needs. The module's Pinia store updates reactively as the data arrives.
+    sources:
+      - { kind: docs, page: /core-concepts/architecture, anchor: the-request-lifecycle, sectionHash: 'sha256:733ab70568b630bf', title: 'How It All Works › The Request Lifecycle' }
+    author: llm-draft
+
+  - id: core.guides.append-existing-group
+    version: 3
+    status: live
+    level: intermediate
+    area: core-concepts
+    tags: [fixtures, layouts-and-pages]
+    type: multiple-choice
+    difficulty: 3
+    prompt: >-
+      You opened `/landing` while signed in as an admin. Later, your fixtures add a Quote to that page's
+      `main` component group, and you run `doctrine:fixtures:load --append`. The Quote doesn't appear. Why?
+    why: >-
+      When fixtures and admin edits meet on a database you keep, add new content in the admin, or reload from
+      empty on a development database.
+    options:
+      - { id: a, text: 'The Quote has no route of its own, so `/landing` can''t show it' }
+      - { id: b, text: 'The page needs a fresh deploy before new components can show' }
+      - { id: c, text: 'Opening the page created `main`, and `--append` keeps it as it is' }
+      - { id: d, text: 'The page''s cached HTML hides it until the cache is flushed' }
+    answer:
+      correct: c
+      explanation: >-
+        The module creates a page's groups the first time a signed-in admin opens it, and `--append` never adds
+        to a group that already exists. Add the quote in the admin, or reload from empty without `--append`.
+      optionNotes:
+        d: A fixture load flushes the HTTP cache when it ends, and a signed-in admin never gets cached pages.
+    sources:
+      - { kind: docs, page: /guides/your-first-component, anchor: via-fixtures, sectionHash: 'sha256:2771d99d3894fbc1', title: 'Your First Component › Via fixtures' }
     author: llm-draft

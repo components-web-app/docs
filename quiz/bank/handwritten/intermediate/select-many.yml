@@ -44,7 +44,7 @@ questions:
     author: llm-draft
 
   - id: api.publishable.version-served
-    version: 3
+    version: 4
     status: live
     level: intermediate
     area: api
@@ -63,24 +63,25 @@ questions:
       - { id: b, text: 'Whether the component sits in a layout''s group or a page''s' }
       - { id: c, text: 'Whether the caller may edit drafts' }
       - { id: d, text: 'Whether the browser has a Mercure connection open' }
-      - { id: e, text: 'Whether the component has a draft at all' }
+      - { id: e, text: 'Whether the editor has edit mode turned on' }
     answer:
-      correct: [a, c, e]
+      correct: [a, c]
       explanation: >-
         An anonymous visitor gets the published version. A caller who may edit drafts (the draft or the publish
         permission) gets the draft if one exists, and otherwise the published one. Adding `?published=true` asks for the published
-        version explicitly. The API reads the caller from the auth cookie, not from the URL.
+        version explicitly. The API reads the caller from the auth cookie, not from the URL, and it never
+        hears about edit mode.
       optionNotes:
         b: Where the component is placed doesn't matter. The rule is the same for every publishable component.
         d: Mercure only carries updates to open pages. It plays no part in which version a request gets.
-        e: A caller who can see drafts gets the published version when there is no draft.
+        e: Edit mode lives in the browser. The module loads a page with the same requests whether it's on or off, so the caller's permission decides.
     sources:
       - { kind: docs, page: /api/components/annotations/publishable, anchor: how-it-works-at-the-api-level, sectionHash: 'sha256:a416f7cce2840d52', title: 'Publishable › How It Works at the API Level' }
       - { kind: docs, page: /core-concepts/draft-and-publish, anchor: how-it-works, sectionHash: 'sha256:bafa42963b5d779b', title: 'Draft & Publish Workflow › How It Works' }
     author: llm-draft
 
   - id: core.caching.page-purges
-    version: 1
+    version: 2
     status: live
     family: page-tag-purge
     level: intermediate
@@ -96,7 +97,7 @@ questions:
       A page is tagged with every resource it rendered, so an edit to shared content such as the navigation
       refreshes every page that shows it without anyone purging by hand.
     options:
-      - { id: a, text: An editor saves a Quote that only the contact page shows }
+      - { id: a, text: 'An editor saves a Quote shown on the contact page, not on `/about-us`' }
       - { id: b, text: The Title's scheduled publish time arrives }
       - { id: c, text: An editor publishes a change to a NavigationLink }
       - { id: d, text: A signed-in editor opens `/about-us` }
@@ -154,7 +155,7 @@ questions:
     author: llm-draft
 
   - id: api.security.component-readable
-    version: 3
+    version: 4
     status: live
     level: intermediate
     area: api
@@ -172,7 +173,7 @@ questions:
       - { id: a, text: 'It''s in the `navigation` group of a layout that a live-routed page uses' }
       - { id: b, text: It's in a group of a page whose route is scheduled to go live next week }
       - { id: c, text: 'It''s held in a property of a live-routed blog article (page data)' }
-      - { id: d, text: 'It''s only on a page that no route reaches, at any depth' }
+      - { id: d, text: 'It''s placed on one page, which no route reaches at any depth' }
       - { id: e, text: 'It''s in a group of the template page a live-routed article uses' }
     answer:
       correct: [a, c, e]

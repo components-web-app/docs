@@ -184,7 +184,7 @@ questions:
     author: llm-draft
 
   - id: api.publishable.draft-reference
-    version: 1
+    version: 2
     status: live
     level: advanced
     area: api
@@ -201,7 +201,7 @@ questions:
     options:
       - { id: a, text: 'The draft, until the draft is published' }
       - { id: b, text: 'The published component the draft belongs to' }
-      - { id: c, text: 'Nothing: the write is refused with a `422`' }
+      - { id: c, text: 'The write is refused with a `422` on `component`' }
       - { id: d, text: 'A new copy of the draft, published at once' }
     answer:
       correct: b
@@ -243,9 +243,9 @@ questions:
     author: llm-draft
 
   - id: api.console.maintenance-exit-codes
-    version: 1
+    version: 2
     status: live
-    level: advanced
+    level: intermediate
     area: api
     tags: [deployment]
     type: multiple-choice
@@ -259,9 +259,9 @@ questions:
     since: [{ repo: api-components-bundle, version: '2.0.0-alpha.33' }]
     options:
       - { id: a, text: 'Run `status` after it and look for `on`' }
-      - { id: b, text: 'Nothing printed means that it worked' }
-      - { id: c, text: 'Check its exit code, which is `1` on failure' }
-      - { id: d, text: 'Read the error from the API pod''s log' }
+      - { id: b, text: 'Treat an empty output as success' }
+      - { id: c, text: 'Stop the deploy unless the command exited `0`' }
+      - { id: d, text: 'Search the API pod''s log for an error' }
     answer:
       correct: c
       explanation: >-
@@ -273,7 +273,7 @@ questions:
     author: llm-draft
 
   - id: api.uploads.manifest-no-variants
-    version: 2
+    version: 3
     status: live
     level: advanced
     area: api
@@ -288,9 +288,9 @@ questions:
       the resource or from generating them ahead of time.
     since: [{ repo: api-components-bundle, version: '2.0.0-alpha.33' }]
     options:
-      - { id: a, text: 'The page''s resource manifest, as the page is built' }
-      - { id: b, text: 'Nothing, until the image is uploaded again' }
-      - { id: c, text: 'The next fixture load, which regenerates all variants' }
+      - { id: a, text: 'The page''s `resource_manifest` request, as the page is built' }
+      - { id: b, text: 'Uploading the image again, which regenerates its variants' }
+      - { id: c, text: 'The next `doctrine:fixtures:load`, which regenerates variants' }
       - { id: d, text: 'Reading the image component itself, such as a `GET` on its IRI' }
     answer:
       correct: d

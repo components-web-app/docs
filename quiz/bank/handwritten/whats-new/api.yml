@@ -36,7 +36,7 @@ questions:
     author: llm-draft
 
   - id: api.fixtures.component-draft
-    version: 2
+    version: 3
     status: live
     level: intermediate
     area: api
@@ -55,7 +55,7 @@ questions:
       - { id: a, text: 'Add it to the same component group as `$welcome`' }
       - { id: b, text: 'Pass it to a `$cwa->persist()` call of its own' }
       - { id: c, text: 'Pass it to `$cwa->publish()` with a future date' }
-      - { id: d, text: 'Nothing. The builder links and saves it' }
+      - { id: d, text: 'No extra call: `$cwa->flush()` links and saves it' }
     answer:
       correct: d
       explanation: >-
@@ -168,7 +168,7 @@ questions:
     author: llm-draft
 
   - id: api.orphans.invalid-files-groups
-    version: 3
+    version: 4
     status: live
     level: advanced
     area: api
@@ -185,9 +185,9 @@ questions:
     since: [{ repo: api-components-bundle, version: '2.0.0-alpha.23' }]
     options:
       - { id: a, text: 'Published or scheduled articles'' images over the limit' }
-      - { id: b, text: 'Every article''s image over the new limit' }
+      - { id: b, text: 'Images over the limit, drafts and published alike' }
       - { id: c, text: 'Draft articles'' images over the limit, as drafts change' }
-      - { id: d, text: 'None, because the scan checks only the `Default` group' }
+      - { id: d, text: 'Images over the limit once each article is next saved' }
     answer:
       correct: a
       explanation: >-
@@ -195,7 +195,7 @@ questions:
         groups, the groups publishing validates. A draft, or a class that isn't publishable, is checked in `Default`
         only.
       optionNotes:
-        d: Only drafts are checked in `Default` alone. An article with a publication date gets its publish groups too.
+        d: The report checks stored files as they are. An article with a publication date is checked in its publish groups too, without being saved.
     sources:
       - { kind: docs, page: /api/orphaned-data, anchor: how-invalid-files-are-checked, sectionHash: 'sha256:099c41f62932327c', title: 'Orphaned Data › How Invalid Files Are Checked' }
     author: llm-draft

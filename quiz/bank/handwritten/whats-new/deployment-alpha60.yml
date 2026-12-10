@@ -11,6 +11,7 @@ questions:
     tags: [deployment, http-caching]
     type: multiple-choice
     difficulty: 3
+    family: scaled-deploy-cache-check
     prompt: >-
       In scaled mode, a production deploy's flush can't reach the Redis pod. What does the deploy do?
     why: >-

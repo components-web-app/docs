@@ -97,7 +97,7 @@ questions:
     author: llm-draft
 
   - id: deploy.install.empty-home
-    version: 2
+    version: 3
     status: live
     level: beginner
     area: deployment
@@ -106,7 +106,7 @@ questions:
     difficulty: 2
     prompt: You created the project as an empty site, and `https://localhost` shows an error page saying the page can't be found. What does that mean?
     options:
-      - { id: a, text: 'The Nuxt dev server hasn''t started yet' }
+      - { id: a, text: 'The Nuxt dev server in the `app` container hasn''t started yet' }
       - { id: b, text: 'No page has the route `/` yet' }
       - { id: c, text: 'The database migrations failed to run' }
       - { id: d, text: 'You need to sign in to see any page' }
@@ -120,7 +120,7 @@ questions:
     author: llm-draft
 
   - id: deploy.install.console-commands
-    version: 1
+    version: 2
     status: live
     level: beginner
     area: deployment
@@ -132,12 +132,39 @@ questions:
       - { id: a, text: 'In the `php` container, with `docker compose exec php bin/console …`' }
       - { id: b, text: 'On your own machine, with `php bin/console …` in `api/`' }
       - { id: c, text: 'In the `app` container, with `pnpm exec bin/console …`' }
-      - { id: d, text: 'In the `database` container, with `psql` and then `bin/console`' }
+      - { id: d, text: 'On your own machine, with the Symfony CLI''s `symfony console …`' }
     answer:
       correct: a
       explanation: >-
         PHP and Composer run only inside Docker, so PHP commands go through the `php` container. Commands run
-        from the project root.
+        from the project root. Your own machine needs no PHP at all.
     sources:
       - { kind: docs, page: /getting-started/installation, anchor: where-things-live, sectionHash: 'sha256:d3c0b28ba4c40fbd', title: 'Installation › Where things live' }
+    author: llm-draft
+
+  - id: deploy.install.certificate-warning
+    version: 3
+    status: live
+    level: beginner
+    area: deployment
+    tags: [architecture]
+    type: multiple-choice
+    difficulty: 2
+    prompt: Your browser warns about the certificate when you open `https://localhost` on a new project. Why?
+    why: >-
+      The warning is expected on a local stack, so you can proceed past it rather than hunt for a fault.
+    options:
+      - { id: a, text: 'Caddy signs it with a local authority the browser doesn''t know' }
+      - { id: b, text: 'The certificate was issued for `php.local`, not `localhost`' }
+      - { id: c, text: 'The `app` container serves plain HTTP on port 443' }
+      - { id: d, text: 'The certificate expired when the stack last stopped' }
+    answer:
+      correct: a
+      explanation: >-
+        Caddy issues the `https://localhost` certificate from its own local certificate authority, kept in the
+        `caddy_data` volume. Proceed past the warning. `docker compose down -v` deletes the volume, so Caddy makes
+        a new authority and the browser asks again.
+    sources:
+      - { kind: docs, page: /getting-started/installation, anchor: _3-open-the-site, sectionHash: 'sha256:a8c2590cda952478', title: 'Installation › 3. Open the site' }
+      - { kind: docs, page: /deployment/docker, anchor: volumes, sectionHash: 'sha256:e78d0c1839cbad64', title: 'Docker › Volumes' }
     author: llm-draft

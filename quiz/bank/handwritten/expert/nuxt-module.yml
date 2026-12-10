@@ -4,7 +4,7 @@
 
 questions:
   - id: nuxt.internals.ssr-401
-    version: 2
+    version: 3
     status: live
     level: expert
     area: nuxt-module
@@ -25,7 +25,7 @@ questions:
       - id: b
         text: The API's cookies, with a 302 redirect back to the same URL.
       - id: c
-        text: Nothing yet; it retries the request without the visitor's cookies.
+        text: A second server render, made without the visitor's cookies.
       - id: d
         text: The API's cookies, with a 302 redirect to the `/login` page.
     answer:
@@ -46,7 +46,7 @@ questions:
         linesHash: sha256:e2c37f5a44ad51f1
 
   - id: nuxt.internals.redirect-base-url
-    version: 3
+    version: 4
     status: live
     level: expert
     area: nuxt-module
@@ -55,8 +55,9 @@ questions:
     difficulty: 5
     docsCoverage: light
     prompt: >-
-      Your app is served under the `baseURL` `/site/`. When a visitor loads a page that redirects, they land
-      on `/site/site/…` and get a 404. This is the code that sends the redirect. Click the line that causes it.
+      Your app is served under a `baseURL`. A visitor who opens a redirecting route with a full page load
+      gets a 404, but the same redirect works when they follow a link inside the app. This is the code that
+      sends the redirect. Click the line that is wrong.
     why: >-
       Hosting under a sub-path is when this shows up. The same doubling hits your own code if you pass a
       path that already has `baseURL` to `navigateTo()`.
@@ -83,7 +84,7 @@ questions:
         treats it as an app route and adds `baseURL` again. With it, the path is sent as it is, with the
         308 at once.
     sources:
-      - { kind: code, repo: cwa-nuxt-module, path: src/runtime/route-middleware.ts, lines: [60, 71], commit: c44ff70c82d7643730e245863860c7f0fe4bc74a, linesHash: 'sha256:a34819719ff1112b' }
+      - { kind: code, repo: cwa-nuxt-module, path: src/runtime/route-middleware.ts, lines: [60, 71], commit: 8b745a02324a0ddc30c460f59964eb4f2d210d45, linesHash: 'sha256:a34819719ff1112b' }
     author: llm-draft
 
   - id: nuxt.internals.disabled-page-fetch
@@ -118,7 +119,7 @@ questions:
     author: llm-draft
 
   - id: nuxt.internals.hydration-middleware
-    version: 2
+    version: 3
     status: live
     level: expert
     area: nuxt-module
@@ -127,25 +128,26 @@ questions:
     difficulty: 4
     docsCoverage: undocumented
     prompt: >-
-      A page is rendered on the server and sent to the browser. When it hydrates, Nuxt runs the route
-      middleware again for the same path. Does the module fetch the route from the API a second time?
+      A page is rendered on the server and sent to the browser. While it hydrates, the module's route
+      middleware runs in the browser for the same path. Does it fetch the route from the API again?
     why: >-
       A first page load costs one route request, not two. If you see the route fetched again in the
       browser on first load, something else is asking for it.
     options:
       - { id: a, text: 'Yes, to pick up changes made since the render' }
-      - { id: b, text: 'No, because the server already loaded the route' }
-      - { id: c, text: 'Only the manifest, because the payload has no resources' }
-      - { id: d, text: 'Only when the payload''s primary fetch doesn''t match' }
+      - { id: b, text: 'No, it returns early for a server-rendered page on the same path' }
+      - { id: c, text: 'The manifest alone, as the payload carries no resources for it' }
+      - { id: d, text: 'Yes, when the visitor is signed in, to load drafts' }
     answer:
       correct: b
       explanation: >-
-        While hydrating, when `from` and `to` are the same path, the middleware returns early.
+        When Nuxt is hydrating a server-rendered payload (`isHydrating` and `payload.serverRendered`) and
+        `from` and `to` have the same full path, the middleware returns before it fetches.
       optionNotes:
         a: Changes after the render arrive over Mercure. The middleware doesn't fetch again on hydration.
-        d: It checks that `from` and `to` are the same path, and nothing in the payload.
+        d: The check doesn't look at the session. A signed-in visitor's server render already used their session.
     sources:
-      - { kind: code, repo: cwa-nuxt-module, path: src/runtime/route-middleware.ts, lines: [89, 99], commit: d89974d29d0925b03856b0bf2fb181592691e413, linesHash: 'sha256:8360827dc154cd5e' }
+      - { kind: code, repo: cwa-nuxt-module, path: src/runtime/route-middleware.ts, lines: [89, 99], commit: 8b745a02324a0ddc30c460f59964eb4f2d210d45, linesHash: 'sha256:8360827dc154cd5e' }
     author: llm-draft
 
   - id: nuxt.internals.stale-redirect
@@ -252,7 +254,7 @@ questions:
     author: llm-draft
 
   - id: nuxt.internals.no-cwa-resources
-    version: 3
+    version: 4
     status: live
     level: expert
     area: nuxt-module
@@ -269,7 +271,7 @@ questions:
     options:
       - { id: a, text: '`private, no-store`, to be safe' }
       - { id: b, text: '`s-maxage=3600` and the `cwa-html` key' }
-      - { id: c, text: 'No cache headers at all' }
+      - { id: c, text: 'No `Cache-Control` and no `Surrogate-Key`' }
       - { id: d, text: '`max-age=0` with no `s-maxage`' }
     answer:
       correct: c

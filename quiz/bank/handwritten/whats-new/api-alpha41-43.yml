@@ -88,7 +88,7 @@ questions:
     author: llm-draft
 
   - id: api.routes.embedded-route-name
-    version: 1
+    version: 2
     status: live
     level: intermediate
     area: api
@@ -104,8 +104,8 @@ questions:
     options:
       - { id: a, text: '`about-team`' }
       - { id: b, text: '`/about/team`' }
-      - { id: c, text: 'None: the request is a 422 on `route.name`' }
-      - { id: d, text: 'A random identifier' }
+      - { id: c, text: '`page-about-team`, from the record type and the path' }
+      - { id: d, text: 'The route''s own UUID' }
     answer:
       correct: a
       explanation: >-

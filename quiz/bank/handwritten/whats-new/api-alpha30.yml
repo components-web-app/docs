@@ -62,7 +62,7 @@ questions:
     author: llm-draft
 
   - id: api.cache.warm-after-flush-async
-    version: 1
+    version: 2
     status: live
     level: advanced
     area: api
@@ -78,7 +78,7 @@ questions:
     since: [{ repo: api-components-bundle, version: '2.0.0-alpha.25' }]
     options:
       - { id: a, text: 'It runs in the flush request, holding its PHP worker' }
-      - { id: b, text: 'Nothing is warmed, and the bundle logs a warning' }
+      - { id: b, text: 'The bundle skips the warm and logs a warning' }
       - { id: c, text: 'The flush fails with a `500`, as the message has no transport' }
       - { id: d, text: 'It waits for the next `messenger:consume` worker to start' }
     answer:
@@ -156,7 +156,7 @@ questions:
     author: llm-draft
 
   - id: api.real-time.public-update-payload
-    version: 2
+    version: 3
     status: live
     level: intermediate
     area: api
@@ -172,9 +172,9 @@ questions:
     since: [{ repo: api-components-bundle, version: '2.0.0-alpha.27' }]
     options:
       - { id: a, text: 'The component as the admin''s request would read it' }
-      - { id: b, text: 'Only `{"@id": "<iri>"}`, so each browser fetches it again' }
+      - { id: b, text: '`{"@id": "<iri>"}` alone, so each browser fetches it again' }
       - { id: c, text: 'What an anonymous `GET` of the component returns' }
-      - { id: d, text: 'Nothing; all admin writes go out on the private topic' }
+      - { id: d, text: 'A JSON merge patch of the fields the admin changed' }
     answer:
       correct: c
       explanation: >-
@@ -183,11 +183,11 @@ questions:
       optionNotes:
         a: 'The admin''s view goes out only on the private `<iri>?draft=1` topic, and only when it differs from the public payload.'
     sources:
-      - { kind: docs, page: /api/real-time, anchor: public-and-admin-updates, sectionHash: 'sha256:6215434506b47756', title: 'Real-Time Updates (Mercure) › Public and Admin Updates' }
+      - { kind: docs, page: /api/real-time, anchor: public-and-admin-updates, sectionHash: 'sha256:ceb94c66dfa02726', title: 'Real-Time Updates (Mercure) › Public and Admin Updates' }
     author: llm-draft
 
   - id: api.real-time.write-hides-resource
-    version: 1
+    version: 2
     status: live
     level: advanced
     area: api
@@ -202,7 +202,7 @@ questions:
       route's IRI contains its path.
     since: [{ repo: api-components-bundle, version: '2.0.0-alpha.27' }]
     options:
-      - { id: a, text: 'Nothing, as anonymous callers now get a `404`' }
+      - { id: a, text: 'A private update on `?draft=1`, and no public one' }
       - { id: b, text: 'A delete, `{"@id": "<iri>"}`' }
       - { id: c, text: 'The route as the admin reads it' }
       - { id: d, text: 'The route with `liveAt` set to next week' }
@@ -214,7 +214,7 @@ questions:
       optionNotes:
         a: Nothing goes out publicly only when the resource wasn't readable and the write didn't hide it.
     sources:
-      - { kind: docs, page: /api/real-time, anchor: public-and-admin-updates, sectionHash: 'sha256:6215434506b47756', title: 'Real-Time Updates (Mercure) › Public and Admin Updates' }
+      - { kind: docs, page: /api/real-time, anchor: public-and-admin-updates, sectionHash: 'sha256:ceb94c66dfa02726', title: 'Real-Time Updates (Mercure) › Public and Admin Updates' }
     author: llm-draft
 
   - id: api.real-time.cookie-session-end
@@ -245,7 +245,7 @@ questions:
       optionNotes:
         a: An anonymous visitor gets no Mercure cookie at all, because public updates need none.
     sources:
-      - { kind: docs, page: /api/real-time, anchor: the-subscriber-cookie, sectionHash: 'sha256:8154183febe8be48', title: 'Real-Time Updates (Mercure) › The Subscriber Cookie' }
+      - { kind: docs, page: /api/real-time, anchor: the-subscriber-cookie, sectionHash: 'sha256:326149a3969b702c', title: 'Real-Time Updates (Mercure) › The Subscriber Cookie' }
     author: llm-draft
 
   - id: api.groups.component-in-own-subtree

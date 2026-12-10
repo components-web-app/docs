@@ -8,6 +8,7 @@
 # - One entry is one fact (one family). A mistake entry on the same fact would give this one away, so give
 #   it the same `family`.
 # - Ask about the effect, not the API's own words, so the reader needs to know CWA, not to match a keyword.
+# - `limit` is at most 3 (the generator caps it there): more variants of one fact crowd a level.
 
 targets:
   - id: define-expose
@@ -33,7 +34,7 @@ targets:
     why: >-
       If clicking a new component in edit mode does nothing, this missing line is the first thing to check.
     readMore: { page: /nuxt-module/composables/component/use-cwa-component, anchor: return-values }
-    limit: 20
+    limit: 3
 
   - id: page-data-position
     status: live
@@ -52,7 +53,7 @@ targets:
       Use it when each blog article needs its own body or hero on a shared template page, rather than one
       component that every record shows.
     readMore: { page: /api/data-fixtures/builder-reference, anchor: groupbuilder-from-any-group-call }
-    limit: 20
+    limit: 3
 
   - id: template-page-flag
     status: live
@@ -74,7 +75,7 @@ targets:
       One template page serves every page data record of its type, so a change to its component groups shows
       on all of them at once.
     readMore: { page: /core-concepts/layouts-and-pages, anchor: template-pages-istemplate-true }
-    limit: 20
+    limit: 3
 
   - id: mercure-flag
     status: live
@@ -95,7 +96,7 @@ targets:
       If published changes never reach visitors who already have the page open, check the resource's
       `#[ApiResource]` for this.
     readMore: { page: /api/components/annotations/publishable, anchor: interaction-with-mercure }
-    limit: 20
+    limit: 3
 
   - id: publish-validation-group
     status: live
@@ -112,7 +113,7 @@ targets:
       Use it for fields an editor may fill in over several sittings, so drafts save but nothing goes live
       half-finished.
     readMore: { page: /core-concepts/draft-and-publish, anchor: validation-groups }
-    limit: 20
+    limit: 3
 
   - id: allowed-components
     status: live
@@ -131,7 +132,7 @@ targets:
       When an editor asks why a component type is missing from one component group, check this prop before
       the component's registration.
     readMore: { page: /nuxt-module/cwa-components/cwa-component-group, anchor: allowed-components }
-    limit: 20
+    limit: 3
 
   - id: fixture-redirect
     status: live
@@ -151,4 +152,4 @@ targets:
       When a rebuilt site changes its URLs, seed the old paths as redirects so existing links and search
       results still land.
     readMore: { page: /api/data-fixtures/builder-reference, anchor: seeding-redirects }
-    limit: 20
+    limit: 3

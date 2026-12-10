@@ -4,7 +4,7 @@
 
 questions:
   - id: deploy.server.host-variable
-    version: 1
+    version: 2
     status: live
     level: intermediate
     area: deployment
@@ -12,27 +12,28 @@ questions:
     type: multiple-choice
     difficulty: 2
     prompt: >-
-      A project's pipeline should deploy it to one server over SSH. Which CI variable switches the project
-      to that?
+      A project that deploys to Kubernetes gets the CI variable `CWA_CI_SERVER_HOST`, set to a server's address.
+      What happens on the next push to `main`?
     why: >-
       One variable decides which deploy jobs run, so a single-server project never tries to reach a cluster
       it doesn't have.
     since: [{ repo: components-web-app, version: '2.0.0-alpha.55' }]
     options:
-      - { id: a, text: '`CWA_CI_PRODUCTION_DISABLED` set to `"true"`' }
-      - { id: b, text: '`CWA_CI_SERVER_HOST`, the server''s address' }
-      - { id: c, text: '`CWA_CI_SERVER_BUILD` set to `"true"`' }
-      - { id: d, text: '`KUBE_CONTEXT` left empty on every job' }
+      - { id: a, text: 'Kubernetes still deploys staging, and production goes to the server' }
+      - { id: b, text: 'Every Kubernetes job skips, and production waits for the server job' }
+      - { id: c, text: 'The server builds the images itself, instead of the CI runners' }
+      - { id: d, text: 'Production deploys to the server by itself, once the tests pass' }
     answer:
       correct: b
       explanation: >-
-        Setting `CWA_CI_SERVER_HOST` makes the project single-server: every Kubernetes job skips, and
-        production is deployed by the manual server job, which copies the commit over SSH and runs
-        `bin/server/deploy.sh` there.
+        Setting it makes the project single-server: review apps, staging, canary, production and the fixture
+        jobs skip, while the builds and tests still run. Production is deployed by the manual server job, which
+        copies the commit over SSH and runs `bin/server/deploy.sh` there.
       optionNotes:
-        c: That builds the images on the server instead of pulling CI's, for a server of another architecture.
+        c: '`CWA_CI_SERVER_BUILD="true"` does that, for a server of another architecture than the runners.'
     sources:
       - { kind: docs, page: /deployment/one-server, anchor: set-up-the-server-and-the-variables, sectionHash: 'sha256:c60acab5ebaca6ec', title: 'Deploy to One Server › Set up the server and the variables' }
+      - { kind: docs, page: /deployment/ci-cd, anchor: gitlab-ci, sectionHash: 'sha256:40e948982ed1d733', title: 'CI/CD › GitLab CI' }
     author: llm-draft
 
   - id: deploy.k8s.fixtures-console-job
@@ -64,33 +65,35 @@ questions:
     author: llm-draft
 
   - id: deploy.cloudflare.purge-option-a
-    version: 1
+    version: 2
     status: live
     level: advanced
     area: deployment
     tags: [cloudflare, deployment]
     type: multiple-choice
     difficulty: 3
+    family: cloudflare-nuxt-files
     prompt: >-
       A site sits behind Cloudflare as a proxy only, with no Cache Rules. Why does it still need
-      `CADDY_CACHE_CDN_CONFIG` with `provider cloudflare`?
+      `CADDY_CACHE_CDN_CONFIG` with `provider cloudflare`, so each deploy purges the zone?
     why: >-
-      Without the deploy purge, Cloudflare can keep an earlier build's `/_nuxt` files for a year, and pages
-      load the old code and CSS.
+      Without the deploy purge, pages can load an earlier build's code and CSS from Cloudflare for up to a year.
     since: [{ repo: components-web-app, version: '2.0.0-alpha.56' }]
     options:
-      - { id: a, text: 'Cloudflare caches `/_nuxt` files, and each deploy must purge them' }
-      - { id: b, text: 'Cloudflare caches every page for two hours unless told otherwise' }
-      - { id: c, text: 'Without it, Souin refuses every request that comes through Cloudflare' }
-      - { id: d, text: 'It turns on Cloudflare''s rate limiting rule for every `/_api` request' }
+      - { id: a, text: 'A `/_nuxt` file can keep its name with new contents, and the edge keeps the old one' }
+      - { id: b, text: 'Cloudflare caches pages for two hours unless told otherwise' }
+      - { id: c, text: 'Without it, Souin refuses requests that come through Cloudflare' }
+      - { id: d, text: 'A new build''s renamed `/_nuxt` files can''t reach the edge until a purge' }
     answer:
       correct: a
       explanation: >-
-        Cloudflare caches static files such as `/_nuxt/*` by default, sent as `immutable`. With the setting,
-        each deploy purges the zone after its rollout, and a deploy without it warns when the site answers
-        through Cloudflare.
+        Cloudflare caches `/_nuxt/*` by default, sent as `immutable`, so the edge can keep a file for a year. A
+        renamed file is a new URL and needs nothing, but a file that keeps its name with new contents would keep
+        serving the old copy. With the setting, each deploy purges the zone after its rollout, and a deploy
+        without it warns when the site answers through Cloudflare.
       optionNotes:
         b: Without a Cache Rule, Cloudflare caches no HTML or JSON.
+        d: A renamed file is a new URL, so the edge fetches it from the origin on its first request.
     sources:
       - { kind: docs, page: /deployment/cloudflare, anchor: the-deploy-purge, sectionHash: 'sha256:e76c0ede5aba4357', title: 'Cloudflare › The deploy purge' }
     author: llm-draft

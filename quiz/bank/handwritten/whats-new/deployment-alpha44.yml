@@ -71,6 +71,7 @@ questions:
     tags: [deployment]
     type: multiple-choice
     difficulty: 3
+    family: scaled-deploy-cache-check
     prompt: >-
       A production site runs in scaled mode. At the end of a deploy, three requests through the API's Service
       all miss Redis. What does the deploy do?

@@ -6,7 +6,7 @@ questions:
   # ---------------------------------------------------------------- API
 
   - id: api.cache.layout-manifest-purge
-    version: 1
+    version: 2
     status: live
     family: manifest-purge
     level: advanced
@@ -19,9 +19,9 @@ questions:
       A structural edit in a shared layout sends many pages' manifests back to php at once, while an edit to
       a component's text purges no manifest at all.
     options:
-      - { id: a, text: 'Only the manifest of the page the editor was viewing' }
-      - { id: b, text: 'None, because a manifest only lists IRIs' }
-      - { id: c, text: 'Every manifest on the site, through `cwa-html`' }
+      - { id: a, text: 'The manifest of the page the editor was viewing' }
+      - { id: b, text: 'The layout''s own manifest, which pages share' }
+      - { id: c, text: 'The manifests of the whole site, through `cwa-html`' }
       - { id: d, text: 'The manifest of every page that uses that layout' }
     answer:
       correct: d
@@ -29,67 +29,73 @@ questions:
         A write to a component group or position is traced upward to the pages that contain it. A group in a
         shared layout is on every page that uses the layout, so every one of their manifests is purged.
       optionNotes:
-        b: That's why editing a component's content purges no manifest. Adding a component changes the structure.
+        b: There's no manifest per layout. Each page's manifest lists the layout's groups, so each of those pages is purged.
     sources:
       - { kind: docs, page: /api/http-caching, anchor: resource-manifests-are-tagged-per-page, sectionHash: 'sha256:c9b069e644d128b1', title: 'HTTP Caching › Resource Manifests Are Tagged per Page' }
     author: llm-draft
 
   - id: api.cache.failed-purge
+    version: 3
+    status: live
+    level: advanced
+    area: api
+    tags: [http-caching, on-call]
+    type: multiple-choice
+    difficulty: 3
+    prompt: >-
+      An editor saves a component while the shared cache refuses purges. The API log shows `The HTTP cache
+      purge after a write failed, so these tags may still be cached`, with the tags. What happened to the save,
+      and what do you do?
+    why: >-
+      With a long `s-maxage`, a missed purge can leave stale content for a long time, so alert on that log
+      line and purge its tags once the cache is back.
+    options:
+      - { id: a, text: 'The save was rolled back; ask the editor to save again later' }
+      - { id: b, text: 'The save went through; purge the logged tags once the cache is back' }
+      - { id: c, text: 'It went through, and the bundle retries the purge in the background' }
+      - { id: d, text: 'It waits in a Messenger queue; restart the worker to send it' }
+    answer:
+      correct: b
+      explanation: >-
+        A failed purge doesn't fail the write: the save gets its normal response and Mercure still publishes.
+        Nothing retries the purge, so those responses stay stale until they expire. Fix the cache, then purge
+        the logged tags with `purge-http-cache --tag`.
+    sources:
+      - { kind: docs, page: /api/http-caching, anchor: cache-tags-and-purging, sectionHash: 'sha256:e2b111d893ba0b0f', title: 'HTTP Caching › Cache Tags and Purging' }
+      - { kind: docs, page: /api/http-caching, anchor: purging-one-page-or-tag, sectionHash: 'sha256:3ffbc94ad3aca208', title: 'HTTP Caching › Purging One Page or Tag' }
+    author: llm-draft
+
+  - id: api.cache.direct-database-edit
     version: 2
     status: live
     level: advanced
     area: api
-    tags: [http-caching]
+    tags: [http-caching, page-caching, on-call]
     type: multiple-choice
     difficulty: 3
-    prompt: An editor saves a component while the shared cache can't be reached, so the API's purge fails. What happens to the save and to the cached responses?
+    prompt: >-
+      A developer fixes a typo in one component by running SQL against the production database. Visitors keep
+      seeing the typo. What's the least disruptive way to make them see the fix?
     why: >-
-      With a long `s-maxage`, a missed purge can leave stale content for a long time, so alert on the purge
-      failure in the API's error log.
-    options:
-      - { id: a, text: 'The save returns an error and the change is rolled back' }
-      - { id: b, text: 'The save succeeds, and the API retries the purge until it works' }
-      - { id: c, text: 'The save succeeds, and cached responses can stay stale' }
-      - { id: d, text: 'The save succeeds, but Mercure holds its update back' }
-    answer:
-      correct: c
-      explanation: >-
-        A failed purge doesn't fail the write: the save gets its normal response and Mercure still publishes.
-        The failure is logged at error level with the tags, and those responses stay stale until they expire or
-        someone purges again.
-    sources:
-      - { kind: docs, page: /api/http-caching, anchor: cache-tags-and-purging, sectionHash: 'sha256:758206fbf287b9f7', title: 'HTTP Caching › Cache Tags and Purging' }
-    author: llm-draft
-
-  - id: api.cache.direct-database-edit
-    version: 1
-    status: live
-    level: advanced
-    area: api
-    tags: [http-caching, page-caching]
-    type: multiple-choice
-    difficulty: 3
-    prompt: A developer fixes a typo in a component by running SQL against the production database. Visitors keep seeing the typo. What should the developer do?
-    why: >-
-      After a direct database edit, a data fix or an import, nothing purges the cache for you, so flush it
-      yourself.
+      After a direct database edit nothing purges the cache for you. Purge what you changed, and keep the full
+      flush for when you can't say what changed.
     options:
       - { id: a, text: 'Flush the whole HTTP cache with `purge-http-cache`' }
-      - { id: b, text: 'Save the site config, so the API purges `cwa-html`' }
-      - { id: c, text: 'Run `purge-rendered-html` to drop every cached page' }
+      - { id: b, text: 'Run `purge-http-cache --tag` with the component''s IRI' }
+      - { id: c, text: 'Run `purge-rendered-html` to drop the cached pages' }
       - { id: d, text: 'Wait for the daily orphan scan to notice the change' }
     answer:
-      correct: a
+      correct: b
       explanation: >-
-        Tag purges only follow writes the API sees, and a direct database edit goes around it. A full flush drops
-        every cached response, API and page HTML together. Dropping only the pages leaves the API responses
-        they are rendered from in the cache.
+        Tag purges only follow writes the API sees, and a direct database edit goes around it. Purging the
+        component's IRI drops its cached API response and every cached page tagged with it, and nothing else.
+        A full flush works too, but sends every request back to PHP and Nuxt until the cache refills.
       optionNotes:
-        b: '`cwa-html` drops the rendered pages only. The cached API response for the component still has the typo.'
-        c: This drops the pages only, and leaves cached API responses alone.
+        a: It works, but it's the last resort. Every page then renders cold at once.
+        c: This drops the pages, but leaves the cached API response for the component, typo and all.
     sources:
-      - { kind: docs, page: /api/http-caching, anchor: flushing-the-whole-http-cache, sectionHash: 'sha256:184455a9ac713993', title: 'HTTP Caching › Flushing the Whole HTTP Cache' }
-      - { kind: docs, page: /nuxt-module/page-caching, anchor: purging-all-cached-data, sectionHash: 'sha256:53e0217cba5bda9d', title: 'Page Caching › Purging All Cached Data' }
+      - { kind: docs, page: /api/http-caching, anchor: purging-one-page-or-tag, sectionHash: 'sha256:3ffbc94ad3aca208', title: 'HTTP Caching › Purging One Page or Tag' }
+      - { kind: docs, page: /api/http-caching, anchor: flushing-the-whole-http-cache, sectionHash: 'sha256:237107efa003b598', title: 'HTTP Caching › Flushing the Whole HTTP Cache' }
     author: llm-draft
 
   - id: api.cache.route-go-live-all-pages
@@ -112,8 +118,9 @@ questions:
     answer:
       correct: b
       explanation: >-
-        Routes, pages, page data and manifests are capped at the soonest future go-live across all routes. A
-        route going live can change pages that never mention it, such as a navigation menu, and no cache tag can
+        On anonymous, successful responses, routes, pages, page data and manifests have `s-maxage` and `max-age`
+        lowered to the soonest future go-live or end date (`liveAt` or `liveUntil`) across all routes. A route
+        going live can change pages that never mention it, such as a navigation menu, and no cache tag can
         express that. A page then inherits the lowest lifetime of the responses it used.
     sources:
       - { kind: docs, page: /api/http-caching, anchor: scheduled-publication-and-cache-lifetime, sectionHash: 'sha256:04204dca9b6bc8c8', title: 'HTTP Caching › Scheduled Publication and Cache Lifetime' }
@@ -121,14 +128,16 @@ questions:
     author: llm-draft
 
   - id: api.real-time.failed-publish
-    version: 1
+    version: 2
     status: live
     level: advanced
     area: api
-    tags: [real-time]
+    tags: [real-time, on-call]
     type: multiple-choice
     difficulty: 3
-    prompt: Editors' saves still work, but people with the page open have stopped getting live updates. Where do you look first?
+    prompt: >-
+      Editors' saves still work, but signed-out visitors with the page open have stopped getting live updates.
+      Nothing about sign-in, cookies or host names has changed. Where do you look first?
     why: >-
       A broken Mercure hub is silent to editors, so monitor the API's error log for failed publishes.
     options:
@@ -147,7 +156,7 @@ questions:
     author: llm-draft
 
   - id: api.real-time.secure-subscriptions
-    version: 2
+    version: 3
     status: live
     level: advanced
     area: api
@@ -155,28 +164,34 @@ questions:
     type: multiple-choice
     difficulty: 4
     prompt: >-
-      A resource has `mercure: true` and the security expression `is_granted('ROLE_MEMBER')`.
-      `mercure.secure_subscriptions` is left at its default. Who can receive its real-time updates?
+      `MemberNotice` is an ordinary Doctrine entity of your own, with no `#[Silverback\Publishable]`. It has
+      `mercure: true`, the security expression `is_granted('ROLE_MEMBER')` and no extra properties. `mercure.secure_subscriptions`
+      is left at its default. Who receives its real-time updates?
     why: >-
-      A resource that visitors can't read never sends them its changes, so a members-only page doesn't leak
-      over Mercure.
+      A resource visitors can't read never sends them its changes, and a class of your own sends its private
+      updates to nobody until you name who in `mercure_private_updates_security`.
     options:
-      - { id: a, text: 'Only signed-in users with `ROLE_MEMBER`' }
-      - { id: b, text: 'Only admins, because the update is private' }
-      - { id: c, text: 'Any browser that subscribes to the resource' }
-      - { id: d, text: 'Nobody, until its topic is added to the cookie' }
+      - { id: a, text: 'Signed-in users with `ROLE_MEMBER`, through their subscriber cookie' }
+      - { id: b, text: 'Users with the draft permission, as for CWA content' }
+      - { id: c, text: 'Any browser that subscribes to the resource''s IRI' }
+      - { id: d, text: 'Nobody, until `mercure_private_updates_security` names who may' }
     answer:
-      correct: b
+      correct: d
       explanation: >-
-        A public update carries what an anonymous `GET` returns. This resource refuses anonymous reads, so no
-        public update goes out. The signed-in view is sent privately on `?draft=1`, which only admins' cookies
-        grant, whatever `secure_subscriptions` says.
+        A public update carries what an anonymous `GET` returns, and this class refuses anonymous reads, so no
+        public update goes out. Its signed-in view goes out privately on `?draft=1`. For CWA content, site config
+        and publishable classes, that topic goes to callers granted the class's drafts; for any other class, only
+        to the users its `mercure_private_updates_security` expression names, and it has none.
+      optionNotes:
+        a: '`secure_subscriptions` only narrows the grants. It never adds a topic to the cookie.'
+        b: The draft permission grants the topics of CWA content, site config and publishable classes only.
     sources:
-      - { kind: docs, page: /api/real-time, anchor: secure-subscriptions, sectionHash: 'sha256:18db9944630b61c4', title: 'Real-Time Updates (Mercure) › Secure Subscriptions' }
+      - { kind: docs, page: /api/real-time, anchor: secure-subscriptions, sectionHash: 'sha256:e5a73e72a3be5b8b', title: 'Real-Time Updates (Mercure) › Secure Subscriptions' }
+      - { kind: docs, page: /api/real-time, anchor: private-updates-of-your-own-resources, sectionHash: 'sha256:1e4ca80b4ae56e9b', title: 'Real-Time Updates (Mercure) › Private updates of your own resources' }
     author: llm-draft
 
   - id: api.orphans.delete-rescan
-    version: 2
+    version: 3
     status: live
     level: advanced
     area: api
@@ -188,9 +203,9 @@ questions:
       You can clean up from an old report without removing content someone has just reused.
     options:
       - { id: a, text: 'The two orphans are deleted, and the placed one is refused' }
-      - { id: b, text: 'All three are deleted, because the stored report listed them' }
-      - { id: c, text: 'Nothing is deleted, and the whole request returns `422`' }
-      - { id: d, text: 'All three are deleted, with the new component position' }
+      - { id: b, text: 'The three are deleted, because the stored report listed them' }
+      - { id: c, text: 'The request is refused with a `422`, and the admin scans again' }
+      - { id: d, text: 'The three are deleted, with the new component position' }
     answer:
       correct: a
       explanation: >-
@@ -231,7 +246,7 @@ questions:
     author: llm-draft
 
   - id: nuxt.page-cache.accept-key
-    version: 1
+    version: 2
     status: live
     level: advanced
     area: nuxt-module
@@ -244,7 +259,7 @@ questions:
       points back to this.
     options:
       - { id: a, text: 'Pages are compressed, and `Accept` would split the copies' }
-      - { id: b, text: 'API output depends on it, while browsers each send their own' }
+      - { id: b, text: 'API output depends on `Accept`, and each browser sends its own' }
       - { id: c, text: 'Nuxt ignores `Accept`, so Souin strips it from pages' }
       - { id: d, text: 'Souin can add `Accept` to the key for JSON responses only' }
     answer:
@@ -286,7 +301,7 @@ questions:
     author: llm-draft
 
   - id: nuxt.page-cache.warm-on-server
-    version: 1
+    version: 2
     status: live
     level: advanced
     area: nuxt-module
@@ -300,8 +315,8 @@ questions:
     options:
       - { id: a, text: 'The admin''s requests carry the auth cookie, so none are stored' }
       - { id: b, text: 'A browser can''t read the sitemap that the warm works through' }
-      - { id: c, text: 'The browser would download every `/_nuxt` file again' }
-      - { id: d, text: 'Only the server can send a `PURGE` before each page' }
+      - { id: c, text: 'The browser would download the `/_nuxt` files again per page' }
+      - { id: d, text: 'Each page needs a `PURGE` first, sent from inside the cluster' }
     answer:
       correct: a
       explanation: >-
@@ -313,7 +328,7 @@ questions:
     author: llm-draft
 
   - id: nuxt.pwa.network-first
-    version: 1
+    version: 2
     status: live
     level: advanced
     area: nuxt-module
@@ -327,19 +342,20 @@ questions:
     options:
       - { id: a, text: 'Workbox runs `cacheWillUpdate` only with `NetworkFirst`' }
       - { id: b, text: '`StaleWhileRevalidate` can''t be given its own `cacheName`' }
-      - { id: c, text: '`StaleWhileRevalidate` would hold the Mercure stream open' }
-      - { id: d, text: 'The cache is read only offline, so online visitors get fresh data' }
+      - { id: c, text: '`StaleWhileRevalidate` would hold the Mercure stream open for good' }
+      - { id: d, text: 'The cache answers on a failure or after `networkTimeoutSeconds`' }
     answer:
       correct: d
       explanation: >-
-        `NetworkFirst` reads the cache only when the network fails, that is, offline. So no connected visitor
-        is served a stale or wrongly scoped response from the service worker.
+        `NetworkFirst` reads the cache only when the network fails, or doesn't answer within
+        `networkTimeoutSeconds` (3 seconds in the guide). So a visitor on a working connection is never served
+        a stale or wrongly scoped response from the service worker.
     sources:
-      - { kind: docs, page: /nuxt-module/pwa, anchor: tier-2-cwa-api-runtime-cache, sectionHash: 'sha256:ec0773b8e3f9e726', title: 'Progressive Web App & Offline › Tier 2 — CWA API Runtime Cache' }
+      - { kind: docs, page: /nuxt-module/pwa, anchor: tier-2-cwa-api-runtime-cache, sectionHash: 'sha256:d33a8b5d7a813a6b', title: 'Progressive Web App & Offline › Tier 2 — CWA API Runtime Cache' }
     author: llm-draft
 
   - id: nuxt.pwa.url-pattern
-    version: 1
+    version: 2
     status: live
     level: advanced
     area: nuxt-module
@@ -352,7 +368,7 @@ questions:
     options:
       - { id: a, text: 'Uploads, because the cache would replay them as `GET`s' }
       - { id: b, text: 'Sign-in, because the `/me` response would be cached' }
-      - { id: c, text: 'Real-time updates, because it would catch the Mercure stream' }
+      - { id: c, text: 'Real-time, as it would catch `/.well-known/mercure`' }
       - { id: d, text: 'The admin, because `/_cwa` pages would be precached' }
     answer:
       correct: c
@@ -361,7 +377,7 @@ questions:
         page data and components. A broad match would intercept the Mercure server-sent events connection and
         stop real-time updates.
     sources:
-      - { kind: docs, page: /nuxt-module/pwa, anchor: tier-2-cwa-api-runtime-cache, sectionHash: 'sha256:ec0773b8e3f9e726', title: 'Progressive Web App & Offline › Tier 2 — CWA API Runtime Cache' }
+      - { kind: docs, page: /nuxt-module/pwa, anchor: tier-2-cwa-api-runtime-cache, sectionHash: 'sha256:d33a8b5d7a813a6b', title: 'Progressive Web App & Offline › Tier 2 — CWA API Runtime Cache' }
     author: llm-draft
 
   - id: nuxt.pwa.reconnect
@@ -435,8 +451,8 @@ questions:
     difficulty: 4
     prompt: Release 2 added a migration that drops a column release 1 reads. Release 2 breaks the site, and you roll back to release 1 with `helm rollback`. What happens to the schema?
     why: >-
-      Prefer additive migrations (add, don't rename or drop), so an older build still runs against the newer
-      schema after a rollback.
+      Fix forward with a new release rather than rolling back past a migration. Prefer additive migrations (add,
+      don't rename or drop), so an older build still runs against the newer schema.
     options:
       - { id: a, text: 'It stays as release 2 left it, so the column is still gone' }
       - { id: b, text: 'Helm runs the migration''s `down()`, which restores the column' }
@@ -446,14 +462,15 @@ questions:
       correct: a
       explanation: >-
         The older image runs its own migrations on start, and they're already applied, so the schema stays as
-        the newer release left it. Migrations are upward-only: to undo a change, write a new migration that
-        reverses it and deploy that.
+        the newer release left it. Release 1's code then queries a column that's gone, so those requests fail
+        with a 500. Migrations are upward-only: to undo a change, write a new migration that reverses it and
+        deploy that.
     sources:
       - { kind: docs, page: /deployment/kubernetes, anchor: rollback, sectionHash: 'sha256:3258e37b274e6de0', title: 'Kubernetes & Helm › Rollback' }
     author: llm-draft
 
   - id: deploy.secrets.rotation
-    version: 1
+    version: 2
     status: live
     family: kept-secrets
     level: advanced
@@ -469,7 +486,7 @@ questions:
       - { id: a, text: 'A newly generated value, so the secret is rotated' }
       - { id: b, text: 'Symfony''s default value, because the variable is gone' }
       - { id: c, text: 'The value in the release''s live Secret, so nothing changes' }
-      - { id: d, text: 'None: the deploy fails because the variable is missing' }
+      - { id: d, text: 'An empty value, which the deploy writes into the Secret' }
     answer:
       correct: c
       explanation: >-
@@ -481,26 +498,27 @@ questions:
     author: llm-draft
 
   - id: deploy.cicd.staging-fixtures
-    version: 1
+    version: 3
     status: live
     level: advanced
     area: deployment
     tags: [deployment, fixtures]
     type: multiple-choice
     difficulty: 3
-    prompt: Why does the template's pipeline have no fixture job for staging?
+    prompt: On GitLab, why does the template's pipeline have no fixture job for staging?
     why: >-
       When staging and production share a database, treat anything you run against staging as running against
       production.
     options:
-      - { id: a, text: 'Staging copies production''s database on every deploy' }
+      - { id: a, text: 'Staging copies production''s database when it deploys' }
       - { id: b, text: 'With an external database, staging uses production''s data' }
-      - { id: c, text: 'Fixtures can only append to an empty review database' }
+      - { id: c, text: 'Fixtures load into a review app''s database, not a shared one' }
       - { id: d, text: 'Staging is uninstalled before a fixture job could run' }
     answer:
       correct: b
       explanation: >-
-        Staging deploys into production's namespace and, on GitLab, gets production's variables. With an
+        On GitLab, staging deploys into production's namespace and runs under `environment: production`, so it
+        gets production's variables. With an
         external `DATABASE_URL` it can use production's database, so a fixture load there would write to
         production.
     sources:
@@ -508,7 +526,7 @@ questions:
     author: llm-draft
 
   - id: deploy.cloudflare.api-accept
-    version: 1
+    version: 2
     status: live
     level: advanced
     area: deployment
@@ -519,9 +537,9 @@ questions:
     why: >-
       If you let Cloudflare cache the API, copy the tested API rule with its exact `Accept` condition.
     options:
-      - { id: a, text: 'API responses carry no `s-maxage`, so they''d stay for ever' }
+      - { id: a, text: 'API responses carry no `s-maxage`, so they''d stay cached' }
       - { id: b, text: 'Cloudflare strips `Surrogate-Key`, so purges never match' }
-      - { id: c, text: 'The module''s API requests always carry the auth cookie' }
+      - { id: c, text: 'The module''s API requests carry the auth cookie' }
       - { id: d, text: 'Cloudflare ignores `Vary: Accept`, so formats would mix' }
     answer:
       correct: d
@@ -534,7 +552,7 @@ questions:
     author: llm-draft
 
   - id: deploy.cloudflare.positions-path
-    version: 2
+    version: 3
     status: live
     level: advanced
     area: deployment
@@ -545,8 +563,8 @@ questions:
     why: >-
       Without the positions exclusion in the API rule, the wrong body stays at the edge for up to a year.
     options:
-      - { id: a, text: 'The pages rule caches the template page once for all of them' }
-      - { id: b, text: 'Mercure updates reach only the first page''s open tabs' }
+      - { id: a, text: 'The pages rule caches the template page once for the articles' }
+      - { id: b, text: 'Mercure updates reach the first `/blog/…` page''s tabs alone' }
       - { id: c, text: 'Component positions vary by the `path` header, which Cloudflare ignores' }
       - { id: d, text: 'The page data records share one route, so one is cached' }
     answer:
@@ -586,7 +604,7 @@ questions:
     author: llm-draft
 
   - id: deploy.cloudflare.review-scope
-    version: 1
+    version: 2
     status: live
     level: advanced
     area: deployment
@@ -601,7 +619,7 @@ questions:
       - { id: a, text: 'It purges everything in the zone, emptying production''s edge cache' }
       - { id: b, text: 'Its pages are cached at the edge under production''s hostname' }
       - { id: c, text: 'It fails, because a zone can''t have two purge senders' }
-      - { id: d, text: 'Nothing extra: its purges cover the review hostname only' }
+      - { id: d, text: 'Its purges reach the review hostname, leaving production''s pages' }
     answer:
       correct: a
       explanation: >-

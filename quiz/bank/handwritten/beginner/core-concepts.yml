@@ -125,7 +125,7 @@ questions:
     author: llm-draft
 
   - id: core.draft.who-sees-drafts
-    version: 2
+    version: 3
     status: live
     level: beginner
     area: core-concepts
@@ -136,10 +136,10 @@ questions:
       An editor changes a publishable component (one with a draft and a published version) and doesn't
       publish it. Who sees the change?
     options:
-      - { id: a, text: 'Every visitor, straight away' }
+      - { id: a, text: 'Visitors, straight away' }
       - { id: b, text: Nobody until the next deploy }
       - { id: c, text: Signed-in users with publish rights }
-      - { id: d, text: Any visitor who adds `?published=false` to the URL }
+      - { id: d, text: A visitor who adds `?published=false` to the URL }
     answer:
       correct: c
       explanation: >-
@@ -202,7 +202,7 @@ questions:
     author: llm-draft
 
   - id: core.components.two-sides
-    version: 2
+    version: 3
     status: live
     level: beginner
     area: core-concepts
@@ -212,8 +212,8 @@ questions:
     prompt: What does each component type need?
     options:
       - { id: a, text: A PHP class for its data and a Vue file to display it }
-      - { id: b, text: A Vue file only; the API stores any fields it's sent }
-      - { id: c, text: A PHP class only; the module renders a default view }
+      - { id: b, text: A Vue file; the API stores any fields it's sent }
+      - { id: c, text: A PHP class; the module renders a default view }
       - { id: d, text: A JSON schema in `nuxt.config` and a Vue file }
     answer:
       correct: a

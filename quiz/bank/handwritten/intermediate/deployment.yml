@@ -34,28 +34,432 @@ questions:
       - { kind: docs, page: /api/data-fixtures/getting-started, anchor: setup, sectionHash: 'sha256:ac95ff9cc1f351ee', title: 'Getting Started with Fixtures › Setup' }
     author: llm-draft
 
-  - id: deploy.install.certificate-warning
+  - id: deploy.k8s.php-replicas
+    version: 4
+    status: live
+    level: intermediate
+    area: deployment
+    tags: [kubernetes, http-caching]
+    type: multiple-choice
+    difficulty: 3
+    prompt: >-
+      Outside scaled mode, the template refuses to run the API on more than one php pod. What would go wrong
+      with two?
+    why: >-
+      If editors' changes seem to come and go, or live updates reach only some people, look for a second php
+      pod. For more than one, turn on scaled mode, which shares one Redis cache and one Mercure hub.
+    options:
+      - { id: a, text: 'Both pods would run the same migrations at once as they start' }
+      - { id: b, text: 'Each pod has its own cache and hub, so purges and updates reach one' }
+      - { id: c, text: 'Kubernetes can''t spread requests across php pods behind one Service' }
+      - { id: d, text: 'Each pod would make its own JWT key, signing users out at random' }
+    answer:
+      correct: b
+      explanation: >-
+        Souin's store and the Mercure hub run inside each pod. A purge after a write clears only that pod's
+        copy, and an update reaches only the browsers connected to the hub that published it. Scaled mode moves
+        the cache into one Redis and the hub into its own pod, which every php pod shares.
+      optionNotes:
+        a: Migrations on start run under an advisory lock, so a second pod waits for the first.
+        d: Every pod reads the JWT key from the release's one Secret.
+    sources:
+      - { kind: docs, page: /deployment/kubernetes, anchor: php-stays-at-one-replica, sectionHash: 'sha256:38e8eeccf8b41925', title: 'Kubernetes & Helm › php stays at one replica' }
+      - { kind: docs, page: /deployment/scaled-mode, anchor: why-a-second-pod-needs-a-shared-cache, sectionHash: 'sha256:3b5738b33cfe1c68', title: 'Scaled Mode › Why a second pod needs a shared cache' }
+    author: llm-draft
+
+  - id: deploy.cicd.purge-after-deploy
     version: 2
     status: live
     level: intermediate
     area: deployment
-    tags: [architecture]
+    tags: [deployment, page-caching]
+    type: multiple-choice
+    difficulty: 3
+    family: deploy-page-purge
+    prompt: Why does every deploy of the template purge the cached page HTML?
+    why: >-
+      If visitors see unstyled pages straight after a release, suspect a cached page from the previous build
+      first.
+    options:
+      - { id: a, text: Souin can't read pages that an older php image cached on disk }
+      - { id: b, text: 'Cached pages link to the old build''s files, which are gone' }
+      - { id: c, text: Every release gives the API's resources new IRIs }
+      - { id: d, text: The new Nuxt pods need the cache empty to start }
+    answer:
+      correct: b
+      explanation: >-
+        A new front-end build gives its JavaScript and CSS files new names and deletes the old ones. Cached
+        pages would point at files that no longer exist, so visitors would get an unstyled page. Files that keep
+        their name are a different problem, for a CDN such as Cloudflare: see its deploy purge.
+    sources:
+      - { kind: docs, page: /deployment/ci-cd, anchor: why-every-deploy-clears-the-page-cache, sectionHash: 'sha256:efa29d03b6a2e05d', title: 'CI/CD › Why every deploy clears the page cache' }
+    author: llm-draft
+
+  - id: deploy.oncall.migrations-plan-failed
+    version: 1
+    status: live
+    level: intermediate
+    area: deployment
+    tags: [deployment, on-call]
     type: multiple-choice
     difficulty: 2
-    prompt: Your browser warns about the certificate when you open `https://localhost`. Why?
+    prompt: >-
+      A Kubernetes production deploy stops with `MIGRATIONS PLAN FAILED (exit 1): see the log above. Nothing
+      was changed.` What are visitors getting, and what do you do?
     why: >-
-      The warning is expected on a local stack, so you can proceed past it rather than hunt for a fault.
+      The plan runs before Helm, so a failed plan is a code problem to fix, not an outage to recover from.
     options:
-      - { id: a, text: 'The stack makes its own self-signed certificate' }
-      - { id: b, text: 'Let''s Encrypt can''t issue one for `localhost`' }
-      - { id: c, text: 'The certificate is for `php.local`, not `localhost`' }
-      - { id: d, text: 'The `app` container serves plain HTTP on port 443' }
+      - { id: a, text: 'The previous release: fix the migration and deploy again' }
+      - { id: b, text: 'The maintenance page: restore the latest backup, then deploy' }
+      - { id: c, text: 'A half-migrated site: run `helm rollback` to the last revision' }
+      - { id: d, text: 'Errors from the new pods: scale the API down until it''s fixed' }
     answer:
       correct: a
       explanation: >-
-        Caddy signs `https://localhost` with its own local certificate, so the browser warns. Proceed past it.
-        The certificate is kept in the `caddy_data` volume: `docker compose down -v` makes a new one, and the
-        browser asks again.
+        The plan is a dry run of the pending migrations in a read-only session, before Helm runs, so nothing was
+        migrated or rolled out and the live site is unchanged. The log above that line shows the error.
     sources:
-      - { kind: docs, page: /getting-started/installation, anchor: _3-open-the-site, sectionHash: 'sha256:a8c2590cda952478', title: 'Installation › 3. Open the site' }
+      - { kind: docs, page: /deployment/troubleshooting, anchor: the-deploy-stops-with-migrations-plan-failed-database-backup-failed-or-migrations-failed, sectionHash: 'sha256:7324e77e6e61ac7c', title: 'Troubleshooting › The deploy stops with MIGRATIONS PLAN FAILED, DATABASE BACKUP FAILED or MIGRATIONS FAILED' }
+      - { kind: docs, page: /deployment/migrations-and-backups, anchor: the-migrations-plan, sectionHash: 'sha256:64e698f63468fc62', title: 'Migrations and Backups › The migrations plan' }
+    author: llm-draft
+
+  - id: deploy.oncall.rollout-did-not-finish
+    version: 1
+    status: live
+    level: intermediate
+    area: deployment
+    tags: [deployment, kubernetes, on-call]
+    type: multiple-choice
+    difficulty: 3
+    prompt: >-
+      A staging deploy fails after 15 minutes with `THE cwa ROLLOUT DID NOT FINISH`. What is staging serving,
+      and what do you check first?
+    why: >-
+      A failed rollout leaves the site up, so find out why the new pods never became ready before you change
+      anything.
+    options:
+      - { id: a, text: 'The old release: read the new pods'' log with the command it printed' }
+      - { id: b, text: 'A `503`: restore the database backup the deploy took first' }
+      - { id: c, text: 'The new release, cold: press **Purge all cached data** in the admin' }
+      - { id: d, text: 'The maintenance page: turn maintenance off in a ready API pod' }
+    answer:
+      correct: a
+      explanation: >-
+        The new pods didn't become ready within `CWA_CI_DEPLOY_ROLLOUT_TIMEOUT` (900 seconds), so the old pods
+        keep serving and the track's image tag stays on the last good build. On staging the usual cause is a
+        migration failing as the new pod starts. The log prints the `kubectl describe` and `kubectl logs`
+        commands. Fix forward and deploy again.
+    sources:
+      - { kind: docs, page: /deployment/troubleshooting, anchor: the-deploy-fails-with-the-cwa-rollout-did-not-finish, sectionHash: 'sha256:8c634710bb047214', title: 'Troubleshooting › The deploy fails with THE cwa ROLLOUT DID NOT FINISH' }
+    author: llm-draft
+
+  - id: deploy.oncall.cloudflare-526-new-host
+    version: 1
+    status: live
+    level: intermediate
+    area: deployment
+    tags: [cloudflare, on-call]
+    type: multiple-choice
+    difficulty: 3
+    prompt: >-
+      You add `shop.example.com` to production. Its Cloudflare record is **Proxied** from the start, with SSL/TLS
+      on Full (strict). After the deploy, the hostname shows Cloudflare's `526` error. What is the cause and the
+      fix?
+    why: >-
+      Proxying a hostname before its origin certificate exists gives visitors an error page, so get the
+      certificate first.
+    options:
+      - { id: a, text: 'No valid origin certificate yet: set it DNS only until one is issued' }
+      - { id: b, text: 'No edge certificate yet: turn on **Always Use HTTPS** in Cloudflare' }
+      - { id: c, text: 'Full (strict) needs Cloudflare''s own certificate: switch to Flexible' }
+      - { id: d, text: 'The ingress refuses Cloudflare''s addresses: add them to `TRUSTED_PROXIES`' }
+    answer:
+      correct: a
+      explanation: >-
+        With Full (strict), Cloudflare refuses an origin whose certificate isn't valid, and the ingress serves a
+        temporary one until Let's Encrypt issues the real one. Leave the record DNS only, deploy, check the site
+        serves a valid certificate, then proxy it.
+      optionNotes:
+        b: Always Use HTTPS redirects Let's Encrypt's HTTP-01 challenge, so the certificate could never be issued.
+        c: Flexible sends visitors' traffic to your origin over plain HTTP.
+    sources:
+      - { kind: docs, page: /deployment/troubleshooting, anchor: cloudflare-returns-526-for-a-new-hostname-or-after-a-staging-deploy, sectionHash: 'sha256:66b60c0b1355dcc3', title: 'Troubleshooting › Cloudflare returns 526 for a new hostname or after a staging deploy' }
+      - { kind: docs, page: /deployment/cloudflare, anchor: dns-and-tls, sectionHash: 'sha256:b87f07c299915170', title: 'Cloudflare › DNS and TLS' }
+    author: llm-draft
+
+  - id: deploy.admin.first-deploy-order
+    version: 1
+    status: live
+    level: intermediate
+    area: deployment
+    tags: [deployment, kubernetes, on-call]
+    type: multiple-choice
+    difficulty: 3
+    family: admin-first-sign-in
+    prompt: >-
+      A new site deploys to Kubernetes for the first time, with fixtures turned on and no `ADMIN_PASSWORD` set.
+      In which order do you get the admin signed in?
+    why: >-
+      Getting the order wrong looks like a broken login, when the admin user simply doesn't exist yet.
+    options:
+      - { id: a, text: 'Deploy, load fixtures, read the Secret''s password, sign in, add an authenticator' }
+      - { id: b, text: 'Load fixtures, deploy, copy the password from the deploy log, sign in' }
+      - { id: c, text: 'Deploy, sign in as `admin` / `admin`, load fixtures, change the password' }
+      - { id: d, text: 'Deploy, read the Secret''s password, sign in, then load fixtures' }
+    answer:
+      correct: a
+      explanation: >-
+        The deploy generates the password and prints the command that reads it from the release's Secret, but
+        the admin user only gets it at the fixture load, which needs the deploy first. Admins must use two-factor
+        sign-in, so the first sign-in asks for an authenticator app.
+      optionNotes:
+        d: Until the fixtures load, the admin user doesn't exist, so that sign-in fails.
+    sources:
+      - { kind: docs, page: /deployment/variables, anchor: the-admin-password, sectionHash: 'sha256:cd2a76e4750cdd97', title: 'CI/CD Variables › The admin password' }
+      - { kind: docs, page: /deployment/troubleshooting, anchor: i-dont-know-the-admin-password, sectionHash: 'sha256:31da179d14627c8d', title: 'Troubleshooting › I don''t know the admin password' }
+      - { kind: docs, page: /deployment/variables, anchor: two-factor-sign-in, sectionHash: 'sha256:df631b121a57ce65', title: 'CI/CD Variables › Two-factor sign-in' }
+    author: llm-draft
+
+  - id: deploy.server.backups-same-disk
+    version: 1
+    status: live
+    level: intermediate
+    area: deployment
+    tags: [deployment, on-call]
+    type: multiple-choice
+    difficulty: 2
+    prompt: >-
+      A site runs on one server with the template's cron jobs. `backup.sh` runs every day, but nobody set up
+      the line that copies `backups/` elsewhere. The server's disk fails. What can you restore?
+    why: >-
+      A backup only counts once a copy lives where the server's failure can't reach it, so set up the copy on
+      the first day.
+    options:
+      - { id: a, text: 'Nothing from those backups: they were on the failed disk' }
+      - { id: b, text: 'The newest backup, which `backup.sh` also uploads to the bucket' }
+      - { id: c, text: 'The database only, since the dumps are kept in a Docker volume' }
+      - { id: d, text: 'The newest backup, which Docker keeps in its own image cache' }
+    answer:
+      correct: a
+      explanation: >-
+        `backup.sh` writes the database, the media and Caddy's data to `backups/` on the server's own disk, so
+        they go with it. Copy `backups/` off the server every day, as `bin/server/cron.example` suggests, keep the
+        copy private, and keep `.env.prod` with it.
+    sources:
+      - { kind: docs, page: /deployment/one-server, anchor: back-up, sectionHash: 'sha256:9e14498b7d36e41f', title: 'Deploy to One Server › Back up' }
+      - { kind: docs, page: /deployment/one-server, anchor: schedule-the-jobs, sectionHash: 'sha256:460ea9f377b21138', title: 'Deploy to One Server › Schedule the jobs' }
+    author: llm-draft
+
+  - id: deploy.oncall.site-setting-no-deploy
+    version: 1
+    status: live
+    level: intermediate
+    area: deployment
+    tags: [deployment, kubernetes, on-call]
+    type: multiple-choice
+    difficulty: 3
+    prompt: >-
+      On Kubernetes, you change the CI variable `CWA_API_RATE_LIMIT_EVENTS` in your CI settings. An hour later
+      the API still uses the old limit. What makes the new value take effect?
+    why: >-
+      Site settings reach the cluster only through a deploy, so a changed variable does nothing until the next
+      one.
+    options:
+      - { id: a, text: 'A deploy, whose new settings hash restarts the pods' }
+      - { id: b, text: '`kubectl rollout restart`, as pods read CI variables on start' }
+      - { id: c, text: 'Waiting, as the pods read CI variables again on a timer' }
+      - { id: d, text: 'The admin''s cache purge, which reloads the API''s settings' }
+    answer:
+      correct: a
+      explanation: >-
+        The deploy writes each `CWA_API_<NAME>` into the release's `<fullname>-api-env` Secret. A changed value
+        changes the pods' `checksum/site-env` annotation, which rolls them.
+      optionNotes:
+        b: The pods read the release's Secret, and only a deploy rewrites it, so a restart keeps the old value.
+    sources:
+      - { kind: docs, page: /deployment/kubernetes, anchor: site-settings, sectionHash: 'sha256:5157548feea3f62c', title: 'Kubernetes & Helm › Site Settings' }
+      - { kind: docs, page: /deployment/kubernetes, anchor: when-a-deploy-restarts-pods, sectionHash: 'sha256:54d172b7c8c861f1', title: 'Kubernetes & Helm › When a deploy restarts pods' }
+    author: llm-draft
+
+  - id: deploy.oncall.app-only-push-restart
+    version: 1
+    status: live
+    level: intermediate
+    area: deployment
+    tags: [deployment, kubernetes, on-call]
+    type: multiple-choice
+    difficulty: 3
+    prompt: >-
+      You push a commit that changes only files under `app/`, and the pipeline deploys production. Afterwards,
+      the php pods still show yesterday's start time. What does that mean?
+    why: >-
+      Restarts follow the image digest and settings, so a front-end change doesn't cost the API its warm cache.
+    options:
+      - { id: a, text: 'php''s image is unchanged, so its pods keep running as intended' }
+      - { id: b, text: 'The API rollout failed, and the old pods kept serving' }
+      - { id: c, text: 'The deploy skipped php because the push didn''t touch `helm/`' }
+      - { id: d, text: 'The API build is stuck in the cache, so its new image was lost' }
+    answer:
+      correct: a
+      explanation: >-
+        An image built from unchanged inputs is reused with the same digest, so php's pod spec doesn't change and
+        only the Nuxt pods restart. To restart php on purpose, run `kubectl rollout restart deploy/<fullname>`,
+        or set `CWA_CI_BUILD_FORCE="true"` and run the pipeline.
+    sources:
+      - { kind: docs, page: /deployment/kubernetes, anchor: when-a-deploy-restarts-pods, sectionHash: 'sha256:54d172b7c8c861f1', title: 'Kubernetes & Helm › When a deploy restarts pods' }
+      - { kind: docs, page: /deployment/troubleshooting, anchor: a-deploy-didnt-restart-the-pods, sectionHash: 'sha256:a17a28a7e1bebafd', title: 'Troubleshooting › A deploy didn''t restart the pods' }
+    author: llm-draft
+
+  - id: deploy.oncall.api-oom-killed
+    version: 1
+    status: live
+    level: intermediate
+    area: deployment
+    tags: [kubernetes, on-call]
+    type: multiple-choice
+    difficulty: 2
+    prompt: >-
+      A production site runs one API pod. The pod is OOM-killed, and the site answers `503` for a minute or two.
+      What do you do while it lasts?
+    why: >-
+      Deleting a restarting pod only starts its boot and warm again, which keeps the site down for longer.
+    options:
+      - { id: a, text: 'Leave it: Kubernetes restarts it, and it serves once warmed' }
+      - { id: b, text: 'Delete the pod, so a fresh one starts without the leak' }
+      - { id: c, text: 'Raise `CWA_CI_API_AUTOSCALE_MAX` to 2 and deploy' }
+      - { id: d, text: '`kubectl exec` into the pod and clear its cache' }
+    answer:
+      correct: a
+      explanation: >-
+        Kubernetes restarts the container by itself, and with one API pod the site answers `503` while it boots
+        and warms its `/_api` cache. Afterwards, check whether heavy console work ran in the pod: loading
+        fixtures and generating image variants belong in Jobs.
+      optionNotes:
+        c: Outside scaled mode, the deploy refuses more than one API pod.
+    sources:
+      - { kind: docs, page: /deployment/troubleshooting, anchor: the-api-pod-was-oom-killed, sectionHash: 'sha256:c18cbf6902dd531a', title: 'Troubleshooting › The API pod was OOM-killed' }
+    author: llm-draft
+
+  - id: deploy.oncall.restore-left-maintenance
+    version: 1
+    status: live
+    level: intermediate
+    area: deployment
+    tags: [deployment, on-call]
+    type: multiple-choice
+    difficulty: 2
+    prompt: >-
+      Client says: "Since you restored last night's backup, every visitor sees the maintenance page." On the
+      single server, `restore.sh` had stopped halfway with an error. What do you do?
+    why: >-
+      `restore.sh` keeps visitors away from a half-restored site, so the page staying up is the guard working.
+    options:
+      - { id: a, text: 'Fix the error and run `restore.sh` again, or turn maintenance off' }
+      - { id: b, text: 'Run `deploy.sh`, which turns maintenance mode off as it starts' }
+      - { id: c, text: 'Restart php, which clears maintenance mode when it boots' }
+      - { id: d, text: 'Delete the maintenance ConfigMap that `restore.sh` created' }
+    answer:
+      correct: a
+      explanation: >-
+        `restore.sh` turns maintenance on before it replaces anything and off only at the end. Run it again once
+        the error is fixed, or turn maintenance off by hand with `docker compose --env-file .env.prod exec php
+        bin/console silverback:api-components:maintenance off`.
+      optionNotes:
+        c: Maintenance mode is a site setting stored in the database, so a restart keeps it.
+        d: The ConfigMap marker belongs to a Kubernetes maintenance window. A single server has none.
+    sources:
+      - { kind: docs, page: /deployment/troubleshooting, anchor: the-site-stays-in-maintenance-mode-after-restoresh-fails, sectionHash: 'sha256:baf5d63cfdf20e4e', title: 'Troubleshooting › The site stays in maintenance mode after restore.sh fails' }
+      - { kind: docs, page: /deployment/one-server, anchor: restore-a-backup, sectionHash: 'sha256:3d1c8cd9b26195a8', title: 'Deploy to One Server › Restore a backup' }
+    author: llm-draft
+
+  - id: deploy.oncall.server-variants-failed
+    version: 1
+    status: live
+    level: intermediate
+    area: deployment
+    tags: [deployment, on-call]
+    type: multiple-choice
+    difficulty: 3
+    prompt: >-
+      A single-server deploy ends with `❌ Deployed, but image variants failed`, and the line before it says
+      `Image variants ran out of memory (exit 137)`. What state is the site in, and what do you change?
+    why: >-
+      Variants run in their own containers, so their failure never takes the site down: it leaves visitors'
+      requests to make the missing ones.
+    options:
+      - { id: a, text: 'Deployed: raise `CWA_SERVER_IMAGE_VARIANTS_MEMORY`' }
+      - { id: b, text: 'Rolled back: raise php''s memory limit in `.env.prod`' }
+      - { id: c, text: 'Down: php was OOM-killed, so run `docker compose up -d`' }
+      - { id: d, text: 'In maintenance: run `deploy.sh` again with `--fixtures`' }
+    answer:
+      correct: a
+      explanation: >-
+        The variants run in one-off php containers, each capped at `CWA_SERVER_IMAGE_VARIANTS_MEMORY` (`1536m`),
+        never in the php that serves the site. Raise that cap, or lower `CWA_SERVER_IMAGE_VARIANTS_MAX_MEMORY`
+        (`1G`) so each container stops sooner and the next carries on.
+    sources:
+      - { kind: docs, page: /deployment/troubleshooting, anchor: deploysh-ends-with-deployed-but-image-variants-failed, sectionHash: 'sha256:c172c1a0a9f6ad95', title: 'Troubleshooting › deploy.sh ends with ❌ Deployed, but image variants failed' }
+      - { kind: docs, page: /deployment/one-server, anchor: what-a-deploy-does, sectionHash: 'sha256:5e039f55e396c023', title: 'Deploy to One Server › What a deploy does' }
+    author: llm-draft
+
+  - id: deploy.oncall.cloudflare-429
+    version: 1
+    status: live
+    level: intermediate
+    area: deployment
+    tags: [cloudflare, on-call]
+    type: multiple-choice
+    difficulty: 3
+    prompt: >-
+      Client says: "When I click quickly through the site, I get a Cloudflare page saying I'm rate limited." php's
+      log shows no `429`. What do you check first?
+    why: >-
+      A Cloudflare `429` with none at the origin points at Cloudflare's own rule, which on Free and Pro counts
+      every request, cached or not.
+    options:
+      - { id: a, text: 'The zone''s rate limiting rule, which counts edge cache hits too' }
+      - { id: b, text: '`RATE_LIMIT_EVENTS` in Caddy, which counts every page view' }
+      - { id: c, text: 'Bot Fight Mode, which treats fast clicking as a bot' }
+      - { id: d, text: 'The ingress rate limit, `INGRESS_RATE_LIMIT_RPS`' }
+    answer:
+      correct: a
+      explanation: >-
+        Cloudflare's rule counts requests at the edge, and client-side navigation makes many `/_api` calls per
+        page. One project at 100 per 10 seconds blocked a single fast visitor; 1000 per 10 seconds on `/_api` is a
+        reasonable start.
+      optionNotes:
+        b: Caddy's limit counts only cache misses, and its `429` would come from the origin, not Cloudflare.
+    sources:
+      - { kind: docs, page: /deployment/troubleshooting, anchor: browsing-quickly-gets-a-429-from-cloudflare, sectionHash: 'sha256:ba0b1b483c92cb8f', title: 'Troubleshooting › Browsing quickly gets a 429 from Cloudflare' }
+      - { kind: docs, page: /deployment/cloudflare, anchor: free-protection-worth-turning-on, sectionHash: 'sha256:e71ad6726043f3de', title: 'Cloudflare › Free protection worth turning on' }
+    author: llm-draft
+
+  - id: deploy.oncall.review-no-namespace
+    version: 1
+    status: live
+    level: intermediate
+    area: deployment
+    tags: [deployment, kubernetes, on-call]
+    type: multiple-choice
+    difficulty: 2
+    prompt: >-
+      On GitLab, the pipeline for a new branch is orange, and the review job says `No namespace '<name>'`. What
+      does that mean?
+    why: >-
+      Orange here isn't a fault: the pipeline never creates namespaces, so a branch gets a review app only once
+      someone makes one.
+    options:
+      - { id: a, text: 'The branch has no review app, as nobody created its namespace' }
+      - { id: b, text: 'The review deploy failed halfway, and its namespace was deleted' }
+      - { id: c, text: 'The CI identity lost its rights, so production is blocked too' }
+      - { id: d, text: 'The review app is up, but its fixtures haven''t loaded yet' }
+    answer:
+      correct: a
+      explanation: >-
+        The pipeline's rights stop at the namespace, so it never creates one. The review job exits with code
+        `3`, which the job allows. Create the namespace and its role bindings, then run the job again. A deploy
+        that really fails is red.
+    sources:
+      - { kind: docs, page: /deployment/ci-cd, anchor: review-apps, sectionHash: 'sha256:1fe8e48092eec8e1', title: 'CI/CD › Review Apps' }
+      - { kind: docs, page: /deployment/troubleshooting, anchor: the-review-job-is-orange-and-says-no-namespace-name, sectionHash: 'sha256:4b1dd366e878175c', title: 'Troubleshooting › The review job is orange and says No namespace ''<name>''' }
     author: llm-draft

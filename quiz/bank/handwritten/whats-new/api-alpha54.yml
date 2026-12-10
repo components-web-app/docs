@@ -5,9 +5,9 @@
 
 questions:
   - id: api.passwords.minimum-length
-    version: 1
+    version: 2
     status: live
-    level: beginner
+    level: intermediate
     area: api
     tags: [auth, security]
     type: multiple-choice
@@ -21,10 +21,10 @@ questions:
     since:
       - { repo: api-components-bundle, version: 2.0.0-alpha.54 }
     options:
-      - { id: a, text: 'She is refused at sign-in until she resets her password' }
-      - { id: b, text: 'She signs in, and the new password is saved' }
+      - { id: a, text: 'She is refused at sign-in with a `401` until she resets her password' }
+      - { id: b, text: 'She signs in, and the new password is saved with a `200`' }
       - { id: c, text: 'She signs in, and the new password is a `422` on `plainPassword`' }
-      - { id: d, text: 'She signs in once, then every request asks for a new password' }
+      - { id: d, text: 'She signs in, and `/me` reports `passwordExpired: true`' }
     answer:
       correct: c
       explanation: >-
@@ -177,7 +177,7 @@ questions:
     author: llm-draft
 
   - id: api.uploads.download-inline
-    version: 1
+    version: 2
     status: live
     level: intermediate
     area: api
@@ -185,9 +185,9 @@ questions:
     type: select-many
     difficulty: 3
     prompt: >-
-      An editor uploads several files to components. A visitor opens each file's
-      `{iri}/download/{property}` URL on its own in the browser. Which files does the browser show, rather
-      than download? Choose every one.
+      An editor uploads several files to components. For which of them does the `{iri}/download/{property}`
+      route send the file inline, for the browser to show, rather than as an attachment to download? Choose
+      every one.
     why: >-
       A file that runs in the browser, such as an SVG or HTML with a script, can't act as your site when it's
       opened from the API, while photos still display.
@@ -203,8 +203,9 @@ questions:
     answer:
       correct: [a, d, f]
       explanation: >-
-        The download route shows only raster images inline: PNG, JPEG, GIF, WebP, AVIF, HEIC and HEIF. Every
-        other file is an attachment, and every file gets `Content-Security-Policy: sandbox; frame-ancestors
+        The download route sends only raster images inline: PNG, JPEG, GIF, WebP, AVIF, HEIC and HEIF. (Chrome
+        and Firefox can't show a HEIC, so they download it anyway.) Every other file is an attachment, and every
+        file gets `Content-Security-Policy: sandbox; frame-ancestors
         'none'` and `X-Content-Type-Options: nosniff`.
       optionNotes:
         b: An SVG is an attachment when its URL is opened, though an `<img>` pointing at it still shows it.
@@ -251,7 +252,7 @@ questions:
     author: llm-draft
 
   - id: api.components.text-not-cleaned
-    version: 1
+    version: 2
     status: live
     level: advanced
     area: api
@@ -267,8 +268,8 @@ questions:
     since:
       - { repo: api-components-bundle, version: 2.0.0-alpha.54 }
     options:
-      - { id: a, text: '`<p>Hi</p>`, as the bundle cleans every write' }
-      - { id: b, text: 'Nothing: the flush fails with a validation error' }
+      - { id: a, text: '`<p>Hi</p>`, as the bundle cleans Doctrine writes' }
+      - { id: b, text: 'A validation error stops the flush, so the old value stays' }
       - { id: c, text: 'The whole value, script included' }
       - { id: d, text: '`<p>Hi</p>`, with a warning in the log' }
     answer:

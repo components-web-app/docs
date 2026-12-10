@@ -4,176 +4,6 @@
 # You may add `reviewed`, `author`, `difficulty` and `exposure` by hand: generating again keeps them.
 
 questions:
-  - id: gen.target.define-expose.1
-    version: 3
-    status: live
-    level: beginner
-    area: nuxt-module
-    tags:
-      - components
-    type: pick-the-line
-    family: target:define-expose
-    prompt: Without which line would clicking this component in edit mode do nothing?
-    why: If clicking a new component in edit mode does nothing, this missing line is the first thing to check.
-    code:
-      lang: vue
-      text: |-
-        <!-- app/app/cwa/components/Title/Title.vue -->
-        <template>
-          <h1>{{ resource?.data?.title || 'No Title' }}</h1>
-        </template>
-
-        <script setup lang="ts">
-        import type { IriProp } from '#cwa/composables/cwa-resource'
-        import { useCwaComponent, defineCwaConfig } from '#imports'
-
-        defineCwaConfig({
-          name: 'Title',
-          description: 'The main heading of a page',
-          icon: 'heading',
-        })
-
-        const props = defineProps<IriProp>()
-        const { resource, exposeMeta } = useCwaComponent(props)
-        defineExpose(exposeMeta)
-        </script>
-    answer:
-      lines:
-        - 18
-      explanation: "`defineExpose(exposeMeta)` hands the component's metadata to the admin manager. Without it, the
-        admin can't select the component."
-    sources:
-      - kind: docs
-        page: /nuxt-module/composables/component/use-cwa-component
-        anchor: return-values
-        sectionHash: sha256:a5a36a9138c28cf6
-        title: useCwaComponent › Return Values
-      - kind: docs
-        page: /core-concepts/components
-        anchor: _2-the-vue-component-the-display
-        sectionHash: sha256:ccc012efb4c22fd9
-        title: Components › 2. The Vue component (the display)
-        block: 0
-        blockHash: sha256:74ccd4241205c68f
-    generator:
-      name: pick-the-line
-      ref: define-expose
-  - id: gen.target.define-expose.2
-    version: 3
-    status: live
-    level: beginner
-    area: nuxt-module
-    tags:
-      - components
-    type: pick-the-line
-    family: target:define-expose
-    prompt: Without which line would clicking this component in edit mode do nothing?
-    why: If clicking a new component in edit mode does nothing, this missing line is the first thing to check.
-    code:
-      lang: vue
-      text: |-
-        <template>
-          <figure class="my-6 border-l-4 border-stone-400 pl-4">
-            <blockquote class="text-xl italic">
-              {{ resource?.data?.text || 'No quote yet' }}
-            </blockquote>
-            <figcaption
-              v-if="resource?.data?.author"
-              class="mt-2 text-sm"
-            >
-              — {{ resource.data.author }}
-            </figcaption>
-          </figure>
-        </template>
-
-        <script setup lang="ts">
-        import type { IriProp } from '#cwa/composables/cwa-resource'
-
-        defineCwaConfig({
-          name: 'Quote',
-          description: 'A pull quote with an optional author',
-          icon: 'quote',
-          group: 'Text',
-        })
-
-        const props = defineProps<IriProp>()
-        const { resource, exposeMeta } = useCwaComponent(props)
-        defineExpose(exposeMeta)
-        </script>
-    answer:
-      lines:
-        - 27
-      explanation: "`defineExpose(exposeMeta)` hands the component's metadata to the admin manager. Without it, the
-        admin can't select the component."
-    sources:
-      - kind: docs
-        page: /nuxt-module/composables/component/use-cwa-component
-        anchor: return-values
-        sectionHash: sha256:a5a36a9138c28cf6
-        title: useCwaComponent › Return Values
-      - kind: docs
-        page: /guides/your-first-component
-        anchor: the-vue-file
-        sectionHash: sha256:2193df9d18ebfd28
-        title: Your First Component › The Vue file
-        block: 1
-        blockHash: sha256:4c90d3669fe2bd37
-    generator:
-      name: pick-the-line
-      ref: define-expose
-  - id: gen.target.define-expose.7
-    version: 1
-    status: live
-    level: beginner
-    area: nuxt-module
-    tags:
-      - components
-    type: pick-the-line
-    family: target:define-expose
-    prompt: Without which line would clicking this component in edit mode do nothing?
-    why: If clicking a new component in edit mode does nothing, this missing line is the first thing to check.
-    code:
-      lang: vue
-      text: |-
-        <script setup lang="ts">
-        import type { IriProp } from '#cwa/composables/cwa-resource'
-
-        defineCwaConfig({
-          name: 'Quote',
-          description: 'A pull quote with an optional author',
-          icon: 'quote',
-          group: 'Text',
-          styles: {
-            boxed: { label: 'Boxed', classes: 'rounded bg-stone-100 py-4' },
-            centred: { label: 'Centred', classes: 'text-center' },
-          },
-        })
-
-        const props = defineProps<IriProp>()
-        const { resource, exposeMeta } = useCwaComponent(props)
-        defineExpose(exposeMeta)
-        </script>
-    answer:
-      lines:
-        - 17
-      explanation: "`defineExpose(exposeMeta)` hands the component's metadata to the admin manager. Without it, the
-        admin can't select the component."
-    sources:
-      - kind: docs
-        page: /nuxt-module/composables/component/use-cwa-component
-        anchor: return-values
-        sectionHash: sha256:a5a36a9138c28cf6
-        title: useCwaComponent › Return Values
-      - kind: docs
-        page: /guides/alternative-ui-variants
-        anchor: approach-1-styles
-        sectionHash: sha256:76f6ae1b870270ff
-        title: "Alternative UI Variants › Approach 1: Styles"
-        block: 0
-        blockHash: sha256:6a7fe78bad12e612
-    generator:
-      name: pick-the-line
-      ref: define-expose
   - id: gen.target.define-expose.8
     version: 1
     status: live
@@ -233,64 +63,6 @@ questions:
     generator:
       name: pick-the-line
       ref: define-expose
-  - id: gen.target.define-expose.5
-    version: 3
-    status: live
-    level: beginner
-    area: nuxt-module
-    tags:
-      - components
-    type: pick-the-line
-    family: target:define-expose
-    prompt: Without which line would clicking this component in edit mode do nothing?
-    why: If clicking a new component in edit mode does nothing, this missing line is the first thing to check.
-    code:
-      lang: vue
-      text: |-
-        <template>
-          <div class="my-6 rounded-lg bg-stone-900 p-8 text-white">
-            <span aria-hidden="true" class="block text-6xl leading-none">“</span>
-            <p class="text-2xl">
-              {{ resource?.data?.text || 'No quote yet' }}
-            </p>
-            <p v-if="resource?.data?.author" class="mt-4 text-sm uppercase tracking-wide">
-              {{ resource.data.author }}
-            </p>
-          </div>
-        </template>
-
-        <script setup lang="ts">
-        import type { IriProp } from '#cwa/composables/cwa-resource'
-
-        defineCwaConfig({
-          name: 'Card',
-        })
-
-        const props = defineProps<IriProp>()
-        const { resource, exposeMeta } = useCwaComponent(props)
-        defineExpose(exposeMeta)
-        </script>
-    answer:
-      lines:
-        - 22
-      explanation: "`defineExpose(exposeMeta)` hands the component's metadata to the admin manager. Without it, the
-        admin can't select the component."
-    sources:
-      - kind: docs
-        page: /nuxt-module/composables/component/use-cwa-component
-        anchor: return-values
-        sectionHash: sha256:a5a36a9138c28cf6
-        title: useCwaComponent › Return Values
-      - kind: docs
-        page: /guides/alternative-ui-variants
-        anchor: the-ui-file
-        sectionHash: sha256:3ccdcbd518123273
-        title: Alternative UI Variants › The ui/ file
-        block: 0
-        blockHash: sha256:9b9e5dc1b03a93a9
-    generator:
-      name: pick-the-line
-      ref: define-expose
   - id: gen.target.define-expose.9
     version: 1
     status: live
@@ -344,116 +116,6 @@ questions:
     generator:
       name: pick-the-line
       ref: define-expose
-  - id: gen.target.define-expose.10
-    version: 1
-    status: live
-    level: beginner
-    area: nuxt-module
-    tags:
-      - components
-    type: pick-the-line
-    family: target:define-expose
-    prompt: Without which line would clicking this component in edit mode do nothing?
-    why: If clicking a new component in edit mode does nothing, this missing line is the first thing to check.
-    code:
-      lang: vue
-      text: |-
-        <script setup lang="ts">
-        import { useCwaResourceManagerTab, useCwaResourceModel } from '#imports'
-
-        const { exposeMeta, iri } = useCwaResourceManagerTab({ name: 'Settings' })
-        const perPage = useCwaResourceModel<number>(iri, 'perPage', { debounceTime: 0 })
-
-        defineExpose(exposeMeta)
-        </script>
-
-        <template>
-            <CwaUiManagerTab>
-                <CwaUiSelect field="resourceIri" label="Data category" :options="categoryOptions" />
-                <CwaUiNumber :model="perPage" label="Items per page" :min="1" noun="item" />
-            </CwaUiManagerTab>
-        </template>
-    answer:
-      lines:
-        - 7
-      explanation: "`defineExpose(exposeMeta)` hands the component's metadata to the admin manager. Without it, the
-        admin can't select the component."
-    sources:
-      - kind: docs
-        page: /nuxt-module/composables/component/use-cwa-component
-        anchor: return-values
-        sectionHash: sha256:a5a36a9138c28cf6
-        title: useCwaComponent › Return Values
-      - kind: docs
-        page: /nuxt-module/building-your-ui/creating-components
-        anchor: binding-a-field
-        sectionHash: sha256:57aae5b3c0aa13e2
-        title: Component Files › Binding a Field
-        block: 0
-        blockHash: sha256:a85fab5b7382b74e
-    generator:
-      name: pick-the-line
-      ref: define-expose
-  - id: gen.target.define-expose.11
-    version: 1
-    status: live
-    level: beginner
-    area: nuxt-module
-    tags:
-      - components
-    type: pick-the-line
-    family: target:define-expose
-    prompt: Without which line would clicking this component in edit mode do nothing?
-    why: If clicking a new component in edit mode does nothing, this missing line is the first thing to check.
-    code:
-      lang: vue
-      text: |-
-        <!-- app/app/cwa/components/Title/Title.vue -->
-        <template>
-            <h1>
-                <LazyCwaUiInlineEdit
-                    v-if="$cwa.admin.isEditing"
-                    :model="title"
-                    label="Title"
-                    placeholder="Add a title"
-                />
-                <template v-else>
-                    {{ resource?.data?.title }}
-                </template>
-            </h1>
-        </template>
-
-        <script setup lang="ts">
-        import { toRef } from 'vue'
-        import type { IriProp } from '#cwa/composables/cwa-resource'
-        import { useCwaComponent, useCwaResourceModel } from '#imports'
-
-        const props = defineProps<IriProp>()
-        const { resource, exposeMeta, $cwa } = useCwaComponent(props)
-        const title = useCwaResourceModel<string>(toRef(props, 'iri'), 'title')
-        defineExpose(exposeMeta)
-        </script>
-    answer:
-      lines:
-        - 24
-      explanation: "`defineExpose(exposeMeta)` hands the component's metadata to the admin manager. Without it, the
-        admin can't select the component."
-    sources:
-      - kind: docs
-        page: /nuxt-module/composables/component/use-cwa-component
-        anchor: return-values
-        sectionHash: sha256:a5a36a9138c28cf6
-        title: useCwaComponent › Return Values
-      - kind: docs
-        page: /nuxt-module/building-your-ui/creating-components
-        anchor: part-3-editing-on-the-page
-        sectionHash: sha256:7730cb8edb68e0ef
-        title: "Component Files › Part 3: Editing on the Page"
-        block: 0
-        blockHash: sha256:014ee6e4c176d5a9
-    generator:
-      name: pick-the-line
-      ref: define-expose
   - id: gen.target.define-expose.12
     version: 1
     status: live
@@ -500,149 +162,6 @@ questions:
         title: useCwaComponent › Example
         block: 0
         blockHash: sha256:0eb850e42ebd4efc
-    generator:
-      name: pick-the-line
-      ref: define-expose
-  - id: gen.target.define-expose.13
-    version: 1
-    status: live
-    level: beginner
-    area: nuxt-module
-    tags:
-      - components
-    type: pick-the-line
-    family: target:define-expose
-    prompt: Without which line would clicking this component in edit mode do nothing?
-    why: If clicking a new component in edit mode does nothing, this missing line is the first thing to check.
-    code:
-      lang: vue
-      text: |-
-        <script setup lang="ts">
-        defineCwaConfig({
-          styles: {
-            filled: { label: 'Filled', classes: 'bg-blue-600 text-white px-6 py-2 rounded-md' },
-            outlined: { label: 'Outlined', classes: 'border border-blue-600 text-blue-600 px-6 py-2' },
-          },
-        })
-
-        const props = defineProps<IriProp>()
-        const { resource, exposeMeta, styleKeys } = useCwaComponent(props)
-        defineExpose(exposeMeta)
-
-        const filled = computed(() => styleKeys.value.includes('filled'))
-        </script>
-    answer:
-      lines:
-        - 11
-      explanation: "`defineExpose(exposeMeta)` hands the component's metadata to the admin manager. Without it, the
-        admin can't select the component."
-    sources:
-      - kind: docs
-        page: /nuxt-module/composables/component/use-cwa-component
-        anchor: return-values
-        sectionHash: sha256:a5a36a9138c28cf6
-        title: useCwaComponent › Return Values
-      - kind: docs
-        page: /nuxt-module/composables/component/use-cwa-component
-        anchor: style-variants
-        sectionHash: sha256:56a62308d341ff56
-        title: useCwaComponent › Style Variants
-        block: 0
-        blockHash: sha256:32a4a378e9685916
-    generator:
-      name: pick-the-line
-      ref: define-expose
-  - id: gen.target.define-expose.14
-    version: 1
-    status: live
-    level: beginner
-    area: nuxt-module
-    tags:
-      - components
-    type: pick-the-line
-    family: target:define-expose
-    prompt: Without which line would clicking this component in edit mode do nothing?
-    why: If clicking a new component in edit mode does nothing, this missing line is the first thing to check.
-    code:
-      lang: vue
-      text: |-
-        <template>
-          <h1>{{ resource?.data?.title }}</h1>
-        </template>
-
-        <script setup lang="ts">
-        import { toRef } from 'vue'
-        import type { IriProp } from '#cwa/composables/cwa-resource'
-        import { useCwaResource } from '#imports'
-
-        const props = defineProps<IriProp>()
-        const { getResource, exposeMeta } = useCwaResource(toRef(props, 'iri'))
-        const resource = getResource()
-        defineExpose(exposeMeta)
-        </script>
-    answer:
-      lines:
-        - 13
-      explanation: "`defineExpose(exposeMeta)` hands the component's metadata to the admin manager. Without it, the
-        admin can't select the component."
-    sources:
-      - kind: docs
-        page: /nuxt-module/composables/component/use-cwa-component
-        anchor: return-values
-        sectionHash: sha256:a5a36a9138c28cf6
-        title: useCwaComponent › Return Values
-      - kind: docs
-        page: /nuxt-module/composables/component/use-cwa-resource
-        anchor: example
-        sectionHash: sha256:f59b883479e646d0
-        title: useCwaResource › Example
-        block: 0
-        blockHash: sha256:3bb2bba47ba7d6a3
-    generator:
-      name: pick-the-line
-      ref: define-expose
-  - id: gen.target.define-expose.15
-    version: 1
-    status: live
-    level: beginner
-    area: nuxt-module
-    tags:
-      - components
-    type: pick-the-line
-    family: target:define-expose
-    prompt: Without which line would clicking this component in edit mode do nothing?
-    why: If clicking a new component in edit mode does nothing, this missing line is the first thing to check.
-    code:
-      lang: vue
-      text: |-
-        <!-- app/app/cwa/components/HtmlContent/ui/AltHtmlContent.vue -->
-        <script setup lang="ts">
-        defineCwaConfig({
-          name: 'Alternative',
-        })
-
-        const props = defineProps<IriProp>()
-        const { getResource, exposeMeta, styleKeys } = useCwaResource(toRef(props, 'iri'))
-        defineExpose(exposeMeta)
-        </script>
-    answer:
-      lines:
-        - 9
-      explanation: "`defineExpose(exposeMeta)` hands the component's metadata to the admin manager. Without it, the
-        admin can't select the component."
-    sources:
-      - kind: docs
-        page: /nuxt-module/composables/component/use-cwa-component
-        anchor: return-values
-        sectionHash: sha256:a5a36a9138c28cf6
-        title: useCwaComponent › Return Values
-      - kind: docs
-        page: /nuxt-module/composables/component/use-cwa-resource
-        anchor: ui-variant-files
-        sectionHash: sha256:548012b4f6a9e9e2
-        title: useCwaResource › UI Variant Files
-        block: 0
-        blockHash: sha256:cc2a9e3829afedac
     generator:
       name: pick-the-line
       ref: define-expose
@@ -1046,119 +565,6 @@ questions:
     generator:
       name: pick-the-line
       ref: mercure-flag
-  - id: gen.target.mercure-flag.3
-    version: 3
-    status: live
-    level: intermediate
-    area: api
-    tags:
-      - real-time
-    type: pick-the-line
-    family: target:mercure-flag
-    prompt: An editor changes this resource, and visitors who have the page open are told the content is outdated,
-      without reloading. Which line makes that happen?
-    why: If published changes never reach visitors who already have the page open, check the resource's
-      `#[ApiResource]` for this.
-    code:
-      lang: php
-      text: |-
-        #[Silverback\Publishable]
-        #[ApiResource(mercure: true)]
-        #[ORM\Entity]
-        class Title extends AbstractComponent
-        {
-            use PublishableTrait;
-
-            #[Assert\NotBlank(groups: ['Title:published'])]
-            #[ORM\Column(type: 'text', nullable: true)]
-            public ?string $title = null;
-        }
-    answer:
-      lines:
-        - 2
-      explanation: "`mercure: true` on `#[ApiResource]` makes the API publish each change to the Mercure hub. Every
-        browser that loaded the resource receives it; the module stages it behind a \"content is outdated\"
-        notice, and the reader's Update click applies it."
-    sources:
-      - kind: docs
-        page: /api/components/annotations/publishable
-        anchor: interaction-with-mercure
-        sectionHash: sha256:2117062c85a6c4a1
-        title: Publishable › Interaction with Mercure
-      - kind: docs
-        page: /core-concepts/draft-and-publish
-        anchor: the-php-side
-        sectionHash: sha256:211687be683a3bec
-        title: Draft & Publish Workflow › The PHP Side
-        block: 0
-        blockHash: sha256:742d418cba68d146
-    generator:
-      name: pick-the-line
-      ref: mercure-flag
-  - id: gen.target.mercure-flag.4
-    version: 3
-    status: live
-    level: intermediate
-    area: api
-    tags:
-      - real-time
-    type: pick-the-line
-    family: target:mercure-flag
-    prompt: An editor changes this resource, and visitors who have the page open are told the content is outdated,
-      without reloading. Which line makes that happen?
-    why: If published changes never reach visitors who already have the page open, check the resource's
-      `#[ApiResource]` for this.
-    code:
-      lang: php
-      text: |-
-        <?php
-
-        namespace App\Entity\Component;
-
-        use ApiPlatform\Metadata\ApiResource;
-        use Doctrine\ORM\Mapping as ORM;
-        use Silverback\ApiComponentsBundle\Annotation as Silverback;
-        use Silverback\ApiComponentsBundle\Entity\Core\AbstractComponent;
-        use Silverback\ApiComponentsBundle\Entity\Utility\PublishableTrait;
-        use Symfony\Component\Validator\Constraints as Assert;
-
-        #[Silverback\Publishable]
-        #[ApiResource(mercure: true)]
-        #[ORM\Entity]
-        class Quote extends AbstractComponent
-        {
-            use PublishableTrait;
-
-            #[Assert\NotBlank(groups: ['Quote:published'])]
-            #[ORM\Column(type: 'text', nullable: true)]
-            public ?string $text = null;
-
-            #[Assert\Length(max: 255)]
-            #[ORM\Column(nullable: true)]
-            public ?string $author = null;
-        }
-    answer:
-      lines:
-        - 13
-      explanation: "`mercure: true` on `#[ApiResource]` makes the API publish each change to the Mercure hub. Every
-        browser that loaded the resource receives it; the module stages it behind a \"content is outdated\"
-        notice, and the reader's Update click applies it."
-    sources:
-      - kind: docs
-        page: /api/components/annotations/publishable
-        anchor: interaction-with-mercure
-        sectionHash: sha256:2117062c85a6c4a1
-        title: Publishable › Interaction with Mercure
-      - kind: docs
-        page: /guides/your-first-component
-        anchor: the-api-entity
-        sectionHash: sha256:a50c17ac1cd7afd9
-        title: Your First Component › The API entity
-        block: 1
-        blockHash: sha256:e1ea68436e541e9c
-    generator:
-      name: pick-the-line
-      ref: mercure-flag
   - id: gen.target.mercure-flag.5
     version: 3
     status: live
@@ -1213,641 +619,6 @@ questions:
         title: Your First Dynamic Page › The File
         block: 0
         blockHash: sha256:b5bf9e2ca8eaac7e
-    generator:
-      name: pick-the-line
-      ref: mercure-flag
-  - id: gen.target.mercure-flag.6
-    version: 3
-    status: live
-    level: intermediate
-    area: api
-    tags:
-      - real-time
-    type: pick-the-line
-    family: target:mercure-flag
-    prompt: An editor changes this resource, and visitors who have the page open are told the content is outdated,
-      without reloading. Which line makes that happen?
-    why: If published changes never reach visitors who already have the page open, check the resource's
-      `#[ApiResource]` for this.
-    code:
-      lang: php
-      text: |-
-        // src/Entity/Component/Title.php
-        namespace App\Entity\Component;
-
-        use ApiPlatform\Metadata\ApiResource;
-        use Doctrine\ORM\Mapping as ORM;
-        use Silverback\ApiComponentsBundle\Entity\Core\AbstractComponent;
-        use Symfony\Component\Validator\Constraints as Assert;
-
-        #[ORM\Entity]
-        #[ApiResource(mercure: true)]
-        class Title extends AbstractComponent
-        {
-            #[ORM\Column(type: 'text', nullable: true)]
-            #[Assert\NotBlank]
-            public ?string $title = null;
-        }
-    answer:
-      lines:
-        - 10
-      explanation: "`mercure: true` on `#[ApiResource]` makes the API publish each change to the Mercure hub. Every
-        browser that loaded the resource receives it; the module stages it behind a \"content is outdated\"
-        notice, and the reader's Update click applies it."
-    sources:
-      - kind: docs
-        page: /api/components/annotations/publishable
-        anchor: interaction-with-mercure
-        sectionHash: sha256:2117062c85a6c4a1
-        title: Publishable › Interaction with Mercure
-      - kind: docs
-        page: /api/components/creating-components
-        anchor: step-1-create-the-entity
-        sectionHash: sha256:fd6680f4797a3457
-        title: "Creating Components › Step 1: Create the Entity"
-        block: 0
-        blockHash: sha256:8eee9ab76bc59a52
-    generator:
-      name: pick-the-line
-      ref: mercure-flag
-  - id: gen.target.mercure-flag.7
-    version: 1
-    status: live
-    level: intermediate
-    area: api
-    tags:
-      - real-time
-    type: pick-the-line
-    family: target:mercure-flag
-    prompt: An editor changes this resource, and visitors who have the page open are told the content is outdated,
-      without reloading. Which line makes that happen?
-    why: If published changes never reach visitors who already have the page open, check the resource's
-      `#[ApiResource]` for this.
-    code:
-      lang: php
-      text: |-
-        namespace App\Entity\Component;
-
-        use ApiPlatform\Metadata\ApiResource;
-        use Doctrine\ORM\Mapping as ORM;
-        use Silverback\ApiComponentsBundle\Annotation as Silverback;
-        use Silverback\ApiComponentsBundle\Entity\Core\AbstractComponent;
-        use Silverback\ApiComponentsBundle\Entity\Utility\PublishableTrait;
-        use Silverback\ApiComponentsBundle\Entity\Utility\TimestampedTrait;
-        use Symfony\Component\Validator\Constraints as Assert;
-
-        #[Silverback\Publishable]
-        #[Silverback\Timestamped]
-        #[ORM\Entity]
-        #[ApiResource(mercure: true)]
-        class Title extends AbstractComponent
-        {
-            use PublishableTrait;
-            use TimestampedTrait;
-
-            #[ORM\Column(type: 'text', nullable: true)]
-            #[Assert\NotBlank(groups: ['Title:published'])]
-            public ?string $title = null;
-        }
-    answer:
-      lines:
-        - 14
-      explanation: "`mercure: true` on `#[ApiResource]` makes the API publish each change to the Mercure hub. Every
-        browser that loaded the resource receives it; the module stages it behind a \"content is outdated\"
-        notice, and the reader's Update click applies it."
-    sources:
-      - kind: docs
-        page: /api/components/annotations/publishable
-        anchor: interaction-with-mercure
-        sectionHash: sha256:2117062c85a6c4a1
-        title: Publishable › Interaction with Mercure
-      - kind: docs
-        page: /api/components/creating-components
-        anchor: a-complete-example
-        sectionHash: sha256:a7d66fe3ad78d78e
-        title: Creating Components › A Complete Example
-        block: 0
-        blockHash: sha256:dac33d6b7f3af303
-    generator:
-      name: pick-the-line
-      ref: mercure-flag
-  - id: gen.target.mercure-flag.8
-    version: 1
-    status: live
-    level: intermediate
-    area: api
-    tags:
-      - real-time
-    type: pick-the-line
-    family: target:mercure-flag
-    prompt: An editor changes this resource, and visitors who have the page open are told the content is outdated,
-      without reloading. Which line makes that happen?
-    why: If published changes never reach visitors who already have the page open, check the resource's
-      `#[ApiResource]` for this.
-    code:
-      lang: php
-      text: |-
-        #[Silverback\ExplicitAllowOnly]
-        #[ORM\Entity]
-        #[ApiResource(mercure: true)]
-        class SectionDivider extends AbstractComponent
-        {
-        }
-    answer:
-      lines:
-        - 3
-      explanation: "`mercure: true` on `#[ApiResource]` makes the API publish each change to the Mercure hub. Every
-        browser that loaded the resource receives it; the module stages it behind a \"content is outdated\"
-        notice, and the reader's Update click applies it."
-    sources:
-      - kind: docs
-        page: /api/components/annotations/publishable
-        anchor: interaction-with-mercure
-        sectionHash: sha256:2117062c85a6c4a1
-        title: Publishable › Interaction with Mercure
-      - kind: docs
-        page: /api/components/creating-components
-        anchor: restricting-where-a-component-can-be-placed
-        sectionHash: sha256:757aefa68d792dc7
-        title: Creating Components › Restricting Where a Component Can Be Placed
-        block: 0
-        blockHash: sha256:8df0bbfc27f1d527
-    generator:
-      name: pick-the-line
-      ref: mercure-flag
-  - id: gen.target.mercure-flag.9
-    version: 1
-    status: live
-    level: intermediate
-    area: api
-    tags:
-      - real-time
-    type: pick-the-line
-    family: target:mercure-flag
-    prompt: An editor changes this resource, and visitors who have the page open are told the content is outdated,
-      without reloading. Which line makes that happen?
-    why: If published changes never reach visitors who already have the page open, check the resource's
-      `#[ApiResource]` for this.
-    code:
-      lang: php
-      text: |-
-        use Silverback\ApiComponentsBundle\Annotation as Silverback;
-        use Silverback\ApiComponentsBundle\Entity\Core\AbstractComponent;
-        use Silverback\ApiComponentsBundle\Entity\Utility\PublishableTrait;
-
-        #[Silverback\Publishable]
-        #[ORM\Entity]
-        #[ApiResource(mercure: true)]
-        class Title extends AbstractComponent
-        {
-            use PublishableTrait;
-
-            #[ORM\Column(type: 'text', nullable: true)]
-            public ?string $title = null;
-        }
-    answer:
-      lines:
-        - 7
-      explanation: "`mercure: true` on `#[ApiResource]` makes the API publish each change to the Mercure hub. Every
-        browser that loaded the resource receives it; the module stages it behind a \"content is outdated\"
-        notice, and the reader's Update click applies it."
-    sources:
-      - kind: docs
-        page: /api/components/annotations/publishable
-        anchor: interaction-with-mercure
-        sectionHash: sha256:2117062c85a6c4a1
-        title: Publishable › Interaction with Mercure
-      - kind: docs
-        page: /api/components/annotations/publishable
-        anchor: setup
-        sectionHash: sha256:cc78810d885ff507
-        title: Publishable › Setup
-        block: 0
-        blockHash: sha256:e870b49dcab6e994
-    generator:
-      name: pick-the-line
-      ref: mercure-flag
-  - id: gen.target.mercure-flag.10
-    version: 1
-    status: live
-    level: intermediate
-    area: api
-    tags:
-      - real-time
-    type: pick-the-line
-    family: target:mercure-flag
-    prompt: An editor changes this resource, and visitors who have the page open are told the content is outdated,
-      without reloading. Which line makes that happen?
-    why: If published changes never reach visitors who already have the page open, check the resource's
-      `#[ApiResource]` for this.
-    code:
-      lang: php
-      text: |-
-        use ApiPlatform\Metadata\ApiResource;
-        use Doctrine\ORM\Mapping as ORM;
-        use Silverback\ApiComponentsBundle\Annotation as Silverback;
-        use Silverback\ApiComponentsBundle\Entity\Core\AbstractComponent;
-        use Silverback\ApiComponentsBundle\Entity\Utility\PublishableTrait;
-        use Silverback\ApiComponentsBundle\Entity\Utility\UploadableTrait;
-        use Symfony\Component\HttpFoundation\File\File;
-        use Symfony\Component\Validator\Constraints as Assert;
-
-        #[Silverback\Publishable]
-        #[Silverback\Uploadable]
-        #[ORM\Entity]
-        #[ApiResource(mercure: true)]
-        class Image extends AbstractComponent
-        {
-            use PublishableTrait;
-            use UploadableTrait;
-
-            #[Silverback\UploadableField(adapter: 'local', urlGenerator: 'public', imagineFilters: ['thumbnail'])]
-            #[Assert\File(maxSize: '5M')]
-            public ?File $file = null;
-        }
-    answer:
-      lines:
-        - 13
-      explanation: "`mercure: true` on `#[ApiResource]` makes the API publish each change to the Mercure hub. Every
-        browser that loaded the resource receives it; the module stages it behind a \"content is outdated\"
-        notice, and the reader's Update click applies it."
-    sources:
-      - kind: docs
-        page: /api/components/annotations/publishable
-        anchor: interaction-with-mercure
-        sectionHash: sha256:2117062c85a6c4a1
-        title: Publishable › Interaction with Mercure
-      - kind: docs
-        page: /api/components/annotations/uploadable
-        anchor: add-to-your-entity
-        sectionHash: sha256:f089ede96e7b9064
-        title: Uploadable › Add to Your Entity
-        block: 0
-        blockHash: sha256:7377f4bad917c4a1
-    generator:
-      name: pick-the-line
-      ref: mercure-flag
-  - id: gen.target.mercure-flag.11
-    version: 1
-    status: live
-    level: intermediate
-    area: api
-    tags:
-      - real-time
-    type: pick-the-line
-    family: target:mercure-flag
-    prompt: An editor changes this resource, and visitors who have the page open are told the content is outdated,
-      without reloading. Which line makes that happen?
-    why: If published changes never reach visitors who already have the page open, check the resource's
-      `#[ApiResource]` for this.
-    code:
-      lang: php
-      text: |-
-        use ApiPlatform\Metadata\ApiResource;
-        use Doctrine\ORM\Mapping as ORM;
-        use Silverback\ApiComponentsBundle\Annotation as Silverback;
-        use Silverback\ApiComponentsBundle\Entity\Core\AbstractComponent;
-        use Symfony\Component\HttpFoundation\File\File;
-        use Symfony\Component\Validator\Constraints as Assert;
-
-        #[Silverback\Uploadable]
-        #[ORM\Entity]
-        #[ApiResource(mercure: true)]
-        class MediaBlock extends AbstractComponent
-        {
-            #[Silverback\UploadableField(adapter: 'local', property: 'posterFilename', imagineFilters: ['hero'])]
-            #[Assert\File(maxSize: '5M')]
-            public ?File $poster = null;
-
-            #[Silverback\UploadableField(adapter: 'local', property: 'thumbnailFilename', imagineFilters: ['thumbnail'])]
-            #[Assert\File(maxSize: '2M')]
-            public ?File $thumbnail = null;
-
-            // Storage columns — auto-mapped by the bundle; no #[ORM\Column] needed
-            public ?string $posterFilename = null;
-            public ?string $thumbnailFilename = null;
-        }
-    answer:
-      lines:
-        - 10
-      explanation: "`mercure: true` on `#[ApiResource]` makes the API publish each change to the Mercure hub. Every
-        browser that loaded the resource receives it; the module stages it behind a \"content is outdated\"
-        notice, and the reader's Update click applies it."
-    sources:
-      - kind: docs
-        page: /api/components/annotations/publishable
-        anchor: interaction-with-mercure
-        sectionHash: sha256:2117062c85a6c4a1
-        title: Publishable › Interaction with Mercure
-      - kind: docs
-        page: /api/components/annotations/uploadable
-        anchor: multiple-files-on-one-resource
-        sectionHash: sha256:d67b034d41796b25
-        title: Uploadable › Multiple Files on One Resource
-        block: 0
-        blockHash: sha256:957a7233c762e01a
-    generator:
-      name: pick-the-line
-      ref: mercure-flag
-  - id: gen.target.mercure-flag.12
-    version: 1
-    status: live
-    level: intermediate
-    area: api
-    tags:
-      - real-time
-    type: pick-the-line
-    family: target:mercure-flag
-    prompt: An editor changes this resource, and visitors who have the page open are told the content is outdated,
-      without reloading. Which line makes that happen?
-    why: If published changes never reach visitors who already have the page open, check the resource's
-      `#[ApiResource]` for this.
-    code:
-      lang: php
-      text: |-
-        #[Silverback\Publishable]
-        #[Silverback\Uploadable]
-        #[ORM\Entity]
-        #[ApiResource(mercure: true)]
-        class Banner extends AbstractComponent
-        {
-            use PublishableTrait;
-            use UploadableTrait;
-
-            #[Silverback\UploadableField(adapter: 'local', requiredOnPublish: true)]
-            #[Assert\File(maxSize: '5M', mimeTypes: ['image/*'])]
-            public ?File $file = null;
-        }
-    answer:
-      lines:
-        - 4
-      explanation: "`mercure: true` on `#[ApiResource]` makes the API publish each change to the Mercure hub. Every
-        browser that loaded the resource receives it; the module stages it behind a \"content is outdated\"
-        notice, and the reader's Update click applies it."
-    sources:
-      - kind: docs
-        page: /api/components/annotations/publishable
-        anchor: interaction-with-mercure
-        sectionHash: sha256:2117062c85a6c4a1
-        title: Publishable › Interaction with Mercure
-      - kind: docs
-        page: /api/components/annotations/uploadable
-        anchor: requiring-a-file-on-publish
-        sectionHash: sha256:58bdcf06a7811714
-        title: Uploadable › Requiring a File on Publish
-        block: 0
-        blockHash: sha256:f86d0e879dfd9ab0
-    generator:
-      name: pick-the-line
-      ref: mercure-flag
-  - id: gen.target.mercure-flag.13
-    version: 1
-    status: live
-    level: intermediate
-    area: api
-    tags:
-      - real-time
-    type: pick-the-line
-    family: target:mercure-flag
-    prompt: An editor changes this resource, and visitors who have the page open are told the content is outdated,
-      without reloading. Which line makes that happen?
-    why: If published changes never reach visitors who already have the page open, check the resource's
-      `#[ApiResource]` for this.
-    code:
-      lang: php
-      text: |-
-        use Silverback\ApiComponentsBundle\Annotation as Silverback;
-        use Silverback\ApiComponentsBundle\Entity\Core\AbstractComponent;
-        use Silverback\ApiComponentsBundle\Entity\Utility\TimestampedTrait;
-
-        #[Silverback\Timestamped]
-        #[ORM\Entity]
-        #[ApiResource(mercure: true)]
-        class Article extends AbstractComponent
-        {
-            use TimestampedTrait;
-        }
-    answer:
-      lines:
-        - 7
-      explanation: "`mercure: true` on `#[ApiResource]` makes the API publish each change to the Mercure hub. Every
-        browser that loaded the resource receives it; the module stages it behind a \"content is outdated\"
-        notice, and the reader's Update click applies it."
-    sources:
-      - kind: docs
-        page: /api/components/annotations/publishable
-        anchor: interaction-with-mercure
-        sectionHash: sha256:2117062c85a6c4a1
-        title: Publishable › Interaction with Mercure
-      - kind: docs
-        page: /api/components/annotations/timestamped
-        anchor: setup
-        sectionHash: sha256:e06928786aea8287
-        title: Timestamped › Setup
-        block: 0
-        blockHash: sha256:c4a0888ea90b3b71
-    generator:
-      name: pick-the-line
-      ref: mercure-flag
-  - id: gen.target.mercure-flag.14
-    version: 1
-    status: live
-    level: intermediate
-    area: api
-    tags:
-      - real-time
-    type: pick-the-line
-    family: target:mercure-flag
-    prompt: An editor changes this resource, and visitors who have the page open are told the content is outdated,
-      without reloading. Which line makes that happen?
-    why: If published changes never reach visitors who already have the page open, check the resource's
-      `#[ApiResource]` for this.
-    code:
-      lang: php
-      text: |-
-        #[Silverback\Publishable]
-        #[Silverback\Timestamped]
-        #[ORM\Entity]
-        #[ApiResource(mercure: true)]
-        class Article extends AbstractComponent
-        {
-            use PublishableTrait;
-            use TimestampedTrait;
-
-            public ?string $headline = null;
-        }
-    answer:
-      lines:
-        - 4
-      explanation: "`mercure: true` on `#[ApiResource]` makes the API publish each change to the Mercure hub. Every
-        browser that loaded the resource receives it; the module stages it behind a \"content is outdated\"
-        notice, and the reader's Update click applies it."
-    sources:
-      - kind: docs
-        page: /api/components/annotations/publishable
-        anchor: interaction-with-mercure
-        sectionHash: sha256:2117062c85a6c4a1
-        title: Publishable › Interaction with Mercure
-      - kind: docs
-        page: /api/components/annotations/timestamped
-        anchor: combining-with-publishable
-        sectionHash: sha256:d5822f46c6a6ba56
-        title: Timestamped › Combining with Publishable
-        block: 0
-        blockHash: sha256:835aece08e295c42
-    generator:
-      name: pick-the-line
-      ref: mercure-flag
-  - id: gen.target.mercure-flag.15
-    version: 1
-    status: live
-    level: intermediate
-    area: api
-    tags:
-      - real-time
-    type: pick-the-line
-    family: target:mercure-flag
-    prompt: An editor changes this resource, and visitors who have the page open are told the content is outdated,
-      without reloading. Which line makes that happen?
-    why: If published changes never reach visitors who already have the page open, check the resource's
-      `#[ApiResource]` for this.
-    code:
-      lang: php
-      text: |-
-        use ApiPlatform\Doctrine\Orm\Filter\FreeTextQueryFilter;
-        use ApiPlatform\Doctrine\Orm\Filter\OrFilter;
-        use ApiPlatform\Doctrine\Orm\Filter\PartialSearchFilter;
-        use ApiPlatform\Doctrine\Orm\Filter\SortFilter;
-        use ApiPlatform\Metadata\ApiResource;
-        use ApiPlatform\Metadata\QueryParameter;
-        use Doctrine\ORM\Mapping as ORM;
-        use Silverback\ApiComponentsBundle\Annotation as Silverback;
-        use Silverback\ApiComponentsBundle\Entity\Core\AbstractPageData;
-
-        #[ORM\Entity]
-        #[ApiResource(
-            mercure: true,
-            order: ['createdAt' => 'DESC'],
-            paginationItemsPerPage: 12,
-            parameters: [
-                'search' => new QueryParameter(filter: new FreeTextQueryFilter(new OrFilter(new PartialSearchFilter())), properties: ['title']),
-                'order[:property]' => new QueryParameter(filter: new SortFilter(), properties: ['title', 'createdAt']),
-            ],
-        )]
-    answer:
-      lines:
-        - 13
-      explanation: "`mercure: true` on `#[ApiResource]` makes the API publish each change to the Mercure hub. Every
-        browser that loaded the resource receives it; the module stages it behind a \"content is outdated\"
-        notice, and the reader's Update click applies it."
-    sources:
-      - kind: docs
-        page: /api/components/annotations/publishable
-        anchor: interaction-with-mercure
-        sectionHash: sha256:2117062c85a6c4a1
-        title: Publishable › Interaction with Mercure
-      - kind: docs
-        page: /api/dynamic-pages
-        anchor: creating-a-pagedata-entity
-        sectionHash: sha256:8275c57ccec98222
-        title: Page Data & Nested Pages › Creating a PageData Entity
-        block: 0
-        blockHash: sha256:940c6b8c2f2937f2
-    generator:
-      name: pick-the-line
-      ref: mercure-flag
-  - id: gen.target.mercure-flag.16
-    version: 1
-    status: live
-    level: intermediate
-    area: api
-    tags:
-      - real-time
-    type: pick-the-line
-    family: target:mercure-flag
-    prompt: An editor changes this resource, and visitors who have the page open are told the content is outdated,
-      without reloading. Which line makes that happen?
-    why: If published changes never reach visitors who already have the page open, check the resource's
-      `#[ApiResource]` for this.
-    code:
-      lang: php
-      text: |-
-        #[Silverback\Publishable]
-        #[ORM\Entity]
-        #[ApiResource(mercure: true, order: ['createdAt' => 'DESC'])]
-        class BlogArticleData extends AbstractPageData
-        {
-            use PublishableTrait;
-
-            #[ORM\Column(type: 'text', nullable: true)]
-            public ?string $headline = null;
-        }
-    answer:
-      lines:
-        - 3
-      explanation: "`mercure: true` on `#[ApiResource]` makes the API publish each change to the Mercure hub. Every
-        browser that loaded the resource receives it; the module stages it behind a \"content is outdated\"
-        notice, and the reader's Update click applies it."
-    sources:
-      - kind: docs
-        page: /api/components/annotations/publishable
-        anchor: interaction-with-mercure
-        sectionHash: sha256:2117062c85a6c4a1
-        title: Publishable › Interaction with Mercure
-      - kind: docs
-        page: /api/dynamic-pages
-        anchor: combining-with-publishable
-        sectionHash: sha256:45b87d15d859f3e2
-        title: Page Data & Nested Pages › Combining with Publishable
-        block: 0
-        blockHash: sha256:7340fce6dc1c4d73
-    generator:
-      name: pick-the-line
-      ref: mercure-flag
-  - id: gen.target.mercure-flag.17
-    version: 1
-    status: live
-    level: intermediate
-    area: api
-    tags:
-      - real-time
-    type: pick-the-line
-    family: target:mercure-flag
-    prompt: An editor changes this resource, and visitors who have the page open are told the content is outdated,
-      without reloading. Which line makes that happen?
-    why: If published changes never reach visitors who already have the page open, check the resource's
-      `#[ApiResource]` for this.
-    code:
-      lang: php
-      text: |-
-        use Silverback\ApiComponentsBundle\Mercure\MercureAuthorization;
-
-        #[ApiResource(
-            mercure: true,
-            extraProperties: [
-                MercureAuthorization::PRIVATE_UPDATES_SECURITY_EXTRA_PROPERTY => "is_granted('ROLE_SALES')",
-            ],
-        )]
-        class Order
-    answer:
-      lines:
-        - 4
-      explanation: "`mercure: true` on `#[ApiResource]` makes the API publish each change to the Mercure hub. Every
-        browser that loaded the resource receives it; the module stages it behind a \"content is outdated\"
-        notice, and the reader's Update click applies it."
-    sources:
-      - kind: docs
-        page: /api/components/annotations/publishable
-        anchor: interaction-with-mercure
-        sectionHash: sha256:2117062c85a6c4a1
-        title: Publishable › Interaction with Mercure
-      - kind: docs
-        page: /api/real-time
-        anchor: private-updates-of-your-own-resources
-        sectionHash: sha256:89baff1a9b206a3f
-        title: Real-Time Updates (Mercure) › Private updates of your own resources
-        block: 0
-        blockHash: sha256:af37fdc590cae89f
     generator:
       name: pick-the-line
       ref: mercure-flag
@@ -2022,57 +793,6 @@ questions:
     generator:
       name: pick-the-line
       ref: publish-validation-group
-  - id: gen.target.allowed-components.1
-    version: 3
-    status: live
-    level: beginner
-    area: nuxt-module
-    tags:
-      - components
-    type: pick-the-line
-    family: target:allowed-components
-    prompt: An editor opens the add dialog of this component group (a named list of components, such as `main`),
-      and some component types aren't offered. Which line causes that?
-    why: When an editor asks why a component type is missing from one component group, check this prop before the
-      component's registration.
-    code:
-      lang: vue
-      text: |-
-        <!-- app/app/cwa/layouts/primary.vue -->
-        <template>
-          <div>
-            <header>
-              <CwaComponentGroup
-                reference="navigation"
-                :location="$cwa.resources.layoutIri.value"
-                :allowed-components="[CwaComponentNames.NavigationLink]"
-              />
-            </header>
-            <slot />
-            <footer>...</footer>
-          </div>
-        </template>
-    answer:
-      lines:
-        - 8
-      explanation: The `allowed-components` prop restricts the component types an editor can add to the group, by
-        component name.
-    sources:
-      - kind: docs
-        page: /nuxt-module/cwa-components/cwa-component-group
-        anchor: allowed-components
-        sectionHash: sha256:0c96dad8ec2e948f
-        title: <CwaComponentGroup /> › Allowed Components
-      - kind: docs
-        page: /core-concepts/layouts-and-pages
-        anchor: componentgroups-in-layouts
-        sectionHash: sha256:b111d5044c5c0739
-        title: Layouts & Pages › ComponentGroups in Layouts
-        block: 0
-        blockHash: sha256:7478601c33abbb39
-    generator:
-      name: pick-the-line
-      ref: allowed-components
   - id: gen.target.allowed-components.4
     version: 1
     status: live
@@ -2194,49 +914,6 @@ questions:
         title: <CwaComponentGroup /> › Limiting UIs and Styles
         block: 0
         blockHash: sha256:f0e8507d3a3d7054
-    generator:
-      name: pick-the-line
-      ref: allowed-components
-  - id: gen.target.allowed-components.6
-    version: 1
-    status: live
-    level: beginner
-    area: nuxt-module
-    tags:
-      - components
-    type: pick-the-line
-    family: target:allowed-components
-    prompt: An editor opens the add dialog of this component group (a named list of components, such as `main`),
-      and some component types aren't offered. Which line causes that?
-    why: When an editor asks why a component type is missing from one component group, check this prop before the
-      component's registration.
-    code:
-      lang: vue
-      text: |-
-        <CwaComponentGroup
-          reference="headerButton"
-          :location="$cwa.resources.layoutIri.value"
-          :allowed-components="[CwaComponentNames.HeaderButton]"
-          :max-components="1"
-        />
-    answer:
-      lines:
-        - 4
-      explanation: The `allowed-components` prop restricts the component types an editor can add to the group, by
-        component name.
-    sources:
-      - kind: docs
-        page: /nuxt-module/cwa-components/cwa-component-group
-        anchor: allowed-components
-        sectionHash: sha256:0c96dad8ec2e948f
-        title: <CwaComponentGroup /> › Allowed Components
-      - kind: docs
-        page: /nuxt-module/cwa-components/cwa-component-group
-        anchor: limiting-the-number-of-components
-        sectionHash: sha256:58774c19e084b7d8
-        title: <CwaComponentGroup /> › Limiting the Number of Components
-        block: 0
-        blockHash: sha256:f975d83a1dd787cc
     generator:
       name: pick-the-line
       ref: allowed-components
@@ -2390,6 +1067,1379 @@ questions:
     generator:
       name: pick-the-line
       ref: fixture-redirect
+  - id: gen.target.define-expose.1
+    version: 3
+    status: retired
+    retired:
+      reason: "stale-source: the source block is gone or no longer matches the catalogue entry"
+    level: beginner
+    area: nuxt-module
+    tags:
+      - components
+    family: target:define-expose
+    prompt: Without which line would clicking this component in edit mode do nothing?
+    why: If clicking a new component in edit mode does nothing, this missing line is the first thing to check.
+    sources:
+      - kind: docs
+        page: /nuxt-module/composables/component/use-cwa-component
+        anchor: return-values
+        sectionHash: sha256:a5a36a9138c28cf6
+        title: useCwaComponent › Return Values
+      - kind: docs
+        page: /core-concepts/components
+        anchor: _2-the-vue-component-the-display
+        sectionHash: sha256:ccc012efb4c22fd9
+        title: Components › 2. The Vue component (the display)
+        block: 0
+        blockHash: sha256:74ccd4241205c68f
+    generator:
+      name: pick-the-line
+      ref: define-expose
+    type: pick-the-line
+    code:
+      lang: vue
+      text: |-
+        <!-- app/app/cwa/components/Title/Title.vue -->
+        <template>
+          <h1>{{ resource?.data?.title || 'No Title' }}</h1>
+        </template>
+
+        <script setup lang="ts">
+        import type { IriProp } from '#cwa/composables/cwa-resource'
+        import { useCwaComponent, defineCwaConfig } from '#imports'
+
+        defineCwaConfig({
+          name: 'Title',
+          description: 'The main heading of a page',
+          icon: 'heading',
+        })
+
+        const props = defineProps<IriProp>()
+        const { resource, exposeMeta } = useCwaComponent(props)
+        defineExpose(exposeMeta)
+        </script>
+    answer:
+      lines:
+        - 18
+      explanation: "`defineExpose(exposeMeta)` hands the component's metadata to the admin manager. Without it, the
+        admin can't select the component."
+  - id: gen.target.define-expose.2
+    version: 3
+    status: retired
+    retired:
+      reason: "stale-source: the source block is gone or no longer matches the catalogue entry"
+    level: beginner
+    area: nuxt-module
+    tags:
+      - components
+    family: target:define-expose
+    prompt: Without which line would clicking this component in edit mode do nothing?
+    why: If clicking a new component in edit mode does nothing, this missing line is the first thing to check.
+    sources:
+      - kind: docs
+        page: /nuxt-module/composables/component/use-cwa-component
+        anchor: return-values
+        sectionHash: sha256:a5a36a9138c28cf6
+        title: useCwaComponent › Return Values
+      - kind: docs
+        page: /guides/your-first-component
+        anchor: the-vue-file
+        sectionHash: sha256:2193df9d18ebfd28
+        title: Your First Component › The Vue file
+        block: 1
+        blockHash: sha256:4c90d3669fe2bd37
+    generator:
+      name: pick-the-line
+      ref: define-expose
+    type: pick-the-line
+    code:
+      lang: vue
+      text: |-
+        <template>
+          <figure class="my-6 border-l-4 border-stone-400 pl-4">
+            <blockquote class="text-xl italic">
+              {{ resource?.data?.text || 'No quote yet' }}
+            </blockquote>
+            <figcaption
+              v-if="resource?.data?.author"
+              class="mt-2 text-sm"
+            >
+              — {{ resource.data.author }}
+            </figcaption>
+          </figure>
+        </template>
+
+        <script setup lang="ts">
+        import type { IriProp } from '#cwa/composables/cwa-resource'
+
+        defineCwaConfig({
+          name: 'Quote',
+          description: 'A pull quote with an optional author',
+          icon: 'quote',
+          group: 'Text',
+        })
+
+        const props = defineProps<IriProp>()
+        const { resource, exposeMeta } = useCwaComponent(props)
+        defineExpose(exposeMeta)
+        </script>
+    answer:
+      lines:
+        - 27
+      explanation: "`defineExpose(exposeMeta)` hands the component's metadata to the admin manager. Without it, the
+        admin can't select the component."
+  - id: gen.target.define-expose.7
+    version: 1
+    status: retired
+    retired:
+      reason: "stale-source: the source block is gone or no longer matches the catalogue entry"
+    level: beginner
+    area: nuxt-module
+    tags:
+      - components
+    family: target:define-expose
+    prompt: Without which line would clicking this component in edit mode do nothing?
+    why: If clicking a new component in edit mode does nothing, this missing line is the first thing to check.
+    sources:
+      - kind: docs
+        page: /nuxt-module/composables/component/use-cwa-component
+        anchor: return-values
+        sectionHash: sha256:a5a36a9138c28cf6
+        title: useCwaComponent › Return Values
+      - kind: docs
+        page: /guides/alternative-ui-variants
+        anchor: approach-1-styles
+        sectionHash: sha256:76f6ae1b870270ff
+        title: "Alternative UI Variants › Approach 1: Styles"
+        block: 0
+        blockHash: sha256:6a7fe78bad12e612
+    generator:
+      name: pick-the-line
+      ref: define-expose
+    type: pick-the-line
+    code:
+      lang: vue
+      text: |-
+        <script setup lang="ts">
+        import type { IriProp } from '#cwa/composables/cwa-resource'
+
+        defineCwaConfig({
+          name: 'Quote',
+          description: 'A pull quote with an optional author',
+          icon: 'quote',
+          group: 'Text',
+          styles: {
+            boxed: { label: 'Boxed', classes: 'rounded bg-stone-100 py-4' },
+            centred: { label: 'Centred', classes: 'text-center' },
+          },
+        })
+
+        const props = defineProps<IriProp>()
+        const { resource, exposeMeta } = useCwaComponent(props)
+        defineExpose(exposeMeta)
+        </script>
+    answer:
+      lines:
+        - 17
+      explanation: "`defineExpose(exposeMeta)` hands the component's metadata to the admin manager. Without it, the
+        admin can't select the component."
+  - id: gen.target.define-expose.5
+    version: 3
+    status: retired
+    retired:
+      reason: "stale-source: the source block is gone or no longer matches the catalogue entry"
+    level: beginner
+    area: nuxt-module
+    tags:
+      - components
+    family: target:define-expose
+    prompt: Without which line would clicking this component in edit mode do nothing?
+    why: If clicking a new component in edit mode does nothing, this missing line is the first thing to check.
+    sources:
+      - kind: docs
+        page: /nuxt-module/composables/component/use-cwa-component
+        anchor: return-values
+        sectionHash: sha256:a5a36a9138c28cf6
+        title: useCwaComponent › Return Values
+      - kind: docs
+        page: /guides/alternative-ui-variants
+        anchor: the-ui-file
+        sectionHash: sha256:3ccdcbd518123273
+        title: Alternative UI Variants › The ui/ file
+        block: 0
+        blockHash: sha256:9b9e5dc1b03a93a9
+    generator:
+      name: pick-the-line
+      ref: define-expose
+    type: pick-the-line
+    code:
+      lang: vue
+      text: |-
+        <template>
+          <div class="my-6 rounded-lg bg-stone-900 p-8 text-white">
+            <span aria-hidden="true" class="block text-6xl leading-none">“</span>
+            <p class="text-2xl">
+              {{ resource?.data?.text || 'No quote yet' }}
+            </p>
+            <p v-if="resource?.data?.author" class="mt-4 text-sm uppercase tracking-wide">
+              {{ resource.data.author }}
+            </p>
+          </div>
+        </template>
+
+        <script setup lang="ts">
+        import type { IriProp } from '#cwa/composables/cwa-resource'
+
+        defineCwaConfig({
+          name: 'Card',
+        })
+
+        const props = defineProps<IriProp>()
+        const { resource, exposeMeta } = useCwaComponent(props)
+        defineExpose(exposeMeta)
+        </script>
+    answer:
+      lines:
+        - 22
+      explanation: "`defineExpose(exposeMeta)` hands the component's metadata to the admin manager. Without it, the
+        admin can't select the component."
+  - id: gen.target.define-expose.10
+    version: 1
+    status: retired
+    retired:
+      reason: "stale-source: the source block is gone or no longer matches the catalogue entry"
+    level: beginner
+    area: nuxt-module
+    tags:
+      - components
+    family: target:define-expose
+    prompt: Without which line would clicking this component in edit mode do nothing?
+    why: If clicking a new component in edit mode does nothing, this missing line is the first thing to check.
+    sources:
+      - kind: docs
+        page: /nuxt-module/composables/component/use-cwa-component
+        anchor: return-values
+        sectionHash: sha256:a5a36a9138c28cf6
+        title: useCwaComponent › Return Values
+      - kind: docs
+        page: /nuxt-module/building-your-ui/creating-components
+        anchor: binding-a-field
+        sectionHash: sha256:57aae5b3c0aa13e2
+        title: Component Files › Binding a Field
+        block: 0
+        blockHash: sha256:a85fab5b7382b74e
+    generator:
+      name: pick-the-line
+      ref: define-expose
+    type: pick-the-line
+    code:
+      lang: vue
+      text: |-
+        <script setup lang="ts">
+        import { useCwaResourceManagerTab, useCwaResourceModel } from '#imports'
+
+        const { exposeMeta, iri } = useCwaResourceManagerTab({ name: 'Settings' })
+        const perPage = useCwaResourceModel<number>(iri, 'perPage', { debounceTime: 0 })
+
+        defineExpose(exposeMeta)
+        </script>
+
+        <template>
+            <CwaUiManagerTab>
+                <CwaUiSelect field="resourceIri" label="Data category" :options="categoryOptions" />
+                <CwaUiNumber :model="perPage" label="Items per page" :min="1" noun="item" />
+            </CwaUiManagerTab>
+        </template>
+    answer:
+      lines:
+        - 7
+      explanation: "`defineExpose(exposeMeta)` hands the component's metadata to the admin manager. Without it, the
+        admin can't select the component."
+  - id: gen.target.define-expose.11
+    version: 1
+    status: retired
+    retired:
+      reason: "stale-source: the source block is gone or no longer matches the catalogue entry"
+    level: beginner
+    area: nuxt-module
+    tags:
+      - components
+    family: target:define-expose
+    prompt: Without which line would clicking this component in edit mode do nothing?
+    why: If clicking a new component in edit mode does nothing, this missing line is the first thing to check.
+    sources:
+      - kind: docs
+        page: /nuxt-module/composables/component/use-cwa-component
+        anchor: return-values
+        sectionHash: sha256:a5a36a9138c28cf6
+        title: useCwaComponent › Return Values
+      - kind: docs
+        page: /nuxt-module/building-your-ui/creating-components
+        anchor: part-3-editing-on-the-page
+        sectionHash: sha256:7730cb8edb68e0ef
+        title: "Component Files › Part 3: Editing on the Page"
+        block: 0
+        blockHash: sha256:014ee6e4c176d5a9
+    generator:
+      name: pick-the-line
+      ref: define-expose
+    type: pick-the-line
+    code:
+      lang: vue
+      text: |-
+        <!-- app/app/cwa/components/Title/Title.vue -->
+        <template>
+            <h1>
+                <LazyCwaUiInlineEdit
+                    v-if="$cwa.admin.isEditing"
+                    :model="title"
+                    label="Title"
+                    placeholder="Add a title"
+                />
+                <template v-else>
+                    {{ resource?.data?.title }}
+                </template>
+            </h1>
+        </template>
+
+        <script setup lang="ts">
+        import { toRef } from 'vue'
+        import type { IriProp } from '#cwa/composables/cwa-resource'
+        import { useCwaComponent, useCwaResourceModel } from '#imports'
+
+        const props = defineProps<IriProp>()
+        const { resource, exposeMeta, $cwa } = useCwaComponent(props)
+        const title = useCwaResourceModel<string>(toRef(props, 'iri'), 'title')
+        defineExpose(exposeMeta)
+        </script>
+    answer:
+      lines:
+        - 24
+      explanation: "`defineExpose(exposeMeta)` hands the component's metadata to the admin manager. Without it, the
+        admin can't select the component."
+  - id: gen.target.define-expose.13
+    version: 1
+    status: retired
+    retired:
+      reason: "stale-source: the source block is gone or no longer matches the catalogue entry"
+    level: beginner
+    area: nuxt-module
+    tags:
+      - components
+    family: target:define-expose
+    prompt: Without which line would clicking this component in edit mode do nothing?
+    why: If clicking a new component in edit mode does nothing, this missing line is the first thing to check.
+    sources:
+      - kind: docs
+        page: /nuxt-module/composables/component/use-cwa-component
+        anchor: return-values
+        sectionHash: sha256:a5a36a9138c28cf6
+        title: useCwaComponent › Return Values
+      - kind: docs
+        page: /nuxt-module/composables/component/use-cwa-component
+        anchor: style-variants
+        sectionHash: sha256:56a62308d341ff56
+        title: useCwaComponent › Style Variants
+        block: 0
+        blockHash: sha256:32a4a378e9685916
+    generator:
+      name: pick-the-line
+      ref: define-expose
+    type: pick-the-line
+    code:
+      lang: vue
+      text: |-
+        <script setup lang="ts">
+        defineCwaConfig({
+          styles: {
+            filled: { label: 'Filled', classes: 'bg-blue-600 text-white px-6 py-2 rounded-md' },
+            outlined: { label: 'Outlined', classes: 'border border-blue-600 text-blue-600 px-6 py-2' },
+          },
+        })
+
+        const props = defineProps<IriProp>()
+        const { resource, exposeMeta, styleKeys } = useCwaComponent(props)
+        defineExpose(exposeMeta)
+
+        const filled = computed(() => styleKeys.value.includes('filled'))
+        </script>
+    answer:
+      lines:
+        - 11
+      explanation: "`defineExpose(exposeMeta)` hands the component's metadata to the admin manager. Without it, the
+        admin can't select the component."
+  - id: gen.target.define-expose.14
+    version: 1
+    status: retired
+    retired:
+      reason: "stale-source: the source block is gone or no longer matches the catalogue entry"
+    level: beginner
+    area: nuxt-module
+    tags:
+      - components
+    family: target:define-expose
+    prompt: Without which line would clicking this component in edit mode do nothing?
+    why: If clicking a new component in edit mode does nothing, this missing line is the first thing to check.
+    sources:
+      - kind: docs
+        page: /nuxt-module/composables/component/use-cwa-component
+        anchor: return-values
+        sectionHash: sha256:a5a36a9138c28cf6
+        title: useCwaComponent › Return Values
+      - kind: docs
+        page: /nuxt-module/composables/component/use-cwa-resource
+        anchor: example
+        sectionHash: sha256:f59b883479e646d0
+        title: useCwaResource › Example
+        block: 0
+        blockHash: sha256:3bb2bba47ba7d6a3
+    generator:
+      name: pick-the-line
+      ref: define-expose
+    type: pick-the-line
+    code:
+      lang: vue
+      text: |-
+        <template>
+          <h1>{{ resource?.data?.title }}</h1>
+        </template>
+
+        <script setup lang="ts">
+        import { toRef } from 'vue'
+        import type { IriProp } from '#cwa/composables/cwa-resource'
+        import { useCwaResource } from '#imports'
+
+        const props = defineProps<IriProp>()
+        const { getResource, exposeMeta } = useCwaResource(toRef(props, 'iri'))
+        const resource = getResource()
+        defineExpose(exposeMeta)
+        </script>
+    answer:
+      lines:
+        - 13
+      explanation: "`defineExpose(exposeMeta)` hands the component's metadata to the admin manager. Without it, the
+        admin can't select the component."
+  - id: gen.target.define-expose.15
+    version: 1
+    status: retired
+    retired:
+      reason: "stale-source: the source block is gone or no longer matches the catalogue entry"
+    level: beginner
+    area: nuxt-module
+    tags:
+      - components
+    family: target:define-expose
+    prompt: Without which line would clicking this component in edit mode do nothing?
+    why: If clicking a new component in edit mode does nothing, this missing line is the first thing to check.
+    sources:
+      - kind: docs
+        page: /nuxt-module/composables/component/use-cwa-component
+        anchor: return-values
+        sectionHash: sha256:a5a36a9138c28cf6
+        title: useCwaComponent › Return Values
+      - kind: docs
+        page: /nuxt-module/composables/component/use-cwa-resource
+        anchor: ui-variant-files
+        sectionHash: sha256:548012b4f6a9e9e2
+        title: useCwaResource › UI Variant Files
+        block: 0
+        blockHash: sha256:cc2a9e3829afedac
+    generator:
+      name: pick-the-line
+      ref: define-expose
+    type: pick-the-line
+    code:
+      lang: vue
+      text: |-
+        <!-- app/app/cwa/components/HtmlContent/ui/AltHtmlContent.vue -->
+        <script setup lang="ts">
+        defineCwaConfig({
+          name: 'Alternative',
+        })
+
+        const props = defineProps<IriProp>()
+        const { getResource, exposeMeta, styleKeys } = useCwaResource(toRef(props, 'iri'))
+        defineExpose(exposeMeta)
+        </script>
+    answer:
+      lines:
+        - 9
+      explanation: "`defineExpose(exposeMeta)` hands the component's metadata to the admin manager. Without it, the
+        admin can't select the component."
+  - id: gen.target.mercure-flag.3
+    version: 3
+    status: retired
+    retired:
+      reason: "stale-source: the source block is gone or no longer matches the catalogue entry"
+    level: intermediate
+    area: api
+    tags:
+      - real-time
+    family: target:mercure-flag
+    prompt: An editor changes this resource, and visitors who have the page open are told the content is outdated,
+      without reloading. Which line makes that happen?
+    why: If published changes never reach visitors who already have the page open, check the resource's
+      `#[ApiResource]` for this.
+    sources:
+      - kind: docs
+        page: /api/components/annotations/publishable
+        anchor: interaction-with-mercure
+        sectionHash: sha256:2117062c85a6c4a1
+        title: Publishable › Interaction with Mercure
+      - kind: docs
+        page: /core-concepts/draft-and-publish
+        anchor: the-php-side
+        sectionHash: sha256:211687be683a3bec
+        title: Draft & Publish Workflow › The PHP Side
+        block: 0
+        blockHash: sha256:742d418cba68d146
+    generator:
+      name: pick-the-line
+      ref: mercure-flag
+    type: pick-the-line
+    code:
+      lang: php
+      text: |-
+        #[Silverback\Publishable]
+        #[ApiResource(mercure: true)]
+        #[ORM\Entity]
+        class Title extends AbstractComponent
+        {
+            use PublishableTrait;
+
+            #[Assert\NotBlank(groups: ['Title:published'])]
+            #[ORM\Column(type: 'text', nullable: true)]
+            public ?string $title = null;
+        }
+    answer:
+      lines:
+        - 2
+      explanation: "`mercure: true` on `#[ApiResource]` makes the API publish each change to the Mercure hub. Every
+        browser that loaded the resource receives it; the module stages it behind a \"content is outdated\"
+        notice, and the reader's Update click applies it."
+  - id: gen.target.mercure-flag.4
+    version: 3
+    status: retired
+    retired:
+      reason: "stale-source: the source block is gone or no longer matches the catalogue entry"
+    level: intermediate
+    area: api
+    tags:
+      - real-time
+    family: target:mercure-flag
+    prompt: An editor changes this resource, and visitors who have the page open are told the content is outdated,
+      without reloading. Which line makes that happen?
+    why: If published changes never reach visitors who already have the page open, check the resource's
+      `#[ApiResource]` for this.
+    sources:
+      - kind: docs
+        page: /api/components/annotations/publishable
+        anchor: interaction-with-mercure
+        sectionHash: sha256:2117062c85a6c4a1
+        title: Publishable › Interaction with Mercure
+      - kind: docs
+        page: /guides/your-first-component
+        anchor: the-api-entity
+        sectionHash: sha256:a50c17ac1cd7afd9
+        title: Your First Component › The API entity
+        block: 1
+        blockHash: sha256:e1ea68436e541e9c
+    generator:
+      name: pick-the-line
+      ref: mercure-flag
+    type: pick-the-line
+    code:
+      lang: php
+      text: |-
+        <?php
+
+        namespace App\Entity\Component;
+
+        use ApiPlatform\Metadata\ApiResource;
+        use Doctrine\ORM\Mapping as ORM;
+        use Silverback\ApiComponentsBundle\Annotation as Silverback;
+        use Silverback\ApiComponentsBundle\Entity\Core\AbstractComponent;
+        use Silverback\ApiComponentsBundle\Entity\Utility\PublishableTrait;
+        use Symfony\Component\Validator\Constraints as Assert;
+
+        #[Silverback\Publishable]
+        #[ApiResource(mercure: true)]
+        #[ORM\Entity]
+        class Quote extends AbstractComponent
+        {
+            use PublishableTrait;
+
+            #[Assert\NotBlank(groups: ['Quote:published'])]
+            #[ORM\Column(type: 'text', nullable: true)]
+            public ?string $text = null;
+
+            #[Assert\Length(max: 255)]
+            #[ORM\Column(nullable: true)]
+            public ?string $author = null;
+        }
+    answer:
+      lines:
+        - 13
+      explanation: "`mercure: true` on `#[ApiResource]` makes the API publish each change to the Mercure hub. Every
+        browser that loaded the resource receives it; the module stages it behind a \"content is outdated\"
+        notice, and the reader's Update click applies it."
+  - id: gen.target.mercure-flag.6
+    version: 3
+    status: retired
+    retired:
+      reason: "stale-source: the source block is gone or no longer matches the catalogue entry"
+    level: intermediate
+    area: api
+    tags:
+      - real-time
+    family: target:mercure-flag
+    prompt: An editor changes this resource, and visitors who have the page open are told the content is outdated,
+      without reloading. Which line makes that happen?
+    why: If published changes never reach visitors who already have the page open, check the resource's
+      `#[ApiResource]` for this.
+    sources:
+      - kind: docs
+        page: /api/components/annotations/publishable
+        anchor: interaction-with-mercure
+        sectionHash: sha256:2117062c85a6c4a1
+        title: Publishable › Interaction with Mercure
+      - kind: docs
+        page: /api/components/creating-components
+        anchor: step-1-create-the-entity
+        sectionHash: sha256:fd6680f4797a3457
+        title: "Creating Components › Step 1: Create the Entity"
+        block: 0
+        blockHash: sha256:8eee9ab76bc59a52
+    generator:
+      name: pick-the-line
+      ref: mercure-flag
+    type: pick-the-line
+    code:
+      lang: php
+      text: |-
+        // src/Entity/Component/Title.php
+        namespace App\Entity\Component;
+
+        use ApiPlatform\Metadata\ApiResource;
+        use Doctrine\ORM\Mapping as ORM;
+        use Silverback\ApiComponentsBundle\Entity\Core\AbstractComponent;
+        use Symfony\Component\Validator\Constraints as Assert;
+
+        #[ORM\Entity]
+        #[ApiResource(mercure: true)]
+        class Title extends AbstractComponent
+        {
+            #[ORM\Column(type: 'text', nullable: true)]
+            #[Assert\NotBlank]
+            public ?string $title = null;
+        }
+    answer:
+      lines:
+        - 10
+      explanation: "`mercure: true` on `#[ApiResource]` makes the API publish each change to the Mercure hub. Every
+        browser that loaded the resource receives it; the module stages it behind a \"content is outdated\"
+        notice, and the reader's Update click applies it."
+  - id: gen.target.mercure-flag.7
+    version: 1
+    status: retired
+    retired:
+      reason: "stale-source: the source block is gone or no longer matches the catalogue entry"
+    level: intermediate
+    area: api
+    tags:
+      - real-time
+    family: target:mercure-flag
+    prompt: An editor changes this resource, and visitors who have the page open are told the content is outdated,
+      without reloading. Which line makes that happen?
+    why: If published changes never reach visitors who already have the page open, check the resource's
+      `#[ApiResource]` for this.
+    sources:
+      - kind: docs
+        page: /api/components/annotations/publishable
+        anchor: interaction-with-mercure
+        sectionHash: sha256:2117062c85a6c4a1
+        title: Publishable › Interaction with Mercure
+      - kind: docs
+        page: /api/components/creating-components
+        anchor: a-complete-example
+        sectionHash: sha256:a7d66fe3ad78d78e
+        title: Creating Components › A Complete Example
+        block: 0
+        blockHash: sha256:dac33d6b7f3af303
+    generator:
+      name: pick-the-line
+      ref: mercure-flag
+    type: pick-the-line
+    code:
+      lang: php
+      text: |-
+        namespace App\Entity\Component;
+
+        use ApiPlatform\Metadata\ApiResource;
+        use Doctrine\ORM\Mapping as ORM;
+        use Silverback\ApiComponentsBundle\Annotation as Silverback;
+        use Silverback\ApiComponentsBundle\Entity\Core\AbstractComponent;
+        use Silverback\ApiComponentsBundle\Entity\Utility\PublishableTrait;
+        use Silverback\ApiComponentsBundle\Entity\Utility\TimestampedTrait;
+        use Symfony\Component\Validator\Constraints as Assert;
+
+        #[Silverback\Publishable]
+        #[Silverback\Timestamped]
+        #[ORM\Entity]
+        #[ApiResource(mercure: true)]
+        class Title extends AbstractComponent
+        {
+            use PublishableTrait;
+            use TimestampedTrait;
+
+            #[ORM\Column(type: 'text', nullable: true)]
+            #[Assert\NotBlank(groups: ['Title:published'])]
+            public ?string $title = null;
+        }
+    answer:
+      lines:
+        - 14
+      explanation: "`mercure: true` on `#[ApiResource]` makes the API publish each change to the Mercure hub. Every
+        browser that loaded the resource receives it; the module stages it behind a \"content is outdated\"
+        notice, and the reader's Update click applies it."
+  - id: gen.target.mercure-flag.8
+    version: 1
+    status: retired
+    retired:
+      reason: "stale-source: the source block is gone or no longer matches the catalogue entry"
+    level: intermediate
+    area: api
+    tags:
+      - real-time
+    family: target:mercure-flag
+    prompt: An editor changes this resource, and visitors who have the page open are told the content is outdated,
+      without reloading. Which line makes that happen?
+    why: If published changes never reach visitors who already have the page open, check the resource's
+      `#[ApiResource]` for this.
+    sources:
+      - kind: docs
+        page: /api/components/annotations/publishable
+        anchor: interaction-with-mercure
+        sectionHash: sha256:2117062c85a6c4a1
+        title: Publishable › Interaction with Mercure
+      - kind: docs
+        page: /api/components/creating-components
+        anchor: restricting-where-a-component-can-be-placed
+        sectionHash: sha256:757aefa68d792dc7
+        title: Creating Components › Restricting Where a Component Can Be Placed
+        block: 0
+        blockHash: sha256:8df0bbfc27f1d527
+    generator:
+      name: pick-the-line
+      ref: mercure-flag
+    type: pick-the-line
+    code:
+      lang: php
+      text: |-
+        #[Silverback\ExplicitAllowOnly]
+        #[ORM\Entity]
+        #[ApiResource(mercure: true)]
+        class SectionDivider extends AbstractComponent
+        {
+        }
+    answer:
+      lines:
+        - 3
+      explanation: "`mercure: true` on `#[ApiResource]` makes the API publish each change to the Mercure hub. Every
+        browser that loaded the resource receives it; the module stages it behind a \"content is outdated\"
+        notice, and the reader's Update click applies it."
+  - id: gen.target.mercure-flag.9
+    version: 1
+    status: retired
+    retired:
+      reason: "stale-source: the source block is gone or no longer matches the catalogue entry"
+    level: intermediate
+    area: api
+    tags:
+      - real-time
+    family: target:mercure-flag
+    prompt: An editor changes this resource, and visitors who have the page open are told the content is outdated,
+      without reloading. Which line makes that happen?
+    why: If published changes never reach visitors who already have the page open, check the resource's
+      `#[ApiResource]` for this.
+    sources:
+      - kind: docs
+        page: /api/components/annotations/publishable
+        anchor: interaction-with-mercure
+        sectionHash: sha256:2117062c85a6c4a1
+        title: Publishable › Interaction with Mercure
+      - kind: docs
+        page: /api/components/annotations/publishable
+        anchor: setup
+        sectionHash: sha256:cc78810d885ff507
+        title: Publishable › Setup
+        block: 0
+        blockHash: sha256:e870b49dcab6e994
+    generator:
+      name: pick-the-line
+      ref: mercure-flag
+    type: pick-the-line
+    code:
+      lang: php
+      text: |-
+        use Silverback\ApiComponentsBundle\Annotation as Silverback;
+        use Silverback\ApiComponentsBundle\Entity\Core\AbstractComponent;
+        use Silverback\ApiComponentsBundle\Entity\Utility\PublishableTrait;
+
+        #[Silverback\Publishable]
+        #[ORM\Entity]
+        #[ApiResource(mercure: true)]
+        class Title extends AbstractComponent
+        {
+            use PublishableTrait;
+
+            #[ORM\Column(type: 'text', nullable: true)]
+            public ?string $title = null;
+        }
+    answer:
+      lines:
+        - 7
+      explanation: "`mercure: true` on `#[ApiResource]` makes the API publish each change to the Mercure hub. Every
+        browser that loaded the resource receives it; the module stages it behind a \"content is outdated\"
+        notice, and the reader's Update click applies it."
+  - id: gen.target.mercure-flag.10
+    version: 1
+    status: retired
+    retired:
+      reason: "stale-source: the source block is gone or no longer matches the catalogue entry"
+    level: intermediate
+    area: api
+    tags:
+      - real-time
+    family: target:mercure-flag
+    prompt: An editor changes this resource, and visitors who have the page open are told the content is outdated,
+      without reloading. Which line makes that happen?
+    why: If published changes never reach visitors who already have the page open, check the resource's
+      `#[ApiResource]` for this.
+    sources:
+      - kind: docs
+        page: /api/components/annotations/publishable
+        anchor: interaction-with-mercure
+        sectionHash: sha256:2117062c85a6c4a1
+        title: Publishable › Interaction with Mercure
+      - kind: docs
+        page: /api/components/annotations/uploadable
+        anchor: add-to-your-entity
+        sectionHash: sha256:f089ede96e7b9064
+        title: Uploadable › Add to Your Entity
+        block: 0
+        blockHash: sha256:7377f4bad917c4a1
+    generator:
+      name: pick-the-line
+      ref: mercure-flag
+    type: pick-the-line
+    code:
+      lang: php
+      text: |-
+        use ApiPlatform\Metadata\ApiResource;
+        use Doctrine\ORM\Mapping as ORM;
+        use Silverback\ApiComponentsBundle\Annotation as Silverback;
+        use Silverback\ApiComponentsBundle\Entity\Core\AbstractComponent;
+        use Silverback\ApiComponentsBundle\Entity\Utility\PublishableTrait;
+        use Silverback\ApiComponentsBundle\Entity\Utility\UploadableTrait;
+        use Symfony\Component\HttpFoundation\File\File;
+        use Symfony\Component\Validator\Constraints as Assert;
+
+        #[Silverback\Publishable]
+        #[Silverback\Uploadable]
+        #[ORM\Entity]
+        #[ApiResource(mercure: true)]
+        class Image extends AbstractComponent
+        {
+            use PublishableTrait;
+            use UploadableTrait;
+
+            #[Silverback\UploadableField(adapter: 'local', urlGenerator: 'public', imagineFilters: ['thumbnail'])]
+            #[Assert\File(maxSize: '5M')]
+            public ?File $file = null;
+        }
+    answer:
+      lines:
+        - 13
+      explanation: "`mercure: true` on `#[ApiResource]` makes the API publish each change to the Mercure hub. Every
+        browser that loaded the resource receives it; the module stages it behind a \"content is outdated\"
+        notice, and the reader's Update click applies it."
+  - id: gen.target.mercure-flag.11
+    version: 1
+    status: retired
+    retired:
+      reason: "stale-source: the source block is gone or no longer matches the catalogue entry"
+    level: intermediate
+    area: api
+    tags:
+      - real-time
+    family: target:mercure-flag
+    prompt: An editor changes this resource, and visitors who have the page open are told the content is outdated,
+      without reloading. Which line makes that happen?
+    why: If published changes never reach visitors who already have the page open, check the resource's
+      `#[ApiResource]` for this.
+    sources:
+      - kind: docs
+        page: /api/components/annotations/publishable
+        anchor: interaction-with-mercure
+        sectionHash: sha256:2117062c85a6c4a1
+        title: Publishable › Interaction with Mercure
+      - kind: docs
+        page: /api/components/annotations/uploadable
+        anchor: multiple-files-on-one-resource
+        sectionHash: sha256:d67b034d41796b25
+        title: Uploadable › Multiple Files on One Resource
+        block: 0
+        blockHash: sha256:957a7233c762e01a
+    generator:
+      name: pick-the-line
+      ref: mercure-flag
+    type: pick-the-line
+    code:
+      lang: php
+      text: |-
+        use ApiPlatform\Metadata\ApiResource;
+        use Doctrine\ORM\Mapping as ORM;
+        use Silverback\ApiComponentsBundle\Annotation as Silverback;
+        use Silverback\ApiComponentsBundle\Entity\Core\AbstractComponent;
+        use Symfony\Component\HttpFoundation\File\File;
+        use Symfony\Component\Validator\Constraints as Assert;
+
+        #[Silverback\Uploadable]
+        #[ORM\Entity]
+        #[ApiResource(mercure: true)]
+        class MediaBlock extends AbstractComponent
+        {
+            #[Silverback\UploadableField(adapter: 'local', property: 'posterFilename', imagineFilters: ['hero'])]
+            #[Assert\File(maxSize: '5M')]
+            public ?File $poster = null;
+
+            #[Silverback\UploadableField(adapter: 'local', property: 'thumbnailFilename', imagineFilters: ['thumbnail'])]
+            #[Assert\File(maxSize: '2M')]
+            public ?File $thumbnail = null;
+
+            // Storage columns — auto-mapped by the bundle; no #[ORM\Column] needed
+            public ?string $posterFilename = null;
+            public ?string $thumbnailFilename = null;
+        }
+    answer:
+      lines:
+        - 10
+      explanation: "`mercure: true` on `#[ApiResource]` makes the API publish each change to the Mercure hub. Every
+        browser that loaded the resource receives it; the module stages it behind a \"content is outdated\"
+        notice, and the reader's Update click applies it."
+  - id: gen.target.mercure-flag.12
+    version: 1
+    status: retired
+    retired:
+      reason: "stale-source: the source block is gone or no longer matches the catalogue entry"
+    level: intermediate
+    area: api
+    tags:
+      - real-time
+    family: target:mercure-flag
+    prompt: An editor changes this resource, and visitors who have the page open are told the content is outdated,
+      without reloading. Which line makes that happen?
+    why: If published changes never reach visitors who already have the page open, check the resource's
+      `#[ApiResource]` for this.
+    sources:
+      - kind: docs
+        page: /api/components/annotations/publishable
+        anchor: interaction-with-mercure
+        sectionHash: sha256:2117062c85a6c4a1
+        title: Publishable › Interaction with Mercure
+      - kind: docs
+        page: /api/components/annotations/uploadable
+        anchor: requiring-a-file-on-publish
+        sectionHash: sha256:58bdcf06a7811714
+        title: Uploadable › Requiring a File on Publish
+        block: 0
+        blockHash: sha256:f86d0e879dfd9ab0
+    generator:
+      name: pick-the-line
+      ref: mercure-flag
+    type: pick-the-line
+    code:
+      lang: php
+      text: |-
+        #[Silverback\Publishable]
+        #[Silverback\Uploadable]
+        #[ORM\Entity]
+        #[ApiResource(mercure: true)]
+        class Banner extends AbstractComponent
+        {
+            use PublishableTrait;
+            use UploadableTrait;
+
+            #[Silverback\UploadableField(adapter: 'local', requiredOnPublish: true)]
+            #[Assert\File(maxSize: '5M', mimeTypes: ['image/*'])]
+            public ?File $file = null;
+        }
+    answer:
+      lines:
+        - 4
+      explanation: "`mercure: true` on `#[ApiResource]` makes the API publish each change to the Mercure hub. Every
+        browser that loaded the resource receives it; the module stages it behind a \"content is outdated\"
+        notice, and the reader's Update click applies it."
+  - id: gen.target.mercure-flag.13
+    version: 1
+    status: retired
+    retired:
+      reason: "stale-source: the source block is gone or no longer matches the catalogue entry"
+    level: intermediate
+    area: api
+    tags:
+      - real-time
+    family: target:mercure-flag
+    prompt: An editor changes this resource, and visitors who have the page open are told the content is outdated,
+      without reloading. Which line makes that happen?
+    why: If published changes never reach visitors who already have the page open, check the resource's
+      `#[ApiResource]` for this.
+    sources:
+      - kind: docs
+        page: /api/components/annotations/publishable
+        anchor: interaction-with-mercure
+        sectionHash: sha256:2117062c85a6c4a1
+        title: Publishable › Interaction with Mercure
+      - kind: docs
+        page: /api/components/annotations/timestamped
+        anchor: setup
+        sectionHash: sha256:e06928786aea8287
+        title: Timestamped › Setup
+        block: 0
+        blockHash: sha256:c4a0888ea90b3b71
+    generator:
+      name: pick-the-line
+      ref: mercure-flag
+    type: pick-the-line
+    code:
+      lang: php
+      text: |-
+        use Silverback\ApiComponentsBundle\Annotation as Silverback;
+        use Silverback\ApiComponentsBundle\Entity\Core\AbstractComponent;
+        use Silverback\ApiComponentsBundle\Entity\Utility\TimestampedTrait;
+
+        #[Silverback\Timestamped]
+        #[ORM\Entity]
+        #[ApiResource(mercure: true)]
+        class Article extends AbstractComponent
+        {
+            use TimestampedTrait;
+        }
+    answer:
+      lines:
+        - 7
+      explanation: "`mercure: true` on `#[ApiResource]` makes the API publish each change to the Mercure hub. Every
+        browser that loaded the resource receives it; the module stages it behind a \"content is outdated\"
+        notice, and the reader's Update click applies it."
+  - id: gen.target.mercure-flag.14
+    version: 1
+    status: retired
+    retired:
+      reason: "stale-source: the source block is gone or no longer matches the catalogue entry"
+    level: intermediate
+    area: api
+    tags:
+      - real-time
+    family: target:mercure-flag
+    prompt: An editor changes this resource, and visitors who have the page open are told the content is outdated,
+      without reloading. Which line makes that happen?
+    why: If published changes never reach visitors who already have the page open, check the resource's
+      `#[ApiResource]` for this.
+    sources:
+      - kind: docs
+        page: /api/components/annotations/publishable
+        anchor: interaction-with-mercure
+        sectionHash: sha256:2117062c85a6c4a1
+        title: Publishable › Interaction with Mercure
+      - kind: docs
+        page: /api/components/annotations/timestamped
+        anchor: combining-with-publishable
+        sectionHash: sha256:d5822f46c6a6ba56
+        title: Timestamped › Combining with Publishable
+        block: 0
+        blockHash: sha256:835aece08e295c42
+    generator:
+      name: pick-the-line
+      ref: mercure-flag
+    type: pick-the-line
+    code:
+      lang: php
+      text: |-
+        #[Silverback\Publishable]
+        #[Silverback\Timestamped]
+        #[ORM\Entity]
+        #[ApiResource(mercure: true)]
+        class Article extends AbstractComponent
+        {
+            use PublishableTrait;
+            use TimestampedTrait;
+
+            public ?string $headline = null;
+        }
+    answer:
+      lines:
+        - 4
+      explanation: "`mercure: true` on `#[ApiResource]` makes the API publish each change to the Mercure hub. Every
+        browser that loaded the resource receives it; the module stages it behind a \"content is outdated\"
+        notice, and the reader's Update click applies it."
+  - id: gen.target.mercure-flag.15
+    version: 1
+    status: retired
+    retired:
+      reason: "stale-source: the source block is gone or no longer matches the catalogue entry"
+    level: intermediate
+    area: api
+    tags:
+      - real-time
+    family: target:mercure-flag
+    prompt: An editor changes this resource, and visitors who have the page open are told the content is outdated,
+      without reloading. Which line makes that happen?
+    why: If published changes never reach visitors who already have the page open, check the resource's
+      `#[ApiResource]` for this.
+    sources:
+      - kind: docs
+        page: /api/components/annotations/publishable
+        anchor: interaction-with-mercure
+        sectionHash: sha256:2117062c85a6c4a1
+        title: Publishable › Interaction with Mercure
+      - kind: docs
+        page: /api/dynamic-pages
+        anchor: creating-a-pagedata-entity
+        sectionHash: sha256:8275c57ccec98222
+        title: Page Data & Nested Pages › Creating a PageData Entity
+        block: 0
+        blockHash: sha256:940c6b8c2f2937f2
+    generator:
+      name: pick-the-line
+      ref: mercure-flag
+    type: pick-the-line
+    code:
+      lang: php
+      text: |-
+        use ApiPlatform\Doctrine\Orm\Filter\FreeTextQueryFilter;
+        use ApiPlatform\Doctrine\Orm\Filter\OrFilter;
+        use ApiPlatform\Doctrine\Orm\Filter\PartialSearchFilter;
+        use ApiPlatform\Doctrine\Orm\Filter\SortFilter;
+        use ApiPlatform\Metadata\ApiResource;
+        use ApiPlatform\Metadata\QueryParameter;
+        use Doctrine\ORM\Mapping as ORM;
+        use Silverback\ApiComponentsBundle\Annotation as Silverback;
+        use Silverback\ApiComponentsBundle\Entity\Core\AbstractPageData;
+
+        #[ORM\Entity]
+        #[ApiResource(
+            mercure: true,
+            order: ['createdAt' => 'DESC'],
+            paginationItemsPerPage: 12,
+            parameters: [
+                'search' => new QueryParameter(filter: new FreeTextQueryFilter(new OrFilter(new PartialSearchFilter())), properties: ['title']),
+                'order[:property]' => new QueryParameter(filter: new SortFilter(), properties: ['title', 'createdAt']),
+            ],
+        )]
+    answer:
+      lines:
+        - 13
+      explanation: "`mercure: true` on `#[ApiResource]` makes the API publish each change to the Mercure hub. Every
+        browser that loaded the resource receives it; the module stages it behind a \"content is outdated\"
+        notice, and the reader's Update click applies it."
+  - id: gen.target.mercure-flag.16
+    version: 1
+    status: retired
+    retired:
+      reason: "stale-source: the source block is gone or no longer matches the catalogue entry"
+    level: intermediate
+    area: api
+    tags:
+      - real-time
+    family: target:mercure-flag
+    prompt: An editor changes this resource, and visitors who have the page open are told the content is outdated,
+      without reloading. Which line makes that happen?
+    why: If published changes never reach visitors who already have the page open, check the resource's
+      `#[ApiResource]` for this.
+    sources:
+      - kind: docs
+        page: /api/components/annotations/publishable
+        anchor: interaction-with-mercure
+        sectionHash: sha256:2117062c85a6c4a1
+        title: Publishable › Interaction with Mercure
+      - kind: docs
+        page: /api/dynamic-pages
+        anchor: combining-with-publishable
+        sectionHash: sha256:45b87d15d859f3e2
+        title: Page Data & Nested Pages › Combining with Publishable
+        block: 0
+        blockHash: sha256:7340fce6dc1c4d73
+    generator:
+      name: pick-the-line
+      ref: mercure-flag
+    type: pick-the-line
+    code:
+      lang: php
+      text: |-
+        #[Silverback\Publishable]
+        #[ORM\Entity]
+        #[ApiResource(mercure: true, order: ['createdAt' => 'DESC'])]
+        class BlogArticleData extends AbstractPageData
+        {
+            use PublishableTrait;
+
+            #[ORM\Column(type: 'text', nullable: true)]
+            public ?string $headline = null;
+        }
+    answer:
+      lines:
+        - 3
+      explanation: "`mercure: true` on `#[ApiResource]` makes the API publish each change to the Mercure hub. Every
+        browser that loaded the resource receives it; the module stages it behind a \"content is outdated\"
+        notice, and the reader's Update click applies it."
+  - id: gen.target.mercure-flag.17
+    version: 1
+    status: retired
+    retired:
+      reason: "stale-source: the source block is gone or no longer matches the catalogue entry"
+    level: intermediate
+    area: api
+    tags:
+      - real-time
+    family: target:mercure-flag
+    prompt: An editor changes this resource, and visitors who have the page open are told the content is outdated,
+      without reloading. Which line makes that happen?
+    why: If published changes never reach visitors who already have the page open, check the resource's
+      `#[ApiResource]` for this.
+    sources:
+      - kind: docs
+        page: /api/components/annotations/publishable
+        anchor: interaction-with-mercure
+        sectionHash: sha256:2117062c85a6c4a1
+        title: Publishable › Interaction with Mercure
+      - kind: docs
+        page: /api/real-time
+        anchor: private-updates-of-your-own-resources
+        sectionHash: sha256:89baff1a9b206a3f
+        title: Real-Time Updates (Mercure) › Private updates of your own resources
+        block: 0
+        blockHash: sha256:af37fdc590cae89f
+    generator:
+      name: pick-the-line
+      ref: mercure-flag
+    type: pick-the-line
+    code:
+      lang: php
+      text: |-
+        use Silverback\ApiComponentsBundle\Mercure\MercureAuthorization;
+
+        #[ApiResource(
+            mercure: true,
+            extraProperties: [
+                MercureAuthorization::PRIVATE_UPDATES_SECURITY_EXTRA_PROPERTY => "is_granted('ROLE_SALES')",
+            ],
+        )]
+        class Order
+    answer:
+      lines:
+        - 4
+      explanation: "`mercure: true` on `#[ApiResource]` makes the API publish each change to the Mercure hub. Every
+        browser that loaded the resource receives it; the module stages it behind a \"content is outdated\"
+        notice, and the reader's Update click applies it."
+  - id: gen.target.allowed-components.1
+    version: 3
+    status: retired
+    retired:
+      reason: "stale-source: the source block is gone or no longer matches the catalogue entry"
+    level: beginner
+    area: nuxt-module
+    tags:
+      - components
+    family: target:allowed-components
+    prompt: An editor opens the add dialog of this component group (a named list of components, such as `main`),
+      and some component types aren't offered. Which line causes that?
+    why: When an editor asks why a component type is missing from one component group, check this prop before the
+      component's registration.
+    sources:
+      - kind: docs
+        page: /nuxt-module/cwa-components/cwa-component-group
+        anchor: allowed-components
+        sectionHash: sha256:0c96dad8ec2e948f
+        title: <CwaComponentGroup /> › Allowed Components
+      - kind: docs
+        page: /core-concepts/layouts-and-pages
+        anchor: componentgroups-in-layouts
+        sectionHash: sha256:b111d5044c5c0739
+        title: Layouts & Pages › ComponentGroups in Layouts
+        block: 0
+        blockHash: sha256:7478601c33abbb39
+    generator:
+      name: pick-the-line
+      ref: allowed-components
+    type: pick-the-line
+    code:
+      lang: vue
+      text: |-
+        <!-- app/app/cwa/layouts/primary.vue -->
+        <template>
+          <div>
+            <header>
+              <CwaComponentGroup
+                reference="navigation"
+                :location="$cwa.resources.layoutIri.value"
+                :allowed-components="[CwaComponentNames.NavigationLink]"
+              />
+            </header>
+            <slot />
+            <footer>...</footer>
+          </div>
+        </template>
+    answer:
+      lines:
+        - 8
+      explanation: The `allowed-components` prop restricts the component types an editor can add to the group, by
+        component name.
+  - id: gen.target.allowed-components.6
+    version: 1
+    status: retired
+    retired:
+      reason: "stale-source: the source block is gone or no longer matches the catalogue entry"
+    level: beginner
+    area: nuxt-module
+    tags:
+      - components
+    family: target:allowed-components
+    prompt: An editor opens the add dialog of this component group (a named list of components, such as `main`),
+      and some component types aren't offered. Which line causes that?
+    why: When an editor asks why a component type is missing from one component group, check this prop before the
+      component's registration.
+    sources:
+      - kind: docs
+        page: /nuxt-module/cwa-components/cwa-component-group
+        anchor: allowed-components
+        sectionHash: sha256:0c96dad8ec2e948f
+        title: <CwaComponentGroup /> › Allowed Components
+      - kind: docs
+        page: /nuxt-module/cwa-components/cwa-component-group
+        anchor: limiting-the-number-of-components
+        sectionHash: sha256:58774c19e084b7d8
+        title: <CwaComponentGroup /> › Limiting the Number of Components
+        block: 0
+        blockHash: sha256:f975d83a1dd787cc
+    generator:
+      name: pick-the-line
+      ref: allowed-components
+    type: pick-the-line
+    code:
+      lang: vue
+      text: |-
+        <CwaComponentGroup
+          reference="headerButton"
+          :location="$cwa.resources.layoutIri.value"
+          :allowed-components="[CwaComponentNames.HeaderButton]"
+          :max-components="1"
+        />
+    answer:
+      lines:
+        - 4
+      explanation: The `allowed-components` prop restricts the component types an editor can add to the group, by
+        component name.
   - id: gen.target.allowed-components.2
     version: 4
     status: retired

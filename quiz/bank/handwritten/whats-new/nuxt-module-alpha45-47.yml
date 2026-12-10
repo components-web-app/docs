@@ -39,7 +39,7 @@ questions:
     author: llm-draft
 
   - id: nuxt.admin.draft-dot
-    version: 1
+    version: 2
     status: live
     level: intermediate
     area: nuxt-module
@@ -47,15 +47,15 @@ questions:
     type: multiple-choice
     difficulty: 2
     prompt: >-
-      In edit mode, an admin sees a small orange dot on some of the page's components. What does the dot
-      mean?
+      An admin is alone on a page in edit mode: no other admin has it open. Some of the page's components
+      show a small orange dot. What does the dot mean?
     why: >-
       Editors can see at a glance which parts of the page visitors don't see yet, so nothing is left unpublished
       by mistake.
     since:
       - { repo: cwa-nuxt-module, version: 2.0.0-alpha.45 }
     options:
-      - { id: a, text: 'Another admin has that component selected right now' }
+      - { id: a, text: 'The component failed a check, so it can''t be published yet' }
       - { id: b, text: 'The component has a change still waiting to be saved' }
       - { id: c, text: 'The component''s group is full, so nothing can be added beside it' }
       - { id: d, text: 'The admin is seeing a draft, a version visitors don''t see' }
@@ -64,13 +64,14 @@ questions:
       explanation: >-
         The orange dot marks each component you're seeing as a draft. Hovering it says *Draft. Visitors don't see
         this version.*, or when it's scheduled to go live. The selected component has no dot, because the manager
-        panel already shows its status.
+        panel already shows its status. The dots in another admin's colour are different: they show where that
+        admin is.
     sources:
       - { kind: docs, page: /core-concepts/admin-panel, anchor: edit-mode, sectionHash: 'sha256:e810c1a45f363c92', title: 'The Admin Panel › Edit Mode' }
     author: llm-draft
 
   - id: nuxt.admin.editing-attribute
-    version: 1
+    version: 2
     status: live
     level: intermediate
     area: nuxt-module
@@ -86,7 +87,7 @@ questions:
     since:
       - { repo: cwa-nuxt-module, version: 2.0.0-alpha.45 }
     options:
-      - { id: a, text: 'Nothing is needed: edit mode hides fixed elements by itself' }
+      - { id: a, text: 'Add `.chat-widget:fixed { display: none; }`, a pseudo-class for edit mode' }
       - { id: b, text: 'Add `.cwa-editing .chat-widget { display: none; }` for the class on `<body>`' }
       - { id: c, text: 'Add `[data-cwa-editing] .chat-widget { display: none; }`' }
       - { id: d, text: 'Add `@media (cwa-editing) { .chat-widget { display: none; } }`' }
@@ -100,7 +101,7 @@ questions:
     author: llm-draft
 
   - id: nuxt.admin.page-field-parent
-    version: 1
+    version: 2
     status: live
     level: advanced
     area: nuxt-module
@@ -118,7 +119,7 @@ questions:
       - { repo: cwa-nuxt-module, version: 2.0.0-alpha.45 }
     options:
       - { id: a, text: 'The parent page''s, because its template holds the heading' }
-      - { id: b, text: 'None: a marked heading in a parent''s template is ignored' }
+      - { id: b, text: 'No settings: the click selects the component under the heading' }
       - { id: c, text: 'The layout''s, because the parent is shared like a layout' }
       - { id: d, text: 'The nested page''s, the page at the current URL' }
     answer:
@@ -132,7 +133,7 @@ questions:
     author: llm-draft
 
   - id: nuxt.auth.login-path-other-pages
-    version: 1
+    version: 2
     status: live
     level: advanced
     area: nuxt-module
@@ -140,9 +141,9 @@ questions:
     type: multiple-choice
     difficulty: 4
     prompt: >-
-      A site sets `cwa.auth.loginPath: '/sign-in'`, and also has its own Welsh login page at `/cy/sign-in`.
-      Someone already signed in opens `/cy/sign-in`. What does that page need so it sends them on, as
-      `/sign-in` does?
+      A site sets `cwa.auth.loginPath: '/sign-in'`. It also has a Welsh login page of its own at
+      `/cy/sign-in`. When someone who is already signed in opens `/sign-in`, they are sent on to where they
+      were going. What makes `/cy/sign-in` do the same?
     why: >-
       Without it, a signed-in person can land on a second login page and sign in again, instead of going to the
       page they asked for.
@@ -150,20 +151,24 @@ questions:
       - { repo: cwa-nuxt-module, version: 2.0.0-alpha.45 }
     options:
       - { id: a, text: '`loginPath` as a list, `[''/sign-in'', ''/cy/sign-in'']`' }
-      - { id: b, text: 'Nothing: any path ending in `sign-in` is handled the same way' }
-      - { id: c, text: 'The route rule `{ appMiddleware: { ''cwa-login'': true } }`' }
-      - { id: d, text: '`definePageMeta({ cwa: { disabled: true } })` on that page' }
+      - { id: b, text: '`definePageMeta({ middleware: ''cwa-auth'' })` on that page' }
+      - { id: c, text: 'A route rule for it with `appMiddleware: { ''cwa-login'': true }`' }
+      - { id: d, text: 'A `redirect` passed to `useCwaLogin()` on that page' }
     answer:
       correct: c
       explanation: >-
         `loginPath` is one path. If a site has more login pages, add the route rule
         `{ appMiddleware: { 'cwa-login': true } }` to each of the others.
+      optionNotes:
+        b: '`cwa-auth` sends signed-out people to the login page. It doesn''t send signed-in people on.'
+        d: 'The `cwa-login` middleware reads only the `?redirect=` query parameter, not a `redirect` given to `useCwaLogin()`.'
     sources:
       - { kind: docs, page: /nuxt-module/authentication, anchor: moving-the-login-page, sectionHash: 'sha256:ad4744fbb8a262e2', title: 'Front-End Authentication › Moving the Login Page' }
+      - { kind: docs, page: /nuxt-module/authentication, anchor: opening-the-login-page-while-signed-in, sectionHash: 'sha256:7307da8606680e54', title: 'Front-End Authentication › Opening the Login Page While Signed In' }
     author: llm-draft
 
   - id: nuxt.group.hide-component-search
-    version: 1
+    version: 2
     status: live
     level: intermediate
     area: nuxt-module
@@ -179,10 +184,10 @@ questions:
     since:
       - { repo: cwa-nuxt-module, version: 2.0.0-alpha.45 }
     options:
-      - { id: a, text: 'The group is saved with a flag that hides search for every site' }
+      - { id: a, text: 'The group is saved with a flag that hides search on the API' }
       - { id: b, text: 'This group''s add component dialog has no search field' }
       - { id: c, text: 'Its components are left out of the search in other groups'' dialogs' }
-      - { id: d, text: 'Typing a name in the group''s dialog does nothing any more' }
+      - { id: d, text: 'Typing a name in the group''s dialog stops jumping to it' }
     answer:
       correct: b
       explanation: >-

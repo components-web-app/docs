@@ -3,7 +3,7 @@
 
 questions:
   - id: api.cache.admin-route-private
-    version: 3
+    version: 4
     status: live
     family: http-cache-safety
     level: advanced
@@ -16,50 +16,62 @@ questions:
       When you check caching while signed in, these responses never hit the cache, so test as a signed-out
       visitor to see what the public gets.
     options:
-      - { id: a, text: 'Routes are never cached, whoever asks for them' }
+      - { id: a, text: 'Routes aren''t cached for anyone, signed in or not' }
       - { id: b, text: An admin's response can include drafts visitors mustn't get }
       - { id: c, text: 'The auth cookie expired, so the API refused to cache it' }
-      - { id: d, text: Admin requests bypass Souin and go straight to php }
+      - { id: d, text: 'Souin adds the header when a request carries a cookie' }
     answer:
       correct: b
       explanation: >-
-        The API picks the draft or published view from the auth cookie, not the URL. A signed-in user's
-        response for a route, manifest, position or publishable resource is marked `private, no-store`, so a
-        shared cache only ever holds the published view.
+        The API picks the draft or published view from who is signed in, not the URL. For any signed-in
+        caller (cookie or `Authorization` header), a response for a route, manifest, position, page, page data
+        or publishable resource is marked `private, no-store`, so a shared cache only ever holds the published
+        view.
       optionNotes:
         a: An anonymous visitor's route response is publicly cacheable.
+        d: >-
+          The bundle sets this header. The template's Souin does skip requests with the auth cookie, but it
+          doesn't change their headers: that's the second layer, for Souin only.
     sources:
-      - { kind: docs, page: /api/http-caching, anchor: http-cache-safety, sectionHash: 'sha256:cecb9f69584ad3be', title: 'HTTP Caching › HTTP Cache Safety' }
+      - { kind: docs, page: /api/http-caching, anchor: http-cache-safety, sectionHash: 'sha256:163b4dcebd43ab82', title: 'HTTP Caching › HTTP Cache Safety' }
     author: llm-draft
 
   - id: api.cache.vary-cookie
-    version: 2
+    version: 3
     status: live
     level: advanced
     area: api
-    tags: [http-caching]
+    tags: [http-caching, security]
     type: multiple-choice
     difficulty: 4
-    prompt: 'Why doesn''t the bundle send `Vary: Cookie` on responses that differ for signed-in users?'
+    prompt: >-
+      An admin and an anonymous visitor both `GET` the same route through the template's Souin cache. The
+      bundle sends no `Vary: Cookie`. What keeps the admin's draft view from being served to the visitor?
     why: >-
-      Adding `Vary: Cookie` yourself to be safe would cut the anonymous hit rate and send more requests to
-      php, and it would make nothing safer.
+      Adding `Vary: Cookie` yourself to be safe would split the anonymous cache and cut its hit rate, and it
+      would make nothing safer.
     options:
-      - { id: a, text: 'Souin ignores `Vary`, so the header would do nothing at all' }
-      - { id: b, text: Browsers drop cookies from cached responses anyway }
-      - { id: c, text: 'API Platform already sends `Vary: Authorization`' }
-      - { id: d, text: 'It would split the cache and cut the anonymous hit rate' }
+      - { id: a, text: 'Souin stores the admin''s response under a key that includes the cookie, then purges it at sign-out' }
+      - { id: b, text: 'The bundle marks the admin''s response `private, no-store`, and Souin skips signed-in requests' }
+      - { id: c, text: 'The module adds `?draft=1` to an admin''s requests, so the two never share a URL' }
+      - { id: d, text: 'Souin removes the cookie before the request reaches php, so php renders the published view' }
     answer:
-      correct: d
+      correct: b
       explanation: >-
-        Varying on the cookie would split the cache for anonymous visitors. It isn't needed either: the
-        responses that differ are marked non-cacheable outright, and the anonymous variant carries no cookie.
+        Two layers. The bundle marks a signed-in caller's response for a route, manifest, position or
+        publishable resource `private, no-store`, which protects any shared cache. The template's Caddyfile
+        adds a second: Souin's `@use_cache` skips any request with an `api_component` cookie or an
+        `Authorization` header, so it never stores or serves a signed-in response.
+      optionNotes:
+        a: The cookie is in Souin's key, but a signed-in request isn't cached at all, and nothing purges at sign-out.
+        c: Drafts and published views share one URL. The API picks the view from who is signed in.
+        d: The cookie reaches php, which reads it to sign the admin in. That's how the admin gets drafts.
     sources:
-      - { kind: docs, page: /api/http-caching, anchor: http-cache-safety, sectionHash: 'sha256:cecb9f69584ad3be', title: 'HTTP Caching › HTTP Cache Safety' }
+      - { kind: docs, page: /api/http-caching, anchor: http-cache-safety, sectionHash: 'sha256:163b4dcebd43ab82', title: 'HTTP Caching › HTTP Cache Safety' }
     author: llm-draft
 
   - id: api.cache.component-save-purge
-    version: 2
+    version: 3
     status: live
     family: manifest-purge
     level: advanced
@@ -74,41 +86,48 @@ questions:
       If a page's structure looks stale after an edit, check whether a group, position, page or route was
       written, because a component save alone never refreshes a manifest.
     options:
-      - { id: a, text: 'Every response tagged with the component''s IRI, and no manifest' }
-      - { id: b, text: 'The manifests of every page that shows the component, and nothing else' }
-      - { id: c, text: 'Every rendered page, through the `cwa-html` tag' }
-      - { id: d, text: 'Only the component''s own response, not the pages' }
+      - { id: a, text: 'Responses tagged with the component''s IRI or its class''s collection IRI, but no manifest' }
+      - { id: b, text: 'The manifests of the pages that show the component, but not the component itself' }
+      - { id: c, text: 'The rendered pages, through the shared `cwa-html` tag' }
+      - { id: d, text: 'The component''s own response, but none of the pages that use it' }
     answer:
       correct: a
       explanation: >-
-        The component's IRI is purged, so its response and every cached page tagged with it refresh. A manifest
-        only lists IRIs, and that IRI hasn't changed, so no manifest is purged.
+        The component's IRI is purged, so its response and every cached page tagged with it refresh. So is its
+        class's collection IRI, and any `Collection` component listing that class. A manifest only lists IRIs,
+        and that IRI hasn't changed, so no manifest is purged.
     sources:
       - { kind: docs, page: /api/http-caching, anchor: resource-manifests-are-tagged-per-page, sectionHash: 'sha256:c9b069e644d128b1', title: 'HTTP Caching › Resource Manifests Are Tagged per Page' }
+      - { kind: docs, page: /api/http-caching, anchor: cache-tags-and-purging, sectionHash: 'sha256:e2b111d893ba0b0f', title: 'HTTP Caching › Cache Tags and Purging' }
     author: llm-draft
 
   - id: api.cache.scheduled-publish
-    version: 2
+    version: 3
     status: live
     level: advanced
     area: api
     tags: [http-caching, draft-and-publish]
     type: multiple-choice
     difficulty: 4
-    prompt: A component is scheduled to publish at 09:00, and nothing writes to the database at 09:00. How do shared caches stop serving the old version after that time?
+    prompt: >-
+      A component is scheduled to publish at 09:00, and nothing writes to the database at 09:00. Its anonymous
+      response is cached with a long `s-maxage`. How does a shared cache stop serving that response's old
+      version after 09:00?
     why: >-
       It's why a long cache lifetime is safe with scheduled content: you don't need a short `s-maxage` or a
       job of your own to make a scheduled publish show on time.
     options:
-      - { id: a, text: A scheduled job purges the component at that moment }
-      - { id: b, text: Mercure tells Souin to drop the component then }
-      - { id: c, text: The API sends `Expires` and caps `s-maxage` at that time }
-      - { id: d, text: Souin checks every cached response again each minute }
+      - { id: a, text: 'A scheduled job runs `purge-http-cache` at 09:00' }
+      - { id: b, text: 'Mercure sends Souin a `PURGE` for the component at 09:00' }
+      - { id: c, text: 'The API sends `Expires` and lowers `s-maxage` to the time left' }
+      - { id: d, text: 'Souin sends php a conditional `GET` each minute to recheck' }
     answer:
       correct: c
       explanation: >-
-        A component with a future `publishedAt` sends `Expires` set to that date, and the bundle lowers
-        `s-maxage` and `max-age` to the time left. The cached copy expires on time with no purge.
+        An item response for a component with a future `publishedAt` sends `Expires` set to that date. On an
+        anonymous, successful response that already has `s-maxage` or `max-age`, the bundle lowers them to the
+        time left, because a shared cache gives `s-maxage` priority over `Expires`. The cached copy expires on
+        time with no purge. A collection response gets no `Expires`.
     sources:
       - { kind: docs, page: /api/http-caching, anchor: scheduled-publication-and-cache-lifetime, sectionHash: 'sha256:04204dca9b6bc8c8', title: 'HTTP Caching › Scheduled Publication and Cache Lifetime' }
     author: llm-draft
@@ -141,7 +160,7 @@ questions:
     author: llm-draft
 
   - id: api.security.unplaced-component
-    version: 2
+    version: 3
     status: live
     level: advanced
     area: api
@@ -153,10 +172,10 @@ questions:
       A component you create ahead of time and haven't placed yet, such as an embargoed announcement, can be
       read by anyone who is sent its IRI.
     options:
-      - { id: a, text: Only users who pass `routable_security` }
+      - { id: a, text: 'Users who pass `routable_security`, and no one else' }
       - { id: b, text: Anyone who knows its IRI }
-      - { id: c, text: 'Nobody, until it is placed' }
-      - { id: d, text: Any signed-in user }
+      - { id: c, text: 'The user who created it, until it is placed' }
+      - { id: d, text: Signed-in users of every role }
     answer:
       correct: b
       explanation: >-
@@ -167,22 +186,24 @@ questions:
     author: llm-draft
 
   - id: api.security.unrouted-parent
-    version: 2
+    version: 3
     status: live
     level: advanced
     area: api
     tags: [security, routes]
     type: multiple-choice
     difficulty: 4
-    prompt: A parent page has no route. Its child page has a live route. Can an anonymous visitor read the parent page by its IRI?
+    prompt: >-
+      `routable_security` is left at its default, so it's on. A parent page has no route, and its child page has
+      a live route. Can an anonymous visitor read the parent page by its IRI?
     why: >-
       Leaving a page without a route doesn't hide it: once any child page has a live route, the parent and the
       components on it are public.
     options:
-      - { id: a, text: 'No: a page without a route is always private' }
-      - { id: b, text: 'Only if the parent itself is flagged as public without a route' }
+      - { id: a, text: 'No: a page without its own route is readable by editors alone' }
+      - { id: b, text: 'Yes, but only if the parent is flagged public without a route' }
       - { id: c, text: 'Yes: the child''s live route makes its ancestors readable' }
-      - { id: d, text: 'Only when `routable_security` is `null`' }
+      - { id: d, text: 'No, unless `routable_security` is set to `null`' }
     answer:
       correct: c
       explanation: >-
@@ -287,7 +308,7 @@ questions:
     author: llm-draft
 
   - id: api.real-time.protocol-version
-    version: 2
+    version: 3
     status: live
     level: advanced
     area: api
@@ -296,8 +317,8 @@ questions:
     difficulty: 3
     prompt: Which line makes the bundle talk to the hub with the Mercure 1.0 protocol, whichever mercure-bundle version is installed?
     why: >-
-      Leave it out and the config works on mercure-bundle 0.6, but on 0.5, which the bundle also accepts,
-      sign-in and `/me` fail when the bundle builds the Mercure cookie.
+      Leave it out and the config works on mercure-bundle 0.6 and 0.7, but on 0.5, which the bundle also
+      accepts, sign-in and `/me` fail when the bundle builds the Mercure cookie.
     code:
       lang: yaml
       text: |-
@@ -318,22 +339,24 @@ questions:
     answer:
       lines: [6]
       explanation: >-
-        mercure-bundle 0.5 defaults to the 0.x protocol and 0.6 to 1.0, so setting `protocol_version: '1.0'`
+        mercure-bundle 0.5 defaults to the 0.x protocol, and 0.6 and 0.7 to 1.0, so setting `protocol_version: '1.0'`
         keeps the config independent of the bundle's version. 1.0 tokens then need the `iss`, `sub` and
         `client_id` claims.
     sources:
-      - { kind: docs, page: /api/real-time, anchor: mercureyaml, sectionHash: 'sha256:7fed7db4790ddace', title: 'Real-Time Updates (Mercure) › mercure.yaml', block: 0, blockHash: 'sha256:46bd4d8c83cac316' }
+      - { kind: docs, page: /api/real-time, anchor: mercureyaml, sectionHash: 'sha256:cbc208b623377341', title: 'Real-Time Updates (Mercure) › mercure.yaml', block: 0, blockHash: 'sha256:46bd4d8c83cac316' }
     author: llm-draft
 
   - id: api.real-time.cookie-name
-    version: 2
+    version: 3
     status: live
     level: advanced
     area: api
     tags: [real-time, auth]
     type: pick-the-line
     difficulty: 5
-    prompt: On mercure-bundle 0.6, admins get no private Mercure updates in development unless one line of this config is set. Which line?
+    prompt: >-
+      With mercure-bundle 0.6 or 0.7, admins get live draft updates in production, but none in the `dev`
+      environment. Which line of this config, once added, fixes that?
     why: >-
       If admins get no live draft updates in development while production works, a mismatched cookie name is
       the likely cause.
@@ -353,11 +376,11 @@ questions:
     answer:
       lines: [7]
       explanation: >-
-        On 0.6, a hub with no `cookie_name` names the subscriber cookie `mercure_access_token` while
+        On 0.6 and 0.7, a hub with no `cookie_name` names the subscriber cookie `mercure_access_token` while
         `kernel.debug` is on, and a hub expecting `__Secure-mercure_access_token` doesn't read it. Pin the name.
     sources:
-      - { kind: docs, page: /api/real-time, anchor: mercureyaml, sectionHash: 'sha256:7fed7db4790ddace', title: 'Real-Time Updates (Mercure) › mercure.yaml', block: 0, blockHash: 'sha256:46bd4d8c83cac316' }
-      - { kind: docs, page: /api/real-time, anchor: the-subscriber-cookie, sectionHash: 'sha256:8154183febe8be48', title: 'Real-Time Updates (Mercure) › The Subscriber Cookie' }
+      - { kind: docs, page: /api/real-time, anchor: mercureyaml, sectionHash: 'sha256:cbc208b623377341', title: 'Real-Time Updates (Mercure) › mercure.yaml', block: 0, blockHash: 'sha256:46bd4d8c83cac316' }
+      - { kind: docs, page: /api/real-time, anchor: the-subscriber-cookie, sectionHash: 'sha256:326149a3969b702c', title: 'Real-Time Updates (Mercure) › The Subscriber Cookie' }
     author: llm-draft
 
   - id: api.cache.personalised-classes
@@ -390,7 +413,7 @@ questions:
         bundle's own classes are always in the list, so you only add yours, and publishable resources are
         matched without being listed.
     sources:
-      - { kind: docs, page: /api/http-caching, anchor: http-cache-safety, sectionHash: 'sha256:cecb9f69584ad3be', title: 'HTTP Caching › HTTP Cache Safety' }
+      - { kind: docs, page: /api/http-caching, anchor: http-cache-safety, sectionHash: 'sha256:163b4dcebd43ab82', title: 'HTTP Caching › HTTP Cache Safety' }
     author: llm-draft
 
   - id: api.fixtures.link-iri-page-data
@@ -424,4 +447,481 @@ questions:
     sources:
       - { kind: docs, page: /api/data-fixtures/writing-a-scaffold, anchor: linking-routes-and-iris, sectionHash: 'sha256:c35f778b8e21b119', title: 'Writing a Scaffold › Linking Routes and IRIs' }
       - { kind: docs, page: /api/data-fixtures/writing-a-scaffold, anchor: references-route-names-and-paths, sectionHash: 'sha256:03d81e735ac1b09c', title: 'Writing a Scaffold › References, Route Names and Paths' }
+    author: llm-draft
+
+  - id: api.routes.live-at-inheritance
+    version: 2
+    status: live
+    level: advanced
+    area: api
+    tags: [routes]
+    type: multiple-choice
+    difficulty: 4
+    prompt: A parent route's `liveAt` (go-live date) is 1 November, still in the future. Its child route's own `liveAt` has already passed. When does the child route go live?
+    why: >-
+      If a page you set live still 404s for visitors, look at its parent routes: one that is scheduled or not
+      live holds it back.
+    options:
+      - { id: a, text: 'Now, from its own date' }
+      - { id: b, text: 'On 1 November, with its parent' }
+      - { id: c, text: Only once its own date is changed }
+      - { id: d, text: When an editor publishes the parent }
+    answer:
+      correct: b
+      explanation: >-
+        The effective date is the latest of the route's own `liveAt` and those of its routed ancestors, so a
+        scheduled parent holds back its whole subtree.
+    sources:
+      - { kind: docs, page: /api/routes, anchor: inheritance, sectionHash: 'sha256:b28ad3bd609d710b', title: 'Routes › Inheritance' }
+    author: llm-draft
+
+  - id: api.privacy.backups-keep-deleted-users
+    version: 1
+    status: live
+    level: advanced
+    area: api
+    tags: [privacy, security]
+    type: multiple-choice
+    difficulty: 3
+    prompt: >-
+      A former customer asks to be forgotten, and a user admin runs `user:forget` for them. Which copy of
+      their data does CWA leave for whoever runs the site to deal with?
+    why: >-
+      Your privacy notice and your backup retention must cover what CWA can't reach, or a forgotten person
+      comes back the day a backup is restored.
+    options:
+      - { id: a, text: 'Their username on the security audit log entries about them' }
+      - { id: b, text: 'Their sessions, which are kept until they expire' }
+      - { id: c, text: 'Their account in database backups taken before the forget' }
+      - { id: d, text: 'Their username on the change history entries they made' }
+    answer:
+      correct: c
+      explanation: >-
+        Forgetting deletes the account and its sessions, and replaces their names in the audit log and the
+        change history with a pseudonym. Database backups keep deleted users until each backup is deleted, as do
+        logs and the mail provider's records: those are left to whoever runs the site.
+    sources:
+      - { kind: docs, page: /deployment/privacy-facts, anchor: retention-controls, sectionHash: 'sha256:251420a9348a1a1f', title: 'Privacy Facts › Retention Controls' }
+      - { kind: docs, page: /api/users/deleting-and-forgetting-users, anchor: what-forgetting-adds, sectionHash: 'sha256:1ec8def6aab3b280', title: 'Deleting and Forgetting Users › What Forgetting Adds' }
+    author: llm-draft
+
+  - id: api.privacy.change-history-over-limit
+    version: 1
+    status: live
+    level: advanced
+    area: api
+    tags: [privacy]
+    type: multiple-choice
+    difficulty: 4
+    prompt: >-
+      `change_history.max_entries` is `10000`, and the daily `purge-change-history` runs. The next morning the
+      change history still holds a little over 10,000 entries. Why?
+    why: >-
+      The extra entries are what lets an editor restore any published component, so don't treat the count as a
+      broken purge.
+    options:
+      - { id: a, text: 'The purge removes entries by age first and stops there' }
+      - { id: b, text: 'The latest publish of each component is kept, even over the limit' }
+      - { id: c, text: 'Entries from deleted users are kept until their pseudonym expires' }
+      - { id: d, text: 'Entries made during the purge are counted the next day' }
+    answer:
+      correct: b
+      explanation: >-
+        The command deletes entries older than `max_age_days`, then the oldest entries over `max_entries`, but
+        it always keeps the latest publish of each component. So the history can hold one entry more per
+        published component than the limit.
+    sources:
+      - { kind: docs, page: /api/console-commands, anchor: purge-change-history, sectionHash: 'sha256:b8e04a351973d59b', title: 'Console Commands › purge-change-history' }
+    author: llm-draft
+
+  - id: api.privacy.forget-whole-values
+    version: 1
+    status: live
+    level: advanced
+    area: api
+    tags: [privacy]
+    type: select-many
+    difficulty: 4
+    prompt: >-
+      Sam Smith's username is `sam.smith` and their email address is `sam@example.com`. A user admin forgets
+      Sam. Which of these values in change history snapshots (`before` and `after`) become `null`? Choose every
+      one.
+    why: >-
+      Forgetting removes whole values that name a person, not every mention, so free text that names someone
+      needs a person to review it.
+    options:
+      - { id: a, text: 'An author field whose value is `sam@example.com`' }
+      - { id: b, text: 'A credit whose value is `  SAM.SMITH ` with spaces around it' }
+      - { id: c, text: 'A caption: `Photos by Sam Smith, with thanks`' }
+      - { id: d, text: 'A link field holding Sam''s user IRI' }
+      - { id: e, text: 'A heading: `Contact sam@example.com for details`' }
+    answer:
+      correct: [a, b, d]
+      explanation: >-
+        A text value in `before`, `after` or `restoredFrom` that equals one of their names or their IRI,
+        trimmed and ignoring case, becomes `null`. Only whole values are matched, so a name inside a sentence
+        is left alone.
+      optionNotes:
+        c: The name is inside a sentence, so the value is left as it is.
+        e: The address is inside a sentence, so the value is left as it is.
+    sources:
+      - { kind: docs, page: /api/users/deleting-and-forgetting-users, anchor: what-forgetting-adds, sectionHash: 'sha256:1ec8def6aab3b280', title: 'Deleting and Forgetting Users › What Forgetting Adds' }
+    author: llm-draft
+
+  - id: api.privacy.pseudonym-secret
+    version: 1
+    status: live
+    level: advanced
+    area: api
+    tags: [privacy, on-call]
+    type: multiple-choice
+    difficulty: 4
+    prompt: >-
+      During an investigation you run `audit-log:pseudonym <id> --entries` for a user deleted last year. It
+      prints `Audit log entries: 0`, but you know they signed in often. The site rotated `APP_SECRET` in the
+      spring. Why does the command find nothing?
+    why: >-
+      Rotating the kernel secret cuts the link between old pseudonyms and ids, so plan rotations around any
+      investigation that needs them.
+    options:
+      - { id: a, text: 'It''s keyed with `APP_SECRET`, so older labels differ' }
+      - { id: b, text: 'Deleting a user removes their audit entries after 90 days' }
+      - { id: c, text: 'The command only counts entries where they were the target' }
+      - { id: d, text: 'Rotating `APP_SECRET` purges the audit log of deleted users' }
+    answer:
+      correct: a
+      explanation: >-
+        The pseudonym is `deleted-user-` and 16 hex characters of an HMAC-SHA256 of the user's id, keyed by
+        `APP_SECRET`. After a change, the command computes a different label from the one older entries carry.
+        The entries are still there, under the old label.
+    sources:
+      - { kind: docs, page: /api/users/deleting-and-forgetting-users, anchor: the-pseudonym, sectionHash: 'sha256:bada60ae09176bbb', title: 'Deleting and Forgetting Users › The Pseudonym' }
+    author: llm-draft
+
+  - id: api.real-time.live-topic-object
+    version: 1
+    status: live
+    level: advanced
+    area: api
+    tags: [real-time, security]
+    type: multiple-choice
+    difficulty: 4
+    prompt: >-
+      `MemberNotice` is an ordinary entity of your own with `mercure: ['private' => true]`. To send each notice
+      to its author, you set `mercure_live_topic_security` to `"is_granted('ROLE_USER') and object.author ==
+      user"`. Who receives its updates?
+    why: >-
+      The grant is worked out when the subscriber cookie is made, with no record to check, so a per-record rule
+      silently sends nothing; scope by role instead.
+    options:
+      - { id: a, text: 'Each notice''s author, as the expression says' }
+      - { id: b, text: 'Every signed-in user with `ROLE_USER`' }
+      - { id: c, text: 'Users with the draft permission, as for CWA content' }
+      - { id: d, text: 'Nobody: an expression that uses `object` grants no one' }
+    answer:
+      correct: d
+      explanation: >-
+        The live topic security is checked when the cookie is made, so there's no record to check against: an
+        expression that uses `object` or `subject`, or fails to evaluate, grants nobody. A class that isn't CWA
+        content has no draft grant to fall back on.
+    sources:
+      - { kind: docs, page: /api/real-time, anchor: private-updates-on-the-live-topic, sectionHash: 'sha256:574d55faeb4a14ff', title: 'Real-Time Updates (Mercure) › Private updates on the live topic' }
+    author: llm-draft
+
+  - id: api.real-time.secure-subscriptions-object
+    version: 1
+    status: live
+    level: advanced
+    area: api
+    tags: [real-time, security]
+    type: multiple-choice
+    difficulty: 5
+    prompt: >-
+      `mercure.secure_subscriptions` is on. A publishable component class has the security expression
+      `"is_granted('ROLE_CMS_EDITOR') and object.owner == user"`. Which signed-in users get its draft topics in
+      their subscriber cookie?
+    why: >-
+      Secure subscriptions narrow by role, never by record, so a per-record rule needs another way to keep one
+      user's drafts from another.
+    options:
+      - { id: a, text: 'Users granted the class''s drafts, whoever owns each component' }
+      - { id: b, text: 'Users granted the class''s drafts who own at least one component' }
+      - { id: c, text: 'No one, as the expression can''t be checked without a component' }
+      - { id: d, text: 'Every signed-in user, as the expression is skipped' }
+    answer:
+      correct: a
+      explanation: >-
+        `secure_subscriptions` checks each resource's own `security` when the cookie is issued. An expression
+        that references `object` can't be checked then, so the class's topics stay in the cookie of everyone
+        the draft grant allows. You can scope by role, not by record.
+      optionNotes:
+        d: The topics still need a grant first. `secure_subscriptions` only narrows the grants; it never adds one.
+    sources:
+      - { kind: docs, page: /api/real-time, anchor: secure-subscriptions, sectionHash: 'sha256:e5a73e72a3be5b8b', title: 'Real-Time Updates (Mercure) › Secure Subscriptions' }
+    author: llm-draft
+
+  - id: api.security.opt-out-without-security
+    version: 1
+    status: live
+    level: advanced
+    area: api
+    tags: [security, from-symfony]
+    type: multiple-choice
+    difficulty: 4
+    prompt: >-
+      In the template, a `Comment` component's `Patch` operation is opted out with `publishable_permission:
+      false` and given no `security` of its own. Who can now edit any comment?
+    why: >-
+      Opting out removes the bundle's check entirely, so an opt-out without its own expression opens the write
+      to whoever your firewall lets through.
+    options:
+      - { id: a, text: 'Users with the publish permission, as `publishable_permission` still applies' }
+      - { id: b, text: 'Every signed-in user, as `access_control` is the only check left' }
+      - { id: c, text: 'The comment''s author, through an `owner` check the bundle adds' }
+      - { id: d, text: 'Users with the draft permission, whose `PATCH` makes a draft' }
+    answer:
+      correct: b
+      explanation: >-
+        With `publishable_permission: false`, the operation's own `security` applies alone. With none, it's
+        open to anyone `access_control` lets through: in the template, every signed-in user. Always give an
+        opted-out operation a `security`.
+    sources:
+      - { kind: docs, page: /api/users/non-admin-users, anchor: opening-a-resource-to-signed-in-users, sectionHash: 'sha256:23948c34187b8f07', title: 'Sites with Non-Admin Users › Opening a Resource to Signed-In Users' }
+    author: llm-draft
+
+  - id: api.symfony.non-uuid-id
+    version: 1
+    status: live
+    level: advanced
+    area: api
+    tags: [from-symfony, on-call]
+    type: multiple-choice
+    difficulty: 4
+    prompt: >-
+      You decorate API Platform's item provider so `GET /_api/_/pages/home` finds a page by its `reference`.
+      The request is a `404`, and a breakpoint in your provider is never hit. What's the fix?
+    why: >-
+      A non-UUID id is refused before any provider runs, so a custom lookup looks broken until the class is
+      listed.
+    options:
+      - { id: a, text: 'List `Page` in `uuid_uri_variables.accept_any_identifier`' }
+      - { id: b, text: 'Give the `Get` operation `requirements: { id: ''.+'' }`' }
+      - { id: c, text: 'Register the provider with a higher priority than the bundle''s' }
+      - { id: d, text: 'Change the page''s `id` column type to a string' }
+    answer:
+      correct: a
+      explanation: >-
+        An item URL whose id isn't a valid UUID is a `404` before any state provider runs, except for `Route`,
+        `ComponentGroup` and `Form`. List the class, matched exactly, in `accept_any_identifier`, and the id
+        reaches your provider as the string from the URL.
+    sources:
+      - { kind: docs, page: /api/configuration, anchor: item-urls-whose-id-isnt-a-uuid, sectionHash: 'sha256:87ba3ff5d18e7c60', title: 'Configuration Reference › Item URLs Whose Id Isn''t a UUID' }
+    author: llm-draft
+
+  - id: api.real-time.async-routing
+    version: 1
+    status: live
+    level: advanced
+    area: api
+    tags: [real-time, from-symfony]
+    type: pick-the-line
+    difficulty: 3
+    prompt: >-
+      Mercure updates are sent through an async Messenger transport. Which line keeps each resource's public and
+      private updates together, in order?
+    why: >-
+      Routing only Symfony's `Update` leaves the bundle's own message out of the transport you chose.
+    code:
+      lang: yaml
+      text: |-
+        framework:
+            messenger:
+                routing:
+                    Symfony\Component\Mercure\Update: async
+                    Silverback\ApiComponentsBundle\Message\PublishMercureUpdatesMessage: async
+    answer:
+      lines: [5]
+      explanation: >-
+        The bundle sends a resource's public and private updates as one `PublishMercureUpdatesMessage`, so they
+        go out together and in order. Route it beside `Update`.
+    sources:
+      - { kind: docs, page: /api/real-time, anchor: public-and-admin-updates, sectionHash: 'sha256:ceb94c66dfa02726', title: 'Real-Time Updates (Mercure) › Public and Admin Updates', block: 0, blockHash: 'sha256:487ba68dda04aa58' }
+    author: llm-draft
+
+  - id: api.symfony.compile-time-options
+    version: 1
+    status: live
+    level: advanced
+    area: api
+    tags: [from-symfony]
+    type: select-many
+    difficulty: 4
+    prompt: >-
+      Which of these `silverback_api_components` settings make the container fail to compile? Choose every one.
+    why: >-
+      Some options shape the container itself, so an environment variable can't change them per deploy; you
+      find out at build time, not in production.
+    options:
+      - { id: a, text: '`realtime.enabled: ''%env(bool:REALTIME)%''`' }
+      - { id: b, text: '`refresh_token.ttl: ''604800''`' }
+      - { id: c, text: '`refresh_token.ttl: ''%env(int:TTL)%''`' }
+      - { id: d, text: '`user.email_links.default_origin: ''https://%env(HOST)%''`' }
+      - { id: e, text: '`mercure.hub_name: ''%env(HUB)%''`' }
+    answer:
+      correct: [a, b, e]
+      explanation: >-
+        `realtime.enabled` and `mercure.hub_name` are fixed when the container is compiled, so they refuse an
+        environment variable, with an error naming the option. `refresh_token.ttl` is an integer of at least 1,
+        so a quoted number is refused, while an `int:` variable is fine. A variable inside a longer string works
+        anywhere else.
+    sources:
+      - { kind: docs, page: /api/configuration, anchor: environment-variables-in-the-configuration, sectionHash: 'sha256:3aec65eeee3e1aef', title: 'Configuration Reference › Environment Variables in the Configuration' }
+    author: llm-draft
+
+  - id: api.concurrency.own-entity-lock
+    version: 1
+    status: live
+    level: advanced
+    area: api
+    tags: [from-symfony]
+    type: multiple-choice
+    difficulty: 4
+    prompt: >-
+      Your own `Booking` entity has an `#[ORM\Version]` property. Two API `PATCH` requests race, and the second
+      fails on Doctrine's `OptimisticLockException`. What does its client get?
+    why: >-
+      One conflict status across the API means one handler in the front end, and the body already has what
+      to show the user.
+    options:
+      - { id: a, text: 'A `409` Problem Details error, API Platform''s default' }
+      - { id: b, text: 'A `412`, with the current booking as the body' }
+      - { id: c, text: 'A `500`, as the bundle only maps its own entities' }
+      - { id: d, text: 'A `422`, with a violation on the version property' }
+    answer:
+      correct: b
+      explanation: >-
+        When any API write fails because Doctrine's version check found the row changed, the bundle answers
+        `412` with the current resource. Outside an API Platform write, such as in a console command, the
+        exception keeps API Platform's `409`.
+    sources:
+      - { kind: docs, page: /api/versions-and-conflicts, anchor: your-own-entities, sectionHash: 'sha256:9da491891fd0739a', title: 'Versions & Conflicts › Your own entities' }
+    author: llm-draft
+
+  - id: api.real-time.cookie-too-big
+    version: 1
+    status: live
+    level: advanced
+    area: api
+    tags: [real-time, on-call]
+    type: multiple-choice
+    difficulty: 4
+    prompt: >-
+      Admins sign in fine, but get no live drafts, presence or typing. The API log says `The Mercure subscriber
+      cookie is 5210 bytes, over the 4096 bytes browsers accept`. What's the fix?
+    why: >-
+      Turning Mercure on for every resource looks harmless until the cookie passes the browser limit and private
+      updates stop for everyone signed in.
+    options:
+      - { id: a, text: 'Raise `mercure.default_cookie_lifetime` so it''s reissued less' }
+      - { id: b, text: 'Turn off `mercure: true` on the API resources that don''t need it' }
+      - { id: c, text: 'Set the cookie''s `SameSite` to `none` so it''s sent cross-site' }
+      - { id: d, text: 'Turn on `secure_subscriptions` so the bundle splits the cookie' }
+    answer:
+      correct: b
+      explanation: >-
+        Browsers silently drop a cookie over 4096 bytes. It fits roughly 110 to 130 resources with
+        `mercure: true`, fewer with a long host name, so enable Mercure on fewer resources. A resource whose path
+        has more than one variable gets a pattern of its own, which takes more room.
+    sources:
+      - { kind: docs, page: /api/real-time, anchor: the-cookies-size-limit, sectionHash: 'sha256:4544123712538cea', title: 'Real-Time Updates (Mercure) › The cookie''s size limit' }
+    author: llm-draft
+
+  - id: api.cache.cli-purge-base-path
+    version: 1
+    status: live
+    level: advanced
+    area: api
+    tags: [http-caching, on-call]
+    type: multiple-choice
+    difficulty: 4
+    prompt: >-
+      The API is served from a sub-directory, `/api`, as its base path. Edits made in the admin refresh the
+      cache, but content written by a fixture load or a Messenger worker stays stale. What's missing?
+    why: >-
+      Tags are built from URLs, and the CLI has no request to read the base path from, so its purges miss
+      unless the router is told.
+    options:
+      - { id: a, text: '`framework.router.default_uri` set to a URL that includes `/api`' }
+      - { id: b, text: '`http_cache.purge_rendered_html_classes` listing the classes written' }
+      - { id: c, text: '`--append` on the fixture load, so it purges as it goes' }
+      - { id: d, text: 'An async transport for the bundle''s purge messages' }
+    answer:
+      correct: a
+      explanation: >-
+        Tags are IRIs from Symfony's router. A request's base path is only known over HTTP, so without
+        `default_uri` every write from the CLI purges unprefixed tags and misses the cache. A route import
+        prefix, such as the template's `/_api`, needs nothing.
+    sources:
+      - { kind: docs, page: /api/http-caching, anchor: cache-tags-and-purging, sectionHash: 'sha256:e2b111d893ba0b0f', title: 'HTTP Caching › Cache Tags and Purging' }
+    author: llm-draft
+
+  - id: api.symfony.unique-violation-status
+    version: 1
+    status: live
+    level: advanced
+    area: api
+    tags: [from-symfony, on-call]
+    type: multiple-choice
+    difficulty: 4
+    prompt: >-
+      The same `POST`, which breaks a database unique constraint, returns a `422` on one server and a `500` on
+      another. The bundle versions match. What most likely differs?
+    why: >-
+      A client that handles the `422` breaks against the other server, so pin one API Platform major across
+      your environments.
+    options:
+      - { id: a, text: 'API Platform 5 on the first server, 4.4 on the other' }
+      - { id: b, text: '`kernel.debug` is on for the server that returns the `500`' }
+      - { id: c, text: 'One server''s PostgreSQL is too old for the bundle''s CTE' }
+      - { id: d, text: 'The `422` server has `standard_put` turned off' }
+    answer:
+      correct: a
+      explanation: >-
+        API Platform 5 maps DBAL's `UniqueConstraintViolationException` to `422`; 4.4 has no default for it, so
+        it stays a `500`. Both are supported by the bundle. Map it yourself in `exception_to_status` if you need
+        the same answer on both.
+    sources:
+      - { kind: docs, page: /api/debugging, anchor: error-status-codes, sectionHash: 'sha256:aac7c35c89fdba69', title: 'Debugging & Errors › Error Status Codes' }
+      - { kind: docs, page: /api/bundle-setup, anchor: prerequisites, sectionHash: 'sha256:43b78a06ba4ae694', title: 'Bundle Setup › Prerequisites' }
+    author: llm-draft
+
+  - id: api.cache.collection-scheduled
+    version: 1
+    status: live
+    level: advanced
+    area: api
+    tags: [http-caching, draft-and-publish]
+    type: multiple-choice
+    difficulty: 4
+    prompt: >-
+      `Event` is a publishable entity of your own that visitors may list. Its collection response is publicly
+      cached with a long `s-maxage`. One event in it is scheduled to publish tomorrow at 09:00, and the class is
+      left out of `scheduled_expiry_resource_classes`. When does the cached list stop being
+      served?
+    why: >-
+      A list that must show scheduled items on time needs its class in `scheduled_expiry_resource_classes`, or
+      it waits for its full lifetime.
+    options:
+      - { id: a, text: 'At 09:00, as the list carries the event''s `Expires`' }
+      - { id: b, text: 'When its `s-maxage` runs out, or a write purges it' }
+      - { id: c, text: 'At 09:00, as the go-live cap covers every response' }
+      - { id: d, text: 'Straight away, as a list with a pending item isn''t cached' }
+    answer:
+      correct: b
+      explanation: >-
+        `Expires` is set on a publishable component's item response, not on a collection. A collection that
+        contains a resource with a pending publication is only capped if its class is in
+        `scheduled_expiry_resource_classes`.
+    sources:
+      - { kind: docs, page: /api/http-caching, anchor: scheduled-publication-and-cache-lifetime, sectionHash: 'sha256:04204dca9b6bc8c8', title: 'HTTP Caching › Scheduled Publication and Cache Lifetime' }
     author: llm-draft

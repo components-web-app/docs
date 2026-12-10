@@ -65,7 +65,7 @@ questions:
   - id: nuxt.seo.og-image-secret
     version: 3
     status: live
-    level: advanced
+    level: intermediate
     area: nuxt-module
     tags: [module-setup]
     type: multiple-choice
