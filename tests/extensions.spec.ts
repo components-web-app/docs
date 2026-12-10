@@ -3,7 +3,7 @@ import { parse } from 'yaml'
 import { readFileSync } from 'node:fs'
 
 // The list every page is made from
-const { items } = parse(readFileSync(new URL('../content/extensions.yml', import.meta.url), 'utf8')) as { items: { slug: string, name: string, install: { command: string } }[] }
+const { items } = parse(readFileSync(new URL('../content/extensions.yml', import.meta.url), 'utf8')) as { items: { slug: string, name: string, status?: string, install: { command: string } }[] }
 
 test('extensions and themes - the overview links each card to its page, and the Product menu links the overview', async ({ page }) => {
   const errors: string[] = []
@@ -15,12 +15,14 @@ test('extensions and themes - the overview links each card to its page, and the 
 
   await expect(page.locator('h1')).toContainText('Add a feature.')
   const available = page.locator('#available')
-  await expect(available.getByRole('heading', { level: 3, name: 'Themes' })).toBeVisible()
-  await expect(available.getByRole('heading', { level: 3, name: 'Extensions' })).toBeVisible()
-  // One card per item, each with one link, to its page
+  // Two groups: what's ready, then what's still being built (an item with a `status`)
+  await expect(available.getByRole('heading', { level: 3 })).toHaveText(['Ready to add', 'In the works'])
+  const groups = { ready: available.locator('.sub').nth(0), soon: available.locator('.sub').nth(1) }
+  // One card per item, in its group, each with one link, to its page
   await expect(available.locator('.ext-card')).toHaveCount(items.length)
+  await expect(groups.soon.locator('.ext-card')).toHaveCount(items.filter(item => item.status).length)
   for (const item of items) {
-    const card = available.locator('.ext-card', { has: page.getByRole('heading', { level: 4, name: item.name, exact: true }) })
+    const card = groups[item.status ? 'soon' : 'ready'].locator('.ext-card', { has: page.getByRole('heading', { level: 4, name: item.name, exact: true }) })
     await expect(card.locator('a')).toHaveCount(1)
     await expect(card.locator('a')).toHaveAttribute('href', `/extensions-and-themes/${item.slug}`)
   }

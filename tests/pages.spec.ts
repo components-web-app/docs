@@ -154,8 +154,13 @@ test('home - Built for links to its three pages, with an arrow to each', async (
     await page.setViewportSize({ width, height })
     await page.goto('/')
     await page.waitForLoadState('networkidle')
+    // Each link has its line from the header's Built for menu under it
     const links = page.locator(`${part} .who a`)
-    await expect(links).toHaveText(['Developers →', 'Agencies →', 'Content managers →'])
+    await expect(links).toHaveText([
+      'Developers →Make the components in PHP and Vue',
+      'Agencies →Hand over a site your clients can edit',
+      'Content managers →Change your website by clicking on it and typing'
+    ])
     for (const [index, path] of ['/built-for/developers', '/built-for/agencies', '/built-for/content-managers'].entries()) {
       await expect(links.nth(index)).toHaveAttribute('href', path)
     }
@@ -174,7 +179,7 @@ test('home - phones get their own order, and one clip plays at a time', async ({
     'One PHP class. One Vue file.',
     'You make the components. The rest is done.',
     'All built with CWA. No two alike.',
-    'Built for'
+    'Who it’s for.'
   ])
   await expect(page.locator('.steps')).toBeHidden()
   for (const link of await page.locator('.phone .who a').all()) {
@@ -384,12 +389,19 @@ test('developers - zoom out: each file shows its code and the part of the page i
   await expect(page.locator('.dz-bar')).toContainText('localhost/products/imeretian')
 })
 
-for (const [from, to] of [['/about', '/built-for/developers'], ['/built-for-business', '/built-for/agencies'], ['/why-cwa', '/compare']] as const) {
+for (const [from, to] of [['/built-for-business', '/built-for/agencies'], ['/why-cwa', '/compare']] as const) {
   test(`${from} redirects to ${to}`, async ({ page }) => {
     await page.goto(from)
     await expect(page).toHaveURL(new RegExp(`${to}$`))
   })
 }
+
+test('/about is its own page, not a redirect', async ({ page }) => {
+  const response = await page.goto('/about')
+  expect(response?.status()).toBe(200)
+  await expect(page).toHaveURL(/\/about$/)
+  await expect(page.locator('h1')).toHaveText('Who’s behind CWA.')
+})
 
 test('/vip goes to the home page, without its query, and sets no cookies', async ({ page, context }) => {
   expect(vipRoute).toMatchObject({ status: 302, headers: { Location: '/' } })
