@@ -16,7 +16,8 @@ items:
       - Blog articles and nested pages as page data
       - Example pages that fill in what your project doesn’t have yet
     shots:
-      - needed: The Base theme’s home page, 1440 × 900
+      - src: theme-base-home.webp
+        alt: "The Base theme's home page: a white header with Home, Components, Blog and Contact, the heading Make it yours with a green Start editing button, three cards linking to Components, Blog and Contact, and the first pictures under From the blog"
     install:
       command: npx -p create-cwa cwa add base
       steps:
@@ -36,7 +37,8 @@ items:
       - Styles for the content, the blog and the contact form
       - Everything in the Base theme, which comes with it
     shots:
-      - needed: The Playground theme’s home page, 1440 × 900
+      - src: theme-playground-home.webp
+        alt: "The Playground theme's home page, dark: the CWA logo and links in a rounded bar, the heading Make it yours over a teal and violet glow, a white Start editing button, three dark cards linking to Components, Blog and Contact, and the start of From the blog"
     install:
       command: npx -p create-cwa cwa add playground
       steps:
@@ -56,7 +58,8 @@ items:
       - An order form, and a banner look for images
       - Everything in the Base theme, which comes with it
     shots:
-      - needed: The Cheese shop theme’s home page, 1440 × 900
+      - src: theme-cheese-shop-home.webp
+        alt: "The Cheese shop theme's home page: The Cheese Shop in green serif type above Home, Cheeses, Order and Blog, then a banner with Cheese, cut to order, See the cheeses and Order a cheeseboard buttons, and a row of cheeses on a wooden counter against a green wall"
     install:
       command: npx -p create-cwa cwa add cheese-shop
       steps:
