@@ -248,7 +248,7 @@ questions:
         e: It's stored as a paragraph with the link's text and no `href`.
     sources:
       - { kind: docs, page: /api/components/creating-components, anchor: values-that-are-refused, sectionHash: 'sha256:18cd9c1dc278e92c', title: 'Creating Components › Values That Are Refused' }
-      - { kind: docs, page: /api/components/creating-components, anchor: text-is-cleaned-when-its-written, sectionHash: 'sha256:b1b37bd151b2a8db', title: 'Creating Components › Text Is Cleaned When It''s Written' }
+      - { kind: docs, page: /api/components/creating-components, anchor: text-is-cleaned-when-its-written, sectionHash: 'sha256:3dc0c1297db8e36a', title: 'Creating Components › Text Is Cleaned When It''s Written' }
     author: llm-draft
 
   - id: api.components.text-not-cleaned
