@@ -1002,6 +1002,7 @@
     box-shadow: 0 24px 60px -24px #000;
   }
   .asst-page {
+    position: relative;
     width: 88%;
     justify-self: end;
     margin-top: -48px;
@@ -1013,6 +1014,14 @@
   }
   .asst-page video {
     display: block;
+    width: 100%;
+    height: auto;
+  }
+  /* The sign's old wording, over the clip until the assistant replies */
+  .asst-before {
+    position: absolute;
+    left: 0;
+    bottom: 0;
     width: 100%;
     height: auto;
   }
