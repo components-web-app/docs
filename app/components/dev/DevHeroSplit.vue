@@ -41,7 +41,7 @@ const LAST = 5400
 const t = ref(0)
 // Before a recording's first loop, once: the sign alone, its line lit and a dotted line joining them, held
 // long enough to read, then the recording starts and the editor presses Edit
-const INTRO = { light: 600, hold: 4400, end: 5000 }
+const INTRO = { light: 500, hold: 3000, end: 3500 }
 const intro = ref(0)
 const introducing = computed(() => !!props.video && intro.value < INTRO.end)
 const linking = computed(() => introducing.value && intro.value >= INTRO.light && intro.value < INTRO.hold)
