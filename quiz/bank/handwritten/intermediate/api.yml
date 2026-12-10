@@ -627,7 +627,7 @@ questions:
         GraphQL isn't supported, because the bundle's rules apply to API Platform's HTTP operations only. Turn
         GraphQL off in `api_platform.yaml` when something else needs the package.
     sources:
-      - { kind: docs, page: /api/bundle-setup, anchor: prerequisites, sectionHash: 'sha256:43b78a06ba4ae694', title: 'Bundle Setup › Prerequisites' }
+      - { kind: docs, page: /api/bundle-setup, anchor: prerequisites, sectionHash: 'sha256:7e5adfa97c1010c3', title: 'Bundle Setup › Prerequisites' }
     author: llm-draft
 
   - id: api.symfony.access-control-first

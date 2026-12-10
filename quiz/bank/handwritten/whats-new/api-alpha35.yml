@@ -27,7 +27,7 @@ questions:
       explanation: >-
         The endpoint answers `202` and stores nothing. The event goes out on one site-wide topic that only admins'
         subscriber cookies include, as a `CwaRealtimeEvent` whose `user` comes from the session, not the body. It
-        expires 45 seconds after it was sent.
+        expires 180 seconds after it was sent.
     sources:
-      - { kind: docs, page: /api/real-time, anchor: what-admins-receive, sectionHash: 'sha256:cc78e49478ad914d', title: 'Real-Time Updates (Mercure) › What admins receive' }
+      - { kind: docs, page: /api/real-time, anchor: what-admins-receive, sectionHash: 'sha256:448331a769ef23d4', title: 'Real-Time Updates (Mercure) › What admins receive' }
     author: llm-draft

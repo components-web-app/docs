@@ -61,7 +61,7 @@ questions:
         Nothing retries the purge, so those responses stay stale until they expire. Fix the cache, then purge
         the logged tags with `purge-http-cache --tag`.
     sources:
-      - { kind: docs, page: /api/http-caching, anchor: cache-tags-and-purging, sectionHash: 'sha256:e2b111d893ba0b0f', title: 'HTTP Caching › Cache Tags and Purging' }
+      - { kind: docs, page: /api/http-caching, anchor: cache-tags-and-purging, sectionHash: 'sha256:f3b902c08cbccf55', title: 'HTTP Caching › Cache Tags and Purging' }
       - { kind: docs, page: /api/http-caching, anchor: purging-one-page-or-tag, sectionHash: 'sha256:3ffbc94ad3aca208', title: 'HTTP Caching › Purging One Page or Tag' }
     author: llm-draft
 
