@@ -171,6 +171,12 @@
   position: relative;
   padding: 28px 40px 24px;
 }
+/* Room under the card for its button (HomePlayButton), there unless the visitor asks for less motion */
+@media (prefers-reduced-motion: no-preference) {
+  .nc-compact {
+    margin-bottom: 52px;
+  }
+}
 .nc-compact table {
   font-size: 17px;
 }
@@ -213,29 +219,11 @@
 .nc-fade-leave-to {
   opacity: 0;
 }
+/* Its button, 8px under the card at the right */
 .nc-pause {
   position: absolute;
-  top: 10px;
-  right: 10px;
-  display: grid;
-  place-items: center;
-  width: 28px;
-  height: 28px;
-  border: 1px solid var(--cwa-line-bold);
-  border-radius: 50%;
-  background: var(--cwa-raised);
-  color: var(--cwa-text);
-  cursor: pointer;
-  opacity: .75;
-}
-.nc-pause:hover,
-.nc-pause:focus-visible {
-  border-color: var(--cwa-teal);
-  opacity: 1;
-}
-.nc-pause:focus-visible {
-  outline: 2px solid var(--cwa-focus);
-  outline-offset: 2px;
+  top: calc(100% + 8px);
+  right: 0;
 }
 
 /* In the hero's frame (DevHeroSplit.vue with its slot) */

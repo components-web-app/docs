@@ -14,7 +14,7 @@ const props = withDefaults(defineProps<{
   compact?: boolean
   /** Compact only: what the card shows, read out instead of the changing table, and its pause button */
   labels?: { description: string, pause: string, play: string }
-}>(), { caption: '', short: false, hash: false, compact: false, labels: () => ({ description: '', pause: 'Pause', play: 'Play' }) })
+}>(), { caption: '', short: false, hash: false, compact: false, labels: () => ({ description: '', pause: 'Pause: the comparison', play: 'Play: the comparison' }) })
 
 const uid = useId()
 const cwa = COMPARISON_PRODUCTS.find(product => product.id === 'cwa')!
@@ -131,15 +131,13 @@ onBeforeUnmount(() => {
         </tr>
       </tbody>
     </table>
-    <button
+    <HomePlayButton
       v-if="!still"
-      type="button"
-      class="nc-pause"
+      class="cwa-play nc-pause"
+      :state="stopped ? 'play' : 'pause'"
       :aria-label="stopped ? labels.play : labels.pause"
       @click="stopped = !stopped"
-    >
-      <UIcon :name="stopped ? 'i-heroicons-play-20-solid' : 'i-heroicons-pause-20-solid'" />
-    </button>
+    />
   </div>
   <div
     v-else
