@@ -153,10 +153,10 @@ questions:
       - kind: docs
         page: /nuxt-module/component-helpers/images-and-uploads
         anchor: display-component
-        sectionHash: sha256:4161acf9a27a733d
+        sectionHash: sha256:443f25908590df80
         title: Images & Media › Display Component
         block: 0
-        blockHash: sha256:d169471af0dd0ea6
+        blockHash: sha256:118e2427a6e63cd8
     generator:
       name: spot-the-mistake
       ref: is-editing-value

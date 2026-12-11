@@ -67,7 +67,7 @@ questions:
         panel already shows its status. The dots in another admin's colour are different: they show where that
         admin is.
     sources:
-      - { kind: docs, page: /core-concepts/admin-panel, anchor: edit-mode, sectionHash: 'sha256:53ffc2a37f3a5efc', title: 'The Admin Panel › Edit Mode' }
+      - { kind: docs, page: /core-concepts/admin-panel, anchor: edit-mode, sectionHash: 'sha256:5c887eb4592b8604', title: 'The Admin Panel › Edit Mode' }
     author: llm-draft
 
   - id: nuxt.admin.editing-attribute

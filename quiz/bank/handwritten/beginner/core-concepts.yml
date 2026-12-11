@@ -198,7 +198,7 @@ questions:
         In edit mode a click on a link opens a menu at the click point. **Edit** selects the component the link
         is in, and **Visit** saves any field still waiting to be saved, then follows the link.
     sources:
-      - { kind: docs, page: /core-concepts/admin-panel, anchor: edit-mode, sectionHash: 'sha256:53ffc2a37f3a5efc', title: 'The Admin Panel › Edit Mode' }
+      - { kind: docs, page: /core-concepts/admin-panel, anchor: edit-mode, sectionHash: 'sha256:5c887eb4592b8604', title: 'The Admin Panel › Edit Mode' }
     author: llm-draft
 
   - id: core.components.two-sides
