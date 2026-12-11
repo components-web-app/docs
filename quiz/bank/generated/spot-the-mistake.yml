@@ -1180,7 +1180,7 @@ questions:
       - kind: docs
         page: /guides/alternative-ui-variants
         anchor: approach-1-styles
-        sectionHash: sha256:76f6ae1b870270ff
+        sectionHash: sha256:87d801697bc7b282
         title: "Alternative UI Variants › Approach 1: Styles"
         block: 0
         blockHash: sha256:6a7fe78bad12e612

@@ -273,7 +273,7 @@ onBeforeUnmount(() => observer?.disconnect())
                   <span
                     data-c="tab-ui"
                     :class="{ 'ds-on': scene.tab === 'ui' }"
-                  >UI</span><span>Order</span><span :class="{ 'ds-on': !scene.tab }">Publish</span><span>Info</span>
+                  >Styles</span><span>Order</span><span :class="{ 'ds-on': !scene.tab }">Publish</span><span>Info</span>
                   <em
                     class="ds-status"
                     :class="`ds-${scene.status}`"

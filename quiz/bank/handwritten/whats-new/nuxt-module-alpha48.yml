@@ -130,7 +130,7 @@ questions:
         disabled, with the reason "Someone who can publish needs to do this." The editor's typing still saves
         to the draft, and a content admin publishes it.
     sources:
-      - { kind: docs, page: /core-concepts/admin-panel, anchor: content-editors, sectionHash: 'sha256:607114622749b366', title: 'The Admin Panel › Content Editors' }
+      - { kind: docs, page: /core-concepts/admin-panel, anchor: content-editors, sectionHash: 'sha256:a6b219d7df39b9e8', title: 'The Admin Panel › Content Editors' }
     author: llm-draft
 
   - id: nuxt.auth.can-publish-missing
@@ -583,5 +583,5 @@ questions:
         **Let it make live changes** is off and greyed out with the reason *Someone who can publish needs to do
         this.*, and so is an assistant's **Live changes** switch in **My profile**.
     sources:
-      - { kind: docs, page: /core-concepts/admin-panel, anchor: content-editors, sectionHash: 'sha256:607114622749b366', title: 'The Admin Panel › Content Editors' }
+      - { kind: docs, page: /core-concepts/admin-panel, anchor: content-editors, sectionHash: 'sha256:a6b219d7df39b9e8', title: 'The Admin Panel › Content Editors' }
     author: llm-draft

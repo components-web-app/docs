@@ -36,5 +36,5 @@ questions:
         c: '`default`, the component''s own file, would have to be in the `ui` list too.'
         d: 'Object entries and names mix in one list; each allows its own component.'
     sources:
-      - { kind: docs, page: /nuxt-module/cwa-components/cwa-component-group, anchor: limiting-uis-and-styles, sectionHash: 'sha256:ba1fd6df04b423e1', title: '<CwaComponentGroup /> › Limiting UIs and Styles' }
+      - { kind: docs, page: /nuxt-module/cwa-components/cwa-component-group, anchor: limiting-uis-and-styles, sectionHash: 'sha256:ebc7a59614f0740c', title: '<CwaComponentGroup /> › Limiting UIs and Styles' }
     author: llm-draft

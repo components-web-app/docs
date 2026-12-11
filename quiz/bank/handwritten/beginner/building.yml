@@ -557,7 +557,7 @@ questions:
         An alternative UI goes in the component's `ui/` folder, beside the default `NavigationLink.vue`. It
         uses the same data, and editors pick it in the manager panel.
     sources:
-      - { kind: docs, page: /guides/alternative-ui-variants, anchor: approach-2-ui-variants-ui-folder, sectionHash: 'sha256:b0e1a98f977b993b', title: 'Alternative UI Variants › Approach 2: UI Variants (ui/ folder)' }
+      - { kind: docs, page: /guides/alternative-ui-variants, anchor: approach-2-ui-variants-ui-folder, sectionHash: 'sha256:772e3e3066e8f7c9', title: 'Alternative UI Variants › Approach 2: UI Variants (ui/ folder)' }
     author: llm-draft
 
   - id: nuxt.component.ui-vs-styles
@@ -604,10 +604,10 @@ questions:
     answer:
       correct: c
       explanation: >-
-        The module finds `ui/Card.vue` from where it is and offers it in the Quote's **UI** tab. When an
-        editor picks it, the Quote renders through `Card.vue` instead of `Quote.vue`.
+        The module finds `ui/Card.vue` from where it is and offers it in the **UI** select of the Quote's
+        **Styles** tab. When an editor picks it, the Quote renders through `Card.vue` instead of `Quote.vue`.
     sources:
-      - { kind: docs, page: /guides/alternative-ui-variants, anchor: the-ui-file, sectionHash: 'sha256:3ccdcbd518123273', title: 'Alternative UI Variants › The ui/ file' }
+      - { kind: docs, page: /guides/alternative-ui-variants, anchor: the-ui-file, sectionHash: 'sha256:64a2d59825f35635', title: 'Alternative UI Variants › The ui/ file' }
     author: llm-draft
 
   - id: nuxt.component.combine-styles
@@ -638,7 +638,7 @@ questions:
         `allowMultiple: true` lets editors combine styles. Without it, they pick one.
     sources:
       - { kind: docs, page: /guides/alternative-ui-variants, anchor: real-example-htmlcontent, sectionHash: 'sha256:5090bd52f3a1cfe9', title: 'Alternative UI Variants › Real Example: HtmlContent', block: 0, blockHash: 'sha256:56b2644367b09efd' }
-      - { kind: docs, page: /guides/alternative-ui-variants, anchor: how-it-works, sectionHash: 'sha256:2aca32ac7880fabd', title: 'Alternative UI Variants › How it works' }
+      - { kind: docs, page: /guides/alternative-ui-variants, anchor: how-it-works, sectionHash: 'sha256:4a69754f35ccf933', title: 'Alternative UI Variants › How it works' }
     author: llm-draft
 
   - id: core.dynamic.three-records
@@ -664,7 +664,7 @@ questions:
         A template page (a page that many articles share) holds the structure. Each article is saved as page
         data that names the template page, and each has its own route.
     sources:
-      - { kind: docs, page: /guides/your-first-dynamic-page, anchor: create-in-the-api, sectionHash: 'sha256:3c653a6d19099306', title: 'Your First Dynamic Page › Create in the API' }
+      - { kind: docs, page: /guides/your-first-dynamic-page, anchor: create-in-the-api, sectionHash: 'sha256:1f2ca26a94e32d5d', title: 'Your First Dynamic Page › Create in the API' }
     author: llm-draft
 
   - id: core.dynamic.position-shows
@@ -692,7 +692,7 @@ questions:
         It's a dynamic component position. Instead of holding one component, it shows whatever component the
         current article holds in its `quote` property.
     sources:
-      - { kind: docs, page: /guides/your-first-dynamic-page, anchor: create-in-the-api, sectionHash: 'sha256:3c653a6d19099306', title: 'Your First Dynamic Page › Create in the API' }
+      - { kind: docs, page: /guides/your-first-dynamic-page, anchor: create-in-the-api, sectionHash: 'sha256:1f2ca26a94e32d5d', title: 'Your First Dynamic Page › Create in the API' }
     author: llm-draft
 
   - id: core.dynamic.new-file
@@ -746,7 +746,7 @@ questions:
     author: llm-draft
 
   - id: core.dynamic.quote-per-article
-    version: 2
+    version: 3
     status: live
     level: beginner
     area: core-concepts
@@ -754,8 +754,8 @@ questions:
     type: multiple-choice
     difficulty: 2
     prompt: >-
-      On `/news/first-article`, an editor selects the dynamic position and adds a Quote from its **Data
-      Placeholder** tab. Which articles show that Quote?
+      On `/news/first-article`, an editor selects the dynamic position and adds a Quote from its **Page
+      data** tab. Which articles show that Quote?
     options:
       - { id: a, text: 'Every article that uses the same template page' }
       - { id: b, text: 'Only this article; the next article gets its own' }
@@ -767,7 +767,7 @@ questions:
         The Quote is saved in this article's `quote` property, so it belongs to this article. The next article you
         create gets its own.
     sources:
-      - { kind: docs, page: /guides/your-first-dynamic-page, anchor: via-the-admin, sectionHash: 'sha256:a50e9d0dfe869bda', title: 'Your First Dynamic Page › Via the admin' }
+      - { kind: docs, page: /guides/your-first-dynamic-page, anchor: via-the-admin, sectionHash: 'sha256:5b658035565774f5', title: 'Your First Dynamic Page › Via the admin' }
     author: llm-draft
 
   - id: core.dynamic.page-data-fixture
