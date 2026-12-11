@@ -94,6 +94,6 @@ questions:
         c: 'A clone is an ordinary component position write, which every supported bundle accepts.'
         d: 'With an older bundle the badge is only a count, but the count still shows.'
     sources:
-      - { kind: docs, page: /core-concepts/admin-panel, anchor: shared-components, sectionHash: 'sha256:24ae00cebb4a0a42', title: 'The Admin Panel › Shared Components' }
-      - { kind: docs, page: /core-concepts/admin-panel, anchor: moving-a-component, sectionHash: 'sha256:8ec9dc024dea5e50', title: 'The Admin Panel › Moving a Component' }
+      - { kind: docs, page: /core-concepts/admin-panel, anchor: shared-components, sectionHash: 'sha256:574c7b0335670a1b', title: 'The Admin Panel › Shared Components' }
+      - { kind: docs, page: /core-concepts/admin-panel, anchor: moving-a-component, sectionHash: 'sha256:3a34be80b21b69fd', title: 'The Admin Panel › Moving a Component' }
     author: llm-draft

@@ -42,7 +42,7 @@ questions:
         repo: cwa-nuxt-module
         path: src/runtime/storage/stores/resources/actions.ts
         lines: [645, 655]
-        commit: d89974d29d0925b03856b0bf2fb181592691e413
+        commit: d0bd673b30664e4058613c3c81bcc0b4a869f4cc
         linesHash: sha256:e2c37f5a44ad51f1
 
   - id: nuxt.internals.redirect-base-url
@@ -84,7 +84,7 @@ questions:
         treats it as an app route and adds `baseURL` again. With it, the path is sent as it is, with the
         308 at once.
     sources:
-      - { kind: code, repo: cwa-nuxt-module, path: src/runtime/route-middleware.ts, lines: [60, 71], commit: 8b745a02324a0ddc30c460f59964eb4f2d210d45, linesHash: 'sha256:a34819719ff1112b' }
+      - { kind: code, repo: cwa-nuxt-module, path: src/runtime/route-middleware.ts, lines: [60, 71], commit: d0bd673b30664e4058613c3c81bcc0b4a869f4cc, linesHash: 'sha256:a34819719ff1112b' }
     author: llm-draft
 
   - id: nuxt.internals.disabled-page-fetch
@@ -114,8 +114,8 @@ questions:
         module's `afterEach` hook calls `clearPrimaryFetch()`. Only a page that names a CWA layout with
         `cwa.layout` fetches something: that layout.
     sources:
-      - { kind: code, repo: cwa-nuxt-module, path: src/runtime/route-middleware.ts, lines: [40, 42], commit: d89974d29d0925b03856b0bf2fb181592691e413, linesHash: 'sha256:a77b9adc5b52eb7f' }
-      - { kind: code, repo: cwa-nuxt-module, path: src/runtime/navigation-end.ts, lines: [8, 12], commit: d89974d29d0925b03856b0bf2fb181592691e413, linesHash: 'sha256:490afdc2d4d026de' }
+      - { kind: code, repo: cwa-nuxt-module, path: src/runtime/route-middleware.ts, lines: [40, 42], commit: d0bd673b30664e4058613c3c81bcc0b4a869f4cc, linesHash: 'sha256:a77b9adc5b52eb7f' }
+      - { kind: code, repo: cwa-nuxt-module, path: src/runtime/navigation-end.ts, lines: [8, 12], commit: d0bd673b30664e4058613c3c81bcc0b4a869f4cc, linesHash: 'sha256:490afdc2d4d026de' }
     author: llm-draft
 
   - id: nuxt.internals.hydration-middleware
@@ -147,7 +147,7 @@ questions:
         a: Changes after the render arrive over Mercure. The middleware doesn't fetch again on hydration.
         d: The check doesn't look at the session. A signed-in visitor's server render already used their session.
     sources:
-      - { kind: code, repo: cwa-nuxt-module, path: src/runtime/route-middleware.ts, lines: [89, 99], commit: 8b745a02324a0ddc30c460f59964eb4f2d210d45, linesHash: 'sha256:8360827dc154cd5e' }
+      - { kind: code, repo: cwa-nuxt-module, path: src/runtime/route-middleware.ts, lines: [89, 99], commit: d0bd673b30664e4058613c3c81bcc0b4a869f4cc, linesHash: 'sha256:8360827dc154cd5e' }
     author: llm-draft
 
   - id: nuxt.internals.stale-redirect
@@ -176,8 +176,8 @@ questions:
         Each run of the middleware takes a new token. When the first route arrives, its token is no
         longer the current one, so its redirect is dropped.
     sources:
-      - { kind: code, repo: cwa-nuxt-module, path: src/runtime/route-middleware.ts, lines: [105, 116], commit: d89974d29d0925b03856b0bf2fb181592691e413, linesHash: 'sha256:4274538ab20a44e5' }
-      - { kind: code, repo: cwa-nuxt-module, path: src/runtime/route-middleware.ts, lines: [18, 20], commit: d89974d29d0925b03856b0bf2fb181592691e413, linesHash: 'sha256:31b0ff80c9ca159b' }
+      - { kind: code, repo: cwa-nuxt-module, path: src/runtime/route-middleware.ts, lines: [105, 116], commit: d0bd673b30664e4058613c3c81bcc0b4a869f4cc, linesHash: 'sha256:4274538ab20a44e5' }
+      - { kind: code, repo: cwa-nuxt-module, path: src/runtime/route-middleware.ts, lines: [18, 20], commit: d0bd673b30664e4058613c3c81bcc0b4a869f4cc, linesHash: 'sha256:31b0ff80c9ca159b' }
     author: llm-draft
 
   - id: nuxt.internals.response-cache-directives
@@ -218,8 +218,8 @@ questions:
         Reading `max-age` first gives every page a lifetime of 0, and a page with no lifetime gets no
         cache headers.
     sources:
-      - { kind: code, repo: cwa-nuxt-module, path: src/runtime/api/http-cache.ts, lines: [88, 97], commit: 0970df9fa69ec2f740c236ccc8fd574699110885, linesHash: 'sha256:2cedcd5fcd2332e5' }
-      - { kind: code, repo: cwa-nuxt-module, path: src/runtime/api/http-cache.ts, lines: [120, 123], commit: 0970df9fa69ec2f740c236ccc8fd574699110885, linesHash: 'sha256:5d32c9cb5d7dea8d' }
+      - { kind: code, repo: cwa-nuxt-module, path: src/runtime/api/http-cache.ts, lines: [88, 97], commit: d0bd673b30664e4058613c3c81bcc0b4a869f4cc, linesHash: 'sha256:2cedcd5fcd2332e5' }
+      - { kind: code, repo: cwa-nuxt-module, path: src/runtime/api/http-cache.ts, lines: [120, 123], commit: d0bd673b30664e4058613c3c81bcc0b4a869f4cc, linesHash: 'sha256:5d32c9cb5d7dea8d' }
     author: llm-draft
 
   - id: nuxt.internals.expires-lifetime
@@ -250,7 +250,7 @@ questions:
         The module takes `s-maxage` (or `max-age`) and the time from `Date` to `Expires`, and keeps the
         lower. The page then gets the lowest lifetime of all the responses it used.
     sources:
-      - { kind: code, repo: cwa-nuxt-module, path: src/runtime/api/http-cache.ts, lines: [74, 97], commit: 0970df9fa69ec2f740c236ccc8fd574699110885, linesHash: 'sha256:5a340a4b3c53446b' }
+      - { kind: code, repo: cwa-nuxt-module, path: src/runtime/api/http-cache.ts, lines: [74, 97], commit: d0bd673b30664e4058613c3c81bcc0b4a869f4cc, linesHash: 'sha256:5a340a4b3c53446b' }
     author: llm-draft
 
   - id: nuxt.internals.no-cwa-resources
@@ -280,7 +280,7 @@ questions:
         resource whose `@id` is the IRI it was fetched by. With none left it sets no `Cache-Control` and no
         `Surrogate-Key`.
     sources:
-      - { kind: code, repo: cwa-nuxt-module, path: src/runtime/api/http-cache.ts, lines: [106, 118], commit: 0970df9fa69ec2f740c236ccc8fd574699110885, linesHash: 'sha256:8377207cf0947683' }
+      - { kind: code, repo: cwa-nuxt-module, path: src/runtime/api/http-cache.ts, lines: [106, 118], commit: d0bd673b30664e4058613c3c81bcc0b4a869f4cc, linesHash: 'sha256:8377207cf0947683' }
     author: llm-draft
 
   - id: nuxt.internals.site-config-on-server
@@ -309,7 +309,7 @@ questions:
         On the server it starts `siteConfig.loadRenderConfig()` without awaiting it, and a failure is only
         logged. Then it awaits the route.
     sources:
-      - { kind: code, repo: cwa-nuxt-module, path: src/runtime/route-middleware.ts, lines: [80, 87], commit: d89974d29d0925b03856b0bf2fb181592691e413, linesHash: 'sha256:adc5af6867fee2d8' }
+      - { kind: code, repo: cwa-nuxt-module, path: src/runtime/route-middleware.ts, lines: [80, 87], commit: d0bd673b30664e4058613c3c81bcc0b4a869f4cc, linesHash: 'sha256:adc5af6867fee2d8' }
     author: llm-draft
 
   - id: nuxt.internals.navigate-while-adding
@@ -369,7 +369,7 @@ questions:
         `buildPageCacheHeaders()` takes the lower of `sharedMaxAge` and the responses' lifetime, and
         falls back to 3600 seconds only when neither gives one.
     sources:
-      - { kind: code, repo: cwa-nuxt-module, path: src/runtime/api/http-cache.ts, lines: [120, 125], commit: d89974d29d0925b03856b0bf2fb181592691e413, linesHash: 'sha256:3f396d0339e12fdc' }
+      - { kind: code, repo: cwa-nuxt-module, path: src/runtime/api/http-cache.ts, lines: [120, 125], commit: d0bd673b30664e4058613c3c81bcc0b4a869f4cc, linesHash: 'sha256:3f396d0339e12fdc' }
       - { kind: docs, page: /nuxt-module/page-caching, anchor: how-long-a-page-is-kept, sectionHash: 'sha256:b5d720b0d4a95b63', title: 'Page Caching › How Long a Page Is Kept' }
     author: llm-draft
 
@@ -404,6 +404,6 @@ questions:
         `sharedMaxAge` has no default, so a page lasts as long as the lowest lifetime its API responses
         gave.
     sources:
-      - { kind: code, repo: cwa-nuxt-module, path: src/runtime/api/http-cache.ts, lines: [136, 142], commit: d89974d29d0925b03856b0bf2fb181592691e413, linesHash: 'sha256:1d07438b19c5235e' }
+      - { kind: code, repo: cwa-nuxt-module, path: src/runtime/api/http-cache.ts, lines: [136, 142], commit: d0bd673b30664e4058613c3c81bcc0b4a869f4cc, linesHash: 'sha256:1d07438b19c5235e' }
       - { kind: docs, page: /nuxt-module/page-caching, anchor: how-long-a-page-is-kept, sectionHash: 'sha256:b5d720b0d4a95b63', title: 'Page Caching › How Long a Page Is Kept' }
     author: llm-draft

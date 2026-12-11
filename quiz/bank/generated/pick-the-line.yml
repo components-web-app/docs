@@ -1081,7 +1081,7 @@ questions:
       - kind: docs
         page: /nuxt-module/composables/component/use-cwa-component
         anchor: return-values
-        sectionHash: sha256:a5a36a9138c28cf6
+        sectionHash: sha256:33fbf4db1727a24a
         title: useCwaComponent › Return Values
       - kind: docs
         page: /core-concepts/components
@@ -1137,7 +1137,7 @@ questions:
       - kind: docs
         page: /nuxt-module/composables/component/use-cwa-component
         anchor: return-values
-        sectionHash: sha256:a5a36a9138c28cf6
+        sectionHash: sha256:33fbf4db1727a24a
         title: useCwaComponent › Return Values
       - kind: docs
         page: /guides/your-first-component
@@ -1202,7 +1202,7 @@ questions:
       - kind: docs
         page: /nuxt-module/composables/component/use-cwa-component
         anchor: return-values
-        sectionHash: sha256:a5a36a9138c28cf6
+        sectionHash: sha256:33fbf4db1727a24a
         title: useCwaComponent › Return Values
       - kind: docs
         page: /guides/alternative-ui-variants
@@ -1257,7 +1257,7 @@ questions:
       - kind: docs
         page: /nuxt-module/composables/component/use-cwa-component
         anchor: return-values
-        sectionHash: sha256:a5a36a9138c28cf6
+        sectionHash: sha256:33fbf4db1727a24a
         title: useCwaComponent › Return Values
       - kind: docs
         page: /guides/alternative-ui-variants
@@ -1317,7 +1317,7 @@ questions:
       - kind: docs
         page: /nuxt-module/composables/component/use-cwa-component
         anchor: return-values
-        sectionHash: sha256:a5a36a9138c28cf6
+        sectionHash: sha256:33fbf4db1727a24a
         title: useCwaComponent › Return Values
       - kind: docs
         page: /nuxt-module/building-your-ui/creating-components
@@ -1369,12 +1369,12 @@ questions:
       - kind: docs
         page: /nuxt-module/composables/component/use-cwa-component
         anchor: return-values
-        sectionHash: sha256:a5a36a9138c28cf6
+        sectionHash: sha256:33fbf4db1727a24a
         title: useCwaComponent › Return Values
       - kind: docs
         page: /nuxt-module/building-your-ui/creating-components
         anchor: part-3-editing-on-the-page
-        sectionHash: sha256:7730cb8edb68e0ef
+        sectionHash: sha256:9b399760797fca74
         title: "Component Files › Part 3: Editing on the Page"
         block: 0
         blockHash: sha256:014ee6e4c176d5a9
@@ -1431,7 +1431,7 @@ questions:
       - kind: docs
         page: /nuxt-module/composables/component/use-cwa-component
         anchor: return-values
-        sectionHash: sha256:a5a36a9138c28cf6
+        sectionHash: sha256:33fbf4db1727a24a
         title: useCwaComponent › Return Values
       - kind: docs
         page: /nuxt-module/composables/component/use-cwa-component
@@ -1482,7 +1482,7 @@ questions:
       - kind: docs
         page: /nuxt-module/composables/component/use-cwa-component
         anchor: return-values
-        sectionHash: sha256:a5a36a9138c28cf6
+        sectionHash: sha256:33fbf4db1727a24a
         title: useCwaComponent › Return Values
       - kind: docs
         page: /nuxt-module/composables/component/use-cwa-resource
@@ -1533,7 +1533,7 @@ questions:
       - kind: docs
         page: /nuxt-module/composables/component/use-cwa-component
         anchor: return-values
-        sectionHash: sha256:a5a36a9138c28cf6
+        sectionHash: sha256:33fbf4db1727a24a
         title: useCwaComponent › Return Values
       - kind: docs
         page: /nuxt-module/composables/component/use-cwa-resource
@@ -1638,7 +1638,7 @@ questions:
       - kind: docs
         page: /guides/your-first-component
         anchor: the-api-entity
-        sectionHash: sha256:a50c17ac1cd7afd9
+        sectionHash: sha256:6d8a35181d50b68a
         title: Your First Component › The API entity
         block: 1
         blockHash: sha256:e1ea68436e541e9c
@@ -1704,7 +1704,7 @@ questions:
       - kind: docs
         page: /api/components/creating-components
         anchor: step-1-create-the-entity
-        sectionHash: sha256:fd6680f4797a3457
+        sectionHash: sha256:68cda38f922dc3a1
         title: "Creating Components › Step 1: Create the Entity"
         block: 0
         blockHash: sha256:8eee9ab76bc59a52
@@ -2314,7 +2314,7 @@ questions:
       - kind: docs
         page: /api/real-time
         anchor: private-updates-of-your-own-resources
-        sectionHash: sha256:89baff1a9b206a3f
+        sectionHash: sha256:df5b0b19a2e0fdc3
         title: Real-Time Updates (Mercure) › Private updates of your own resources
         block: 0
         blockHash: sha256:af37fdc590cae89f
@@ -2456,15 +2456,15 @@ questions:
       - kind: docs
         page: /nuxt-module/cwa-components/cwa-component-group
         anchor: allowed-components
-        sectionHash: sha256:6647244bdf3a1e6d
+        sectionHash: sha256:0c96dad8ec2e948f
         title: <CwaComponentGroup /> › Allowed Components
       - kind: docs
         page: /guides/your-first-layout
         anchor: the-file
-        sectionHash: sha256:b8d5c358e00320b0
+        sectionHash: sha256:583aeaf73b8dd698
         title: Your First Layout › The File
         block: 0
-        blockHash: sha256:c0afc0d0d892216a
+        blockHash: sha256:bb2b5cf0626f39db
     generator:
       name: pick-the-line
       ref: allowed-components
@@ -2521,7 +2521,7 @@ questions:
       - kind: docs
         page: /nuxt-module/composables/component/use-cwa-component
         anchor: return-values
-        sectionHash: sha256:db39379ae980b37e
+        sectionHash: sha256:33fbf4db1727a24a
         title: useCwaComponent › Return Values
       - kind: docs
         page: /guides/alternative-ui-variants
@@ -2582,7 +2582,7 @@ questions:
       - kind: docs
         page: /nuxt-module/composables/component/use-cwa-component
         anchor: return-values
-        sectionHash: sha256:db39379ae980b37e
+        sectionHash: sha256:33fbf4db1727a24a
         title: useCwaComponent › Return Values
       - kind: docs
         page: /guides/alternative-ui-variants
@@ -2638,15 +2638,15 @@ questions:
       - kind: docs
         page: /nuxt-module/composables/component/use-cwa-component
         anchor: return-values
-        sectionHash: sha256:db39379ae980b37e
+        sectionHash: sha256:33fbf4db1727a24a
         title: useCwaComponent › Return Values
       - kind: docs
         page: /nuxt-module/composables/component/use-cwa-component
         anchor: example
-        sectionHash: sha256:df121ccdabd91158
+        sectionHash: sha256:83a77d1bdb6b6dbd
         title: useCwaComponent › Example
         block: 0
-        blockHash: sha256:0eb850e42ebd4efc
+        blockHash: sha256:93016c1a363146c5
     generator:
       name: pick-the-line
       ref: define-expose
@@ -2781,7 +2781,7 @@ questions:
       - kind: docs
         page: /api/data-fixtures/builder-reference
         anchor: seeding-redirects
-        sectionHash: sha256:fe8818e54b4db4be
+        sectionHash: sha256:48833fb32c4647f2
         title: Builder Reference › Seeding Redirects
         block: 0
         blockHash: sha256:9a291fce9b0fdb20
@@ -2824,7 +2824,7 @@ questions:
       - kind: docs
         page: /api/data-fixtures/builder-reference
         anchor: pagebuilder-from-cwa-page
-        sectionHash: sha256:a16b5b7f40d840b0
+        sectionHash: sha256:19bbbd1d84a4b980
         title: Builder Reference › PageBuilder — from $cwa->page()
         block: 2
         blockHash: sha256:eaec88680c1e538a

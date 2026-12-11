@@ -494,8 +494,8 @@ questions:
         `Primary` and `BlogDetail`. The full name, with the prefix, is what a layout or page saved in the API
         holds in its `uiComponent`.
     sources:
-      - { kind: docs, page: /nuxt-module/building-your-ui/creating-layouts, anchor: how-uicomponent-names-resolve, sectionHash: 'sha256:20bb5b33597a1aac', title: 'Layouts › How uiComponent Names Resolve' }
-      - { kind: docs, page: /core-concepts/architecture, anchor: naming-conventions, sectionHash: 'sha256:16de6a5c40411e2c', title: 'How It All Works › Naming Conventions' }
+      - { kind: docs, page: /nuxt-module/building-your-ui/creating-layouts, anchor: how-uicomponent-names-resolve, sectionHash: 'sha256:7cfcf6390a43aa12', title: 'Layouts › How uiComponent Names Resolve' }
+      - { kind: docs, page: /core-concepts/architecture, anchor: naming-conventions, sectionHash: 'sha256:4113309f698e5431', title: 'How It All Works › Naming Conventions' }
     author: llm-draft
 
   - id: core.naming.bundle-tables

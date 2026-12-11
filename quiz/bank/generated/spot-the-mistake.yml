@@ -1373,7 +1373,7 @@ questions:
       - kind: docs
         page: /nuxt-module/cwa-layer/admin-panel
         anchor: edit-mode
-        sectionHash: sha256:7f049620c201866b
+        sectionHash: sha256:9840b687b30d6355
         title: Admin Panel Reference › Edit Mode
       - kind: docs
         page: /nuxt-module/component-helpers/rich-text-editor
@@ -1418,7 +1418,7 @@ questions:
       - kind: docs
         page: /nuxt-module/cwa-layer/admin-panel
         anchor: edit-mode
-        sectionHash: sha256:7f049620c201866b
+        sectionHash: sha256:9840b687b30d6355
         title: Admin Panel Reference › Edit Mode
       - kind: docs
         page: /nuxt-module/pwa
@@ -1470,7 +1470,7 @@ questions:
       - kind: docs
         page: /core-concepts/dynamic-pages
         anchor: reading-pagedata-in-your-vue-component
-        sectionHash: sha256:76c2ecae76dda115
+        sectionHash: sha256:5c1a511a3c93396f
         title: Dynamic Pages › Reading PageData in Your Vue Component
       - kind: docs
         page: /nuxt-module/module-setup
@@ -1513,7 +1513,7 @@ questions:
       - kind: docs
         page: /core-concepts/dynamic-pages
         anchor: reading-pagedata-in-your-vue-component
-        sectionHash: sha256:76c2ecae76dda115
+        sectionHash: sha256:5c1a511a3c93396f
         title: Dynamic Pages › Reading PageData in Your Vue Component
       - kind: docs
         page: /nuxt-module/building-your-ui/creating-page-templates
@@ -1556,7 +1556,7 @@ questions:
       - kind: docs
         page: /core-concepts/dynamic-pages
         anchor: reading-pagedata-in-your-vue-component
-        sectionHash: sha256:76c2ecae76dda115
+        sectionHash: sha256:5c1a511a3c93396f
         title: Dynamic Pages › Reading PageData in Your Vue Component
       - kind: docs
         page: /nuxt-module/building-your-ui/creating-page-templates
@@ -1608,7 +1608,7 @@ questions:
       - kind: docs
         page: /core-concepts/dynamic-pages
         anchor: reading-pagedata-in-your-vue-component
-        sectionHash: sha256:76c2ecae76dda115
+        sectionHash: sha256:5c1a511a3c93396f
         title: Dynamic Pages › Reading PageData in Your Vue Component
       - kind: docs
         page: /nuxt-module/cwa-components/cwa-page
@@ -1666,7 +1666,7 @@ questions:
       - kind: docs
         page: /core-concepts/dynamic-pages
         anchor: reading-pagedata-in-your-vue-component
-        sectionHash: sha256:76c2ecae76dda115
+        sectionHash: sha256:5c1a511a3c93396f
         title: Dynamic Pages › Reading PageData in Your Vue Component
       - kind: docs
         page: /nuxt-module/cwa-components/cwa-page
@@ -1731,7 +1731,7 @@ questions:
       - kind: docs
         page: /core-concepts/dynamic-pages
         anchor: reading-pagedata-in-your-vue-component
-        sectionHash: sha256:76c2ecae76dda115
+        sectionHash: sha256:5c1a511a3c93396f
         title: Dynamic Pages › Reading PageData in Your Vue Component
       - kind: docs
         page: /nuxt-module/cwa-components/cwa-page
@@ -1792,7 +1792,7 @@ questions:
       - kind: docs
         page: /core-concepts/dynamic-pages
         anchor: reading-pagedata-in-your-vue-component
-        sectionHash: sha256:76c2ecae76dda115
+        sectionHash: sha256:5c1a511a3c93396f
         title: Dynamic Pages › Reading PageData in Your Vue Component
       - kind: docs
         page: /nuxt-module/composables/admin-manager/use-cwa-resource-manager-tab
@@ -1843,7 +1843,7 @@ questions:
       - kind: docs
         page: /core-concepts/dynamic-pages
         anchor: reading-pagedata-in-your-vue-component
-        sectionHash: sha256:76c2ecae76dda115
+        sectionHash: sha256:5c1a511a3c93396f
         title: Dynamic Pages › Reading PageData in Your Vue Component
       - kind: docs
         page: /nuxt-module/cwa-api/resources
@@ -1884,7 +1884,7 @@ questions:
       - kind: docs
         page: /core-concepts/dynamic-pages
         anchor: reading-pagedata-in-your-vue-component
-        sectionHash: sha256:76c2ecae76dda115
+        sectionHash: sha256:5c1a511a3c93396f
         title: Dynamic Pages › Reading PageData in Your Vue Component
       - kind: docs
         page: /nuxt-module/cwa-api/admin
@@ -1928,7 +1928,7 @@ questions:
       - kind: docs
         page: /core-concepts/dynamic-pages
         anchor: reading-pagedata-in-your-vue-component
-        sectionHash: sha256:76c2ecae76dda115
+        sectionHash: sha256:5c1a511a3c93396f
         title: Dynamic Pages › Reading PageData in Your Vue Component
       - kind: docs
         page: /nuxt-module/authentication
@@ -1977,7 +1977,7 @@ questions:
       - kind: docs
         page: /core-concepts/dynamic-pages
         anchor: reading-pagedata-in-your-vue-component
-        sectionHash: sha256:76c2ecae76dda115
+        sectionHash: sha256:5c1a511a3c93396f
         title: Dynamic Pages › Reading PageData in Your Vue Component
       - kind: docs
         page: /nuxt-module/authentication
@@ -2027,15 +2027,15 @@ questions:
       - kind: docs
         page: /core-concepts/dynamic-pages
         anchor: reading-pagedata-in-your-vue-component
-        sectionHash: sha256:76c2ecae76dda115
+        sectionHash: sha256:5c1a511a3c93396f
         title: Dynamic Pages › Reading PageData in Your Vue Component
       - kind: docs
         page: /nuxt-module/authentication
         anchor: user-registration
-        sectionHash: sha256:95aa8ea3158823ac
+        sectionHash: sha256:79fde83d76576cb4
         title: Front-End Authentication › User Registration
         block: 0
-        blockHash: sha256:908db6733c283a2f
+        blockHash: sha256:0689cb9aec2dfce4
     generator:
       name: spot-the-mistake
       ref: script-dollar-cwa
@@ -2088,12 +2088,12 @@ questions:
       - kind: docs
         page: /core-concepts/dynamic-pages
         anchor: reading-pagedata-in-your-vue-component
-        sectionHash: sha256:76c2ecae76dda115
+        sectionHash: sha256:5c1a511a3c93396f
         title: Dynamic Pages › Reading PageData in Your Vue Component
       - kind: docs
         page: /nuxt-module/cwa-layer/admin-panel
         anchor: edit-mode
-        sectionHash: sha256:7f049620c201866b
+        sectionHash: sha256:9840b687b30d6355
         title: Admin Panel Reference › Edit Mode
         block: 0
         blockHash: sha256:ab9f247eab3c5061
@@ -2131,7 +2131,7 @@ questions:
       - kind: docs
         page: /nuxt-module/module-setup
         anchor: typescript-support
-        sectionHash: sha256:7ba383c3c56ea423
+        sectionHash: sha256:c5c16421cbfb93de
         title: Module Setup › TypeScript Support
       - kind: docs
         page: /guides/alternative-ui-variants
@@ -2188,7 +2188,7 @@ questions:
       - kind: docs
         page: /nuxt-module/module-setup
         anchor: typescript-support
-        sectionHash: sha256:7ba383c3c56ea423
+        sectionHash: sha256:c5c16421cbfb93de
         title: Module Setup › TypeScript Support
       - kind: docs
         page: /guides/alternative-ui-variants
@@ -2251,7 +2251,7 @@ questions:
       - kind: docs
         page: /nuxt-module/module-setup
         anchor: typescript-support
-        sectionHash: sha256:7ba383c3c56ea423
+        sectionHash: sha256:c5c16421cbfb93de
         title: Module Setup › TypeScript Support
       - kind: docs
         page: /guides/alternative-ui-variants
@@ -2313,7 +2313,7 @@ questions:
       - kind: docs
         page: /nuxt-module/module-setup
         anchor: typescript-support
-        sectionHash: sha256:7ba383c3c56ea423
+        sectionHash: sha256:c5c16421cbfb93de
         title: Module Setup › TypeScript Support
         block: 0
         blockHash: sha256:c110ddc4a1715d17
@@ -2351,7 +2351,7 @@ questions:
       - kind: docs
         page: /nuxt-module/module-setup
         anchor: typescript-support
-        sectionHash: sha256:7ba383c3c56ea423
+        sectionHash: sha256:c5c16421cbfb93de
         title: Module Setup › TypeScript Support
       - kind: docs
         page: /nuxt-module/configuration/site-config-and-seo
@@ -2409,7 +2409,7 @@ questions:
       - kind: docs
         page: /nuxt-module/module-setup
         anchor: typescript-support
-        sectionHash: sha256:7ba383c3c56ea423
+        sectionHash: sha256:c5c16421cbfb93de
         title: Module Setup › TypeScript Support
       - kind: docs
         page: /nuxt-module/building-your-ui/creating-page-templates
@@ -2459,7 +2459,7 @@ questions:
       - kind: docs
         page: /nuxt-module/module-setup
         anchor: typescript-support
-        sectionHash: sha256:7ba383c3c56ea423
+        sectionHash: sha256:c5c16421cbfb93de
         title: Module Setup › TypeScript Support
       - kind: docs
         page: /nuxt-module/building-your-ui/creating-page-templates
@@ -2520,7 +2520,7 @@ questions:
       - kind: docs
         page: /nuxt-module/module-setup
         anchor: typescript-support
-        sectionHash: sha256:7ba383c3c56ea423
+        sectionHash: sha256:c5c16421cbfb93de
         title: Module Setup › TypeScript Support
       - kind: docs
         page: /nuxt-module/building-your-ui/creating-page-templates
@@ -2572,15 +2572,15 @@ questions:
       - kind: docs
         page: /nuxt-module/module-setup
         anchor: typescript-support
-        sectionHash: sha256:7ba383c3c56ea423
+        sectionHash: sha256:c5c16421cbfb93de
         title: Module Setup › TypeScript Support
       - kind: docs
         page: /nuxt-module/building-your-ui/creating-components
         anchor: the-mandatory-pattern
-        sectionHash: sha256:dd17ace354762d82
+        sectionHash: sha256:d58a891ebacdf9df
         title: Component Files › The Mandatory Pattern
         block: 0
-        blockHash: sha256:6a5b7ec046544e6c
+        blockHash: sha256:42fce1eba2fc0b7f
     generator:
       name: spot-the-mistake
       ref: subpath-import
@@ -2627,12 +2627,12 @@ questions:
       - kind: docs
         page: /nuxt-module/module-setup
         anchor: typescript-support
-        sectionHash: sha256:7ba383c3c56ea423
+        sectionHash: sha256:c5c16421cbfb93de
         title: Module Setup › TypeScript Support
       - kind: docs
         page: /nuxt-module/building-your-ui/creating-components
         anchor: part-3-editing-on-the-page
-        sectionHash: sha256:7730cb8edb68e0ef
+        sectionHash: sha256:9b399760797fca74
         title: "Component Files › Part 3: Editing on the Page"
         block: 0
         blockHash: sha256:014ee6e4c176d5a9
@@ -2691,7 +2691,7 @@ questions:
       - kind: docs
         page: /nuxt-module/module-setup
         anchor: typescript-support
-        sectionHash: sha256:7ba383c3c56ea423
+        sectionHash: sha256:c5c16421cbfb93de
         title: Module Setup › TypeScript Support
       - kind: docs
         page: /nuxt-module/building-your-ui/cwa-cli
@@ -2741,7 +2741,7 @@ questions:
       - kind: docs
         page: /nuxt-module/module-setup
         anchor: typescript-support
-        sectionHash: sha256:7ba383c3c56ea423
+        sectionHash: sha256:c5c16421cbfb93de
         title: Module Setup › TypeScript Support
       - kind: docs
         page: /nuxt-module/building-your-ui/cwa-cli
@@ -2791,7 +2791,7 @@ questions:
       - kind: docs
         page: /nuxt-module/module-setup
         anchor: typescript-support
-        sectionHash: sha256:7ba383c3c56ea423
+        sectionHash: sha256:c5c16421cbfb93de
         title: Module Setup › TypeScript Support
       - kind: docs
         page: /nuxt-module/building-your-ui/cwa-cli
@@ -2842,7 +2842,7 @@ questions:
       - kind: docs
         page: /nuxt-module/module-setup
         anchor: typescript-support
-        sectionHash: sha256:7ba383c3c56ea423
+        sectionHash: sha256:c5c16421cbfb93de
         title: Module Setup › TypeScript Support
       - kind: docs
         page: /nuxt-module/component-helpers/images-and-uploads
@@ -2900,7 +2900,7 @@ questions:
       - kind: docs
         page: /nuxt-module/module-setup
         anchor: typescript-support
-        sectionHash: sha256:7ba383c3c56ea423
+        sectionHash: sha256:c5c16421cbfb93de
         title: Module Setup › TypeScript Support
       - kind: docs
         page: /nuxt-module/component-helpers/images-and-uploads
@@ -2953,7 +2953,7 @@ questions:
       - kind: docs
         page: /nuxt-module/module-setup
         anchor: typescript-support
-        sectionHash: sha256:7ba383c3c56ea423
+        sectionHash: sha256:c5c16421cbfb93de
         title: Module Setup › TypeScript Support
       - kind: docs
         page: /nuxt-module/component-helpers/collections-and-pagination
@@ -3011,7 +3011,7 @@ questions:
       - kind: docs
         page: /nuxt-module/module-setup
         anchor: typescript-support
-        sectionHash: sha256:7ba383c3c56ea423
+        sectionHash: sha256:c5c16421cbfb93de
         title: Module Setup › TypeScript Support
       - kind: docs
         page: /nuxt-module/component-helpers/html-content
@@ -3118,7 +3118,7 @@ questions:
       - kind: docs
         page: /api/data-fixtures/getting-started
         anchor: setup
-        sectionHash: sha256:ac95ff9cc1f351ee
+        sectionHash: sha256:3d72ab2815a8516a
         title: Getting Started with Fixtures › Setup
         block: 1
         blockHash: sha256:f9739cb375d13fab
@@ -3318,10 +3318,10 @@ questions:
       - kind: docs
         page: /nuxt-module/building-your-ui/creating-layouts
         anchor: minimal-layout
-        sectionHash: sha256:2b8dc7ad2252926d
+        sectionHash: sha256:b6112bff317f991b
         title: Layouts › Minimal Layout
         block: 0
-        blockHash: sha256:184da2bd305e9d07
+        blockHash: sha256:f4de6a5a27acf3b2
     generator:
       name: spot-the-mistake
       ref: layout-slot
@@ -3427,7 +3427,7 @@ questions:
       - kind: docs
         page: /nuxt-module/composables/component/use-cwa-component
         anchor: return-values
-        sectionHash: sha256:a5a36a9138c28cf6
+        sectionHash: sha256:33fbf4db1727a24a
         title: useCwaComponent › Return Values
       - kind: docs
         page: /guides/alternative-ui-variants
@@ -3489,7 +3489,7 @@ questions:
       - kind: docs
         page: /nuxt-module/composables/component/use-cwa-component
         anchor: return-values
-        sectionHash: sha256:a5a36a9138c28cf6
+        sectionHash: sha256:33fbf4db1727a24a
         title: useCwaComponent › Return Values
       - kind: docs
         page: /guides/alternative-ui-variants
@@ -3550,7 +3550,7 @@ questions:
       - kind: docs
         page: /nuxt-module/composables/component/use-cwa-component
         anchor: return-values
-        sectionHash: sha256:a5a36a9138c28cf6
+        sectionHash: sha256:33fbf4db1727a24a
         title: useCwaComponent › Return Values
       - kind: docs
         page: /nuxt-module/configuration/site-config-and-seo
@@ -3607,15 +3607,15 @@ questions:
       - kind: docs
         page: /nuxt-module/composables/component/use-cwa-component
         anchor: return-values
-        sectionHash: sha256:a5a36a9138c28cf6
+        sectionHash: sha256:33fbf4db1727a24a
         title: useCwaComponent › Return Values
       - kind: docs
         page: /nuxt-module/building-your-ui/creating-components
         anchor: the-mandatory-pattern
-        sectionHash: sha256:dd17ace354762d82
+        sectionHash: sha256:d58a891ebacdf9df
         title: Component Files › The Mandatory Pattern
         block: 0
-        blockHash: sha256:6a5b7ec046544e6c
+        blockHash: sha256:42fce1eba2fc0b7f
     generator:
       name: spot-the-mistake
       ref: component-without-props
@@ -3661,15 +3661,15 @@ questions:
       - kind: docs
         page: /nuxt-module/composables/component/use-cwa-component
         anchor: return-values
-        sectionHash: sha256:a5a36a9138c28cf6
+        sectionHash: sha256:33fbf4db1727a24a
         title: useCwaComponent › Return Values
       - kind: docs
         page: /nuxt-module/building-your-ui/creating-components
         anchor: configuring-a-component
-        sectionHash: sha256:7bc9348a52adb85a
+        sectionHash: sha256:f3193c6b036cf60d
         title: Component Files › Configuring a Component
         block: 0
-        blockHash: sha256:b8d4ba4b20cfafa6
+        blockHash: sha256:723ab8855110e5bc
     generator:
       name: spot-the-mistake
       ref: component-without-props
@@ -3717,7 +3717,7 @@ questions:
       - kind: docs
         page: /nuxt-module/composables/component/use-cwa-component
         anchor: return-values
-        sectionHash: sha256:a5a36a9138c28cf6
+        sectionHash: sha256:33fbf4db1727a24a
         title: useCwaComponent › Return Values
       - kind: docs
         page: /nuxt-module/building-your-ui/creating-components
@@ -3759,12 +3759,12 @@ questions:
       - kind: docs
         page: /nuxt-module/composables/component/use-cwa-component
         anchor: return-values
-        sectionHash: sha256:a5a36a9138c28cf6
+        sectionHash: sha256:33fbf4db1727a24a
         title: useCwaComponent › Return Values
       - kind: docs
         page: /nuxt-module/building-your-ui/creating-components
         anchor: part-3-editing-on-the-page
-        sectionHash: sha256:7730cb8edb68e0ef
+        sectionHash: sha256:9b399760797fca74
         title: "Component Files › Part 3: Editing on the Page"
         block: 0
         blockHash: sha256:014ee6e4c176d5a9
@@ -3822,7 +3822,7 @@ questions:
       - kind: docs
         page: /nuxt-module/composables/component/use-cwa-component
         anchor: return-values
-        sectionHash: sha256:a5a36a9138c28cf6
+        sectionHash: sha256:33fbf4db1727a24a
         title: useCwaComponent › Return Values
       - kind: docs
         page: /nuxt-module/building-your-ui/cwa-cli
@@ -3871,15 +3871,15 @@ questions:
       - kind: docs
         page: /nuxt-module/composables/component/use-cwa-component
         anchor: return-values
-        sectionHash: sha256:a5a36a9138c28cf6
+        sectionHash: sha256:33fbf4db1727a24a
         title: useCwaComponent › Return Values
       - kind: docs
         page: /nuxt-module/building-your-ui/themes
         anchor: what-is-combined
-        sectionHash: sha256:23657970be56ca29
+        sectionHash: sha256:cd8b92ef3f40cd1c
         title: Themes › What Is Combined
         block: 0
-        blockHash: sha256:77bf35b2e53b218f
+        blockHash: sha256:4732e41180b1932c
     generator:
       name: spot-the-mistake
       ref: component-without-props
@@ -3925,7 +3925,7 @@ questions:
       - kind: docs
         page: /nuxt-module/composables/component/use-cwa-component
         anchor: return-values
-        sectionHash: sha256:a5a36a9138c28cf6
+        sectionHash: sha256:33fbf4db1727a24a
         title: useCwaComponent › Return Values
       - kind: docs
         page: /nuxt-module/component-helpers/html-content
@@ -3984,7 +3984,7 @@ questions:
       - kind: docs
         page: /nuxt-module/composables/component/use-cwa-component
         anchor: return-values
-        sectionHash: sha256:a5a36a9138c28cf6
+        sectionHash: sha256:33fbf4db1727a24a
         title: useCwaComponent › Return Values
       - kind: docs
         page: /nuxt-module/component-helpers/forms
@@ -4038,7 +4038,7 @@ questions:
       - kind: docs
         page: /nuxt-module/composables/component/use-cwa-component
         anchor: return-values
-        sectionHash: sha256:a5a36a9138c28cf6
+        sectionHash: sha256:33fbf4db1727a24a
         title: useCwaComponent › Return Values
       - kind: docs
         page: /nuxt-module/cwa-components/cwa-component-group
@@ -4095,15 +4095,15 @@ questions:
       - kind: docs
         page: /nuxt-module/composables/component/use-cwa-component
         anchor: return-values
-        sectionHash: sha256:a5a36a9138c28cf6
+        sectionHash: sha256:33fbf4db1727a24a
         title: useCwaComponent › Return Values
       - kind: docs
         page: /nuxt-module/composables/component/use-cwa-component
         anchor: example
-        sectionHash: sha256:df121ccdabd91158
+        sectionHash: sha256:83a77d1bdb6b6dbd
         title: useCwaComponent › Example
         block: 0
-        blockHash: sha256:0eb850e42ebd4efc
+        blockHash: sha256:93016c1a363146c5
     generator:
       name: spot-the-mistake
       ref: component-without-props
@@ -4147,7 +4147,7 @@ questions:
       - kind: docs
         page: /nuxt-module/composables/component/use-cwa-component
         anchor: return-values
-        sectionHash: sha256:a5a36a9138c28cf6
+        sectionHash: sha256:33fbf4db1727a24a
         title: useCwaComponent › Return Values
       - kind: docs
         page: /nuxt-module/composables/component/use-cwa-component
@@ -4199,7 +4199,7 @@ questions:
       - kind: docs
         page: /nuxt-module/composables/component/use-cwa-component
         anchor: return-values
-        sectionHash: sha256:a5a36a9138c28cf6
+        sectionHash: sha256:33fbf4db1727a24a
         title: useCwaComponent › Return Values
       - kind: docs
         page: /nuxt-module/composables/form/use-cwa-form
@@ -4304,7 +4304,7 @@ questions:
       - kind: docs
         page: /nuxt-module/cwa-layer/admin-panel
         anchor: edit-mode
-        sectionHash: sha256:7f049620c201866b
+        sectionHash: sha256:9840b687b30d6355
         title: Admin Panel Reference › Edit Mode
       - kind: docs
         page: /nuxt-module/component-helpers/rich-text-editor
@@ -4392,10 +4392,10 @@ questions:
       - kind: docs
         page: /nuxt-module/module-setup
         anchor: use-the-cwa-root-layout-on-your-own-page
-        sectionHash: sha256:b0c7167c6d88bb4b
+        sectionHash: sha256:970300899bafc620
         title: Module Setup › Use the CWA Root Layout on Your Own Page
         block: 0
-        blockHash: sha256:fedc5347071c40db
+        blockHash: sha256:0f03da3ac02a2caf
     generator:
       name: spot-the-mistake
       ref: cwa-disabled-false
@@ -4436,10 +4436,10 @@ questions:
       - kind: docs
         page: /nuxt-module/composables/auth/use-verify-email
         anchor: example
-        sectionHash: sha256:bdb04ee026c4df3e
+        sectionHash: sha256:f6ddedd1da9e3841
         title: useCwaVerifyEmail › Example
         block: 0
-        blockHash: sha256:1135a845db08e5d0
+        blockHash: sha256:a593b1defd954ce9
     generator:
       name: spot-the-mistake
       ref: cwa-disabled-false
@@ -4486,10 +4486,10 @@ questions:
       - kind: docs
         page: /nuxt-module/authentication
         anchor: protecting-pages
-        sectionHash: sha256:e688323b2be1b544
+        sectionHash: sha256:f3e9772c9d157c01
         title: Front-End Authentication › Protecting Pages
         block: 0
-        blockHash: sha256:631e4bb611a3587a
+        blockHash: sha256:034bdde278e43fd1
     generator:
       name: spot-the-mistake
       ref: cwa-disabled-false
@@ -4529,10 +4529,10 @@ questions:
       - kind: docs
         page: /nuxt-module/authentication
         anchor: customising-the-login-page
-        sectionHash: sha256:03d2f61cf539fe23
+        sectionHash: sha256:2cc3ee79ba069b6c
         title: Front-End Authentication › Customising the Login Page
         block: 0
-        blockHash: sha256:1a4e6c6d87491f65
+        blockHash: sha256:358fd3db332166fa
     generator:
       name: spot-the-mistake
       ref: cwa-disabled-false
@@ -4627,10 +4627,10 @@ questions:
       - kind: docs
         page: /nuxt-module/configuration/nuxt-config
         anchor: definepagemeta-cwa-options
-        sectionHash: sha256:d480ab634e57b325
+        sectionHash: sha256:54e1cec5b13068ec
         title: Nuxt Config › definePageMeta CWA Options
         block: 0
-        blockHash: sha256:9cd8d9c1d2eb79f5
+        blockHash: sha256:b124cc9a02ec8f98
     generator:
       name: spot-the-mistake
       ref: static-layout-nuxt-name
@@ -4675,12 +4675,12 @@ questions:
       - kind: docs
         page: /nuxt-module/cwa-layer/admin-panel
         anchor: edit-mode
-        sectionHash: sha256:b4a6e117668a3bd1
+        sectionHash: sha256:9840b687b30d6355
         title: Admin Panel Reference › Edit Mode
       - kind: docs
         page: /nuxt-module/component-helpers/rich-text-editor
         anchor: typing-at-the-same-time
-        sectionHash: sha256:89101653984144dd
+        sectionHash: sha256:f114c1047a01b5ce
         title: Rich-Text Editor › Typing at the Same Time
         block: 0
         blockHash: sha256:c3adb4a218015a36
@@ -4720,7 +4720,7 @@ questions:
       - kind: docs
         page: /nuxt-module/cwa-layer/admin-panel
         anchor: edit-mode
-        sectionHash: sha256:b4a6e117668a3bd1
+        sectionHash: sha256:9840b687b30d6355
         title: Admin Panel Reference › Edit Mode
       - kind: docs
         page: /nuxt-module/pwa
@@ -4773,7 +4773,7 @@ questions:
       - kind: docs
         page: /nuxt-module/module-setup
         anchor: typescript-support
-        sectionHash: sha256:7ba383c3c56ea423
+        sectionHash: sha256:c5c16421cbfb93de
         title: Module Setup › TypeScript Support
       - kind: docs
         page: /guides/alternative-ui-variants
@@ -4836,7 +4836,7 @@ questions:
       - kind: docs
         page: /nuxt-module/module-setup
         anchor: typescript-support
-        sectionHash: sha256:7ba383c3c56ea423
+        sectionHash: sha256:c5c16421cbfb93de
         title: Module Setup › TypeScript Support
       - kind: docs
         page: /guides/alternative-ui-variants
@@ -4894,7 +4894,7 @@ questions:
       - kind: docs
         page: /nuxt-module/composables/component/use-cwa-component
         anchor: return-values
-        sectionHash: sha256:db39379ae980b37e
+        sectionHash: sha256:33fbf4db1727a24a
         title: useCwaComponent › Return Values
       - kind: docs
         page: /nuxt-module/building-your-ui/cwa-cli
@@ -4943,15 +4943,15 @@ questions:
       - kind: docs
         page: /nuxt-module/composables/component/use-cwa-component
         anchor: return-values
-        sectionHash: sha256:db39379ae980b37e
+        sectionHash: sha256:33fbf4db1727a24a
         title: useCwaComponent › Return Values
       - kind: docs
         page: /nuxt-module/component-helpers/html-content
         anchor: usage
-        sectionHash: sha256:144ca3e5a7959ee8
+        sectionHash: sha256:06d3398236a47ac0
         title: HTML Content › Usage
         block: 0
-        blockHash: sha256:51b0148ece554cb1
+        blockHash: sha256:92ef37801276121a
     generator:
       name: spot-the-mistake
       ref: component-without-props
@@ -5002,7 +5002,7 @@ questions:
       - kind: docs
         page: /nuxt-module/composables/component/use-cwa-component
         anchor: return-values
-        sectionHash: sha256:db39379ae980b37e
+        sectionHash: sha256:33fbf4db1727a24a
         title: useCwaComponent › Return Values
       - kind: docs
         page: /nuxt-module/component-helpers/forms
@@ -5057,12 +5057,12 @@ questions:
       - kind: docs
         page: /nuxt-module/cwa-layer/admin-panel
         anchor: edit-mode
-        sectionHash: sha256:b4a6e117668a3bd1
+        sectionHash: sha256:9840b687b30d6355
         title: Admin Panel Reference › Edit Mode
       - kind: docs
         page: /nuxt-module/component-helpers/rich-text-editor
         anchor: typing-at-the-same-time
-        sectionHash: sha256:7c5c8bd303b0cab5
+        sectionHash: sha256:f114c1047a01b5ce
         title: Rich-Text Editor › Typing at the Same Time
         block: 1
         blockHash: sha256:c3adb4a218015a36
@@ -5100,7 +5100,7 @@ questions:
       - kind: docs
         page: /api/data-fixtures/builder-reference
         anchor: pagebuilder-from-cwa-page
-        sectionHash: sha256:a16b5b7f40d840b0
+        sectionHash: sha256:19bbbd1d84a4b980
         title: Builder Reference › PageBuilder — from $cwa->page()
         block: 2
         blockHash: sha256:eaec88680c1e538a
@@ -5137,14 +5137,14 @@ questions:
       - kind: docs
         page: /nuxt-module/building-your-ui/creating-layouts
         anchor: accessing-layout-data
-        sectionHash: sha256:e09863528691188c
+        sectionHash: sha256:5ce4f67de2fdce2e
         title: Layouts › Accessing Layout Data
         block: 0
         blockHash: sha256:b64f71277423f584
       - kind: docs
         page: /core-concepts/dynamic-pages
         anchor: reading-pagedata-in-your-vue-component
-        sectionHash: sha256:76c2ecae76dda115
+        sectionHash: sha256:5c1a511a3c93396f
         title: Dynamic Pages › Reading PageData in Your Vue Component
     generator:
       name: spot-the-mistake
@@ -5177,14 +5177,14 @@ questions:
       - kind: docs
         page: /nuxt-module/building-your-ui/creating-page-templates
         anchor: dynamic-pages-accessing-page-data
-        sectionHash: sha256:1ad16d755073ee03
+        sectionHash: sha256:b7b7496761a054e3
         title: "Page Templates › Dynamic Pages: Accessing Page Data"
         block: 0
         blockHash: sha256:9e192dd721110c8e
       - kind: docs
         page: /core-concepts/dynamic-pages
         anchor: reading-pagedata-in-your-vue-component
-        sectionHash: sha256:76c2ecae76dda115
+        sectionHash: sha256:5c1a511a3c93396f
         title: Dynamic Pages › Reading PageData in Your Vue Component
     generator:
       name: spot-the-mistake
@@ -5225,7 +5225,7 @@ questions:
       - kind: docs
         page: /core-concepts/dynamic-pages
         anchor: reading-pagedata-in-your-vue-component
-        sectionHash: sha256:76c2ecae76dda115
+        sectionHash: sha256:5c1a511a3c93396f
         title: Dynamic Pages › Reading PageData in Your Vue Component
     generator:
       name: spot-the-mistake
@@ -5274,7 +5274,7 @@ questions:
       - kind: docs
         page: /nuxt-module/module-setup
         anchor: set-the-api-url
-        sectionHash: sha256:088a6f83e0a018e6
+        sectionHash: sha256:3af2fcf23e402653
         title: Module Setup › Set the API URL
         block: 0
         blockHash: sha256:becfc9d30c345ed4

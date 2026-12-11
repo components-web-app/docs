@@ -286,7 +286,7 @@ questions:
         `useCwaLayout()` applies the classes of the style the editor selected to the layout's root element, so no
         `:class` binding is needed.
     sources:
-      - { kind: docs, page: /guides/your-first-layout, anchor: the-file, sectionHash: 'sha256:a1f4ee1da582b30f', title: 'Your First Layout › The File', block: 0, blockHash: 'sha256:cfdf8a99c2ad44d7' }
+      - { kind: docs, page: /guides/your-first-layout, anchor: the-file, sectionHash: 'sha256:583aeaf73b8dd698', title: 'Your First Layout › The File', block: 0, blockHash: 'sha256:bb2b5cf0626f39db' }
     author: llm-draft
 
   - id: nuxt.layout.default-style

@@ -226,7 +226,7 @@ questions:
       optionNotes:
         c: Kubernetes starts no probe until the `postStart` hook returns, so the pod isn't ready while it warms.
     sources:
-      - { kind: docs, page: /deployment/ci-cd, anchor: why-every-deploy-clears-the-page-cache, sectionHash: 'sha256:72da8df4899fc1b1', title: 'CI/CD › Why every deploy clears the page cache' }
+      - { kind: docs, page: /deployment/ci-cd, anchor: why-every-deploy-clears-the-page-cache, sectionHash: 'sha256:efa29d03b6a2e05d', title: 'CI/CD › Why every deploy clears the page cache' }
     author: llm-draft
 
   - id: deploy.k8s.warm-two-passes

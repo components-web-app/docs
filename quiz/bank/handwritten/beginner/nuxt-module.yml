@@ -258,7 +258,7 @@ questions:
       optionNotes:
         a: An empty title is `null` inside `data`. It doesn't remove `data` itself.
     sources:
-      - { kind: docs, page: /nuxt-module/composables/component/use-cwa-component, anchor: example, sectionHash: 'sha256:df121ccdabd91158', title: 'useCwaComponent › Example' }
+      - { kind: docs, page: /nuxt-module/composables/component/use-cwa-component, anchor: example, sectionHash: 'sha256:83a77d1bdb6b6dbd', title: 'useCwaComponent › Example' }
     author: llm-draft
 
   - id: nuxt.component.mounted-with-data

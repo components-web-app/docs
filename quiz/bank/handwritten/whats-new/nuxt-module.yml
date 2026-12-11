@@ -30,7 +30,7 @@ questions:
         Older layouts rendered `<CwaUiProgressBar>`, driven by `pageLoadProgress`. `<CwaLoadingIndicator>` covers
         CWA pages and your own Nuxt pages with one bar, so remove the old one.
     sources:
-      - { kind: docs, page: /nuxt-module/building-your-ui/creating-page-templates, anchor: loading-bar, sectionHash: 'sha256:755a5d7309dea992', title: 'Page Templates › Loading Bar' }
+      - { kind: docs, page: /nuxt-module/building-your-ui/creating-page-templates, anchor: loading-bar, sectionHash: 'sha256:25b667cbdd41c32a', title: 'Page Templates › Loading Bar' }
     author: llm-draft
 
   - id: nuxt.ui.page-loading-end
@@ -124,7 +124,7 @@ questions:
         `@nuxtjs/seo` 6 turns both on. The module doesn't register `@nuxtjs/seo`, so only an app that does needs
         these lines.
     sources:
-      - { kind: docs, page: /nuxt-module/module-setup, anchor: nuxt-seo-v6, sectionHash: 'sha256:0026a1c7d1d142c4', title: 'Module Setup › Nuxt SEO v6', block: 1, blockHash: 'sha256:869ce22d8f66f1bc' }
+      - { kind: docs, page: /nuxt-module/module-setup, anchor: nuxt-seo-v6, sectionHash: 'sha256:ed14061e23210e3a', title: 'Module Setup › Nuxt SEO v6', block: 1, blockHash: 'sha256:869ce22d8f66f1bc' }
     author: llm-draft
 
   - id: nuxt.admin.add-page-data-route
