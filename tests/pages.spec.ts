@@ -404,12 +404,14 @@ test('/about is its own page, not a redirect', async ({ page }) => {
 })
 
 test('contact links go to the form, never to an email address', async ({ page }) => {
+  // The endpoint is an edge function a static server doesn't have. Without this stand-in the form shows
+  // its "can't send right now" email fallback, whenever the failed request settles before the count.
+  await page.route('**/api/contact', route => route.fulfill({ json: { available: true, ticket: '1.x' } }))
   for (const path of ['/', '/about', '/support', '/built-for/agencies', '/built-for/content-managers', '/built-for/developers', '/features', '/compare', '/privacy', '/accessibility']) {
     await page.goto(path)
     expect(await page.locator('a[href^="mailto:"]').count(), path).toBe(0)
   }
-  // A link can choose the topic (the endpoint is an edge function, so stand in for it here)
-  await page.route('**/api/contact', route => route.fulfill({ json: { available: true, ticket: '1.x' } }))
+  // A link can choose the topic
   await page.goto('/contact?topic=website')
   await expect(page.locator('h1')).toHaveText('Talk to us.')
   await expect(page.getByLabel('What it’s about')).toHaveValue('A website built for you')
