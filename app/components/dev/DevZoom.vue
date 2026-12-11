@@ -263,15 +263,6 @@ const nav = computed(() => [
                     >{{ file.tag }}</em></span>
                   </p>
                 </div>
-                <div
-                  v-if="on('tab')"
-                  class="dz-manager dz-mark"
-                  aria-hidden="true"
-                >
-                  <em class="dz-tag">{{ file.tag }}</em>
-                  <span class="dz-tabs"><b>Text</b><span>Order</span><span>Publish</span></span>
-                  <label>Text <span>{{ shop.sign }}</span></label>
-                </div>
                 <ul class="dz-group dz-cards">
                   <li
                     v-for="(item, index) in products"
@@ -345,6 +336,16 @@ const nav = computed(() => [
             <footer :class="{ 'dz-mark': on('layout') }">
               Open every day
             </footer>
+          </div>
+          <!-- The manager bar, across the bottom of the window as edit mode shows it -->
+          <div
+            v-if="on('tab')"
+            class="dz-manager dz-mark"
+            aria-hidden="true"
+          >
+            <em class="dz-tag">{{ file.tag }}</em>
+            <span class="dz-tabs"><b>Text</b><span>Styles</span><span>Order</span><span>Publish</span><span>Info</span></span>
+            <label>Text <span>{{ shop.sign }}</span></label>
           </div>
         </div>
       </figure>

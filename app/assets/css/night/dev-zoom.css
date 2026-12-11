@@ -139,6 +139,7 @@
     --dz-green: #1f4d38;
     --dz-ink: #261f17;
     --dz-serif: Georgia, "Times New Roman", serif;
+    position: relative;
     background: var(--dz-cream);
     color: var(--dz-ink);
   }
@@ -228,7 +229,8 @@
   }
   /* Parts as wide as the page are outlined inside it, so the pane's edge doesn't cut the line */
   .dz-site > .dz-mark,
-  .dz-site > .dz-main.dz-mark {
+  .dz-site > .dz-main.dz-mark,
+  .dz-manager.dz-mark {
     outline-offset: -3px;
   }
   .dz-site header {
@@ -388,10 +390,13 @@
     color: #4a4037;
   }
   .dz-manager {
-    position: relative;
+    position: absolute;
+    z-index: 2;
+    inset: auto 0 0;
     display: grid;
     gap: 8px;
     padding: 10px 12px;
+    border-top: 1px solid #44403c;
     background: #1c1917;
     color: #e7e5e4;
     font-size: 12px;
