@@ -896,7 +896,7 @@ questions:
       - kind: docs
         page: /api/data-fixtures/getting-started
         anchor: seeding-users
-        sectionHash: sha256:64c945fadb43370c
+        sectionHash: sha256:fbc7033a8924a7cc
         title: Getting Started with Fixtures › Seeding Users
         block: 0
         blockHash: sha256:c397d856800f4dcc
