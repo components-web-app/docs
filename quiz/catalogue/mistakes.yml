@@ -117,7 +117,7 @@ mistakes:
     why: >-
       You'll meet this the first time you add a plain Nuxt page, such as a contact or account page: it shows
       the error page instead of your content.
-    readMore: { page: /nuxt-module/module-setup, anchor: disable-cwa-route-fetching }
+    readMore: { page: /nuxt-module/module-setup, anchor: mixing-your-own-pages-with-cwa }
     limit: 3
 
   - id: subpath-import
@@ -172,7 +172,7 @@ mistakes:
     why: >-
       Both are called layouts, so the names are easy to mix up. With a Nuxt layout name, the page shows the
       default layout and a warning that the layout component can't be resolved.
-    readMore: { page: /nuxt-module/module-setup, anchor: use-a-static-layout-component }
+    readMore: { page: /nuxt-module/module-setup, anchor: use-a-cwa-layout }
     limit: 3
 
   - id: layout-builder-prefix

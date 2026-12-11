@@ -4308,11 +4308,9 @@ questions:
         title: Admin Panel Reference › Edit Mode
       - kind: docs
         page: /nuxt-module/component-helpers/rich-text-editor
-        anchor: choosing-the-editors-buttons
-        sectionHash: sha256:8613799c63afe3d4
-        title: Rich-Text Editor › Choosing the Editor's Buttons
-        block: 0
-        blockHash: sha256:8db892a9f7899e3c
+        anchor: changing-the-editors-buttons
+        sectionHash: sha256:7498689231a0ff2e
+        title: Rich-Text Editor › Changing the Editor's Buttons
     generator:
       name: spot-the-mistake
       ref: is-editing-value
@@ -4347,11 +4345,9 @@ questions:
     sources:
       - kind: docs
         page: /nuxt-module/module-setup
-        anchor: disable-cwa-route-fetching
-        sectionHash: sha256:77a3225a04f34a98
-        title: Module Setup › Disable CWA Route Fetching
-        block: 0
-        blockHash: sha256:c7106abaf1cdaca5
+        anchor: mixing-your-own-pages-with-cwa
+        sectionHash: sha256:58b08fedf06f0790
+        title: Module Setup › Mixing Your Own Pages with CWA
     generator:
       name: spot-the-mistake
       ref: cwa-disabled-false
@@ -4386,9 +4382,9 @@ questions:
     sources:
       - kind: docs
         page: /nuxt-module/module-setup
-        anchor: disable-cwa-route-fetching
-        sectionHash: sha256:77a3225a04f34a98
-        title: Module Setup › Disable CWA Route Fetching
+        anchor: mixing-your-own-pages-with-cwa
+        sectionHash: sha256:58b08fedf06f0790
+        title: Module Setup › Mixing Your Own Pages with CWA
       - kind: docs
         page: /nuxt-module/module-setup
         anchor: use-the-cwa-root-layout-on-your-own-page
@@ -4430,9 +4426,9 @@ questions:
     sources:
       - kind: docs
         page: /nuxt-module/module-setup
-        anchor: disable-cwa-route-fetching
-        sectionHash: sha256:77a3225a04f34a98
-        title: Module Setup › Disable CWA Route Fetching
+        anchor: mixing-your-own-pages-with-cwa
+        sectionHash: sha256:58b08fedf06f0790
+        title: Module Setup › Mixing Your Own Pages with CWA
       - kind: docs
         page: /nuxt-module/composables/auth/use-verify-email
         anchor: example
@@ -4480,9 +4476,9 @@ questions:
     sources:
       - kind: docs
         page: /nuxt-module/module-setup
-        anchor: disable-cwa-route-fetching
-        sectionHash: sha256:77a3225a04f34a98
-        title: Module Setup › Disable CWA Route Fetching
+        anchor: mixing-your-own-pages-with-cwa
+        sectionHash: sha256:58b08fedf06f0790
+        title: Module Setup › Mixing Your Own Pages with CWA
       - kind: docs
         page: /nuxt-module/authentication
         anchor: protecting-pages
@@ -4523,9 +4519,9 @@ questions:
     sources:
       - kind: docs
         page: /nuxt-module/module-setup
-        anchor: disable-cwa-route-fetching
-        sectionHash: sha256:77a3225a04f34a98
-        title: Module Setup › Disable CWA Route Fetching
+        anchor: mixing-your-own-pages-with-cwa
+        sectionHash: sha256:58b08fedf06f0790
+        title: Module Setup › Mixing Your Own Pages with CWA
       - kind: docs
         page: /nuxt-module/authentication
         anchor: customising-the-login-page
@@ -4578,11 +4574,9 @@ questions:
     sources:
       - kind: docs
         page: /nuxt-module/module-setup
-        anchor: use-a-static-layout-component
-        sectionHash: sha256:b88ee19e60ecdc18
-        title: Module Setup › Use a Static Layout Component
-        block: 0
-        blockHash: sha256:4d69724fea997f4b
+        anchor: use-a-cwa-layout
+        sectionHash: sha256:010a3bc470d936d3
+        title: Module Setup › Use a CWA Layout
     generator:
       name: spot-the-mistake
       ref: static-layout-nuxt-name
@@ -4621,9 +4615,9 @@ questions:
     sources:
       - kind: docs
         page: /nuxt-module/module-setup
-        anchor: use-a-static-layout-component
-        sectionHash: sha256:b88ee19e60ecdc18
-        title: Module Setup › Use a Static Layout Component
+        anchor: use-a-cwa-layout
+        sectionHash: sha256:010a3bc470d936d3
+        title: Module Setup › Use a CWA Layout
       - kind: docs
         page: /nuxt-module/configuration/nuxt-config
         anchor: definepagemeta-cwa-options
@@ -4777,11 +4771,9 @@ questions:
         title: Module Setup › TypeScript Support
       - kind: docs
         page: /guides/alternative-ui-variants
-        anchor: approach-1-style-classes
-        sectionHash: sha256:1b996abbfde421dc
-        title: "Alternative UI Variants › Approach 1: Style Classes"
-        block: 0
-        blockHash: sha256:32a1bc29f03d7ebd
+        anchor: approach-1-styles
+        sectionHash: sha256:76f6ae1b870270ff
+        title: "Alternative UI Variants › Approach 1: Styles"
     generator:
       name: spot-the-mistake
       ref: subpath-import
@@ -4840,11 +4832,9 @@ questions:
         title: Module Setup › TypeScript Support
       - kind: docs
         page: /guides/alternative-ui-variants
-        anchor: conditional-rendering-based-on-style
-        sectionHash: sha256:dbde099ff99715c7
-        title: Alternative UI Variants › Conditional rendering based on style
-        block: 0
-        blockHash: sha256:9cc2b9251be32c5c
+        anchor: changing-markup-with-a-style
+        sectionHash: sha256:c9ee7982c0e05791
+        title: Alternative UI Variants › Changing markup with a style
     generator:
       name: spot-the-mistake
       ref: subpath-import

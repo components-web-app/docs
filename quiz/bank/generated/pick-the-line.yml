@@ -2525,11 +2525,9 @@ questions:
         title: useCwaComponent › Return Values
       - kind: docs
         page: /guides/alternative-ui-variants
-        anchor: approach-1-style-classes
-        sectionHash: sha256:1b996abbfde421dc
-        title: "Alternative UI Variants › Approach 1: Style Classes"
-        block: 0
-        blockHash: sha256:32a1bc29f03d7ebd
+        anchor: approach-1-styles
+        sectionHash: sha256:76f6ae1b870270ff
+        title: "Alternative UI Variants › Approach 1: Styles"
     generator:
       name: pick-the-line
       ref: define-expose
@@ -2586,11 +2584,9 @@ questions:
         title: useCwaComponent › Return Values
       - kind: docs
         page: /guides/alternative-ui-variants
-        anchor: conditional-rendering-based-on-style
-        sectionHash: sha256:dbde099ff99715c7
-        title: Alternative UI Variants › Conditional rendering based on style
-        block: 0
-        blockHash: sha256:9cc2b9251be32c5c
+        anchor: changing-markup-with-a-style
+        sectionHash: sha256:c9ee7982c0e05791
+        title: Alternative UI Variants › Changing markup with a style
     generator:
       name: pick-the-line
       ref: define-expose

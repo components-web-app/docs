@@ -211,7 +211,7 @@ questions:
         The module already finds component Vue files by where they are. The entry only sets the name and
         description the **Add Component** dialog shows.
     sources:
-      - { kind: docs, page: /guides/your-first-component, anchor: register-in-nuxtconfig, sectionHash: 'sha256:75a597f24b65f1d0', title: 'Your First Component › Register in nuxt.config' }
+      - { kind: docs, page: /guides/your-first-component, anchor: the-vue-file, sectionHash: 'sha256:2193df9d18ebfd28', title: 'Your First Component › The Vue file' }
     author: llm-draft
 
   - id: nuxt.layout.unregistered
