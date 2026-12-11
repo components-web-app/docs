@@ -144,9 +144,6 @@ onMounted(edges)
           class="tick-four"
           :items="page.costs.items"
         />
-        <p class="tick-note">
-          {{ page.costs.note }}
-        </p>
       </div>
     </section>
 

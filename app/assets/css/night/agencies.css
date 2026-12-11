@@ -223,16 +223,9 @@
     text-decoration-color: currentColor;
   }
 
-  /* Nothing extra to pass on: the same checklist with four items, four across on wide screens, then the note */
+  /* Nothing extra to pass on: the same checklist with four items, four across on wide screens */
   .tick-list.tick-four {
     grid-template-columns: repeat(4, minmax(0, 1fr));
-  }
-  .tick-note {
-    max-width: 52em;
-    margin-top: var(--s4);
-    font-size: 16px;
-    line-height: 1.6;
-    color: var(--cwa-para);
   }
 
   .cmp-more {
