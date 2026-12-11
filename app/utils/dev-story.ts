@@ -326,11 +326,11 @@ export function storyLines(samples: Record<string, { text: string }> | undefined
 // `focus`: on a phone the step's window is filled with the clip, cropped round this point
 export const RECORDED: Partial<Record<'json' | 'inline' | 'add' | 'style' | 'publish', { file: string, seconds: number, visitorFile?: string, visitor?: number, focus?: string }>> = {
   // /cheeses: the empty Sign is clicked, typed into and saved as a draft
-  inline: { file: 'dev-inline', seconds: 5.77, focus: '0% 50%' },
-  // /cheeses' signs group: + then Add to end; it ends on the Add dialog, the pointer on the Sign
+  inline: { file: 'dev-inline', seconds: 5.63, focus: '0% 50%' },
+  // /cheeses' empty signs group: its + opens the Add dialog; it ends on the Add dialog, the pointer on the Sign
   add: { file: 'dev-add', seconds: 5.63, focus: '50% 50%' },
-  // Suluguni's sign: UI, Style, Chalkboard; it ends with the Style menu open again on Chalkboard
-  style: { file: 'dev-style', seconds: 9.8, focus: '0% 50%' },
+  // Suluguni's sign: Styles, Style, Chalkboard; it ends with the Style menu open again on Chalkboard
+  style: { file: 'dev-style', seconds: 9.77, focus: '0% 50%' },
   publish: { file: 'dev-publish-editor', seconds: 14, visitorFile: 'dev-publish-visitor', visitor: 8600 }
 }
 
