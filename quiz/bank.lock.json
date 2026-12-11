@@ -2184,11 +2184,15 @@
     },
     "api.two-factor.required-roles": {
       "status": "live",
-      "version": 1,
+      "version": 2,
       "versions": {
         "1": {
           "fingerprint": "sha256:73da0800171a2541",
           "docsCommit": "4c68300f806cdbfb95252f13224b64d3ec3f49af"
+        },
+        "2": {
+          "fingerprint": "sha256:95c9f36a5e59b3d3",
+          "docsCommit": "6d094b0fb94e28f24184a514af16cc7971455d15"
         }
       }
     },
