@@ -1,6 +1,8 @@
 import type { Ref } from 'vue'
 
 const SVG = 'http://www.w3.org/2000/svg'
+// How many dots of the line show on load, behind the arrowhead
+const TAIL = 5
 // Each stretch of line draws evenly between two depths of the draw line, `from` and `to`: its own top
 // and bottom, stretched where it runs mostly across the page, and never starting before the stretch
 // above it ends, so a sideways run or a loop doesn't flash in all at once. A stretch drawn `together`
@@ -13,7 +15,7 @@ type Box = { l: number, t: number, b: number, w: number }
 export interface LinePlan { W: number, em: number, box: (element?: Element | null) => Box, dot: (d: string, together?: boolean) => void }
 
 export interface DottedLineOptions {
-  /** On load an arrowhead waits at the line's start, then leads it wherever it's being drawn (default true) */
+  /** On load an arrowhead waits a few dots into the line, then leads it wherever it's being drawn (default true) */
   cue?: boolean
   /** How far down the window the line is drawn to, as a fraction of its height (default 0.72) */
   at?: number
@@ -170,10 +172,12 @@ export function useDottedLine(art: Ref<SVGSVGElement | null>, plan?: (line: Line
 
     paths.forEach(([d, together]) => dot(d, together))
 
-    // On load only the arrowhead shows, at the start of the line; the first pixel scrolled starts drawing it
+    // On load the line's first few dots show behind the arrowhead, so it reads as a line on its way
+    // somewhere; the first pixel scrolled draws on from there
     const start = parts[0]
     if (start && hasCue && !calm) {
-      lead = start.from - reach(0)
+      const tail = Math.min(TAIL / start.dots.length, 0.3)
+      lead = start.from + (start.to - start.from) * tail - reach(0)
       cue = document.createElementNS(SVG, 'path')
       cue.setAttribute('stroke-width', String(R * 1.7))
       cue.classList.add('cue', 'on')
