@@ -5,13 +5,13 @@ hero:
   title: See&nbsp;it. Click&nbsp;it. <em>Change&nbsp;it.</em>
   description: Edit the page you see, right where you see it. No forms to hunt through, and no guessing how it’ll look. It works on your phone, too.
   links:
-    - label: Try editing Cheese & Co
+    - label: Try editing the demo
       to: demo:cheese-shop
-  small: Cheese & Co is a pretend shop. You can’t upset anyone.
+  small: The demo is a pretend shop. You can’t upset anyone.
   clip:
     wide: phone-edit-desktop
     tall: phone-edit-portrait
-    label: Cheese & Co’s sign being changed and published on a phone
+    label: I Like Cheese’s sign being changed and published on a phone
     name: editing the sign on a phone
 # Each feature has a clip or an illustration (ill), and `flip` puts it first
 sections:
@@ -47,7 +47,7 @@ sections:
       wide: editing-page
       tall: editing-phone
       keepWide: true
-      label: Two people edit Cheese & Co’s page together, then change the headline’s style and publish it.
+      label: Two people edit I Like Cheese’s page together, then change the headline’s style and publish it.
       name: two people editing the page
   # An AI assistant: ask in plain words, and it leaves a draft. `chat` draws PromoAssistant.vue, a real session redrawn above a clip of the draft being published
   - title: Edit content with <em>your AI assistant.</em>
@@ -60,8 +60,8 @@ sections:
       - <b>It can only change what you’re allowed to change.</b> And it can’t connect until you approve it.
     small: How to connect one, and what it can do, is in <a href="/core-concepts/ai-assistants">AI Assistants</a>.
     chat:
-      ask: On the Cheese & Co site, change the sign on the /cheeses page to say we're closed on Monday. Leave it as a draft.
-      steps: [cheese-and-co 5 times, cheese-and-co 2 times]
+      ask: On the I Like Cheese site, change the sign on the /cheeses page to say we're closed on Monday. Leave it as a draft.
+      steps: [i-like-cheese 5 times, i-like-cheese 2 times]
       found: Found the sign component; reading it now.
       reply: I've saved a draft that changes the sign on /cheeses from "Cheese, cut to order" to "Closed on Monday". Visitors will still see the old wording until you publish it.
       label: A terminal where someone asks an AI assistant to change the shop's sign to say it's closed on Monday, and the assistant replies that it saved a draft. Below, the shop's cheeses page in edit mode, where the editor selects the draft sign and publishes it.
@@ -102,9 +102,9 @@ questions:
       text: Yes. Put one block in as many places as you like. Change it once and it changes everywhere.
 closing:
   title: Go on, <em>change something.</em>
-  text: Cheese & Co is a pretend shop. You can’t upset anyone.
+  text: The demo is a pretend shop. You can’t upset anyone.
   links:
-    - label: Try editing Cheese & Co
+    - label: Try editing the demo
       to: demo:cheese-shop
 # The next step for a reader who wants a site built: Silverback Web Apps
 hire:

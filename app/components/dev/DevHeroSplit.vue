@@ -3,7 +3,7 @@ import { withBase } from 'ufo'
 import type { CodeSample } from '#shared/code-samples'
 
 /*
- * The hero's picture: Sign.vue on the left, Cheese & Co on the right. A pointer clicks the sign, the text
+ * The hero's picture: Sign.vue on the left, I Like Cheese on the right. A pointer clicks the sign, the text
  * is retyped and the template line that binds it lights up, then Publish now. It loops while it's in
  * view, and stops while the pointer or focus is on it. With less motion asked for it's the last frame.
  * Give `video` and the browser half plays that recording instead (`wide`, or `tall` on phones), recorded on the
@@ -18,8 +18,8 @@ const props = withDefaults(defineProps<{
 }>(), {
   path: 'app/app/cwa/components/Sign/Sign.vue',
   copy: () => ({
-    description: 'An editor clicks the chalkboard sign on Cheese & Co’s cheeses page, types “Taste it before you buy it” and publishes it. Beside the page, the line of Sign.vue that binds the sign’s text lights up.',
-    site: 'Cheese & Co',
+    description: 'An editor clicks the chalkboard sign on I Like Cheese’s cheeses page, types “Taste it before you buy it” and publishes it. Beside the page, the line of Sign.vue that binds the sign’s text lights up.',
+    site: 'I Like Cheese',
     address: 'localhost/cheeses',
     title: 'Our cheeses',
     before: 'Cheese, cut to order',

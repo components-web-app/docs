@@ -8,7 +8,7 @@ const { data: samples } = await useCodeSamples()
 // The lines the story's code steps have the reader write
 const written = computed(() => Object.values(storyLines(samples.value ?? undefined)).reduce((total, count) => total + count, 0))
 const { data: extensions } = await useExtensions()
-// The hero's browser half: a recording on the Cheese & Co app, made on DevHeroSplit's beats
+// The hero's browser half: a recording on the I Like Cheese app, made on DevHeroSplit's beats
 const heroVideo = {
   wide: { src: '/clips/dev-hero-wide.mp4', poster: '/clips/dev-hero-wide-start.webp' },
   tall: { src: '/clips/dev-hero-tall.mp4', poster: '/clips/dev-hero-tall-start.webp' }

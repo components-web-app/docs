@@ -319,7 +319,7 @@ export function storyLines(samples: Record<string, { text: string }> | undefined
 }
 
 /*
- * The scenes recorded from the Cheese & Co app (public/clips, 1280 wide, a keyframe every 4 frames so
+ * The scenes recorded from the I Like Cheese app (public/clips, 1280 wide, a keyframe every 4 frames so
  * they scrub): the clip, how long it is, and for two windows, the visitor's clip on the same clock and
  * when (ms) the visitor's window comes in. A scene without a recording is drawn in HTML.
  */

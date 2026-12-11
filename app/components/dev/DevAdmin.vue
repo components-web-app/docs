@@ -4,12 +4,12 @@ import { withBase } from 'ufo'
 
 /*
  * What a step's code does, in a browser window. `json` is the API's answer for a sign. `inline` is
- * Cheese & Co's /cheeses page, made by PrimaryPage.vue, with an empty Sign in place showing its
+ * I Like Cheese's /cheeses page, made by PrimaryPage.vue, with an empty Sign in place showing its
  * placeholder: the client clicks it, types into it and saves it as a draft. `add` and `style` are the
  * Suluguni page, made by ProductPageTemplate.vue from its ProductData: `add` opens the Add dialog, which
  * offers only the Sign, with its icon and description, and ends with the Sign picked in it; `style`
  * starts with the sign added, picks Chalkboard, saves the draft and ends with the Style menu open again
- * on it. Those are drawn in HTML. `publish` is two recordings from the Cheese & Co app on one clock: the
+ * on it. Those are drawn in HTML. `publish` is two recordings from the I Like Cheese app on one clock: the
  * client retypes the sign and publishes it, then a visitor's window, where the page says it's outdated
  * until they update it. `t` is the ms since this part of the step began.
  */
@@ -24,7 +24,7 @@ const { baseURL } = useRuntimeConfig().app
 const clip = (name: string) => withBase(`/clips/${name}`, baseURL)
 const videos = useTemplateRef<HTMLVideoElement[]>('videos')
 const still = computed(() => props.t >= 1e9)
-// The scene recorded from the Cheese & Co app, if it is: its window's clip, the visitor's too (same clock), when the visitor's window comes in
+// The scene recorded from the I Like Cheese app, if it is: its window's clip, the visitor's too (same clock), when the visitor's window comes in
 const recorded = computed(() => RECORDED[props.step])
 /*
  * The hand-off to the visitor's window, 0 to 1 over 0.9s of `t` around the take's `visitor`: the
@@ -78,7 +78,7 @@ type Scene = {
   placeholder?: string
 }
 
-// One site, Cheese & Co: /cheeses for the first, the Suluguni product page for the rest
+// One site, I Like Cheese: /cheeses for the first, the Suluguni product page for the rest
 // Steps 5 and 6 are on /cheeses (its signs group gives the real Add dialog); 7 and 8 on Suluguni's page
 const product = computed(() => !['json', 'inline', 'add'].includes(props.step))
 const page = computed(() => product.value
@@ -228,7 +228,7 @@ onBeforeUnmount(() => observer?.disconnect())
               </div>
               <div class="ds-site">
                 <div class="ds-site-head">
-                  Cheese &amp; Co
+                  I Like Cheese
                 </div>
                 <div class="ds-page">
                   <h4>{{ page.title }}</h4>

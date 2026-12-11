@@ -8,7 +8,8 @@ defineCwaConfig({
   icon: 'lucide:signpost',
   defaultData: { text: 'Cheese, cut to order' },
   styles: {
-    chalk: { label: 'Chalkboard', classes: 'bg-black text-white' },
+    chalk: { label: 'Chalkboard', classes: 'rotate-1 border-[#8a5a35] bg-[#2b322d] font-chalk text-[#f4f0e6]' },
+    ticket: { label: 'Price ticket', classes: '-rotate-2 rounded-none border-0 bg-[#f4c95d] text-[#261f17] shadow-lg' },
   },
 })
 
@@ -19,7 +20,7 @@ defineExpose(exposeMeta)
 </script>
 
 <template>
-  <p class="px-6 py-4 text-2xl">
+  <p class="c-sign">
     <LazyCwaUiInlineEdit
       v-if="$cwa.admin.isEditing"
       :model="text"

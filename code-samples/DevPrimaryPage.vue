@@ -1,4 +1,4 @@
-<!-- /cheeses: its title, then the signs group and links to the products -->
+<!-- /cheeses: its title and intro, then the signs group and a card for each cheese -->
 <script setup lang="ts">
 import type { IriProp } from '#cwa/composables/cwa-resource'
 import { CwaComponentNames, defineCwaConfig, useCwa } from '#imports'
@@ -12,16 +12,15 @@ const $cwa = useCwa()
 <template>
   <main>
     <h1>{{ $cwa.resources.page.value?.data?.title }}</h1>
+    <p>{{ $cwa.resources.page.value?.data?.metaDescription }}</p>
     <CwaComponentGroup
       reference="signs"
       :location="props.iri"
     />
-    <nav>
-      <CwaComponentGroup
-        reference="links"
-        :location="props.iri"
-        :allowed-components="[CwaComponentNames.NavigationLink]"
-      />
-    </nav>
+    <CwaComponentGroup
+      reference="cheeses"
+      :location="props.iri"
+      :allowed-components="[CwaComponentNames.Card]"
+    />
   </main>
 </template>

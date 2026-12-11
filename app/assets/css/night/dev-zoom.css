@@ -122,9 +122,14 @@
     font: 12px/1.4 var(--cwa-font);
     color: #57534e;
   }
+  /* The recorded site's look: cream, a deep green, a serif for its name and headings */
   .dz-browser {
-    background: #fff;
-    color: #1c1917;
+    --dz-cream: #fbf7f0;
+    --dz-green: #1f4d38;
+    --dz-ink: #261f17;
+    --dz-serif: Georgia, "Times New Roman", serif;
+    background: var(--dz-cream);
+    color: var(--dz-ink);
   }
   /* The code: no name above it (the tree shows it) and the editor's own small inset */
   .dz-code.cb {
@@ -217,13 +222,14 @@
   }
   .dz-site header {
     position: relative;
-    display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-    padding: 12px 18px;
-    background: #1c1917;
-    color: #fafaf9;
-    font-size: 14px;
+    display: grid;
+    justify-items: center;
+    gap: 4px;
+    padding: 14px 18px 6px;
+  }
+  .dz-site header b {
+    font: 700 22px/1.1 var(--dz-serif);
+    color: var(--dz-green);
   }
   /* The header's tag hangs below it, clear of the address bar */
   .dz-site header .dz-tag {
@@ -232,92 +238,135 @@
     left: auto;
     right: 10px;
   }
-  /* The header's links and the page's: real buttons, so the page can be browsed from the keyboard */
+  /* The header's links and the page's cards: real buttons, so the page can be browsed from the keyboard */
   .dz-nav {
     position: relative;
     display: flex;
-    gap: 16px;
+    gap: 18px;
   }
   .dz-link {
     padding: 2px 0;
     border-bottom: 2px solid transparent;
-    font: inherit;
-    color: inherit;
+    font: 13px/1.4 var(--cwa-font);
+    color: var(--dz-ink);
     cursor: pointer;
   }
-  .dz-nav .dz-link {
-    font-size: 12px;
-    color: #d6d3d1;
+  .dz-link:hover,
+  .dz-link[data-active] {
+    color: var(--dz-green);
   }
-  .dz-nav .dz-link:hover,
-  .dz-nav .dz-link[data-active] {
-    color: #fafaf9;
+  .dz-link[data-active] {
+    border-bottom-color: var(--dz-green);
   }
-  .dz-nav .dz-link[data-active] {
-    border-bottom-color: var(--cwa-teal);
-  }
-  .dz-link:focus-visible {
+  .dz-link:focus-visible,
+  .dz-card:focus-visible {
     outline: 2px solid var(--cwa-teal);
     outline-offset: 2px;
-  }
-  .dz-links {
-    position: relative;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px 20px;
-    margin: 0;
-    padding: 0;
-    list-style: none;
-  }
-  .dz-links .dz-link {
-    font-size: 15px;
-    font-weight: 600;
-    color: #0f766e;
-    text-decoration: underline;
-    text-underline-offset: 3px;
-  }
-  .dz-links .dz-link:hover {
-    color: #134e4a;
   }
   .dz-site footer {
     position: relative;
     margin-top: auto;
     padding: 10px 18px;
-    background: #f5f5f4;
+    background: #1e3328;
     font-size: 12px;
-    color: #57534e;
+    color: #f4f0e6;
   }
   .dz-main {
     position: relative;
     display: grid;
     gap: 12px;
-    padding: 18px;
+    padding: 14px 18px 18px;
   }
   .dz-main h4 {
     position: relative;
-    font-size: 20px;
-    font-weight: 700;
+    font: 700 26px/1.15 var(--dz-serif);
+    color: var(--dz-ink);
+  }
+  /* /cheeses is centred, like the recorded page */
+  .dz-main:not(.dz-product) {
+    justify-items: center;
+    text-align: center;
+  }
+  .dz-intro {
+    margin-top: -6px;
+    font-size: 13px;
+    color: #4a4037;
   }
   .dz-group {
     position: relative;
     padding: 10px;
-    border: 1px dashed #d6d3d1;
+    border: 1px dashed #d8cfbf;
   }
   .dz-sign {
     position: relative;
-    padding: 12px 16px;
-    background: #1c1917;
-    color: #fafaf9;
-    font-size: 17px;
+    padding: 8px 18px;
+    border: 3px solid var(--dz-green);
+    border-radius: 4px;
+    background: #fdf8ea;
+    box-shadow: 0 8px 14px -8px rgb(38 31 23 / .35);
+    font: 700 18px/1.2 var(--dz-serif);
+    color: var(--dz-green);
+    transform: rotate(-1deg);
   }
   .dz-sign > span {
     position: relative;
+  }
+  .dz-cards {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    width: 100%;
+    margin: 0;
+    list-style: none;
+  }
+  .dz-card {
+    display: grid;
+    width: 100%;
+    overflow: hidden;
+    border-radius: 6px;
+    background: #f3ead9;
+    box-shadow: 0 6px 12px -8px rgb(38 31 23 / .4);
+    text-align: left;
+    cursor: pointer;
+  }
+  .dz-card img,
+  .dz-photo img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+  }
+  .dz-card img {
+    aspect-ratio: 16 / 9;
+  }
+  .dz-card b {
+    padding: 8px 10px 0;
+    font: 700 15px/1.2 var(--dz-serif);
+  }
+  .dz-card span {
+    padding: 2px 10px 10px;
+    font-size: 12px;
+    color: #6b5f52;
+  }
+  .dz-card:hover b {
+    color: var(--dz-green);
+  }
+  .dz-product {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: start;
+    gap: 16px;
+  }
+  .dz-info {
+    display: grid;
+    gap: 12px;
+    justify-items: start;
   }
   .dz-body {
     position: relative;
     font-size: 14px;
     line-height: 1.5;
-    color: #44403c;
+    color: #4a4037;
   }
   .dz-manager {
     position: relative;

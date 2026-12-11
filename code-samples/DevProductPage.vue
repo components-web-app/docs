@@ -11,6 +11,12 @@ const $cwa = useCwa()
 
 <template>
   <main>
+    <CwaComponentGroup
+      reference="photo"
+      :location="props.iri"
+      :allowed-components="[CwaComponentNames.Image]"
+      :max-components="1"
+    />
     <h1>{{ $cwa.resources.pageData.value?.data?.name }}</h1>
     <p>{{ $cwa.resources.pageData.value?.data?.description }}</p>
     <CwaComponentGroup

@@ -16,7 +16,7 @@ defineExpose(exposeMeta)
 </script>
 
 <template>
-  <p class="px-6 py-4 text-2xl">
+  <p class="c-sign">
     <LazyCwaUiInlineEdit
       v-if="$cwa.admin.isEditing"
       :model="text"

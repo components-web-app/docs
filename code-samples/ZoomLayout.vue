@@ -9,7 +9,7 @@ useCwaLayout()
 <template>
   <div>
     <header>
-      Cheese &amp; Co
+      I Like Cheese
       <nav>
         <CwaComponentGroup
           reference="top"

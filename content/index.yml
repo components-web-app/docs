@@ -9,8 +9,8 @@ hero:
       to: demo
     - label: Get started
       to: /getting-started
-  film: Two people edit Cheese & Co’s page together, then change the headline’s style and publish it.
-  filmName: two people editing Cheese & Co’s page
+  film: Two people edit I Like Cheese’s page together, then change the headline’s style and publish it.
+  filmName: two people editing I Like Cheese’s page
 # Phones show edit, design, phoneDraft and phoneCode.
 # The films are described for people who can't see them; filmName names each one's play button.
 steps:
@@ -25,7 +25,7 @@ steps:
   real:
     title: And it’s <em>real.</em>
     description: From wireframe to working page. Logins, drafts, editing and publishing were already there.
-    film: On the monitor, a wireframe turns piece by piece into the finished Cheese & Co page.
+    film: On the monitor, a wireframe turns piece by piece into the finished I Like Cheese page.
     filmName: the wireframe becoming the page
   edit:
     title: Your client <em>edits the content.</em>

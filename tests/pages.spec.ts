@@ -381,10 +381,10 @@ test('developers - zoom out: each file shows its code and the part of the page i
   await files.getByRole('tab', { name: 'ProductData.php' }).click()
   await expect(page.locator('.dz').getByRole('tabpanel')).toContainText('AbstractPageData')
   await expect(page.locator('.dz-main h4')).toContainText('Suluguni')
-  // The page's links open the template that makes the page: /cheeses its own, a product its data's while that's open
+  // The page's links and cards open the template that makes the page: /cheeses its own, a product its data's while that's open
   await page.locator('.dz-nav').getByRole('button', { name: 'Cheeses' }).click()
   await expect(files.getByRole('tab', { name: 'PrimaryPage.vue' })).toHaveAttribute('aria-selected', 'true')
-  await page.locator('.dz-links').getByRole('button', { name: 'Imeretian' }).click()
+  await page.locator('.dz-cards').getByRole('button', { name: 'Imeretian' }).click()
   await expect(files.getByRole('tab', { name: 'ProductPageTemplate.vue' })).toHaveAttribute('aria-selected', 'true')
   await expect(page.locator('.dz-bar')).toContainText('localhost/products/imeretian')
 })

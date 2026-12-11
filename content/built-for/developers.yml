@@ -112,10 +112,14 @@ zoom:
     - name: Suluguni
       path: /products/suluguni
       description: Mild, salty and stretchy. The cheese that melts into khachapuri.
+      card: Mild, salty and stretchy.
+      image: /images/built-for/zoom-suluguni.webp
       banner: Fresh suluguni today
     - name: Imeretian
       path: /products/imeretian
       description: Fresh, soft and tangy, from Imereti in western Georgia.
+      card: Fresh, soft and tangy.
+      image: /images/built-for/zoom-imeretian.webp
       banner: Fresh imeretian today
 
 # What's in the box (DevStack.vue): the parts; pointing at one lights it and its connections, and screen readers get its words

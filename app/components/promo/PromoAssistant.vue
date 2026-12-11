@@ -95,7 +95,7 @@ onBeforeUnmount(() => stop?.())
       class="asst-term"
       :script="script"
       :t="t"
-      title="Claude Code · cheese-and-co"
+      title="Claude Code · i-like-cheese"
       aria-hidden="true"
     />
     <div
@@ -104,7 +104,7 @@ onBeforeUnmount(() => stop?.())
     >
       <div class="asst-bar">
         <i /><i /><i />
-        <span>cheeseandco.example/cheeses</span>
+        <span>ilikecheese.example/cheeses</span>
       </div>
       <video
         ref="video"
