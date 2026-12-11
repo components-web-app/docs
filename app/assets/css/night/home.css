@@ -620,9 +620,9 @@
     translate: none;
     transition: none;
   }
+  /* Once it's at either end, a scroll carries on to the page, so the page never sticks under the pointer */
   .brief.ended .brief-lines {
     overflow-y: auto;
-    overscroll-behavior: contain;
     scrollbar-width: thin;
     scrollbar-color: var(--cwa-line-bold) transparent;
   }
