@@ -19,7 +19,7 @@
               <code class="font-mono">KUBE_INGRESS_BASE_DOMAIN</code>, <code class="font-mono">staging.…</code> and <code class="font-mono">&lt;branch&gt;-review.…</code> point at the ingress
             </p>
           </div>
-          <div class="flex justify-center py-1 text-slate-400 dark:text-slate-500">
+          <div class="flex justify-center py-1 text-slate-500 dark:text-slate-400">
             <DiagramArrowIcon class="w-5 h-5 rotate-90" />
           </div>
 

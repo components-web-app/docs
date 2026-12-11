@@ -96,7 +96,7 @@ onBeforeUnmount(() => stop?.())
       :script="script"
       :t="t"
       title="Claude Code · i-like-cheese"
-      aria-hidden="true"
+      inert
     />
     <div
       class="asst-page"

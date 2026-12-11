@@ -217,7 +217,7 @@ function askAi() {
           type="button"
           :aria-expanded="openMenu === 'site'"
           aria-controls="menu-site"
-          aria-label="The CWA site"
+          aria-label="cwa.rocks: the CWA site"
           @click="toggleMenu('site')"
         >
           cwa.rocks<svg
@@ -236,13 +236,13 @@ function askAi() {
       <button
         type="button"
         class="docs-search"
-        aria-label="Search the docs"
         aria-haspopup="dialog"
+        aria-keyshortcuts="Meta+K"
         @click="search"
       >
         <UIcon name="i-heroicons-magnifying-glass" />
         <span class="label">Search the docs</span>
-        <kbd>⌘K</kbd>
+        <kbd aria-hidden="true">⌘K</kbd>
       </button>
 
       <nav

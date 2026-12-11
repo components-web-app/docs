@@ -16,7 +16,7 @@
         <div class="mt-3 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 px-3 py-1.5 text-center text-xs font-semibold text-slate-700 dark:text-slate-200">
           API Service
         </div>
-        <div class="flex justify-center py-1 text-slate-400 dark:text-slate-500">
+        <div class="flex justify-center py-1 text-slate-500 dark:text-slate-400">
           <DiagramArrowIcon class="w-5 h-5 rotate-90" />
         </div>
 
@@ -51,7 +51,7 @@
         <div class="mt-3 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 px-3 py-1.5 text-center text-xs font-semibold text-slate-700 dark:text-slate-200">
           API Service
         </div>
-        <div class="flex justify-center py-1 text-slate-400 dark:text-slate-500">
+        <div class="flex justify-center py-1 text-slate-500 dark:text-slate-400">
           <DiagramArrowIcon class="w-5 h-5 rotate-90" />
         </div>
 
@@ -80,7 +80,7 @@
           </div>
         </div>
 
-        <div class="flex justify-around py-1 text-slate-400 dark:text-slate-500">
+        <div class="flex justify-around py-1 text-slate-500 dark:text-slate-400">
           <div class="flex flex-col items-center">
             <DiagramArrowIcon class="w-5 h-5 rotate-90" /><span class="text-[10px]">cache</span>
           </div>

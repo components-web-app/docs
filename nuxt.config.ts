@@ -1,4 +1,5 @@
 import { fileURLToPath } from 'node:url'
+import { codeDark, codeLight } from './shared/code-themes'
 import { SITE_ORIGIN, channelPrefix, findChannel, resolveChannelId, versionRewrites } from './shared/docs-versions'
 import { vipRoute } from './shared/vip'
 
@@ -105,7 +106,7 @@ export default defineNuxtConfig({
       markdown: {
         highlight: {
           langs: ['json', 'js', 'ts', 'html', 'css', 'vue', 'shell', 'mdc', 'md', 'yaml', 'php'],
-          theme: { default: 'github-dark', light: 'github-light' }
+          theme: { default: codeDark, dark: codeDark, light: codeLight }
         }
       }
     }

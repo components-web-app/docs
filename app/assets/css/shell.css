@@ -618,8 +618,17 @@ html.menu-open body {
     border: 0;
     background: none;
   }
-  .docs-search :is(.label, kbd) {
+  .docs-search kbd {
     display: none;
+  }
+  /* Hidden but still read: it's the button's name */
+  .docs-search .label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
   }
   .docs-search .iconify {
     width: 20px;

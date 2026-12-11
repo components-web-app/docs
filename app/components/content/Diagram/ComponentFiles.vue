@@ -10,7 +10,7 @@
 
       <div class="px-5 py-4 space-y-0.5 font-mono text-sm">
         <!-- Root directory -->
-        <div class="flex items-center gap-2 text-slate-400 dark:text-slate-500">
+        <div class="flex items-center gap-2 text-slate-500 dark:text-slate-400">
           <FolderIcon class="w-4 h-4 text-amber-400 shrink-0" />
           <span>app/cwa/components/</span>
         </div>
@@ -27,7 +27,7 @@
           <span class="text-slate-300 dark:text-slate-600 select-none">├─</span>
           <VueFileIcon class="w-4 h-4 shrink-0" />
           <span class="text-slate-700 dark:text-slate-200">Title.vue</span>
-          <span class="ml-2 text-[11px] text-slate-400 dark:text-slate-500">display component</span>
+          <span class="ml-2 text-[11px] text-slate-500 dark:text-slate-400">display component</span>
         </div>
 
         <!-- admin/ folder -->
@@ -45,7 +45,7 @@
             variant="blue"
           />
           <span class="text-slate-700 dark:text-slate-200">Title.vue</span>
-          <span class="ml-2 text-[11px] text-slate-400 dark:text-slate-500">admin editing tab</span>
+          <span class="ml-2 text-[11px] text-slate-500 dark:text-slate-400">admin editing tab</span>
         </div>
       </div>
     </div>

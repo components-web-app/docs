@@ -12,7 +12,7 @@
         <!-- Optional root directory -->
         <div
           v-if="root"
-          class="flex items-center gap-2 text-slate-400 dark:text-slate-500 mb-1"
+          class="flex items-center gap-2 text-slate-500 dark:text-slate-400 mb-1"
         >
           <FolderIcon class="w-4 h-4 shrink-0 text-amber-400" />
           <span>{{ root }}</span>
@@ -53,7 +53,7 @@
 
           <span
             v-if="node.label"
-            class="ml-1 font-sans text-[11px] text-slate-400 dark:text-slate-500"
+            class="ml-1 font-sans text-[11px] text-slate-500 dark:text-slate-400"
           >
             {{ node.label }}
           </span>

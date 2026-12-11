@@ -21,7 +21,7 @@
       >
         <div
           v-if="i > 0"
-          class="flex items-center justify-center gap-2 py-1 text-slate-400 dark:text-slate-500"
+          class="flex items-center justify-center gap-2 py-1 text-slate-500 dark:text-slate-400"
         >
           <DiagramArrowIcon class="w-4 h-4 rotate-90" />
           <span class="text-[10px]">request</span>

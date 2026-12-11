@@ -104,7 +104,7 @@ const stepText = 'text-[11px] leading-snug text-stone-600 dark:text-stone-300'
 const Down = {
   props: { small: Boolean },
   setup(props: { small: boolean }) {
-    return () => h('div', { class: ['flex justify-center text-slate-400 dark:text-slate-500', props.small ? 'py-0.5' : 'py-1'] }, [
+    return () => h('div', { class: ['flex justify-center text-slate-500 dark:text-slate-400', props.small ? 'py-0.5' : 'py-1'] }, [
       h(DiagramArrowIcon, { class: [props.small ? 'w-4 h-4' : 'w-5 h-5', 'rotate-90'] })
     ])
   }
