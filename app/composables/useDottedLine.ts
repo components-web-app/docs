@@ -3,13 +3,14 @@ import type { Ref } from 'vue'
 const SVG = 'http://www.w3.org/2000/svg'
 // Each stretch of line draws evenly between two depths of the draw line, `from` and `to`: its own top
 // and bottom, stretched where it runs mostly across the page, and never starting before the stretch
-// above it ends, so a sideways run or a loop doesn't flash in all at once
+// above it ends, so a sideways run or a loop doesn't flash in all at once. A stretch drawn `together`
+// with the one before it (a line that splits) draws over the same depths, so they start and finish as one
 type Part = { dots: SVGElement[], along: number[], length: number, from: number, to: number, on: number, guide: SVGPathElement }
 
 type Box = { l: number, t: number, b: number, w: number }
 
 /** What a page plans its lines with: `box` measures an element and `dot` draws a path. */
-export interface LinePlan { W: number, em: number, box: (element?: Element | null) => Box, dot: (d: string) => void }
+export interface LinePlan { W: number, em: number, box: (element?: Element | null) => Box, dot: (d: string, together?: boolean) => void }
 
 export interface DottedLineOptions {
   /** On load an arrowhead waits at the line's start, then leads it wherever it's being drawn (default true) */
@@ -117,9 +118,9 @@ export function useDottedLine(art: Ref<SVGSVGElement | null>, plan?: (line: Line
     }
 
     // The plan first: if the line would come out the same, the dots stay as they are, with no fade
-    const paths: string[] = []
-    ;(plan ?? markedLine(around))({ W, em, box, dot: d => paths.push(d) })
-    const key = [W, em, innerHeight, Math.round(reach(0)), calm, ...paths].join('|')
+    const paths: [d: string, together: boolean][] = []
+    ;(plan ?? markedLine(around))({ W, em, box, dot: (d, together = false) => paths.push([d, together]) })
+    const key = [W, em, innerHeight, Math.round(reach(0)), calm, ...paths.map(([d, together]) => (together ? '+' : '') + d)].join('|')
     if (key === laid) {
       draw()
       return
@@ -132,7 +133,7 @@ export function useDottedLine(art: Ref<SVGSVGElement | null>, plan?: (line: Line
     // Built off the page and drawn before it goes in, so the dots already showing don't fade in again
     const built = document.createDocumentFragment()
 
-    const dot = (d: string) => {
+    const dot = (d: string, together: boolean) => {
       const guide = document.createElementNS(SVG, 'path') as SVGPathElement
       guide.setAttribute('d', d)
       const length = guide.getTotalLength()
@@ -160,12 +161,14 @@ export function useDottedLine(art: Ref<SVGSVGElement | null>, plan?: (line: Line
       end.classList.add('end')
       dots.push(end)
       along.push(length)
-      const from = Math.max(top, parts.at(-1)?.to ?? top)
-      parts.push({ dots, along, length, from, to: from + Math.max(bottom - top, length * 0.5), on: 0, guide })
+      const before = parts.at(-1)
+      const from = together && before ? before.from : Math.max(top, before?.to ?? top)
+      const to = together && before ? before.to : from + Math.max(bottom - top, length * 0.5)
+      parts.push({ dots, along, length, from, to, on: 0, guide })
       built.append(...dots)
     }
 
-    paths.forEach(dot)
+    paths.forEach(([d, together]) => dot(d, together))
 
     // On load only the arrowhead shows, at the start of the line; the first pixel scrolled starts drawing it
     const start = parts[0]

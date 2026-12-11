@@ -41,7 +41,7 @@ export function homeLine(page: HTMLElement, { W, em, box, dot }: LinePlan) {
     dot(`M${x0} ${y0}C${x0 - s * em * 2} ${y0 + (m - y0) * 0.55} ${x0} ${m + q * 0.3} ${x0 + s * c} ${m + q * 0.35}${middle}S${x1 + s * em * 1.5} ${m - q * 0.5} ${x1} ${y1}`)
   })
 
-  // The last line splits in three, one for each Built for page
+  // The last line splits in three, one for each Built for page, drawn together so they arrive at once
   const y0 = box(page.querySelector('.end h2')).b + em * 1.5
   page.querySelectorAll('.steps .who > a').forEach((card, i) => {
     const a = box(card)
@@ -51,6 +51,6 @@ export function homeLine(page: HTMLElement, { W, em, box, dot }: LinePlan) {
     const o = W / 2 + (i - 1) * em * 0.9
     dot(i === 1
       ? `M${o} ${y0}C${o + em * 0.7} ${y0 + d * 0.35} ${o - em * 0.7} ${y0 + d * 0.65} ${x} ${y1}`
-      : `M${o} ${y0}C${o + (i - 1) * em * 0.5} ${y0 + d * 0.6} ${x} ${y0 + d * 0.2} ${x} ${y1}`)
+      : `M${o} ${y0}C${o + (i - 1) * em * 0.5} ${y0 + d * 0.6} ${x} ${y0 + d * 0.2} ${x} ${y1}`, i > 0)
   })
 }
