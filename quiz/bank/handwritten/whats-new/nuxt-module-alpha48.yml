@@ -455,7 +455,7 @@ questions:
     author: llm-draft
 
   - id: nuxt.html.directive-attributes
-    version: 2
+    version: 3
     status: live
     level: advanced
     area: nuxt-module
@@ -469,26 +469,27 @@ questions:
       Styling that leans on an `id` or inline `style` in the stored HTML silently stops working, so style rich
       text with classes or element selectors.
     since:
-      - { repo: cwa-nuxt-module, version: 2.0.0-alpha.48 }
+      - { repo: cwa-nuxt-module, version: 2.0.0-alpha.52 }
     options:
       - { id: a, text: '`class="lead"` on a `<p>`' }
       - { id: b, text: '`href="https://example.com"` on an `<a>`' }
       - { id: c, text: '`title="Opening hours"` on a `<span>`' }
-      - { id: d, text: '`id="intro"` on a `<p>`' }
+      - { id: d, text: '`id="opening-hours"` on an `<h2>`' }
       - { id: e, text: '`style="color: red"` on a `<span>`' }
       - { id: f, text: '`href="javascript:run()"` on an `<a>`' }
     answer:
-      correct: [a, b, c]
+      correct: [a, b, d]
       explanation: >-
         `v-cwa-html` keeps only rich-text elements and their listed attributes. Every kept element may have
-        `class` and `title`, and an `<a>` keeps an `href` that is `http:`, `https:`, `mailto:`, `tel:` or
-        relative. Any other attribute, such as `id`, `style` or `data-*`, is left out.
+        `class`, a heading keeps an `id` such as `opening-hours`, and an `<a>` keeps an `href` that is `http:`,
+        `https:`, `mailto:`, `tel:` or relative. Any other attribute, such as `style` or `data-*`, is left out.
       optionNotes:
-        d: '`id` isn''t on the allow-list, so it never reaches the page.'
+        c: '`title` is kept only on links, abbreviations and images, so a `<span>` loses it.'
+        d: A heading keeps an `id` that starts with a letter, so a `#opening-hours` link finds it.
         e: '`style` is left out. Use a class instead.'
         f: A `javascript:` URL drops the `href`, so the link keeps only its text.
     sources:
-      - { kind: docs, page: /nuxt-module/component-helpers/html-content, anchor: what-the-directive-keeps, sectionHash: 'sha256:c89c3ced41535bac', title: 'HTML Content › What the Directive Keeps' }
+      - { kind: docs, page: /nuxt-module/component-helpers/html-content, anchor: what-the-directive-keeps, sectionHash: 'sha256:055447233ee0043c', title: 'HTML Content › What the Directive Keeps' }
     author: llm-draft
 
   - id: nuxt.html.directive-cleans-again
@@ -520,7 +521,7 @@ questions:
         c: The directive cleans on the server as well as in the browser, so the first HTML a visitor gets is already clean.
         d: '`useCwaHtmlContent` converts the links. Cleaning only decides which elements and attributes stay.'
     sources:
-      - { kind: docs, page: /nuxt-module/component-helpers/html-content, anchor: what-the-directive-keeps, sectionHash: 'sha256:c89c3ced41535bac', title: 'HTML Content › What the Directive Keeps' }
+      - { kind: docs, page: /nuxt-module/component-helpers/html-content, anchor: what-the-directive-keeps, sectionHash: 'sha256:055447233ee0043c', title: 'HTML Content › What the Directive Keeps' }
     author: llm-draft
 
   - id: nuxt.html.link-text-cleaned
