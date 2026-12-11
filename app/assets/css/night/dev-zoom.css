@@ -87,11 +87,22 @@
   }
 
   /* The page on top, its code below, each flush in its pane */
+  /* No taller than the window, under the site header: the code scrolls in its pane */
+  .dz {
+    height: clamp(560px, calc(100dvh - 7rem), 860px);
+  }
+  .dz-tree {
+    overflow-y: auto;
+  }
   .dz-panel {
     display: grid;
     grid-template-rows: auto minmax(0, 1fr);
-    min-height: 760px;
+    min-height: 0;
     border-left: 1px solid #0c0d11;
+  }
+  .dz-panel > .dz-code {
+    min-height: 0;
+    overflow-y: auto;
   }
   .dz-view {
     margin: 0;
@@ -468,6 +479,12 @@
     }
     .dz-code .cb-fold-button.cb-fold-open {
       left: 26px;
+    }
+    .dz {
+      height: auto;
+    }
+    .dz-panel > .dz-code {
+      overflow-y: visible;
     }
     .dz-panel {
       min-height: 0;
