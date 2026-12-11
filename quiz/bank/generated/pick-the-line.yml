@@ -1207,7 +1207,7 @@ questions:
       - kind: docs
         page: /guides/alternative-ui-variants
         anchor: approach-1-styles
-        sectionHash: sha256:76f6ae1b870270ff
+        sectionHash: sha256:87d801697bc7b282
         title: "Alternative UI Variants › Approach 1: Styles"
         block: 0
         blockHash: sha256:6a7fe78bad12e612
@@ -1262,7 +1262,7 @@ questions:
       - kind: docs
         page: /guides/alternative-ui-variants
         anchor: the-ui-file
-        sectionHash: sha256:3ccdcbd518123273
+        sectionHash: sha256:64a2d59825f35635
         title: Alternative UI Variants › The ui/ file
         block: 0
         blockHash: sha256:9b9e5dc1b03a93a9
@@ -2358,7 +2358,7 @@ questions:
       - kind: docs
         page: /nuxt-module/cwa-components/cwa-component-group
         anchor: allowed-components
-        sectionHash: sha256:0c96dad8ec2e948f
+        sectionHash: sha256:d7e01f344819de44
         title: <CwaComponentGroup /> › Allowed Components
       - kind: docs
         page: /core-concepts/layouts-and-pages
@@ -2411,7 +2411,7 @@ questions:
       - kind: docs
         page: /nuxt-module/cwa-components/cwa-component-group
         anchor: allowed-components
-        sectionHash: sha256:0c96dad8ec2e948f
+        sectionHash: sha256:d7e01f344819de44
         title: <CwaComponentGroup /> › Allowed Components
       - kind: docs
         page: /nuxt-module/cwa-components/cwa-component-group
@@ -2456,7 +2456,7 @@ questions:
       - kind: docs
         page: /nuxt-module/cwa-components/cwa-component-group
         anchor: allowed-components
-        sectionHash: sha256:0c96dad8ec2e948f
+        sectionHash: sha256:d7e01f344819de44
         title: <CwaComponentGroup /> › Allowed Components
       - kind: docs
         page: /guides/your-first-layout
@@ -2526,7 +2526,7 @@ questions:
       - kind: docs
         page: /guides/alternative-ui-variants
         anchor: approach-1-styles
-        sectionHash: sha256:76f6ae1b870270ff
+        sectionHash: sha256:87d801697bc7b282
         title: "Alternative UI Variants › Approach 1: Styles"
     generator:
       name: pick-the-line

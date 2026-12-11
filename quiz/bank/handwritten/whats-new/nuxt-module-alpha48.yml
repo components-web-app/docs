@@ -189,11 +189,11 @@ questions:
     answer:
       correct: d
       explanation: >-
-        The request is refused and **Set up two-factor sign-in** covers the page, which stays as it was while
-        saves wait. After the password and the authenticator code, turning it on ends the old session, so they
-        sign in again with a code, and the saves that waited are sent.
+        The request is refused and **Protect your account** covers the page, which stays as it was while saves
+        wait. After the password and the setup, turning it on ends the old session, so they sign in again and
+        confirm it's them, and the saves that waited are sent.
     sources:
-      - { kind: docs, page: /nuxt-module/cwa-layer/account-security, anchor: when-two-factor-sign-in-becomes-required, sectionHash: 'sha256:e078fbfc77dba68a', title: 'Accounts and Security › When Two-Factor Sign-In Becomes Required' }
+      - { kind: docs, page: /nuxt-module/cwa-layer/account-security, anchor: when-two-factor-sign-in-becomes-required, sectionHash: 'sha256:937e9ff2a2ff46f3', title: 'Accounts and Security › When Two-Factor Sign-In Becomes Required' }
     author: llm-draft
 
   - id: nuxt.account.two-factor-required-linked-only
@@ -225,7 +225,7 @@ questions:
         in again** opens the sign-in page, which brings them back to the same page, and signing in with their
         provider asks for the setup first. Changes not saved yet are lost.
     sources:
-      - { kind: docs, page: /nuxt-module/cwa-layer/account-security, anchor: when-two-factor-sign-in-becomes-required, sectionHash: 'sha256:e078fbfc77dba68a', title: 'Accounts and Security › When Two-Factor Sign-In Becomes Required' }
+      - { kind: docs, page: /nuxt-module/cwa-layer/account-security, anchor: when-two-factor-sign-in-becomes-required, sectionHash: 'sha256:937e9ff2a2ff46f3', title: 'Accounts and Security › When Two-Factor Sign-In Becomes Required' }
     author: llm-draft
 
   - id: nuxt.account.idle-sign-in-as-someone-else
@@ -257,7 +257,7 @@ questions:
         so nothing is saved under their name that they didn't do. Only signing in again as the same admin sends
         them.
     sources:
-      - { kind: docs, page: /nuxt-module/cwa-layer/account-security, anchor: idle-sign-out, sectionHash: 'sha256:94406a52f99bc66e', title: 'Accounts and Security › Idle Sign-Out' }
+      - { kind: docs, page: /nuxt-module/cwa-layer/account-security, anchor: idle-sign-out, sectionHash: 'sha256:c635c678cef8322b', title: 'Accounts and Security › Idle Sign-Out' }
     author: llm-draft
 
   - id: nuxt.account.idle-own-time

@@ -97,7 +97,7 @@ questions:
         While edit mode is on, admin pages included, `<html>` has a `data-cwa-editing` attribute, so a selector on
         it hides the widget. In a component, use `v-if="!$cwa.admin.isEditing"` instead.
     sources:
-      - { kind: docs, page: /nuxt-module/cwa-layer/admin-panel, anchor: edit-mode, sectionHash: 'sha256:9840b687b30d6355', title: 'Admin Panel Reference › Edit Mode' }
+      - { kind: docs, page: /nuxt-module/cwa-layer/admin-panel, anchor: edit-mode, sectionHash: 'sha256:65ec37710d3a5ca6', title: 'Admin Panel Reference › Edit Mode' }
     author: llm-draft
 
   - id: nuxt.admin.page-field-parent

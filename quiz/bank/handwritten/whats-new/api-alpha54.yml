@@ -35,7 +35,7 @@ questions:
     author: llm-draft
 
   - id: api.two-factor.required-roles
-    version: 1
+    version: 2
     status: live
     level: intermediate
     area: api
@@ -43,11 +43,11 @@ questions:
     type: select-many
     difficulty: 3
     prompt: >-
-      A site keeps the bundle's default two-factor settings. Which of these users must set up two-factor
-      sign-in before they can use their account? Choose every one.
+      A site keeps the bundle's default two-factor settings. Which of these users are asked to set up
+      two-factor sign-in when they sign in? Choose every one.
     why: >-
-      Every editor and admin is stopped until they set up an authenticator app, so plan their first sign-in
-      around it, or change `required_roles` if the site needs otherwise.
+      Every editor and admin is asked to set up a passkey or an authenticator app at sign-in, so plan their
+      first sign-in around it, or change `required_roles` if the site needs otherwise.
     since:
       - { repo: api-components-bundle, version: 2.0.0-alpha.54 }
     options:
@@ -66,7 +66,7 @@ questions:
         d: A super admin reaches both required roles through the role hierarchy.
         e: Only the roles a user reaches through the hierarchy count, and `ROLE_MEMBER` reaches no admin role.
     sources:
-      - { kind: docs, page: /api/users/two-factor-sign-in, anchor: roles-that-must-use-it, sectionHash: 'sha256:f7930049b54852a0', title: 'Two-Factor Sign-In › Roles That Must Use It' }
+      - { kind: docs, page: /api/users/two-factor-sign-in, anchor: roles-that-must-use-it, sectionHash: 'sha256:64ab20467d3ece52', title: 'Two-Factor Sign-In › Roles That Must Use It' }
     author: llm-draft
 
   - id: api.two-factor.enforce-switch
@@ -101,7 +101,7 @@ questions:
         b: That lets those users trust a browser, but they still need a second factor first.
         c: Every site needs that rule, so a sign-in that has no session yet can send its code.
     sources:
-      - { kind: docs, page: /api/users/two-factor-sign-in, anchor: roles-that-must-use-it, sectionHash: 'sha256:f7930049b54852a0', title: 'Two-Factor Sign-In › Roles That Must Use It' }
+      - { kind: docs, page: /api/users/two-factor-sign-in, anchor: roles-that-must-use-it, sectionHash: 'sha256:64ab20467d3ece52', title: 'Two-Factor Sign-In › Roles That Must Use It' }
     author: llm-draft
 
   - id: api.two-factor.enrolment-in-session
@@ -130,13 +130,13 @@ questions:
       correct: b
       explanation: >-
         A session signed in before two-factor sign-in was required of its user gets that `403` on every request
-        except `GET /2fa`, `POST /2fa/totp` and `POST /2fa/totp/confirm`. The session isn't ended: she sets it up
-        with the session she has.
+        except the ones that set it up, such as `GET /2fa` and `POST /2fa/totp`. The session isn't ended: she sets
+        it up with the session she has.
       optionNotes:
         a: A role change doesn't end a session.
         d: That's for a session signed in without a second factor by a user who already has two-factor sign-in on.
     sources:
-      - { kind: docs, page: /api/users/two-factor-sign-in, anchor: roles-that-must-use-it, sectionHash: 'sha256:f7930049b54852a0', title: 'Two-Factor Sign-In › Roles That Must Use It' }
+      - { kind: docs, page: /api/users/two-factor-sign-in, anchor: roles-that-must-use-it, sectionHash: 'sha256:64ab20467d3ece52', title: 'Two-Factor Sign-In › Roles That Must Use It' }
     author: llm-draft
 
   - id: api.passwords.old-password

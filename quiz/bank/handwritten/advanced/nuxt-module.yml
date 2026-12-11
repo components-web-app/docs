@@ -323,7 +323,7 @@ questions:
         resources that came in the payload are fetched again on mount. You set `staticRender` yourself only to
         override the detection.
     sources:
-      - { kind: docs, page: /nuxt-module/configuration/nuxt-config, anchor: config-key-reference, sectionHash: 'sha256:1ff4cb11ca1c3d9d', title: 'Nuxt Config › Config Key Reference' }
+      - { kind: docs, page: /nuxt-module/configuration/nuxt-config, anchor: config-key-reference, sectionHash: 'sha256:4e2ce4a143de8a35', title: 'Nuxt Config › Config Key Reference' }
     author: llm-draft
 
   - id: nuxt.seam.server-or-browser

@@ -34,7 +34,7 @@ questions:
       optionNotes:
         d: That's for a user whose role must use two-factor sign-in but who hasn't set it up yet.
     sources:
-      - { kind: docs, page: /api/users/two-factor-sign-in, anchor: signing-in-with-a-second-factor, sectionHash: 'sha256:8989b9a517e94196', title: 'Two-Factor Sign-In › Signing In With a Second Factor' }
+      - { kind: docs, page: /api/users/two-factor-sign-in, anchor: signing-in-with-a-second-factor, sectionHash: 'sha256:46e33476933f3a2b', title: 'Two-Factor Sign-In › Signing In With a Second Factor' }
     author: llm-draft
 
   - id: api.two-factor.locked-for-the-day
