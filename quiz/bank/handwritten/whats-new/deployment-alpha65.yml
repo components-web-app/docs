@@ -33,7 +33,7 @@ questions:
         d: '`admin` is the development login only. A deploy with `ADMIN_PASSWORD` unset keeps or generates a long random password.'
     sources:
       - { kind: docs, page: /deployment/variables, anchor: the-admin-password, sectionHash: 'sha256:42a07eae33e86669', title: 'CI/CD Variables › The admin password' }
-      - { kind: docs, page: /deployment/variables, anchor: two-factor-sign-in, sectionHash: 'sha256:a72cd80e8eec262f', title: 'CI/CD Variables › Two-factor sign-in' }
+      - { kind: docs, page: /deployment/variables, anchor: two-factor-sign-in, sectionHash: 'sha256:99e142e79125afdf', title: 'CI/CD Variables › Two-factor sign-in' }
     author: llm-draft
 
   - id: deploy.admin.demo-login
@@ -66,7 +66,7 @@ questions:
         d: 'The root `.env` feeds Docker Compose on your machine. A Kubernetes deploy takes the API''s settings as `CWA_API_<NAME>` CI variables.'
     sources:
       - { kind: docs, page: /deployment/variables, anchor: the-admin-password, sectionHash: 'sha256:42a07eae33e86669', title: 'CI/CD Variables › The admin password' }
-      - { kind: docs, page: /deployment/variables, anchor: two-factor-sign-in, sectionHash: 'sha256:a72cd80e8eec262f', title: 'CI/CD Variables › Two-factor sign-in' }
+      - { kind: docs, page: /deployment/variables, anchor: two-factor-sign-in, sectionHash: 'sha256:99e142e79125afdf', title: 'CI/CD Variables › Two-factor sign-in' }
     author: llm-draft
 
   - id: deploy.postgres.default-password
@@ -131,7 +131,7 @@ questions:
       optionNotes:
         e: 'The browser tests run on the production configuration, where admins must use two-factor sign-in.'
     sources:
-      - { kind: docs, page: /deployment/variables, anchor: two-factor-sign-in, sectionHash: 'sha256:a72cd80e8eec262f', title: 'CI/CD Variables › Two-factor sign-in' }
+      - { kind: docs, page: /deployment/variables, anchor: two-factor-sign-in, sectionHash: 'sha256:99e142e79125afdf', title: 'CI/CD Variables › Two-factor sign-in' }
       - { kind: docs, page: /deployment/browser-tests, anchor: the-test-stack, sectionHash: 'sha256:ab0eaa890ef5b817', title: 'Browser Tests › The test stack' }
     author: llm-draft
 

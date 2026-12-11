@@ -66,7 +66,7 @@ questions:
         d: A super admin reaches both required roles through the role hierarchy.
         e: Only the roles a user reaches through the hierarchy count, and `ROLE_MEMBER` reaches no admin role.
     sources:
-      - { kind: docs, page: /api/users/two-factor-sign-in, anchor: roles-that-must-use-it, sectionHash: 'sha256:64ab20467d3ece52', title: 'Two-Factor Sign-In › Roles That Must Use It' }
+      - { kind: docs, page: /api/users/two-factor-sign-in, anchor: roles-that-must-use-it, sectionHash: 'sha256:e04eb3801f8eb911', title: 'Two-Factor Sign-In › Roles That Must Use It' }
     author: llm-draft
 
   - id: api.two-factor.enforce-switch
@@ -101,7 +101,7 @@ questions:
         b: That lets those users trust a browser, but they still need a second factor first.
         c: Every site needs that rule, so a sign-in that has no session yet can send its code.
     sources:
-      - { kind: docs, page: /api/users/two-factor-sign-in, anchor: roles-that-must-use-it, sectionHash: 'sha256:64ab20467d3ece52', title: 'Two-Factor Sign-In › Roles That Must Use It' }
+      - { kind: docs, page: /api/users/two-factor-sign-in, anchor: roles-that-must-use-it, sectionHash: 'sha256:e04eb3801f8eb911', title: 'Two-Factor Sign-In › Roles That Must Use It' }
     author: llm-draft
 
   - id: api.two-factor.enrolment-in-session
@@ -136,7 +136,7 @@ questions:
         a: A role change doesn't end a session.
         d: That's for a session signed in without a second factor by a user who already has two-factor sign-in on.
     sources:
-      - { kind: docs, page: /api/users/two-factor-sign-in, anchor: roles-that-must-use-it, sectionHash: 'sha256:64ab20467d3ece52', title: 'Two-Factor Sign-In › Roles That Must Use It' }
+      - { kind: docs, page: /api/users/two-factor-sign-in, anchor: roles-that-must-use-it, sectionHash: 'sha256:e04eb3801f8eb911', title: 'Two-Factor Sign-In › Roles That Must Use It' }
     author: llm-draft
 
   - id: api.passwords.old-password

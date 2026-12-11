@@ -188,7 +188,7 @@ questions:
     author: llm-draft
 
   - id: deploy.admin.first-deploy-order
-    version: 1
+    version: 2
     status: live
     level: intermediate
     area: deployment
@@ -202,7 +202,7 @@ questions:
     why: >-
       Getting the order wrong looks like a broken login, when the admin user simply doesn't exist yet.
     options:
-      - { id: a, text: 'Deploy, load fixtures, read the Secret''s password, sign in, add an authenticator' }
+      - { id: a, text: 'Deploy, load fixtures, read the Secret''s password, sign in, set up two-factor' }
       - { id: b, text: 'Load fixtures, deploy, copy the password from the deploy log, sign in' }
       - { id: c, text: 'Deploy, sign in as `admin` / `admin`, load fixtures, change the password' }
       - { id: d, text: 'Deploy, read the Secret''s password, sign in, then load fixtures' }
@@ -210,14 +210,14 @@ questions:
       correct: a
       explanation: >-
         The deploy generates the password and prints the command that reads it from the release's Secret, but
-        the admin user only gets it at the fixture load, which needs the deploy first. Admins must use two-factor
-        sign-in, so the first sign-in asks for an authenticator app.
+        the admin user only gets it at the fixture load, which needs the deploy first. Admins are asked to set up
+        two-factor sign-in, with a passkey or an authenticator app, when they sign in.
       optionNotes:
         d: Until the fixtures load, the admin user doesn't exist, so that sign-in fails.
     sources:
       - { kind: docs, page: /deployment/variables, anchor: the-admin-password, sectionHash: 'sha256:42a07eae33e86669', title: 'CI/CD Variables › The admin password' }
       - { kind: docs, page: /deployment/troubleshooting, anchor: i-dont-know-the-admin-password, sectionHash: 'sha256:31da179d14627c8d', title: 'Troubleshooting › I don''t know the admin password' }
-      - { kind: docs, page: /deployment/variables, anchor: two-factor-sign-in, sectionHash: 'sha256:a72cd80e8eec262f', title: 'CI/CD Variables › Two-factor sign-in' }
+      - { kind: docs, page: /deployment/variables, anchor: two-factor-sign-in, sectionHash: 'sha256:99e142e79125afdf', title: 'CI/CD Variables › Two-factor sign-in' }
     author: llm-draft
 
   - id: deploy.server.backups-same-disk

@@ -3694,11 +3694,15 @@
     },
     "deploy.admin.first-deploy-order": {
       "status": "live",
-      "version": 1,
+      "version": 2,
       "versions": {
         "1": {
           "fingerprint": "sha256:5da8ab846b105c5e",
           "docsCommit": "df523ac04c98b7901aa248004a9bbb7c3aa47af1"
+        },
+        "2": {
+          "fingerprint": "sha256:7a34fcc702fa4b7a",
+          "docsCommit": "2ac1d5fa2d2459f7af2d2269cd17af36c5417572+dirty"
         }
       }
     },
