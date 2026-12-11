@@ -423,7 +423,7 @@ questions:
         c: '`session_revoked` is for a session ended any other way, such as signing out everywhere.'
     sources:
       - { kind: docs, page: /api/users/sessions, anchor: what-counts-as-activity, sectionHash: 'sha256:1bcd9c09e1faec27', title: 'Sessions › What counts as activity' }
-      - { kind: docs, page: /api/users/sessions, anchor: the-idle-timeout, sectionHash: 'sha256:953222c6548f079c', title: 'Sessions › The Idle Timeout' }
+      - { kind: docs, page: /api/users/sessions, anchor: the-idle-timeout, sectionHash: 'sha256:0fae564ab0746373', title: 'Sessions › The Idle Timeout' }
     author: llm-draft
 
   - id: api.privacy.export-another-user

@@ -257,7 +257,7 @@ questions:
         so nothing is saved under their name that they didn't do. Only signing in again as the same admin sends
         them.
     sources:
-      - { kind: docs, page: /nuxt-module/cwa-layer/account-security, anchor: idle-sign-out, sectionHash: 'sha256:c635c678cef8322b', title: 'Accounts and Security › Idle Sign-Out' }
+      - { kind: docs, page: /nuxt-module/cwa-layer/account-security, anchor: idle-sign-out, sectionHash: 'sha256:89a268500ad08b44', title: 'Accounts and Security › Idle Sign-Out' }
     author: llm-draft
 
   - id: nuxt.account.idle-own-time
@@ -288,7 +288,7 @@ questions:
         never a longer one. A user admin sets anyone else's time, from 5 to 1440 minutes, in the user dialog's
         **Sessions** section.
     sources:
-      - { kind: docs, page: /nuxt-module/cwa-layer/account-security, anchor: choosing-the-time, sectionHash: 'sha256:1cac463a6059d40c', title: 'Accounts and Security › Choosing the Time' }
+      - { kind: docs, page: /nuxt-module/cwa-layer/account-security, anchor: choosing-the-time, sectionHash: 'sha256:4891356a3be2d12f', title: 'Accounts and Security › Choosing the Time' }
     author: llm-draft
 
   - id: nuxt.account.sign-out-everywhere
