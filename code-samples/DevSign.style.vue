@@ -8,7 +8,7 @@ defineCwaConfig({
   icon: 'lucide:signpost',
   defaultData: { text: 'Cheese, cut to order' },
   styles: {
-    chalk: { label: 'Chalkboard', classes: 'rotate-1 border-[#8a5a35] bg-[#2b322d] font-chalk text-[#f4f0e6]' },
+    chalk: { label: 'Chalkboard', classes: 'rotate-1 bg-[#2b322d] font-chalk text-[#f4f0e6]' },
   },
 })
 
