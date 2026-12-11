@@ -159,14 +159,14 @@
       aspect-ratio: 696 / 616;
     }
   }
-  /* The sign in the recording, measured from its frames: 39,477 to 1268,577 of 1308x812 (tall: 39,152 to
-     656,253 of 696x616), a few pixels larger. The shadow dims everything else. */
+  /* The sign in the recording, string and all, as the hero take measures it (its SPOT line, in % of the
+     frame), a few pixels larger. The shadow dims everything else. */
   .dh-spot {
     position: absolute;
-    left: calc(2.98% - 6px);
-    top: calc(58.74% - 6px);
-    width: calc(94.04% + 12px);
-    height: calc(12.44% + 12px);
+    left: calc(29.75% - 6px);
+    top: calc(49.23% - 6px);
+    width: calc(40.49% + 12px);
+    height: calc(17.51% + 12px);
     border-radius: 4px;
     box-shadow: 0 0 0 200vmax rgb(12 10 9 / .62);
     opacity: 0;
@@ -174,10 +174,10 @@
     pointer-events: none;
   }
   .dh-spot.dh-tall {
-    left: calc(5.6% - 6px);
-    top: calc(24.68% - 6px);
-    width: calc(88.65% + 12px);
-    height: calc(16.4% + 12px);
+    left: calc(17.62% - 6px);
+    top: calc(24.56% - 6px);
+    width: calc(64.77% + 12px);
+    height: calc(21.53% + 12px);
   }
   .dh-spot.on {
     opacity: 1;
