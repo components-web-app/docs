@@ -3020,7 +3020,7 @@
     },
     "core.dynamic.quote-per-article": {
       "status": "live",
-      "version": 2,
+      "version": 3,
       "versions": {
         "1": {
           "fingerprint": "sha256:2aefdef967edc3a8",
@@ -3029,6 +3029,10 @@
         "2": {
           "fingerprint": "sha256:2aefdef967edc3a8",
           "docsCommit": "9ff81ee4322ec1346c58b0cfb3bff98d6e868932"
+        },
+        "3": {
+          "fingerprint": "sha256:92858ea80dcccfa2",
+          "docsCommit": "5512710b40c0aa7b772c7818674500919c9c9f38"
         }
       }
     },
