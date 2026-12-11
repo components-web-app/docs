@@ -42,6 +42,13 @@ sections:
       tall: new-page-portrait
       label: A new Christmas hampers page being made from the shop’s own blocks
       name: client makes a new page
+  - title: Away from the desk? <em>Edit from a phone.</em>
+    text: A sign to change before the shop opens, or a sold-out line to take down. Your client does it on their phone, on the same page, with the same blocks and styles. Edit mode is laid out for a small screen, so the change doesn’t wait for a laptop, or for you.
+    clip:
+      wide: phone-edit-desktop
+      tall: phone-edit-portrait
+      label: I Like Cheese’s sign being changed and published on a phone
+      name: client edits the sign on a phone
 sites:
   title: Real sites, <em>built with CWA.</em>
   # A strip of cards that scrolls sideways; each opens the site in a new tab
