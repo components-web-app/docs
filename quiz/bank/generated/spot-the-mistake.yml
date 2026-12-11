@@ -41,68 +41,6 @@ questions:
     generator:
       name: spot-the-mistake
       ref: builder-get-entity
-  - id: gen.mistake.is-editing-value.6
-    version: 1
-    status: live
-    level: intermediate
-    area: nuxt-module
-    tags:
-      - cwa-api
-      - admin
-    type: spot-the-mistake
-    family: mistake:is-editing-value
-    prompt: One line in this code is wrong. Click it.
-    why: Read `$cwa.admin.isEditing` with `.value` and your edit-only UI never appears, with no error to tell you
-      why.
-    code:
-      lang: vue
-      text: |-
-        <!-- app/app/cwa/components/Title/Title.vue -->
-        <template>
-            <h1>
-                <LazyCwaUiInlineEdit
-                    v-if="$cwa.admin.isEditing.value"
-                    :model="title"
-                    label="Title"
-                    placeholder="Add a title"
-                />
-                <template v-else>
-                    {{ resource?.data?.title }}
-                </template>
-            </h1>
-        </template>
-
-        <script setup lang="ts">
-        import { toRef } from 'vue'
-        import type { IriProp } from '#cwa/composables/cwa-resource'
-        import { useCwaComponent, useCwaResourceModel } from '#imports'
-
-        const props = defineProps<IriProp>()
-        const { resource, exposeMeta, $cwa } = useCwaComponent(props)
-        const title = useCwaResourceModel<string>(toRef(props, 'iri'), 'title')
-        defineExpose(exposeMeta)
-        </script>
-    answer:
-      line: 5
-      fix: '            v-if="$cwa.admin.isEditing"'
-      explanation: "`$cwa.admin.isEditing` is a plain boolean on a reactive object, not a ref. Reading `.value` on
-        it gives `undefined`, so the check never sees edit mode."
-    sources:
-      - kind: docs
-        page: /nuxt-module/cwa-layer/admin-panel
-        anchor: edit-mode
-        sectionHash: sha256:65ec37710d3a5ca6
-        title: Admin Panel Reference › Edit Mode
-      - kind: docs
-        page: /nuxt-module/building-your-ui/creating-components
-        anchor: part-3-editing-on-the-page
-        sectionHash: sha256:9b399760797fca74
-        title: "Component Files › Part 3: Editing on the Page"
-        block: 0
-        blockHash: sha256:014ee6e4c176d5a9
-    generator:
-      name: spot-the-mistake
-      ref: is-editing-value
   - id: gen.mistake.is-editing-value.7
     version: 1
     status: live
@@ -208,6 +146,57 @@ questions:
         title: Rich-Text Editor › Loading an Editor Lazily
         block: 0
         blockHash: sha256:f71cbdff85c80458
+    generator:
+      name: spot-the-mistake
+      ref: is-editing-value
+  - id: gen.mistake.is-editing-value.10
+    version: 1
+    status: live
+    level: intermediate
+    area: nuxt-module
+    tags:
+      - cwa-api
+      - admin
+    type: spot-the-mistake
+    family: mistake:is-editing-value
+    prompt: One line in this code is wrong. Click it.
+    why: Read `$cwa.admin.isEditing` with `.value` and your edit-only UI never appears, with no error to tell you
+      why.
+    code:
+      lang: ts
+      text: |-
+        export default defineNuxtPlugin((nuxtApp) => {
+          useRouter().afterEach((to, from, failure) => {
+            if (failure || to.path === from.path) {
+              return
+            }
+            const $pwa = nuxtApp.$pwa as ReturnType<typeof usePWA> | undefined
+            const $cwa = nuxtApp.$cwa as ReturnType<typeof useCwa>
+            // Held while an admin is editing, so unsaved inline edits are never lost
+            if (!$pwa?.needRefresh || $cwa.admin.isEditing.value) {
+              return
+            }
+            void $pwa.updateServiceWorker()
+          })
+        })
+    answer:
+      line: 9
+      fix: "    if (!$pwa?.needRefresh || $cwa.admin.isEditing) {"
+      explanation: "`$cwa.admin.isEditing` is a plain boolean on a reactive object, not a ref. Reading `.value` on
+        it gives `undefined`, so the check never sees edit mode."
+    sources:
+      - kind: docs
+        page: /nuxt-module/cwa-layer/admin-panel
+        anchor: edit-mode
+        sectionHash: sha256:65ec37710d3a5ca6
+        title: Admin Panel Reference › Edit Mode
+      - kind: docs
+        page: /nuxt-module/pwa
+        anchor: applying-updates
+        sectionHash: sha256:bbe92a4728bdb58b
+        title: Progressive Web App & Offline › Applying Updates
+        block: 1
+        blockHash: sha256:60c62f519ea31f5a
     generator:
       name: spot-the-mistake
       ref: is-editing-value
@@ -1355,6 +1344,70 @@ questions:
     generator:
       name: spot-the-mistake
       ref: publish-group-name
+  - id: gen.mistake.is-editing-value.6
+    version: 1
+    status: retired
+    level: intermediate
+    area: nuxt-module
+    tags:
+      - cwa-api
+      - admin
+    family: mistake:is-editing-value
+    prompt: One line in this code is wrong. Click it.
+    why: Read `$cwa.admin.isEditing` with `.value` and your edit-only UI never appears, with no error to tell you
+      why.
+    sources:
+      - kind: docs
+        page: /nuxt-module/cwa-layer/admin-panel
+        anchor: edit-mode
+        sectionHash: sha256:65ec37710d3a5ca6
+        title: Admin Panel Reference › Edit Mode
+      - kind: docs
+        page: /nuxt-module/building-your-ui/creating-components
+        anchor: part-3-editing-on-the-page
+        sectionHash: sha256:9b399760797fca74
+        title: "Component Files › Part 3: Editing on the Page"
+        block: 0
+        blockHash: sha256:014ee6e4c176d5a9
+    generator:
+      name: spot-the-mistake
+      ref: is-editing-value
+    type: spot-the-mistake
+    code:
+      lang: vue
+      text: |-
+        <!-- app/app/cwa/components/Title/Title.vue -->
+        <template>
+            <h1>
+                <LazyCwaUiInlineEdit
+                    v-if="$cwa.admin.isEditing.value"
+                    :model="title"
+                    label="Title"
+                    placeholder="Add a title"
+                />
+                <template v-else>
+                    {{ resource?.data?.title }}
+                </template>
+            </h1>
+        </template>
+
+        <script setup lang="ts">
+        import { toRef } from 'vue'
+        import type { IriProp } from '#cwa/composables/cwa-resource'
+        import { useCwaComponent, useCwaResourceModel } from '#imports'
+
+        const props = defineProps<IriProp>()
+        const { resource, exposeMeta, $cwa } = useCwaComponent(props)
+        const title = useCwaResourceModel<string>(toRef(props, 'iri'), 'title')
+        defineExpose(exposeMeta)
+        </script>
+    answer:
+      line: 5
+      fix: '            v-if="$cwa.admin.isEditing"'
+      explanation: "`$cwa.admin.isEditing` is a plain boolean on a reactive object, not a ref. Reading `.value` on
+        it gives `undefined`, so the check never sees edit mode."
+    retired:
+      reason: "stale-source: the source block is gone or no longer matches the catalogue entry"
   - id: gen.mistake.is-editing-value.8
     version: 1
     status: retired

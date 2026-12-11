@@ -10,19 +10,19 @@ defineCwaConfig({
 })
 
 const props = defineProps<IriProp>()
-const { resource, exposeMeta, $cwa } = useCwaComponent(props)
+const { resource, exposeMeta } = useCwaComponent(props)
 const text = useCwaResourceModel<string>(toRef(props, 'iri'), 'text')
 defineExpose(exposeMeta)
 </script>
 
 <template>
   <p class="c-sign">
-    <LazyCwaUiInlineEdit
-      v-if="$cwa.admin.isEditing"
+    <CwaUiInlineText
       :model="text"
       label="Sign"
       placeholder="Type the sign"
-    />
-    <template v-else>{{ resource?.data?.text }}</template>
+    >
+      {{ resource?.data?.text }}
+    </CwaUiInlineText>
   </p>
 </template>

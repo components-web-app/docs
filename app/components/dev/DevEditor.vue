@@ -20,7 +20,7 @@ const emit = defineEmits<{ end: [ms: number], touch: [] }>()
 const PER_CHAR = 15
 // Closing lines appear at once too; the lines that matter are followed by a pause
 const INSTANT = /^\s*(<\/|[})\]]|\/>|$)/
-const KEY = /defineCwaConfig|useCwaComponent|InlineEdit|Column|styles:/
+const KEY = /defineCwaConfig|useCwaComponent|InlineText|Column|styles:/
 const SCROLL = 150
 const text = (sample?: CodeSample) => sample?.text.split('\n') ?? []
 

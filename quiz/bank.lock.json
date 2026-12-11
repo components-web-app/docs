@@ -5398,6 +5398,16 @@
         }
       }
     },
+    "gen.mistake.is-editing-value.10": {
+      "status": "live",
+      "version": 1,
+      "versions": {
+        "1": {
+          "fingerprint": "sha256:ae251c1ce76171da",
+          "docsCommit": "6002a27d47300d8e67bcdb99ca5c4e8430794500+dirty"
+        }
+      }
+    },
     "gen.mistake.is-editing-value.2": {
       "status": "retired",
       "version": 2,
@@ -5443,7 +5453,7 @@
       }
     },
     "gen.mistake.is-editing-value.6": {
-      "status": "live",
+      "status": "retired",
       "version": 1,
       "versions": {
         "1": {

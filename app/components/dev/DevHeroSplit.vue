@@ -78,7 +78,7 @@ const folds = computed(() => {
   return start >= 0 && end > start ? [{ start, end, label: '<script setup>: the sign’s data, its name and its styles' }] : []
 })
 const find = (needle: string) => source.value.findIndex(line => line.includes(needle))
-const marks = computed(() => ({ editing: find('v-if="$cwa.admin.isEditing"'), model: find(':model="text"'), out: find('{{ resource?.data?.text }}'), from: find('<LazyCwaUiInlineEdit'), to: find('{{ resource?.data?.text }}') }))
+const marks = computed(() => ({ editing: find('<CwaUiInlineText'), model: find(':model="text"'), out: find('{{ resource?.data?.text }}'), from: find('<CwaUiInlineText'), to: find('</CwaUiInlineText>') }))
 const rows = computed(() => (props.sample?.lines ?? []).flatMap((line, index) => {
   if (folds.value.some(at => index > at.start && index <= at.end)) {
     return []

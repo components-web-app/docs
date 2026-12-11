@@ -1,13 +1,13 @@
 <template><div>
   <h1>
-    <LazyCwaUiInlineEdit v-if="$cwa.admin.isEditing"
-      :model="title" label="Title" placeholder="Title" />
-    <template v-else>{{ resource?.data?.title }}</template>
+    <CwaUiInlineText :model="title" label="Title" placeholder="Title">
+      {{ resource?.data?.title }}
+    </CwaUiInlineText>
   </h1>
   <p>
-    <LazyCwaUiInlineEdit v-if="$cwa.admin.isEditing"
-      :model="intro" label="Intro" placeholder="Intro" />
-    <template v-else>{{ resource?.data?.intro }}</template>
+    <CwaUiInlineText :model="intro" label="Intro" placeholder="Intro">
+      {{ resource?.data?.intro }}
+    </CwaUiInlineText>
   </p>
 </div></template>
 
@@ -20,7 +20,7 @@ defineCwaConfig({ styles: {
 } })
 
 const props = defineProps<IriProp>()
-const { resource, exposeMeta, $cwa } = useCwaComponent(props)
+const { resource, exposeMeta } = useCwaComponent(props)
 const iri = toRef(props, 'iri')
 const title = useCwaResourceModel<string>(iri, 'title')
 const intro = useCwaResourceModel<string>(iri, 'intro')

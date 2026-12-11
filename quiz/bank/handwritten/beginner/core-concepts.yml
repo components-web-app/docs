@@ -249,7 +249,7 @@ questions:
       optionNotes:
         a: There is no Save button. Each change is sent on its own, shortly after typing stops.
     sources:
-      - { kind: docs, page: /core-concepts/components, anchor: the-admin-tab, sectionHash: 'sha256:c33dbda0802acb4a', title: 'Components › The Admin Tab' }
+      - { kind: docs, page: /core-concepts/components, anchor: the-admin-tab, sectionHash: 'sha256:bf604a14816dd0b1', title: 'Components › The Admin Tab' }
     author: llm-draft
 
   - id: core.identity.group-location

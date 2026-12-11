@@ -1,9 +1,7 @@
 <h1>
-  <LazyCwaUiInlineEdit
-    v-if="$cwa.admin.isEditing"
+  <CwaUiInlineText
     :model="title" label="Title"
-    placeholder="Title" />
-  <template v-else>
+    placeholder="Title">
     {{ resource?.data?.title }}
-  </template>
+  </CwaUiInlineText>
 </h1>
