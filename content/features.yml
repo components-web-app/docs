@@ -30,7 +30,7 @@ groups:
     areas: [developers, people]
     image:
       src: dev-dialog
-      alt: The Add a component window. It offers only Sign, and the Style menu has Default and Price ticket.
+      alt: The Add a component window. It offers only Sign, and the Style menu has Default, Chalkboard and Price ticket.
   - id: run
     title: Run it
     description: On your own servers, with the hard parts set up.
