@@ -8358,7 +8358,7 @@
     },
     "nuxt.html.directive-attributes": {
       "status": "live",
-      "version": 4,
+      "version": 5,
       "versions": {
         "1": {
           "fingerprint": "sha256:87535bb19e1dab96",
@@ -8375,6 +8375,10 @@
         "4": {
           "fingerprint": "sha256:14ddf392f46c3220",
           "docsCommit": "3cfbe52708abcacb27f7c1c2a060d5f9308c6055+dirty"
+        },
+        "5": {
+          "fingerprint": "sha256:14ddf392f46c3220",
+          "docsCommit": "82d3a112ea3a4fdcb86e985f62384707bcd9985b+dirty"
         }
       }
     },

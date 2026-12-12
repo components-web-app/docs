@@ -455,7 +455,7 @@ questions:
     author: llm-draft
 
   - id: nuxt.html.directive-attributes
-    version: 4
+    version: 5
     status: live
     level: advanced
     area: nuxt-module
@@ -481,7 +481,7 @@ questions:
       correct: [a, b, d]
       explanation: >-
         `v-cwa-html` keeps only rich-text elements and their listed attributes. Every kept element may have
-        `class` and `title`, a heading keeps an `id` such as `opening-hours`, and an `<a>` keeps an `href` that is `http:`,
+        `class`, `title`, `lang` and `dir`, a heading keeps an `id` such as `opening-hours`, and an `<a>` keeps an `href` that is `http:`,
         `https:`, `mailto:`, `tel:` or relative. Any other attribute, such as `style` or `data-*`, is left out.
       optionNotes:
         c: '`data-*` attributes are left out. Use `title` for a tooltip.'
@@ -489,7 +489,7 @@ questions:
         e: '`style` is left out. Use a class instead.'
         f: A `javascript:` URL drops the `href`, so the link keeps only its text.
     sources:
-      - { kind: docs, page: /nuxt-module/component-helpers/html-content, anchor: what-the-directive-keeps, sectionHash: 'sha256:fdbfa4c2406cc7f8', title: 'HTML Content › What the Directive Keeps' }
+      - { kind: docs, page: /nuxt-module/component-helpers/html-content, anchor: what-the-directive-keeps, sectionHash: 'sha256:689f5c630b0bc096', title: 'HTML Content › What the Directive Keeps' }
     author: llm-draft
 
   - id: nuxt.html.directive-cleans-again
@@ -521,7 +521,7 @@ questions:
         c: The directive cleans on the server as well as in the browser, so the first HTML a visitor gets is already clean.
         d: '`useCwaHtmlContent` converts the links. Cleaning only decides which elements and attributes stay.'
     sources:
-      - { kind: docs, page: /nuxt-module/component-helpers/html-content, anchor: what-the-directive-keeps, sectionHash: 'sha256:fdbfa4c2406cc7f8', title: 'HTML Content › What the Directive Keeps' }
+      - { kind: docs, page: /nuxt-module/component-helpers/html-content, anchor: what-the-directive-keeps, sectionHash: 'sha256:689f5c630b0bc096', title: 'HTML Content › What the Directive Keeps' }
     author: llm-draft
 
   - id: nuxt.html.link-text-cleaned
