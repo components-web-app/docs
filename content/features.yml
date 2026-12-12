@@ -192,7 +192,7 @@ areas:
       - title: My account
         text: People change their own email address and password.
       - title: Two-factor sign-in and passkeys
-        text: After the password, a code from an authenticator app or a passkey. Admins and editors have to set it up.
+        text: After the password, a code from an authenticator app or a passkey. Admins and editors can put off setting it up for 30 days by default, and a user admin sets how long.
       - title: Single sign-on
         text: Sign in with Google, Microsoft, GitHub or any OpenID Connect provider, once an account is linked.
       - title: Security log
