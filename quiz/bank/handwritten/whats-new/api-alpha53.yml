@@ -97,8 +97,8 @@ questions:
         `reason: session_revoked`, and the response clears the cookie. `idle_timeout` is only for a session idle
         longer than its limit.
     sources:
-      - { kind: docs, page: /api/users/sessions, anchor: a-session-ends-at-once, sectionHash: 'sha256:34980e69bc78e6a1', title: 'Sessions › A Session Ends at Once' }
-      - { kind: docs, page: /api/users/sessions, anchor: the-401-when-a-session-has-ended, sectionHash: 'sha256:040e21936ca277c3', title: 'Sessions › The 401 when a session has ended' }
+      - { kind: docs, page: /api/users/sessions, anchor: a-session-ends-at-once, sectionHash: 'sha256:37f9d5a6bbeb60d7', title: 'Sessions › A Session Ends at Once' }
+      - { kind: docs, page: /api/users/sessions, anchor: the-401-when-a-session-has-ended, sectionHash: 'sha256:5183c3ca7a5b0795', title: 'Sessions › The 401 when a session has ended' }
     author: llm-draft
 
   - id: api.roles.drafts-only-editor
