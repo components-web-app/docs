@@ -26,7 +26,11 @@ const OPTIONS: Record<string, readonly (string | boolean)[]> = {
   content: ['home', 'empty'],
   template: ['release', 'ref', 'local'],
   start: [true, false],
-  installDeps: [true, false]
+  installDeps: [true, false],
+  // Our themes by name; any other name or a folder is sent as other, so no path or private name arrives.
+  theme: ['none', 'essentials', 'cheese-shop', 'playground', 'other'],
+  // How many components were picked, with what they need; not the theme's own.
+  components: ['0', '1', '2-3', '4+']
 }
 const FAILED_STEPS = ['download', 'configure', 'install-deps', 'start']
 const VERSION = /^\d{1,3}\.\d{1,3}\.\d{1,3}(?:-[0-9A-Za-z.]{1,30})?$/

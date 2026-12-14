@@ -29,6 +29,8 @@ test('anything outside the fixed values is refused', () => {
     { ...good, node: 'v24.1.0' },
     { ...good, options: { ...good.options, ci: 'jenkins' } },
     { ...good, options: { ...good.options, name: 'acme' } },
+    { ...good, options: { ...good.options, theme: '../my-theme' } },
+    { ...good, options: { ...good.options, components: 2 } },
     { ...good, seconds: 1.5 },
     { ...good, v: 2 },
     [], null, 'x'
@@ -60,4 +62,10 @@ test('status codes', async () => {
   assert.equal((await handleUsageRequest(post({ ...good, os: 'x' }), {})).status, 400)
   assert.equal((await handleUsageRequest(post(good), {})).status, 503, 'no store: the CLI prints nothing')
   assert.equal((await handleUsageRequest(post(good), { mock: true })).status, 204)
+})
+
+test('accepts a theme and a component count, and counts them', () => {
+  const fields = usageFields({ ...good, options: { ...good.options, theme: 'essentials', components: '2-3' } })
+  assert.ok(fields?.includes('theme:essentials') && fields.includes('components:2-3'))
+  assert.ok(usageFields(good), 'a report without them is still accepted')
 })
