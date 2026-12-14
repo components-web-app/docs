@@ -15,7 +15,7 @@ For a signed-in admin, the first Tab stop on every page is a **Skip to content**
 
 ## The conformance report
 
-We're preparing an Accessibility Conformance Report for the admin pages and edit mode, in the VPAT 2.5 format (WCAG edition). It says, criterion by criterion, what supports the standard and what doesn't yet, with a workaround where there is one. We'll publish it on this page. Until then, ask us for its progress through [Contact Us](/contact).
+We're preparing an Accessibility Conformance Report for the admin pages and edit mode, in the VPAT 2.5 EU format: it reports against EN 301 549, the European standard that UK and EU public bodies use, and against WCAG 2.2 Level A and AA. It says, criterion by criterion, what supports the standard and what doesn't yet, with a workaround where there is one. We'll publish it on this page. Until then, ask us for its progress through [Contact Us](/contact).
 
 ## Report a problem
 
