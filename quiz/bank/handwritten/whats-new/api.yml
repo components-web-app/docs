@@ -131,7 +131,7 @@ questions:
         d: 'A data URI that fails the field''s checks is a `422` with a violation on the field, the same as a multipart upload.'
     sources:
       - { kind: docs, page: /api/components/annotations/uploadable, anchor: uploading-a-file, sectionHash: 'sha256:84634783ef4231d0', title: 'Uploadable › Uploading a File' }
-      - { kind: docs, page: /api/components/annotations/uploadable, anchor: capping-uploads-to-fit-the-budget, sectionHash: 'sha256:e2ed21162bc2d319', title: 'Uploadable › Capping Uploads to Fit the Budget' }
+      - { kind: docs, page: /api/components/annotations/uploadable, anchor: capping-uploads-to-fit-the-budget, sectionHash: 'sha256:f54505b1d8ed2e4e', title: 'Uploadable › Capping Uploads to Fit the Budget' }
     author: llm-draft
 
   - id: api.uploads.image-max-pixels-config
@@ -164,7 +164,7 @@ questions:
         the limit has to fit. The 30,000,000 default fits that budget with vips, so on GD or Imagick the docs set
         it to 20,000,000.
     sources:
-      - { kind: docs, page: /api/components/annotations/uploadable, anchor: capping-uploads-to-fit-the-budget, sectionHash: 'sha256:e2ed21162bc2d319', title: 'Uploadable › Capping Uploads to Fit the Budget', block: 1, blockHash: 'sha256:9e4c03469999e83f' }
+      - { kind: docs, page: /api/components/annotations/uploadable, anchor: capping-uploads-to-fit-the-budget, sectionHash: 'sha256:f54505b1d8ed2e4e', title: 'Uploadable › Capping Uploads to Fit the Budget', block: 1, blockHash: 'sha256:9e4c03469999e83f' }
     author: llm-draft
 
   - id: api.orphans.invalid-files-groups

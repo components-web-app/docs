@@ -310,7 +310,7 @@ questions:
         d: '`allowSvg` is `true` by default. Set it to `false` to refuse SVGs.'
     since: [{ repo: api-components-bundle, version: '2.0.0-alpha.23' }]
     sources:
-      - { kind: docs, page: /api/components/annotations/uploadable, anchor: capping-uploads-to-fit-the-budget, sectionHash: 'sha256:e2ed21162bc2d319', title: 'Uploadable › Capping Uploads to Fit the Budget' }
+      - { kind: docs, page: /api/components/annotations/uploadable, anchor: capping-uploads-to-fit-the-budget, sectionHash: 'sha256:f54505b1d8ed2e4e', title: 'Uploadable › Capping Uploads to Fit the Budget' }
       - { kind: docs, page: /api/components/annotations/uploadable, anchor: liipimaginebundle-integration, sectionHash: 'sha256:dd9ce223808c764c', title: 'Uploadable › LiipImagineBundle Integration' }
     author: llm-draft
 

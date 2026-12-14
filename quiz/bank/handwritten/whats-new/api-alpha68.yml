@@ -1,0 +1,72 @@
+# Hand-written What's new questions about the bundle 2.0.0-alpha.68: the link trait's `url`, and upload profiles.
+# Format: quiz/README.md. Run `pnpm quiz:stamp <id>` to fill in or refresh the hashes.
+
+questions:
+  - id: api.links.hidden-route
+    version: 1
+    status: live
+    level: intermediate
+    area: api
+    tags: [components, routes, security]
+    type: multiple-choice
+    difficulty: 3
+    prompt: >-
+      A `Button` component uses `LinkTrait` and implements `LinkInterface`. It sits on a live page, its `route`
+      is a route that goes live next week, and its `rawPath` is empty. What does a visitor who isn't signed in
+      get when they fetch the button?
+    why: >-
+      A link to a page that isn't public yet gives a visitor nothing to link to, so the Vue component should
+      render no link when `url` is missing.
+    since:
+      - { repo: api-components-bundle, version: 2.0.0-alpha.68 }
+    options:
+      - { id: a, text: '`route` and `url`, with the route''s path' }
+      - { id: b, text: '`route`, but no `url`' }
+      - { id: c, text: 'Neither `route` nor `url`' }
+      - { id: d, text: 'A `404`, because the button links to a route that isn''t live' }
+    answer:
+      correct: c
+      explanation: >-
+        `url` is the route's path only for a caller who may read the route, and a route that isn't live yet is
+        readable only with the draft permission. A route the caller can't read is left out as well, because its
+        IRI holds its path.
+      optionNotes:
+        b: The route's IRI holds its path, so a route the caller can't read is left out with the `url`.
+        d: The button itself is readable on its live page. Only the link to the hidden route is left out.
+    sources:
+      - { kind: docs, page: /api/components/links, anchor: the-url-in-the-response, sectionHash: 'sha256:6317cc64c886f9ce', title: 'Links › The url in the Response' }
+    author: llm-draft
+
+  - id: api.uploads.profile-precedence
+    version: 1
+    status: live
+    level: advanced
+    area: api
+    tags: [uploads]
+    type: multiple-choice
+    difficulty: 3
+    prompt: >-
+      `uploadable.profiles.document` sets `max_size: '10M'` and `mime_types: ['application/pdf']`. A field has
+      `#[UploadedFile(profile: 'document', maxSize: '50M')]`. An editor uploads a 20 MB PDF, then a 1 MB text
+      file. What happens to each?
+    why: >-
+      A field can share a profile and still raise or lower one limit, so a profile doesn't have to be copied to
+      change a single option.
+    since:
+      - { repo: api-components-bundle, version: 2.0.0-alpha.68 }
+    options:
+      - { id: a, text: 'Both are accepted' }
+      - { id: b, text: 'The PDF is accepted, and the text file is a `422` on the field' }
+      - { id: c, text: 'The PDF is a `422` for its size, and the text file is accepted' }
+      - { id: d, text: 'Both are a `422`, because the profile''s 10M limit always applies' }
+    answer:
+      correct: b
+      explanation: >-
+        A profile fills in only what the constraint leaves unset. The field sets its own `maxSize`, so the limit
+        is 50M, and it sets no `mimeTypes`, so the profile's `application/pdf` applies.
+      optionNotes:
+        a: The field sets no `mimeTypes`, so the profile's list applies and a text file is refused.
+        c: The field's own `maxSize` wins over the profile's `max_size`.
+    sources:
+      - { kind: docs, page: /api/components/annotations/uploadable, anchor: upload-profiles, sectionHash: 'sha256:e03656fc54cd2cb3', title: 'Uploadable › Upload Profiles' }
+    author: llm-draft
