@@ -193,7 +193,7 @@ questions:
         wait. After the password and the setup, turning it on ends the old session, so they sign in again and
         confirm it's them, and the saves that waited are sent.
     sources:
-      - { kind: docs, page: /nuxt-module/cwa-layer/account-security, anchor: when-two-factor-sign-in-becomes-required, sectionHash: 'sha256:937e9ff2a2ff46f3', title: 'Accounts and Security › When Two-Factor Sign-In Becomes Required' }
+      - { kind: docs, page: /nuxt-module/cwa-layer/account-security, anchor: when-two-factor-sign-in-becomes-required, sectionHash: 'sha256:67e0c5a553c2febc', title: 'Accounts and Security › When Two-Factor Sign-In Becomes Required' }
     author: llm-draft
 
   - id: nuxt.account.two-factor-required-linked-only
@@ -225,7 +225,7 @@ questions:
         in again** opens the sign-in page, which brings them back to the same page, and signing in with their
         provider asks for the setup first. Changes not saved yet are lost.
     sources:
-      - { kind: docs, page: /nuxt-module/cwa-layer/account-security, anchor: when-two-factor-sign-in-becomes-required, sectionHash: 'sha256:937e9ff2a2ff46f3', title: 'Accounts and Security › When Two-Factor Sign-In Becomes Required' }
+      - { kind: docs, page: /nuxt-module/cwa-layer/account-security, anchor: when-two-factor-sign-in-becomes-required, sectionHash: 'sha256:67e0c5a553c2febc', title: 'Accounts and Security › When Two-Factor Sign-In Becomes Required' }
     author: llm-draft
 
   - id: nuxt.account.idle-sign-in-as-someone-else
