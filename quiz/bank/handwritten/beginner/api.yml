@@ -151,7 +151,7 @@ questions:
     author: llm-draft
 
   - id: api.privacy.no-telemetry
-    version: 1
+    version: 2
     status: live
     level: beginner
     area: api
@@ -163,12 +163,12 @@ questions:
       - { id: a, text: 'Anonymous usage counts, once a day' }
       - { id: b, text: 'Error reports from the API''s log' }
       - { id: c, text: 'The site''s domain, when the admin first opens' }
-      - { id: d, text: 'Nothing: no part of CWA reports to its authors' }
+      - { id: d, text: 'Nothing: a site reports nothing to CWA''s authors' }
     answer:
       correct: d
       explanation: >-
-        No part of CWA reports usage, errors or data to its authors, and none of the bundle, the module or the
+        A site reports no usage, errors or data to CWA's authors, and none of the bundle, the module or the
         template adds analytics, a tracking pixel or an advertising cookie.
     sources:
-      - { kind: docs, page: /deployment/privacy-facts, anchor: nothing-by-default, sectionHash: 'sha256:846d171768d60c10', title: 'Privacy Facts › Nothing by Default' }
+      - { kind: docs, page: /deployment/privacy-facts, anchor: nothing-by-default, sectionHash: 'sha256:e6d31c3681460fce', title: 'Privacy Facts › Nothing by Default' }
     author: llm-draft
