@@ -112,7 +112,7 @@ compliance:
     - title: Strong passwords
       text: Follows the NCSC’s password guidance. At least 15 characters, checked against known data breaches, and never a forced change.
     - title: Guarded sign-in
-      text: Admins and editors also need a code from an authenticator app or a passkey. They can put off setting it up for 30 days by default, and a user admin sets how long. Five wrong passwords make sign-in wait, and the sign-in cookie is never sent from another site.
+      text: Admins and editors also need a code from an authenticator app or a passkey. They can put off setting it up, with a reminder every 30 days by default, and a user admin sets how often. Five wrong passwords make sign-in wait, and the sign-in cookie is never sent from another site.
     - title: Data where you put it
       text: You choose the servers and the country they’re in. That’s where the content and the user accounts live.
     - title: Backups
