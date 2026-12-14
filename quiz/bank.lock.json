@@ -970,6 +970,16 @@
         }
       }
     },
+    "api.links.hidden-route": {
+      "status": "live",
+      "version": 1,
+      "versions": {
+        "1": {
+          "fingerprint": "sha256:ac44f74eadae9bc5",
+          "docsCommit": "f3ab65d95a750ad274778885d50dcfe4aede76ee+dirty"
+        }
+      }
+    },
     "api.nested.explicit-path": {
       "status": "live",
       "version": 3,
@@ -2277,6 +2287,16 @@
         "1": {
           "fingerprint": "sha256:0c9738f89cde8d9a",
           "docsCommit": "5a77f55ee091789ec3f314638209e92ca359558c"
+        }
+      }
+    },
+    "api.uploads.profile-precedence": {
+      "status": "live",
+      "version": 1,
+      "versions": {
+        "1": {
+          "fingerprint": "sha256:3667b85476d52dd8",
+          "docsCommit": "f3ab65d95a750ad274778885d50dcfe4aede76ee+dirty"
         }
       }
     },
