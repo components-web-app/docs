@@ -125,8 +125,8 @@ compliance:
     - title: A security policy
       text: Problems are reported privately, and each major version gets security fixes for three years.
       link:
-        label: Releases › Versions and Support
-        to: /getting-started/releases#versions-and-support
+        label: Security
+        to: /security
 questions:
   title: For whoever <em>signs it off.</em>
   items:

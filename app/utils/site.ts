@@ -109,10 +109,10 @@ export function isNightPath(path: string) {
   return clean === '/' || clean === '/features' || clean === '/compare' || clean === '/support' || clean === '/about' || clean === '/contact' || clean === '/extensions-and-themes' || clean.startsWith('/extensions-and-themes/') || clean.startsWith('/built-for/')
 }
 
-/** Docs pages have the docs menu: not the marketing pages, privacy, accessibility or the quiz. */
+/** Docs pages have the docs menu: not the marketing pages, privacy, accessibility, security or the quiz. */
 export function isDocsPath(path: string) {
   const clean = path.replace(/\/+$/, '') || '/'
-  return !isNightPath(clean) && clean !== '/privacy' && clean !== '/accessibility' && !/^\/quiz(\/|$)/.test(clean)
+  return !isNightPath(clean) && clean !== '/privacy' && clean !== '/accessibility' && clean !== '/security' && !/^\/quiz(\/|$)/.test(clean)
 }
 
 /** `<siteUrl><path>` without a trailing slash (except the home page). Pass `useDocsChannel().siteUrl`, which includes the version's path. */
@@ -170,16 +170,16 @@ export const footerColumns: FooterColumn[] = [
       { label: 'About', to: '/about' },
       { label: 'Contact us', to: '/contact' },
       { label: 'CWA on GitHub', to: GITHUB },
-      { label: 'Security policy', to: `${GITHUB}/components-web-app/blob/main/SECURITY.md` },
       { label: 'Contributing', to: `${GITHUB}/components-web-app/blob/main/CONTRIBUTING.md` },
       { label: 'MIT licence', to: `${GITHUB}/components-web-app/blob/main/LICENSE` }
     ]
   },
   {
-    heading: 'Legal',
+    heading: 'Trust',
     links: [
-      { label: 'Privacy', to: '/privacy' },
-      { label: 'Accessibility', to: '/accessibility' }
+      { label: 'Security', to: '/security' },
+      { label: 'Accessibility', to: '/accessibility' },
+      { label: 'Privacy', to: '/privacy' }
     ]
   }
 ]
