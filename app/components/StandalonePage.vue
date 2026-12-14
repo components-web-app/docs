@@ -2,6 +2,8 @@
 // Renders a page from the `standalone` collection (content/standalone/), outside the docs layout.
 const props = defineProps<{
   path: string
+  /** Room for wide tables, such as the accessibility report's. */
+  wide?: boolean
 }>()
 
 const { data: page } = await useAsyncData(`standalone-${props.path}`, () => queryCollection('standalone').path(props.path).first())
@@ -23,7 +25,7 @@ defineOgImage('Docs.satori', {
 </script>
 
 <template>
-  <UContainer class="*:max-w-3xl">
+  <UContainer :class="wide ? '*:max-w-6xl' : '*:max-w-3xl'">
     <UPage>
       <UPageHeader
         :title="page?.title"

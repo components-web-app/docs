@@ -1,6 +1,6 @@
 ---
 title: Accessibility
-description: The standard CWA's editing screens are built to, the report we're preparing, and how to tell us about a problem.
+description: The standard CWA's editing screens are built to, its conformance report, and how to tell us about a problem.
 ---
 
 This page covers the screens that come with the CWA software: the admin pages and edit mode, which your clients use to change their site. It doesn't cover the public pages of a site built with CWA. Those are made from the developer's own components and theme, so checking them is part of building the site.
@@ -15,7 +15,7 @@ For a signed-in admin, the first Tab stop on every page is a **Skip to content**
 
 ## The conformance report
 
-We're preparing an Accessibility Conformance Report for the admin pages and edit mode, in the VPAT 2.5 EU format: it reports against EN 301 549, the European standard that UK and EU public bodies use, and against WCAG 2.2 Level A and AA. It says, criterion by criterion, what supports the standard and what doesn't yet, with a workaround where there is one. We'll publish it on this page. Until then, ask us for its progress through [Contact Us](/contact).
+The [Accessibility Conformance Report](/accessibility/report) covers the admin pages and edit mode, in the VPAT 2.5 EU format: it reports against EN 301 549, the European standard that UK and EU public bodies use, and against WCAG 2.2 Level A and AA. It says, criterion by criterion, what supports the standard and what doesn't yet, with a workaround where there is one. Each release that changes the admin's accessibility gets an updated report.
 
 ## Report a problem
 

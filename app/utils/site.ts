@@ -112,7 +112,7 @@ export function isNightPath(path: string) {
 /** Docs pages have the docs menu: not the marketing pages, privacy, accessibility, security or the quiz. */
 export function isDocsPath(path: string) {
   const clean = path.replace(/\/+$/, '') || '/'
-  return !isNightPath(clean) && clean !== '/privacy' && clean !== '/accessibility' && clean !== '/security' && !/^\/quiz(\/|$)/.test(clean)
+  return !isNightPath(clean) && clean !== '/privacy' && clean !== '/accessibility' && clean !== '/accessibility/report' && clean !== '/security' && !/^\/quiz(\/|$)/.test(clean)
 }
 
 /** `<siteUrl><path>` without a trailing slash (except the home page). Pass `useDocsChannel().siteUrl`, which includes the version's path. */

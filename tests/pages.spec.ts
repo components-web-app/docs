@@ -11,6 +11,7 @@ const ROUTES = [
   { path: '/compare', name: 'compare' },
   { path: '/privacy', name: 'privacy' },
   { path: '/security', name: 'security' },
+  { path: '/accessibility/report', name: 'accessibility-report' },
   { path: '/getting-started', name: 'getting-started' },
   { path: '/getting-started/installation', name: 'installation' },
   { path: '/guides/your-first-layout', name: 'your-first-layout' },
@@ -408,7 +409,7 @@ test('contact links go to the form, never to an email address', async ({ page })
   // The endpoint is an edge function a static server doesn't have. Without this stand-in the form shows
   // its "can't send right now" email fallback, whenever the failed request settles before the count.
   await page.route('**/api/contact', route => route.fulfill({ json: { available: true, ticket: '1.x' } }))
-  for (const path of ['/', '/about', '/support', '/built-for/agencies', '/built-for/content-managers', '/built-for/developers', '/features', '/compare', '/privacy', '/accessibility', '/security']) {
+  for (const path of ['/', '/about', '/support', '/built-for/agencies', '/built-for/content-managers', '/built-for/developers', '/features', '/compare', '/privacy', '/accessibility', '/accessibility/report', '/security']) {
     await page.goto(path)
     expect(await page.locator('a[href^="mailto:"]').count(), path).toBe(0)
   }

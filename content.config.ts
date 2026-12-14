@@ -19,7 +19,7 @@ export default defineContentConfig({
         links: z.array(z.record(z.string(), z.any())).optional()
       })
     }),
-    // content/standalone/<name>.md is served at /<name> by app/pages/<name>.vue.
+    // content/standalone/<name>.md is served by app/pages/<name>.vue (accessibility-report.md by app/pages/accessibility/report.vue).
     standalone: defineCollection({
       type: 'page',
       source: {
