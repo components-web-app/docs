@@ -1278,11 +1278,15 @@
     },
     "api.privacy.no-telemetry": {
       "status": "live",
-      "version": 1,
+      "version": 2,
       "versions": {
         "1": {
           "fingerprint": "sha256:1e0f8d3b51f360e8",
           "docsCommit": "df523ac04c98b7901aa248004a9bbb7c3aa47af1"
+        },
+        "2": {
+          "fingerprint": "sha256:2e3736ce9ba32304",
+          "docsCommit": "82a74889890d527c7c4ba91252d4f65d1d2e2e2f"
         }
       }
     },
