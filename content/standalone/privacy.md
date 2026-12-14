@@ -49,6 +49,12 @@ The site doesn't store your message. It's kept in our inbox like any other email
 
 To stop one address sending too many messages, the server function counts your IP address's messages in memory for up to a day, and doesn't write it anywhere. The form also uses Cloudflare Turnstile to keep bots out, as described under [The docs chat assistant](#the-docs-chat-assistant).
 
+### create-cwa's usage statistics
+
+When you create a project with `create-cwa`, it asks whether to send anonymous usage stats, and the answer defaults to No. If you agree, it sends one request with your setup choices, its own version, Node's major version, your operating system and processor type, Docker's memory band, whether it worked and how long it took. The full list is in [Installation › Usage statistics](/getting-started/installation#usage-statistics). It sends no names, paths or IDs.
+
+Our server function on Vercel adds 1 to a daily count for each value, kept in [Upstash](https://upstash.com/), a database service. It doesn't keep the request itself or your IP address, so the counts can't be traced back to you.
+
 ## Trying CWA at trycwa.com
 
 [trycwa.com](https://trycwa.com) gives you a CWA site of your own to try. It's a separate website, also run by us. It runs on Google Cloud in London, behind Cloudflare.
