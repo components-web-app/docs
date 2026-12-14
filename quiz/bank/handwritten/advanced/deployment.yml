@@ -169,7 +169,7 @@ questions:
         (server-side rendering, the warm, the probes) are never counted. Over the limit, a visitor gets a `429`
         with `Retry-After`.
     sources:
-      - { kind: docs, page: /deployment/origin-protection, anchor: rate-limit-on-cache-misses, sectionHash: 'sha256:5a07f73b08b5c98f', title: 'Origin Protection › Rate Limit on Cache Misses' }
+      - { kind: docs, page: /deployment/origin-protection, anchor: rate-limit-on-cache-misses, sectionHash: 'sha256:4202018480d07621', title: 'Origin Protection › Rate Limit on Cache Misses' }
     author: llm-draft
 
   - id: deploy.oncall.window-failed-restore
