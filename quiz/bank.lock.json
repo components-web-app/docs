@@ -2512,11 +2512,15 @@
     },
     "core.architecture.template-app": {
       "status": "live",
-      "version": 1,
+      "version": 2,
       "versions": {
         "1": {
           "fingerprint": "sha256:3ef312372834d7c6",
           "docsCommit": "52428f4f633480572077f2ac32607e2c801e37aa+dirty"
+        },
+        "2": {
+          "fingerprint": "sha256:3ef312372834d7c6",
+          "docsCommit": "e40f26174f32237cbcb08b9dca1a0b13e4735578"
         }
       }
     },
@@ -5409,7 +5413,7 @@
       }
     },
     "gen.mistake.is-editing-value.1": {
-      "status": "live",
+      "status": "retired",
       "version": 3,
       "versions": {
         "1": {
@@ -5433,6 +5437,16 @@
         "1": {
           "fingerprint": "sha256:ae251c1ce76171da",
           "docsCommit": "6002a27d47300d8e67bcdb99ca5c4e8430794500+dirty"
+        }
+      }
+    },
+    "gen.mistake.is-editing-value.11": {
+      "status": "live",
+      "version": 1,
+      "versions": {
+        "1": {
+          "fingerprint": "sha256:28b250ee9f53cf4e",
+          "docsCommit": "e40f26174f32237cbcb08b9dca1a0b13e4735578"
         }
       }
     },
