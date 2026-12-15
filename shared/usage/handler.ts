@@ -28,7 +28,7 @@ const OPTIONS: Record<string, readonly (string | boolean)[]> = {
   start: [true, false],
   installDeps: [true, false],
   // Our themes by name; any other name or a folder is sent as other, so no path or private name arrives.
-  theme: ['none', 'essentials', 'cheese-shop', 'playground', 'other'],
+  theme: ['none', 'cheese-shop', 'playground', 'other'],
   // How many components were picked, with what they need; not the theme's own.
   components: ['0', '1', '2-3', '4+']
 }

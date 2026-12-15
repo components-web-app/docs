@@ -31,6 +31,7 @@ test('anything outside the fixed values is refused', () => {
     { ...good, options: { ...good.options, name: 'acme' } },
     { ...good, options: { ...good.options, theme: '../my-theme' } },
     { ...good, options: { ...good.options, components: 2 } },
+    { ...good, options: { ...good.options, theme: 'essentials' } },
     { ...good, seconds: 1.5 },
     { ...good, v: 2 },
     [], null, 'x'
@@ -65,7 +66,7 @@ test('status codes', async () => {
 })
 
 test('accepts a theme and a component count, and counts them', () => {
-  const fields = usageFields({ ...good, options: { ...good.options, theme: 'essentials', components: '2-3' } })
-  assert.ok(fields?.includes('theme:essentials') && fields.includes('components:2-3'))
+  const fields = usageFields({ ...good, options: { ...good.options, theme: 'playground', components: '2-3' } })
+  assert.ok(fields?.includes('theme:playground') && fields.includes('components:2-3'))
   assert.ok(usageFields(good), 'a report without them is still accepted')
 })
