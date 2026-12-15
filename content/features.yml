@@ -49,7 +49,7 @@ areas:
         dev: in-page editing
         briefOrder: 1
       - title: Text editor
-        text: A rich text editor that works on the page. It comes with the starter themes, and developers choose its buttons.
+        text: A rich text editor that works on the page. It comes with the ready-made components, and developers choose its buttons.
       - title: New blocks
         text: Add blocks (components) from a searchable list, with a description of each one.
       - title: Styles
@@ -253,8 +253,8 @@ areas:
         text: Ready-made inputs, selects, date pickers and uploads for your editing tabs.
       - title: Code generators
         text: Commands that write the first version of a component for you.
-      - title: Starter themes
-        text: Add ready-made components and a blog to a new project with one command.
+      - title: Themes and components
+        text: Add a theme with its look and example pages, or ready-made components one at a time, with one command.
       - title: Extensions
         text: Package components, admin pages and settings to use on your next site.
       - title: Content as code

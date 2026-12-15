@@ -35,7 +35,7 @@ story:
   total: In total you wrote {n} lines.
   steps:
     - title: One command, a running site
-      text: <code>pnpm create cwa</code> asks a few questions. Then <code>bin/up</code> starts the stack in Docker, loads a home page and prints your login. A new site starts plain, and you can add a ready-made theme with <code>cwa add</code>. We’ve used the Cheese shop theme here, to show how polished it can look.
+      text: <code>pnpm create cwa</code> asks a few questions. Then <code>bin/up</code> starts the stack in Docker, loads a home page and prints your login. A new site starts plain, and you can add a ready-made theme or components with <code>cwa add</code>. We’ve used the Cheese shop theme here, to show how polished it can look.
       after: A whole site, <em>without typing any code.</em>
     - title: Two folders you already know
       text: <code>api/</code> is a Symfony app with API Platform, and <code>app/</code> is a Nuxt app. CWA lives in a few folders. Your components’ entities go in <code>api/src/Entity/Component</code>, and their Vue files in <code>app/app/cwa/components</code>, beside your layouts and page templates.
@@ -217,7 +217,7 @@ questions:
       text: 'It can help. CWA is ordinary PHP, Vue and CSS in predictable places, so an assistant can follow it. Point yours at <a href="/llms.txt"><code>llms.txt</code></a>, or <a href="/llms-full.txt"><code>llms-full.txt</code></a> for all of these docs as plain text. <code>pnpm create cwa</code> takes an option for every question, so it runs without prompts.'
 extend:
   title: Extend <em>it.</em>
-  text: Extensions add a feature to any CWA site, such as a shop. Themes bring the components, page templates and look, and your project changes any file it wants.
+  text: Extensions add a feature to any CWA site, such as a shop. Themes bring a look and example pages with the components they use, and your project changes any file it wants.
   links:
     - label: Extensions & Themes
       to: /extensions-and-themes

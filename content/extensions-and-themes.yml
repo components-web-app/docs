@@ -1,5 +1,5 @@
 title: Extensions & Themes
-description: Extensions add a feature to any CWA site, such as a shop. Themes bring the components, page templates and look, and your project changes any file it wants.
+description: Extensions add a feature to any CWA site, such as a shop. Themes bring a look and example pages with the components they use, components can be added one at a time, and your project changes any file it wants.
 navigation: false
 hero:
   title: Add a feature. <em>Change the look.</em>
@@ -8,7 +8,7 @@ hero:
     - name: Extensions
       text: Add a feature to any site, such as a shop, with its own components, admin pages and page data tabs.
     - name: Themes
-      text: Bring components, page templates, layouts and styles. Your project replaces any file it wants to change.
+      text: Bring a look and example pages, with the ready-made components they use. Add more components one at a time. Your project replaces any file it wants to change.
   links:
     - label: See what’s available
       to: '#available'
@@ -35,10 +35,10 @@ available:
   title: Themes and <em>extensions.</em>
   ready: Ready to add
   soon: In the works
-  description: 'All public and MIT licensed. Each is one cwa add in the project’s root: one theme per project (a theme can build on other themes), and any number of extensions.'
+  description: 'All public and MIT licensed. Each is one cwa add in the project’s root: one theme per project, and any number of components and extensions.'
 build:
   title: Build <em>your own.</em>
-  description: Make an extension for a feature you want on more than one site, and a theme for a design.
+  description: Make an extension for a feature you want on more than one site, a theme for a design, and a component for a block you use everywhere.
   links:
     - label: Extending the CWA
       to: /extending-the-cwa
@@ -57,10 +57,13 @@ build:
       text: Load or forget what belongs to the visitor.
     - label: Themes
       to: /nuxt-module/building-your-ui/themes
-      text: Which file is used, what is combined, and keeping themes interchangeable.
+      text: Which file is used, what is combined, and restyling a component.
+    - label: Creating a Theme or Component
+      to: /nuxt-module/building-your-ui/creating-a-theme-or-component
+      text: The folder cwa adds a theme or a component from, and trying your own.
 closing:
   title: Try one <em>on your project.</em>
-  command: npx -p create-cwa cwa add playground
+  command: npx -p create-cwa cwa add theme playground
   links:
     - label: Installation › Add a theme
       to: /getting-started/installation#add-a-theme

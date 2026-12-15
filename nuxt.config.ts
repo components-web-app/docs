@@ -61,7 +61,9 @@ const routeRules = withVersionPrefix({
   // The hand-written upgrade pages were replaced by the Releases page, which shows each release's notes from GitHub
   '/api/upgrading': { redirect: { to: '/getting-started/releases', statusCode: 301 } },
   '/nuxt-module/upgrading': { redirect: { to: '/getting-started/releases', statusCode: 301 } },
-  '/deployment/upgrading-the-template': { redirect: { to: '/getting-started/releases', statusCode: 301 } }
+  '/deployment/upgrading-the-template': { redirect: { to: '/getting-started/releases', statusCode: 301 } },
+  // The base theme was split into the themes repository's components (#466)
+  '/extensions-and-themes/base': { redirect: { to: '/extensions-and-themes', statusCode: 301 } }
 })
 
 // https://nuxt.com/docs/api/configuration/nuxt-config
