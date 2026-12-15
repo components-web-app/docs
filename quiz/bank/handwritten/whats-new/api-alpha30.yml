@@ -245,7 +245,7 @@ questions:
       optionNotes:
         a: An anonymous visitor gets no Mercure cookie at all, because public updates need none.
     sources:
-      - { kind: docs, page: /api/real-time, anchor: the-subscriber-cookie, sectionHash: 'sha256:326149a3969b702c', title: 'Real-Time Updates (Mercure) › The Subscriber Cookie' }
+      - { kind: docs, page: /api/real-time, anchor: the-subscriber-cookie, sectionHash: 'sha256:f7246fc2f1c110a0', title: 'Real-Time Updates (Mercure) › The Subscriber Cookie' }
     author: llm-draft
 
   - id: api.groups.component-in-own-subtree

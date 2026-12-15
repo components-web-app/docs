@@ -309,7 +309,9 @@ questions:
 
   - id: api.real-time.protocol-version
     version: 3
-    status: live
+    status: retired
+    retired:
+      reason: "superseded: bundle #742 drops mercure-bundle 0.5, and 0.6 and 0.7 default to the 1.0 protocol, so the config works without the line"
     level: advanced
     area: api
     tags: [real-time]
@@ -379,8 +381,8 @@ questions:
         On 0.6 and 0.7, a hub with no `cookie_name` names the subscriber cookie `mercure_access_token` while
         `kernel.debug` is on, and a hub expecting `__Secure-mercure_access_token` doesn't read it. Pin the name.
     sources:
-      - { kind: docs, page: /api/real-time, anchor: mercureyaml, sectionHash: 'sha256:cbc208b623377341', title: 'Real-Time Updates (Mercure) › mercure.yaml', block: 0, blockHash: 'sha256:46bd4d8c83cac316' }
-      - { kind: docs, page: /api/real-time, anchor: the-subscriber-cookie, sectionHash: 'sha256:326149a3969b702c', title: 'Real-Time Updates (Mercure) › The Subscriber Cookie' }
+      - { kind: docs, page: /api/real-time, anchor: mercureyaml, sectionHash: 'sha256:e4c698ff85e903c6', title: 'Real-Time Updates (Mercure) › mercure.yaml', block: 0, blockHash: 'sha256:46bd4d8c83cac316' }
+      - { kind: docs, page: /api/real-time, anchor: the-subscriber-cookie, sectionHash: 'sha256:f7246fc2f1c110a0', title: 'Real-Time Updates (Mercure) › The Subscriber Cookie' }
     author: llm-draft
 
   - id: api.cache.personalised-classes
@@ -776,7 +778,7 @@ questions:
         so a quoted number is refused, while an `int:` variable is fine. A variable inside a longer string works
         anywhere else.
     sources:
-      - { kind: docs, page: /api/configuration, anchor: environment-variables-in-the-configuration, sectionHash: 'sha256:3aec65eeee3e1aef', title: 'Configuration Reference › Environment Variables in the Configuration' }
+      - { kind: docs, page: /api/configuration, anchor: environment-variables-in-the-configuration, sectionHash: 'sha256:aa15caf13bcbea96', title: 'Configuration Reference › Environment Variables in the Configuration' }
     author: llm-draft
 
   - id: api.concurrency.own-entity-lock
@@ -892,7 +894,7 @@ questions:
         it stays a `500`. Both are supported by the bundle. Map it yourself in `exception_to_status` if you need
         the same answer on both.
     sources:
-      - { kind: docs, page: /api/debugging, anchor: error-status-codes, sectionHash: 'sha256:b9328ca3c10e08f3', title: 'Debugging & Errors › Error Status Codes' }
+      - { kind: docs, page: /api/debugging, anchor: error-status-codes, sectionHash: 'sha256:bd85efeb2fcc7f7f', title: 'Debugging & Errors › Error Status Codes' }
       - { kind: docs, page: /api/bundle-setup, anchor: prerequisites, sectionHash: 'sha256:7e5adfa97c1010c3', title: 'Bundle Setup › Prerequisites' }
     author: llm-draft
 
