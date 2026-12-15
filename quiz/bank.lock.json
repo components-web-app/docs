@@ -1449,7 +1449,7 @@
       }
     },
     "api.real-time.async-routing": {
-      "status": "live",
+      "status": "retired",
       "version": 1,
       "versions": {
         "1": {
