@@ -76,7 +76,7 @@
   .strip {
     display: grid;
     grid-auto-flow: column;
-    grid-auto-columns: min(40vw, 560px);
+    grid-auto-columns: min(var(--vw) * 40, 560px);
     gap: 24px;
     padding: 4px var(--side) 16px;
     overflow-x: auto;
@@ -184,7 +184,7 @@
   .tick-list {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: var(--s4) clamp(32px, 4vw, 64px);
+    gap: var(--s4) clamp(32px, var(--vw) * 4, 64px);
     padding: 0;
     list-style: none;
   }
@@ -242,7 +242,7 @@
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
     .strip {
-      grid-auto-columns: min(78vw, 420px);
+      grid-auto-columns: min(var(--vw) * 78, 420px);
       gap: 16px;
     }
     .sites-nav {

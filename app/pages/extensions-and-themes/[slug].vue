@@ -143,7 +143,7 @@ section {
   margin-top: var(--s5);
 }
 h2 {
-  font-size: clamp(26px, 2vw, 36px);
+  font-size: clamp(26px, var(--vw) * 2, 36px);
 }
 .adds {
   display: grid;

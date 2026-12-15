@@ -156,7 +156,7 @@ const groups = computed(() => [
 .kinds {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 24px clamp(32px, 4vw, 64px);
+  gap: 24px clamp(32px, var(--vw) * 4, 64px);
   max-width: 60em;
   margin: 40px 0;
 }
@@ -181,7 +181,7 @@ const groups = computed(() => [
   display: grid;
   grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
   align-items: start;
-  gap: clamp(32px, 4vw, 64px);
+  gap: clamp(32px, var(--vw) * 4, 64px);
 }
 .xsteps .n {
   display: block;
@@ -202,7 +202,7 @@ const groups = computed(() => [
 .xdocs {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 40px clamp(32px, 4vw, 64px);
+  gap: 40px clamp(32px, var(--vw) * 4, 64px);
 }
 .xdocs a {
   display: inline-block;

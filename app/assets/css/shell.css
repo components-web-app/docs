@@ -8,8 +8,17 @@
   --shell-line: var(--cwa-line);
   --shell-teal: var(--cwa-teal);
   --shell-on-teal: var(--cwa-on-teal);
+  /*
+   * The frame: on a window wider than --frame, every page is laid out as if the window were --frame wide,
+   * centred. --vw is 1vw up to then and stops growing, so sizes that grow with the window stop with it,
+   * and --frame-edge is the empty room each side of the frame.
+   */
+  --frame: 1600px;
+  --vw: min(1vw, var(--frame) / 100);
+  --frame-edge: max(0px, (100vw - var(--frame)) / 2);
   /* The gutter at each side of every page: header, content and footer */
-  --side: max(4.5vw, (100vw - 178vh) * .3);
+  --side-wide: max(4.5vw, (100vw - 178vh) * .3, var(--frame-edge) + 4.5 * var(--vw));
+  --side: var(--side-wide);
 }
 @media (max-width: 900px) {
   :root {

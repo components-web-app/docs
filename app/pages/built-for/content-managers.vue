@@ -169,6 +169,6 @@ defineOgImage('Docs.satori', {
   padding: 0;
 }
 .hire h2 {
-  font-size: clamp(26px, 2.6vw, 36px);
+  font-size: clamp(26px, var(--vw) * 2.6, 36px);
 }
 </style>

@@ -5,7 +5,7 @@
     display: grid;
     grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
     align-items: center;
-    gap: var(--s5) clamp(40px, 5vw, 96px);
+    gap: var(--s5) clamp(40px, var(--vw) * 5, 96px);
   }
   .ops-say p {
     max-width: 56ch;
@@ -27,7 +27,7 @@
     display: grid;
     grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
     align-items: center;
-    gap: var(--s5) clamp(40px, 5vw, 96px);
+    gap: var(--s5) clamp(40px, var(--vw) * 5, 96px);
   }
   .extend-say p {
     max-width: 56ch;

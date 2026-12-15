@@ -39,7 +39,7 @@
     color: var(--cwa-muted);
   }
   .plan-price b {
-    font-size: clamp(32px, 2.6vw, 44px);
+    font-size: clamp(32px, var(--vw) * 2.6, 44px);
     font-weight: 700;
     letter-spacing: -.02em;
     color: var(--cwa-text);
@@ -198,7 +198,7 @@
   .cover-pair {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: var(--s4) clamp(40px, 5vw, 96px);
+    gap: var(--s4) clamp(40px, var(--vw) * 5, 96px);
   }
   .cover h3 {
     margin-bottom: var(--s3);

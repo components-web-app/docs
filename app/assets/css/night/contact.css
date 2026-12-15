@@ -2,7 +2,7 @@
 .cf {
   display: grid;
   grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
-  gap: var(--s4, 40px) clamp(40px, 5vw, 96px);
+  gap: var(--s4, 40px) clamp(40px, var(--vw) * 5, 96px);
   align-items: start;
 
   .cf-intro p {
@@ -231,7 +231,7 @@
   }
   .cf-thanks-title {
     margin-top: var(--s2, 16px);
-    font-size: clamp(22px, 1.6vw, 30px);
+    font-size: clamp(22px, var(--vw) * 1.6, 30px);
     font-weight: 700;
     letter-spacing: -.01em;
     color: var(--cwa-text);

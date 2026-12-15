@@ -4,7 +4,7 @@
  * promo page's heading and text changed size as the page took over, or after a visit to the home page.
  */
 :where(.night-page:not(.promo)) {
-  font: clamp(17px, min(1.45vw, 2.5vh), 31px)/1.55 'DM Sans', system-ui, sans-serif;
+  font: clamp(17px, min(var(--vw) * 1.45, 2.5vh), 31px)/1.55 'DM Sans', system-ui, sans-serif;
   color: #efeae3;
   -webkit-font-smoothing: antialiased;
 
@@ -12,13 +12,13 @@
     font-weight: 700;
   }
   h1 {
-    font-size: clamp(40px, min(5.6vw, 10.4vh), 140px);
+    font-size: clamp(40px, min(var(--vw) * 5.6, 10.4vh), 140px);
     line-height: 1.04;
     letter-spacing: -.03em;
     text-wrap: balance;
   }
   h2 {
-    font-size: clamp(32px, min(3.5vw, 6.6vh), 86px);
+    font-size: clamp(32px, min(var(--vw) * 3.5, 6.6vh), 86px);
     line-height: 1.1;
     letter-spacing: -.02em;
     text-wrap: balance;
@@ -103,13 +103,13 @@
   }
   @media (max-width: 900px), (max-aspect-ratio: 6/5) {
     & {
-      font-size: clamp(18px, 2.5vw, 26px);
+      font-size: clamp(18px, var(--vw) * 2.5, 26px);
     }
     h1 {
-      font-size: clamp(38px, 8vw, 84px);
+      font-size: clamp(38px, var(--vw) * 8, 84px);
     }
     h2 {
-      font-size: clamp(32px, 6.2vw, 68px);
+      font-size: clamp(32px, var(--vw) * 6.2, 68px);
     }
   }
 }

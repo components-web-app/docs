@@ -10,11 +10,11 @@
 :where(.promo.developers) {
   /* Clear space between the hero's rule and the first step */
   .top + section.story {
-    padding-top: clamp(64px, 8vw, 120px);
+    padding-top: clamp(64px, var(--vw) * 8, 120px);
   }
   .ds {
     --ds-h: min(600px, calc(100svh - var(--bar) - 120px));
-    --ds-gap: clamp(40px, 5vw, 96px);
+    --ds-gap: clamp(40px, var(--vw) * 5, 96px);
     /* The row above the screen, for the count and the Code | Result switch */
     --ds-row-gap: 12px;
     --ds-row: calc(34px + var(--ds-row-gap));

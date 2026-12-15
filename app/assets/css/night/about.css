@@ -4,7 +4,7 @@
     display: grid;
     grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
     align-items: start;
-    gap: var(--s4) clamp(40px, 5vw, 96px);
+    gap: var(--s4) clamp(40px, var(--vw) * 5, 96px);
   }
   .story-text {
     display: grid;

@@ -26,7 +26,7 @@ export default defineAppConfig({
         leadingIcon: 'size-8 shrink-0'
       }
     },
-    // Every page starts at the header's gutter (assets/css/shell.css)
+    // Every page starts at the header's gutter, which grows past the frame's width on a wide window (assets/css/shell.css)
     container: {
       base: 'max-w-none px-(--side) sm:px-(--side) lg:px-(--side)'
     },

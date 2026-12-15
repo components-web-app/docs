@@ -75,7 +75,7 @@ watch(() => route.path, () => open.value = false)
 .ext-shell {
   display: grid;
   grid-template-columns: 220px minmax(0, 1fr);
-  gap: clamp(40px, 5vw, 96px);
+  gap: clamp(40px, var(--vw) * 5, 96px);
   padding: 0 var(--side);
 }
 .ext-side {
