@@ -89,6 +89,18 @@ function select(message: string, options: { label: string, hint?: string }[], cu
     END
   ]
 }
+/** A @clack/prompts multiselect while it's open, with `cursor` on an option and nothing picked */
+function multiselect(message: string, options: { label: string, hint?: string }[], cursor: number) {
+  return [
+    BAR,
+    `{c:◆}  ${message}`,
+    ...options.map((option, index) => index === cursor
+      ? `${ON}  {c:◻} ${option.label}${option.hint ? ` {d:(${option.hint})}` : ''}`
+      : `${ON}  {d:◻ ${option.label}}`),
+    `${ON}  {d:↑/↓} to navigate • {d:Space:} select • {d:Enter:} confirm`,
+    END
+  ]
+}
 /** A prompt once answered */
 const answered = (message: string, answer: string) => [BAR, `{g:◇}  ${message}`, `${BAR}  {d:${answer}}`]
 
@@ -98,6 +110,12 @@ const DEPLOY = 'Deploy to?'
 const DEPLOYS = [{ label: 'A Kubernetes cluster', hint: 'Helm; review apps, staging and production' }, { label: 'One server with Docker' }]
 const CONTENT = 'Start with a home page? {d:(edit or delete it in the admin later)}'
 const CONTENTS = [{ label: 'Yes' }, { label: 'No' }]
+const THEME = 'Start with a theme? {d:(a look, with example pages and the components they use)}'
+const THEMES = [{ label: 'None', hint: 'just the starter page' }, { label: 'Cheese shop', hint: 'A small shop, with its own pages, pictures and order form' }, { label: 'Playground', hint: 'Every component on example pages, with a dark look' }]
+const INCLUDED = 'Included with Cheese shop: Card, Collection, Columns, Form, Rich text, Html content, Image, Navigation link, Title, Pages, Price, Question, Section'
+const COMPONENTS = 'Add components? {d:(their code only, for your own pages; space to pick, enter when done)}'
+const MORE = [{ label: 'Quote', hint: 'Something a customer said, and their name' }, { label: 'Video', hint: 'A YouTube or Vimeo video, with a picture until it plays' }]
+const USAGE = 'Help improve CWA by sending anonymous usage stats? {d:(your choices, OS and timings; no names or paths)}'
 const DOCKER = 'Start the Docker stack when the project is ready? {d:(bin/up: starts it, loads fixtures, prints the login)}'
 
 /*
@@ -125,9 +143,20 @@ export const createTerminal: TermEvent[] = [
   { do: 'print', lines: select(CONTENT, CONTENTS, 0) },
   { do: 'key', key: 'Enter', wait: 800 },
   { do: 'swap', count: 6, lines: answered(CONTENT, 'Yes') },
+  { do: 'print', lines: select(THEME, THEMES, 0) },
+  { do: 'key', key: '↓', wait: 800 },
+  { do: 'swap', count: 7, lines: select(THEME, THEMES, 1), wait: 0 },
+  { do: 'key', key: 'Enter', wait: 600 },
+  { do: 'swap', count: 7, lines: [...answered(THEME, 'Cheese shop'), BAR, `{c:●}  ${INCLUDED}`] },
+  { do: 'print', lines: multiselect(COMPONENTS, MORE, 0) },
+  { do: 'key', key: 'Enter', wait: 900 },
+  { do: 'swap', count: 6, lines: answered(COMPONENTS, 'none') },
   { do: 'print', lines: [BAR, `{c:◆}  ${DOCKER}`, `${ON}  {g:●} Yes {d:/ ○ No}`, END] },
   { do: 'key', key: 'Enter', wait: 800 },
-  { do: 'swap', count: 4, lines: [...answered(DOCKER, 'Yes'), BAR, '{g:◇}  Project created.', BAR, '{g:◇}  Running: bin/up'] },
+  { do: 'swap', count: 4, lines: answered(DOCKER, 'Yes') },
+  { do: 'print', lines: [BAR, `{c:◆}  ${USAGE}`, `${ON}  {d:○ Yes /} {g:●} No`, END] },
+  { do: 'key', key: 'Enter', wait: 800 },
+  { do: 'swap', count: 4, lines: [...answered(USAGE, 'No'), BAR, '{g:◇}  Project created.', BAR, '{g:◇}  Running: bin/up'] },
   { do: 'print', lines: ['', '{b:Ready in 412s.}', '', '  Site:      https://localhost', '  Sign in:   https://localhost/login', '  Admin:     admin / admin', '', SITES], wait: 1600, caret: 0 }
 ]
 
