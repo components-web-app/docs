@@ -9,8 +9,10 @@ refs=${CWA_WATCH_REFS:-$root/_private/watch/cli-refs.json}
 watch=(
   "create-cwa|components-web-app|upstream/main|packages/create-cwa"
   "module-cli|cwa-nuxt-3-module|origin/dev|bin src/cli"
-  "themes|themes|origin/main|README.md base/README.md base/package.json base/nuxt.config.ts"
+  "themes|themes|origin/main|README.md */theme.json components/*/component.json"
   "extensions|extensions|origin/main|README.md bin"
+  "module-changelog|cwa-nuxt-3-module|origin/dev|CHANGELOG.md"
+  "bundle-changelog|api-components-bundle|origin/main|CHANGELOG.md"
 )
 [ -f "$refs" ] || echo '{}' > "$refs"
 mark=${1:-}
