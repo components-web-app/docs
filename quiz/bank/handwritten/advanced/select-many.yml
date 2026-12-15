@@ -43,7 +43,7 @@ questions:
     author: llm-draft
 
   - id: api.cache.private-responses
-    version: 2
+    version: 3
     status: live
     family: http-cache-safety
     level: advanced
@@ -52,11 +52,10 @@ questions:
     type: select-many
     difficulty: 4
     prompt: >-
-      With the bundle's default `personalised_resource_classes`, which of these `GET` responses does the API
-      mark `Cache-Control: private, no-store`?
+      Which of these `GET` responses does the API mark `Cache-Control: private, no-store`?
     why: >-
       The template's Caddy skips its cache for requests with a cookie or `Authorization` header; this header
-      is what a CDN in front has to go on. Add any class of your own that differs per user.
+      is what a CDN in front has to go on.
     options:
       - { id: a, text: 'A signed-in admin''s request for a layout' }
       - { id: b, text: 'A signed-in admin''s request for `/_/routes//about-us`' }
@@ -65,20 +64,18 @@ questions:
       - { id: e, text: 'An anonymous visitor''s request for a resource manifest' }
       - { id: f, text: 'A signed-in admin''s request for a publishable component' }
     answer:
-      correct: [b, d, f]
+      correct: [a, b, d, f]
       explanation: >-
-        The bundle marks a `GET` or `HEAD` private, no-store when the request carries a signed-in user, of any
-        role, and the resource is in the affected set: `Route`, `ResourceManifest`, `ComponentPosition`, `Page`,
-        `AbstractPageData` and every Publishable resource. It also strips `s-maxage`. Anonymous requests and
-        resources outside the set, such as a layout, keep their public headers.
+        The bundle marks every API response to a signed-in caller, of any role, `private, no-store`, whatever
+        the resource, and strips `s-maxage`. Anonymous requests keep their public headers.
       optionNotes:
-        a: A layout isn't in the affected set, so the API leaves it public even for an admin. The template's Caddy still doesn't cache it, because the request has a cookie.
+        a: Every resource is covered for a signed-in caller, a layout included.
         c: Anonymous responses are left alone. They're the published view, which a shared cache may hold.
-        d: The check is for a signed-in user, not an admin role, and `AbstractPageData` is in the set.
-        e: The manifest class is in the set, but the API marks it private for signed-in requests, not anonymous ones.
-        f: Every Publishable resource is matched without being listed, because an admin's view can be the draft.
+        d: The check is for a signed-in user, not an admin role.
+        e: The API marks a manifest private for signed-in requests, not anonymous ones.
+        f: An admin's view of a publishable component can be the draft, which visitors mustn't get.
     sources:
-      - { kind: docs, page: /api/http-caching, anchor: http-cache-safety, sectionHash: 'sha256:163b4dcebd43ab82', title: 'HTTP Caching › HTTP Cache Safety' }
+      - { kind: docs, page: /api/http-caching, anchor: http-cache-safety, sectionHash: 'sha256:67656c56094074f4', title: 'HTTP Caching › HTTP Cache Safety' }
     author: llm-draft
 
   - id: deploy.secrets.kept

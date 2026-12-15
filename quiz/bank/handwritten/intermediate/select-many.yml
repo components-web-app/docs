@@ -118,7 +118,7 @@ questions:
     sources:
       - { kind: docs, page: /core-concepts/caching, anchor: purges, sectionHash: 'sha256:a8b99f335c08dee6', title: 'Caching › Purges' }
       - { kind: docs, page: /core-concepts/caching, anchor: what-each-layer-does, sectionHash: 'sha256:f1e90744c71ebdd7', title: 'Caching › What each layer does' }
-      - { kind: docs, page: /core-concepts/caching, anchor: signed-in-editors-never-get-a-cached-page, sectionHash: 'sha256:77665ddad4825fb4', title: 'Caching › Signed-in editors never get a cached page' }
+      - { kind: docs, page: /core-concepts/caching, anchor: signed-in-editors-never-get-a-cached-page, sectionHash: 'sha256:0eeba8a7fd952541', title: 'Caching › Signed-in editors never get a cached page' }
     author: llm-draft
 
   - id: api.uploads.variant-types

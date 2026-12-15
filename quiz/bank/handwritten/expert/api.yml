@@ -49,7 +49,7 @@ questions:
         route change, such as a route going live, whichever is sooner. `max()` picks the later one, so the old page outlives the
         go-live.
     sources:
-      - { kind: code, repo: api-components-bundle, path: src/EventListener/Api/CacheHeadersEventListener.php, lines: [133, 150], commit: e4509aadbf409a0f4c0db11502c1fbfe6eaf5eaa, linesHash: 'sha256:2cf430fe9b1f664b' }
+      - { kind: code, repo: api-components-bundle, path: src/EventListener/Api/CacheHeadersEventListener.php, lines: [125, 142], commit: 08d97514f8706694a2c86fea2c715c815c4fd66d, linesHash: 'sha256:2cf430fe9b1f664b' }
       - { kind: docs, page: /api/http-caching, anchor: scheduled-publication-and-cache-lifetime, sectionHash: 'sha256:04204dca9b6bc8c8', title: 'HTTP Caching › Scheduled Publication and Cache Lifetime' }
     author: llm-draft
 
@@ -82,8 +82,8 @@ questions:
         b: The cap at the next go-live is for responses that can be cached. This one is never stored at all.
         c: On the route and manifest endpoints a `401` or `403` is turned into a `404`, so the route's existence doesn't show.
     sources:
-      - { kind: code, repo: api-components-bundle, path: src/EventListener/Api/UnpublishedRouteExceptionListener.php, lines: [29, 46], commit: e4509aadbf409a0f4c0db11502c1fbfe6eaf5eaa, linesHash: 'sha256:20efd75041da42d8' }
-      - { kind: code, repo: api-components-bundle, path: src/EventListener/Api/CacheHeadersEventListener.php, lines: [56, 65], commit: e4509aadbf409a0f4c0db11502c1fbfe6eaf5eaa, linesHash: 'sha256:97967d2659772ac2' }
+      - { kind: code, repo: api-components-bundle, path: src/EventListener/Api/UnpublishedRouteExceptionListener.php, lines: [29, 46], commit: 08d97514f8706694a2c86fea2c715c815c4fd66d, linesHash: 'sha256:20efd75041da42d8' }
+      - { kind: code, repo: api-components-bundle, path: src/EventListener/Api/CacheHeadersEventListener.php, lines: [46, 56], commit: 08d97514f8706694a2c86fea2c715c815c4fd66d, linesHash: 'sha256:30fff31f36f999cc' }
     author: llm-draft
 
   - id: api.internals.persist-before-flush
@@ -118,7 +118,7 @@ questions:
     author: llm-draft
 
   - id: api.internals.authenticated-layout-headers
-    version: 4
+    version: 5
     status: live
     level: expert
     area: api
@@ -128,23 +128,24 @@ questions:
     docsCoverage: light
     prompt: >-
       Signed in as an admin, you check cache headers in the network tab. The page's route response is
-      `private, no-store`. The `Layout` class isn't publishable and isn't in `personalised_resource_classes`.
-      What does the API do to the cache headers on the layout's response?
+      `private, no-store`. The `Layout` class isn't publishable. What does the API do to the cache headers on
+      the layout's response?
     why: >-
-      When you check caching while signed in, public headers on a Layout aren't a leak. What must never
-      be shared is a response that could carry drafts, and those are the ones marked private.
+      When you check caching while signed in, every API response is private, so test as a signed-out visitor
+      to see the headers a shared cache gets.
     options:
       - { id: a, text: 'Marks it `private, no-store`' }
       - { id: b, text: 'Caps `s-maxage` at the next route go-live' }
       - { id: c, text: 'Removes `s-maxage` but keeps it `public`' }
       - { id: d, text: 'Leaves its `Cache-Control` as it is' }
     answer:
-      correct: d
+      correct: a
       explanation: >-
-        For a signed-in user, `CacheHeadersEventListener` only marks personalised resources, which can
-        show an admin drafts, and then returns. The go-live cap is only for anonymous responses.
+        For a signed-in user, `CacheHeadersEventListener` marks every API response `private, no-store`, unless
+        the operation opts in with `cwa_authenticated_shared_cache`, and then returns. The go-live cap is only
+        for anonymous responses.
     sources:
-      - { kind: code, repo: api-components-bundle, path: src/EventListener/Api/CacheHeadersEventListener.php, lines: [49, 81], commit: e4509aadbf409a0f4c0db11502c1fbfe6eaf5eaa, linesHash: 'sha256:b17b940c0e5e4ba5' }
+      - { kind: code, repo: api-components-bundle, path: src/EventListener/Api/CacheHeadersEventListener.php, lines: [63, 68], commit: 08d97514f8706694a2c86fea2c715c815c4fd66d, linesHash: 'sha256:5316aecebe27fe4b' }
     author: llm-draft
 
   - id: api.internals.layout-empty-ui-component

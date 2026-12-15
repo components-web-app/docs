@@ -189,7 +189,7 @@ questions:
         Drafts and published content share the same URLs, and the API tells them apart by the auth cookie. So
         an editor's responses are never stored, and a cache only holds what anonymous visitors see.
     sources:
-      - { kind: docs, page: /core-concepts/caching, anchor: signed-in-editors-never-get-a-cached-page, sectionHash: 'sha256:77665ddad4825fb4', title: 'Caching › Signed-in editors never get a cached page' }
+      - { kind: docs, page: /core-concepts/caching, anchor: signed-in-editors-never-get-a-cached-page, sectionHash: 'sha256:0eeba8a7fd952541', title: 'Caching › Signed-in editors never get a cached page' }
     author: llm-draft
 
   - id: core.identity.layout-ui-component

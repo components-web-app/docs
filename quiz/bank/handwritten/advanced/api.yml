@@ -3,7 +3,7 @@
 
 questions:
   - id: api.cache.admin-route-private
-    version: 4
+    version: 5
     status: live
     family: http-cache-safety
     level: advanced
@@ -24,8 +24,7 @@ questions:
       correct: b
       explanation: >-
         The API picks the draft or published view from who is signed in, not the URL. For any signed-in
-        caller (cookie or `Authorization` header), a response for a route, manifest, position, page, page data
-        or publishable resource is marked `private, no-store`, so a shared cache only ever holds the published
+        caller (cookie or `Authorization` header), every API response is marked `private, no-store`, so a shared cache only ever holds the published
         view.
       optionNotes:
         a: An anonymous visitor's route response is publicly cacheable.
@@ -33,11 +32,11 @@ questions:
           The bundle sets this header. The template's Souin does skip requests with the auth cookie, but it
           doesn't change their headers: that's the second layer, for Souin only.
     sources:
-      - { kind: docs, page: /api/http-caching, anchor: http-cache-safety, sectionHash: 'sha256:163b4dcebd43ab82', title: 'HTTP Caching › HTTP Cache Safety' }
+      - { kind: docs, page: /api/http-caching, anchor: http-cache-safety, sectionHash: 'sha256:67656c56094074f4', title: 'HTTP Caching › HTTP Cache Safety' }
     author: llm-draft
 
   - id: api.cache.vary-cookie
-    version: 3
+    version: 4
     status: live
     level: advanced
     area: api
@@ -58,8 +57,7 @@ questions:
     answer:
       correct: b
       explanation: >-
-        Two layers. The bundle marks a signed-in caller's response for a route, manifest, position or
-        publishable resource `private, no-store`, which protects any shared cache. The template's Caddyfile
+        Two layers. The bundle marks every response to a signed-in caller `private, no-store`, which protects any shared cache. The template's Caddyfile
         adds a second: Souin's `@use_cache` skips any request with an `api_component` cookie or an
         `Authorization` header, so it never stores or serves a signed-in response.
       optionNotes:
@@ -67,7 +65,7 @@ questions:
         c: Drafts and published views share one URL. The API picks the view from who is signed in.
         d: The cookie reaches php, which reads it to sign the admin in. That's how the admin gets drafts.
     sources:
-      - { kind: docs, page: /api/http-caching, anchor: http-cache-safety, sectionHash: 'sha256:163b4dcebd43ab82', title: 'HTTP Caching › HTTP Cache Safety' }
+      - { kind: docs, page: /api/http-caching, anchor: http-cache-safety, sectionHash: 'sha256:67656c56094074f4', title: 'HTTP Caching › HTTP Cache Safety' }
     author: llm-draft
 
   - id: api.cache.component-save-purge
@@ -387,7 +385,9 @@ questions:
 
   - id: api.cache.personalised-classes
     version: 3
-    status: live
+    status: retired
+    retired:
+      reason: "superseded: bundle #749 removes http_cache.personalised_resource_classes; every signed-in response is private, no-store"
     level: advanced
     area: api
     tags: [http-caching, security]
