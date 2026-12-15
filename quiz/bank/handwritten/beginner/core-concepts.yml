@@ -278,7 +278,7 @@ questions:
     author: llm-draft
 
   - id: core.architecture.template-app
-    version: 1
+    version: 2
     status: live
     level: beginner
     area: core-concepts
@@ -294,8 +294,8 @@ questions:
     answer:
       correct: c
       explanation: >-
-        The template app is a complete working site that wires the API bundle and the Nuxt module together
-        with Docker Compose. `pnpm create cwa` scaffolds new projects from it.
+        The template app is a starter project that wires the API bundle and the Nuxt module together
+        with Docker Compose. `pnpm create cwa` scaffolds new projects from it, starting plain.
     sources:
-      - { kind: docs, page: /core-concepts/architecture, anchor: the-template-app, sectionHash: 'sha256:91b682d9a3dcf672', title: 'How It All Works › The Template App' }
+      - { kind: docs, page: /core-concepts/architecture, anchor: the-template-app, sectionHash: 'sha256:8ea72b4fdd13d7d0', title: 'How It All Works › The Template App' }
     author: llm-draft
