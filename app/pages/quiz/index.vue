@@ -107,7 +107,7 @@ const QUESTION_TYPES = [
 </script>
 
 <template>
-  <UContainer class="*:max-w-[90rem]">
+  <UContainer>
     <div class="pt-6">
       <UButton
         to="/getting-started"
