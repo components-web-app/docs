@@ -1539,7 +1539,7 @@
       }
     },
     "api.real-time.protocol-version": {
-      "status": "live",
+      "status": "retired",
       "version": 3,
       "versions": {
         "1": {
