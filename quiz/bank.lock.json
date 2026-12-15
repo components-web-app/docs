@@ -36,7 +36,7 @@
     },
     "api.cache.admin-route-private": {
       "status": "live",
-      "version": 4,
+      "version": 5,
       "versions": {
         "1": {
           "fingerprint": "sha256:57c897d83d0bfacd",
@@ -53,6 +53,10 @@
         "4": {
           "fingerprint": "sha256:dffded1dba8be604",
           "docsCommit": "df523ac04c98b7901aa248004a9bbb7c3aa47af1"
+        },
+        "5": {
+          "fingerprint": "sha256:dffded1dba8be604",
+          "docsCommit": "7ee75fac94c41b56af67d6fc8e54e3adffda32f6"
         }
       }
     },
@@ -179,7 +183,7 @@
       }
     },
     "api.cache.personalised-classes": {
-      "status": "live",
+      "status": "retired",
       "version": 3,
       "versions": {
         "1": {
@@ -198,7 +202,7 @@
     },
     "api.cache.private-responses": {
       "status": "live",
-      "version": 2,
+      "version": 3,
       "versions": {
         "1": {
           "fingerprint": "sha256:78037d52f18518a4",
@@ -207,6 +211,10 @@
         "2": {
           "fingerprint": "sha256:38e443fbcd908cdd",
           "docsCommit": "df523ac04c98b7901aa248004a9bbb7c3aa47af1"
+        },
+        "3": {
+          "fingerprint": "sha256:9063c7cdb5ae7d85",
+          "docsCommit": "7ee75fac94c41b56af67d6fc8e54e3adffda32f6"
         }
       }
     },
@@ -268,7 +276,7 @@
     },
     "api.cache.vary-cookie": {
       "status": "live",
-      "version": 3,
+      "version": 4,
       "versions": {
         "1": {
           "fingerprint": "sha256:3112118fa7143258",
@@ -281,6 +289,10 @@
         "3": {
           "fingerprint": "sha256:32879e58b22b3023",
           "docsCommit": "df523ac04c98b7901aa248004a9bbb7c3aa47af1"
+        },
+        "4": {
+          "fingerprint": "sha256:32879e58b22b3023",
+          "docsCommit": "7ee75fac94c41b56af67d6fc8e54e3adffda32f6"
         }
       }
     },
@@ -840,7 +852,7 @@
     },
     "api.internals.authenticated-layout-headers": {
       "status": "live",
-      "version": 4,
+      "version": 5,
       "versions": {
         "1": {
           "fingerprint": "sha256:c78dbdaaaff3f3db",
@@ -857,6 +869,10 @@
         "4": {
           "fingerprint": "sha256:2f2c5614d95de3fb",
           "docsCommit": "df523ac04c98b7901aa248004a9bbb7c3aa47af1"
+        },
+        "5": {
+          "fingerprint": "sha256:41e718d4c17bf368",
+          "docsCommit": "7ee75fac94c41b56af67d6fc8e54e3adffda32f6"
         }
       }
     },
