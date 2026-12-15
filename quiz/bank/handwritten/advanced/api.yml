@@ -723,7 +723,9 @@ questions:
 
   - id: api.real-time.async-routing
     version: 1
-    status: live
+    status: retired
+    retired:
+      reason: "superseded: bundle #753 no longer dispatches Mercure's Update message, so routing Update beside PublishMercureUpdatesMessage no longer applies"
     level: advanced
     area: api
     tags: [real-time, from-symfony]
