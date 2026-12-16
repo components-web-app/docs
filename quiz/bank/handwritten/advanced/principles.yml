@@ -6,7 +6,7 @@ questions:
   # ---------------------------------------------------------------- API
 
   - id: api.cache.layout-manifest-purge
-    version: 2
+    version: 3
     status: live
     family: manifest-purge
     level: advanced
@@ -26,12 +26,12 @@ questions:
     answer:
       correct: d
       explanation: >-
-        A write to a component group or position is traced upward to the pages that contain it. A group in a
-        shared layout is on every page that uses the layout, so every one of their manifests is purged.
+        Every page's manifest carries a `manifest:<layout IRI>` key for its layout. A write to a group in the
+        layout purges that one key, so the manifest of every page that uses the layout is purged.
       optionNotes:
-        b: There's no manifest per layout. Each page's manifest lists the layout's groups, so each of those pages is purged.
+        b: There's no manifest per layout. Each page's manifest carries a key for the layout, and the write purges that key, so every one of those manifests goes.
     sources:
-      - { kind: docs, page: /api/http-caching, anchor: resource-manifests-are-tagged-per-page, sectionHash: 'sha256:c9b069e644d128b1', title: 'HTTP Caching › Resource Manifests Are Tagged per Page' }
+      - { kind: docs, page: /api/http-caching, anchor: resource-manifests-are-tagged-per-page, sectionHash: 'sha256:cf8bc12a84550f21', title: 'HTTP Caching › Resource Manifests Are Tagged per Page' }
     author: llm-draft
 
   - id: api.cache.failed-purge
@@ -61,7 +61,7 @@ questions:
         Nothing retries the purge, so those responses stay stale until they expire. Fix the cache, then purge
         the logged tags with `purge-http-cache --tag`.
     sources:
-      - { kind: docs, page: /api/http-caching, anchor: cache-tags-and-purging, sectionHash: 'sha256:f3b902c08cbccf55', title: 'HTTP Caching › Cache Tags and Purging' }
+      - { kind: docs, page: /api/http-caching, anchor: cache-tags-and-purging, sectionHash: 'sha256:7d7bf39d975627dd', title: 'HTTP Caching › Cache Tags and Purging' }
       - { kind: docs, page: /api/http-caching, anchor: purging-one-page-or-tag, sectionHash: 'sha256:3ffbc94ad3aca208', title: 'HTTP Caching › Purging One Page or Tag' }
     author: llm-draft
 

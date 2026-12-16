@@ -113,8 +113,8 @@ questions:
         Outside a flush, `persist()` only queues the entity. `flush()` saves the queue after the pages
         and page data, and leaves out an entity that links to content the load skipped.
     sources:
-      - { kind: code, repo: api-components-bundle, path: src/Fixture/CwaFixtureBuilder.php, lines: [316, 332], commit: e4509aadbf409a0f4c0db11502c1fbfe6eaf5eaa, linesHash: 'sha256:a1c646f503ed0f51' }
-      - { kind: code, repo: api-components-bundle, path: src/Fixture/CwaFixtureBuilder.php, lines: [551, 566], commit: e4509aadbf409a0f4c0db11502c1fbfe6eaf5eaa, linesHash: 'sha256:6022bee6f7d2bdf2' }
+      - { kind: code, repo: api-components-bundle, path: src/Fixture/CwaFixtureBuilder.php, lines: [258, 274], commit: 33737de88f70c8dddd38bd1a93586fc2e7756a49, linesHash: 'sha256:f247286d3224cbc8' }
+      - { kind: code, repo: api-components-bundle, path: src/Fixture/CwaFixtureBuilder.php, lines: [374, 405], commit: 33737de88f70c8dddd38bd1a93586fc2e7756a49, linesHash: 'sha256:8b3ce930e1f8d9ae' }
     author: llm-draft
 
   - id: api.internals.authenticated-layout-headers
@@ -173,7 +173,7 @@ questions:
       explanation: >-
         The prefix is only added to a name that isn't empty. An empty string stores `null`.
     sources:
-      - { kind: code, repo: api-components-bundle, path: src/Fixture/CwaFixtureBuilder.php, lines: [233, 244], commit: e4509aadbf409a0f4c0db11502c1fbfe6eaf5eaa, linesHash: 'sha256:a54fee8a4eceea95' }
+      - { kind: code, repo: api-components-bundle, path: src/Fixture/CwaFixtureBuilder.php, lines: [188, 199], commit: 33737de88f70c8dddd38bd1a93586fc2e7756a49, linesHash: 'sha256:a54fee8a4eceea95' }
     author: llm-draft
 
   - id: api.internals.layout-same-ref
@@ -202,7 +202,7 @@ questions:
         `layout()` makes a builder the first time it sees a ref. Later calls with the same ref return
         that builder unchanged, and their UI name and classes are ignored.
     sources:
-      - { kind: code, repo: api-components-bundle, path: src/Fixture/CwaFixtureBuilder.php, lines: [233, 244], commit: e4509aadbf409a0f4c0db11502c1fbfe6eaf5eaa, linesHash: 'sha256:a54fee8a4eceea95' }
+      - { kind: code, repo: api-components-bundle, path: src/Fixture/CwaFixtureBuilder.php, lines: [188, 199], commit: 33737de88f70c8dddd38bd1a93586fc2e7756a49, linesHash: 'sha256:a54fee8a4eceea95' }
     author: llm-draft
 
   - id: api.internals.route-name-conflict

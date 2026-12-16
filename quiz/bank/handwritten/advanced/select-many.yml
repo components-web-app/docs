@@ -155,5 +155,5 @@ questions:
         f: Replacing a file is a write to the component, which purges its IRI and no manifest.
         e: Page data is one of the classes whose writes purge manifests, because it decides what a page renders.
     sources:
-      - { kind: docs, page: /api/http-caching, anchor: resource-manifests-are-tagged-per-page, sectionHash: 'sha256:c9b069e644d128b1', title: 'HTTP Caching › Resource Manifests Are Tagged per Page' }
+      - { kind: docs, page: /api/http-caching, anchor: resource-manifests-are-tagged-per-page, sectionHash: 'sha256:cf8bc12a84550f21', title: 'HTTP Caching › Resource Manifests Are Tagged per Page' }
     author: llm-draft

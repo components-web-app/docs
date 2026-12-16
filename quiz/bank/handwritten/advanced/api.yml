@@ -95,8 +95,8 @@ questions:
         class's collection IRI, and any `Collection` component listing that class. A manifest only lists IRIs,
         and that IRI hasn't changed, so no manifest is purged.
     sources:
-      - { kind: docs, page: /api/http-caching, anchor: resource-manifests-are-tagged-per-page, sectionHash: 'sha256:c9b069e644d128b1', title: 'HTTP Caching › Resource Manifests Are Tagged per Page' }
-      - { kind: docs, page: /api/http-caching, anchor: cache-tags-and-purging, sectionHash: 'sha256:f3b902c08cbccf55', title: 'HTTP Caching › Cache Tags and Purging' }
+      - { kind: docs, page: /api/http-caching, anchor: resource-manifests-are-tagged-per-page, sectionHash: 'sha256:cf8bc12a84550f21', title: 'HTTP Caching › Resource Manifests Are Tagged per Page' }
+      - { kind: docs, page: /api/http-caching, anchor: cache-tags-and-purging, sectionHash: 'sha256:7d7bf39d975627dd', title: 'HTTP Caching › Cache Tags and Purging' }
     author: llm-draft
 
   - id: api.cache.scheduled-publish
@@ -210,7 +210,7 @@ questions:
         lists records with their own live route.
     sources:
       - { kind: docs, page: /api/users/access-control, anchor: public-access-follows-routes, sectionHash: 'sha256:7e019e767bd9ac08', title: 'Access Control › Public Access Follows Routes' }
-      - { kind: docs, page: /api/users/access-control, anchor: routable_security, sectionHash: 'sha256:1db180e26b853304', title: 'Access Control › routablesecurity' }
+      - { kind: docs, page: /api/users/access-control, anchor: routable_security, sectionHash: 'sha256:24550462954f6440', title: 'Access Control › routablesecurity' }
     author: llm-draft
 
   - id: api.filters.or-where
@@ -867,7 +867,7 @@ questions:
         `default_uri` every write from the CLI purges unprefixed tags and misses the cache. A route import
         prefix, such as the template's `/_api`, needs nothing.
     sources:
-      - { kind: docs, page: /api/http-caching, anchor: cache-tags-and-purging, sectionHash: 'sha256:f3b902c08cbccf55', title: 'HTTP Caching › Cache Tags and Purging' }
+      - { kind: docs, page: /api/http-caching, anchor: cache-tags-and-purging, sectionHash: 'sha256:7d7bf39d975627dd', title: 'HTTP Caching › Cache Tags and Purging' }
     author: llm-draft
 
   - id: api.symfony.unique-violation-status

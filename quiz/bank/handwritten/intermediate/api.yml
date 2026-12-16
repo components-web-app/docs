@@ -544,7 +544,7 @@ questions:
         everything you don't change. `bin/console debug:container silverback` lists the ids.
     sources:
       - { kind: docs, page: /api/extension-points, anchor: changing-anything-else, sectionHash: 'sha256:0ec1216cecccd175', title: 'Extension Points › Changing Anything Else' }
-      - { kind: docs, page: /api/extension-points, anchor: what-you-can-build-on, sectionHash: 'sha256:94f21bd489e14509', title: 'Extension Points › What You Can Build On' }
+      - { kind: docs, page: /api/extension-points, anchor: what-you-can-build-on, sectionHash: 'sha256:c5427a24f319cc96', title: 'Extension Points › What You Can Build On' }
     author: llm-draft
 
   - id: api.symfony.user-put
