@@ -6,8 +6,8 @@
  * else (no IP address, no headers), on to that endpoint, which keeps daily counts only.
  */
 
-/** Where create-cwa's template main sends reports (packages/create-cwa/src/telemetry.ts USAGE_URL). */
-export const USAGE_FORWARD_URL = 'https://deployments.cwa.rocks/api/usage'
+/** The stats endpoint create-cwa reports to (template packages/create-cwa/src/telemetry.ts USAGE_URL). */
+export const USAGE_FORWARD_URL = 'https://usage.cwa.rocks/api/usage'
 
 export type UsageEnv = { forwardTo?: string, mock?: boolean }
 
