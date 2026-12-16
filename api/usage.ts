@@ -1,5 +1,6 @@
 // create-cwa's anonymous usage stats (shared/usage/handler.ts), as a Vercel edge function.
-// Counts only: no IP address, header or report is stored. `nuxt dev` serves the same
+// Checks each report and passes its body on to the stats endpoint, without the IP address
+// or headers; nothing is stored here. `nuxt dev` serves the same
 // handler from server/api/usage.ts.
 import { handleUsageRequest, usageEnvFrom } from '../shared/usage/handler'
 

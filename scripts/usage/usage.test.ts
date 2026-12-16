@@ -1,6 +1,6 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { handleUsageRequest, usageFields } from '../../shared/usage/handler'
+import { handleUsageRequest, usageEnvFrom, usageFields } from '../../shared/usage/handler'
 
 const good = {
   v: 1, event: 'create', cli: '2.0.0-alpha.67', node: '24', os: 'darwin', arch: 'arm64', dockerMemory: '4-8',
@@ -38,21 +38,32 @@ test('anything outside the fixed values is refused', () => {
   ]) assert.equal(usageFields(bad), null, JSON.stringify(bad))
 })
 
-test('the handler stores counters in the day\'s hash and nothing else', async () => {
-  const calls: { url: string, body: unknown, auth: string | null }[] = []
+test('the handler forwards only the report\'s body, with no sender headers', async () => {
+  const calls: { url: string, body: string, headers: Headers }[] = []
   const realFetch = globalThis.fetch
   globalThis.fetch = (async (url: string, init: RequestInit) => {
-    calls.push({ url, body: JSON.parse(init.body as string), auth: new Headers(init.headers).get('authorization') })
-    return new Response('[]', { status: 200 })
+    calls.push({ url, body: init.body as string, headers: new Headers(init.headers) })
+    return new Response(null, { status: 204 })
   }) as typeof fetch
   try {
-    const res = await handleUsageRequest(post(good), { url: 'https://example.upstash.io/', token: 't' }, new Date('2026-12-14T10:00:00Z'))
+    const req = post(good)
+    req.headers.set('x-forwarded-for', '203.0.113.9')
+    const res = await handleUsageRequest(req, { forwardTo: 'https://stats.example/api/usage' })
     assert.equal(res.status, 204)
-    assert.equal(calls[0]!.url, 'https://example.upstash.io/pipeline')
-    assert.equal(calls[0]!.auth, 'Bearer t')
-    assert.deepEqual((calls[0]!.body as unknown[][])[0], ['HINCRBY', 'usage:2026-12-14', 'reports', 1])
-    assert.ok((calls[0]!.body as unknown[][]).every(c => c[0] === 'HINCRBY' && c[1] === 'usage:2026-12-14'))
+    assert.equal(calls.length, 1)
+    assert.equal(calls[0]!.url, 'https://stats.example/api/usage')
+    assert.deepEqual(JSON.parse(calls[0]!.body), good)
+    assert.deepEqual([...calls[0]!.headers.keys()], ['content-type'])
+    assert.equal((await handleUsageRequest(post({ ...good, os: 'x' }), { forwardTo: 'https://stats.example/api/usage' })).status, 400)
+    assert.equal(calls.length, 1, 'a refused report isn\'t forwarded')
+    globalThis.fetch = (async () => new Response(null, { status: 500 })) as typeof fetch
+    assert.equal((await handleUsageRequest(post(good), { forwardTo: 'https://stats.example/api/usage' })).status, 503)
   } finally { globalThis.fetch = realFetch }
+})
+
+test('the default forward address is the one template main sends to', () => {
+  assert.match(usageEnvFrom({}).forwardTo!, /^https:\/\/.+\/api\/usage$/)
+  assert.equal(usageEnvFrom({ NUXT_USAGE_FORWARD_URL: 'https://x.example/u' }).forwardTo, 'https://x.example/u')
 })
 
 test('status codes', async () => {

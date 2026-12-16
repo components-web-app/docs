@@ -1,18 +1,19 @@
 /**
  * Anonymous usage stats from create-cwa (docs: Installation › Usage Statistics). The CLI
- * asks first, defaults to No, and sends one POST per project. This keeps counts only: each
- * accepted report adds 1 to a counter per value, in a hash per UTC day (usage:2026-12-14),
- * in Upstash Redis. Nothing identifies the sender: the IP address and headers are never
- * stored, and the report itself isn't kept. Only the fixed values below are accepted.
+ * asks first, defaults to No, and sends one POST per project. Newer create-cwa versions
+ * report to the stats endpoint directly; this one is kept for older versions. It checks
+ * each report against the fixed values below, then passes the report's body, and nothing
+ * else (no IP address, no headers), on to that endpoint, which keeps daily counts only.
  */
 
-export type UsageEnv = { url?: string, token?: string, mock?: boolean }
+/** Where create-cwa's template main sends reports (packages/create-cwa/src/telemetry.ts USAGE_URL). */
+export const USAGE_FORWARD_URL = 'https://deployments.cwa.rocks/api/usage'
+
+export type UsageEnv = { forwardTo?: string, mock?: boolean }
 
 export function usageEnvFrom(env: Record<string, string | undefined>): UsageEnv {
   return {
-    // The Vercel Marketplace integration sets KV_REST_API_*; a direct Upstash setup UPSTASH_REDIS_REST_*.
-    url: env.UPSTASH_REDIS_REST_URL || env.KV_REST_API_URL,
-    token: env.UPSTASH_REDIS_REST_TOKEN || env.KV_REST_API_TOKEN,
+    forwardTo: env.NUXT_USAGE_FORWARD_URL || USAGE_FORWARD_URL,
     mock: env.NUXT_USAGE_MOCK === 'true'
   }
 }
@@ -99,13 +100,13 @@ export async function handleUsageRequest(request: Request, env: UsageEnv, now = 
     console.log(`[usage] ${day}`, fields.join(' '))
     return json(204)
   }
-  if (!env.url || !env.token) return json(503, { error: 'Not collecting' })
+  if (!env.forwardTo) return json(503, { error: 'Not collecting' })
 
-  const key = `usage:${day}`
-  const res = await fetch(`${env.url.replace(/\/+$/, '')}/pipeline`, {
+  const res = await fetch(env.forwardTo, {
     method: 'POST',
-    headers: { authorization: `Bearer ${env.token}`, 'content-type': 'application/json' },
-    body: JSON.stringify(fields.map(field => ['HINCRBY', key, field, 1])),
+    headers: { 'content-type': 'application/json' },
+    body: text,
+    redirect: 'error',
     signal: AbortSignal.timeout(2500)
   }).catch(() => null)
   return res?.ok ? json(204) : json(503, { error: 'Not stored' })
