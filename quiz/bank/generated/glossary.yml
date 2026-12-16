@@ -537,13 +537,13 @@ questions:
         text: Mercure
     answer:
       correct: b
-      explanation: Removing cached responses by tag, so the next request gets a fresh copy. A full flush empties the
-        whole cache. See [Caching › Purges](/core-concepts/caching#purges).
+      explanation: Removing cached responses by tag, so the next request gets a fresh copy. Purging everything
+        empties the whole cache. See [Caching › Purges](/core-concepts/caching#purges).
     sources:
       - kind: docs
         page: /core-concepts/glossary
         anchor: purge
-        sectionHash: sha256:5547d388864693a0
+        sectionHash: sha256:86de83206cc05110
         title: Glossary › Purge
     generator:
       name: glossary

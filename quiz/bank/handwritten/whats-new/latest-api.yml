@@ -97,7 +97,7 @@ questions:
     author: llm-draft
 
   - id: api.fixtures.load-variants
-    version: 2
+    version: 3
     status: live
     level: intermediate
     area: api
@@ -112,19 +112,19 @@ questions:
       to make them, which is slow on a large site.
     since: [{ repo: api-components-bundle, version: '2.0.0-alpha.23' }]
     options:
-      - { id: a, text: '`purge-http-cache` alone, as the load skipped it' }
+      - { id: a, text: '`purge-http-cache --all` alone, as the load skipped it' }
       - { id: b, text: 'The load again with `--append`, to publish each write' }
-      - { id: c, text: '`scan-orphaned-files`, then `imagine:generate`' }
-      - { id: d, text: '`imagine:generate`, then `purge-http-cache`' }
+      - { id: c, text: '`check-uploadable-health`, then `imagine:generate`' }
+      - { id: d, text: '`imagine:generate`, then `purge-http-cache --all`' }
     answer:
       correct: d
       explanation: >-
-        While fixtures load, the bundle propagates nothing, so no variant is generated. Generate them, then flush
+        While fixtures load, the bundle propagates nothing, so no variant is generated. Generate them, then purge
         the cache again so cached responses list them.
       optionNotes:
-        a: The load already flushes the whole cache once when it ends. The variants still don't exist.
+        a: The load already purges the whole cache once when it ends. The variants still don't exist.
     sources:
-      - { kind: docs, page: /api/data-fixtures/getting-started, anchor: what-a-load-leaves-until-later, sectionHash: 'sha256:eb96a423a13a5232', title: 'Getting Started with Fixtures › What a Load Leaves Until Later' }
+      - { kind: docs, page: /api/data-fixtures/getting-started, anchor: what-a-load-leaves-until-later, sectionHash: 'sha256:33e3ef5181f12118', title: 'Getting Started with Fixtures › What a Load Leaves Until Later' }
     author: llm-draft
 
   - id: api.fixtures.asset-store-load

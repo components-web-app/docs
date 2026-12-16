@@ -239,7 +239,7 @@ questions:
         It prints `Maintenance mode is already on` and writes nothing, then purges the rendered pages' `cwa-html` tag
         and the site config's tags as it always does, and exits `0`.
     sources:
-      - { kind: docs, page: /api/console-commands, anchor: maintenance, sectionHash: 'sha256:1428a26e8112008a', title: 'Console Commands › maintenance' }
+      - { kind: docs, page: /api/console-commands, anchor: maintenance, sectionHash: 'sha256:79b4f4c90bac528c', title: 'Console Commands › maintenance' }
     author: llm-draft
 
   - id: api.console.maintenance-exit-codes
@@ -269,7 +269,7 @@ questions:
         read or written, `2` for an argument other than `on`, `off` or `status`, and `0` when it's done. A
         `status` check can say `on` even when the purge failed.
     sources:
-      - { kind: docs, page: /api/console-commands, anchor: maintenance, sectionHash: 'sha256:1428a26e8112008a', title: 'Console Commands › maintenance' }
+      - { kind: docs, page: /api/console-commands, anchor: maintenance, sectionHash: 'sha256:79b4f4c90bac528c', title: 'Console Commands › maintenance' }
     author: llm-draft
 
   - id: api.uploads.manifest-no-variants
@@ -299,5 +299,5 @@ questions:
         manifest doesn't generate variants or write file info rows, because the manifest's body has no
         `mediaObjects`. `imagine:generate` makes them before visitors ask.
     sources:
-      - { kind: docs, page: /api/components/annotations/uploadable, anchor: liipimaginebundle-integration, sectionHash: 'sha256:dd9ce223808c764c', title: 'Uploadable › LiipImagineBundle Integration' }
+      - { kind: docs, page: /api/components/annotations/uploadable, anchor: liipimaginebundle-integration, sectionHash: 'sha256:d09490da60733107', title: 'Uploadable › LiipImagineBundle Integration' }
     author: llm-draft

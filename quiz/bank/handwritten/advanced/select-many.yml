@@ -3,7 +3,7 @@
 
 questions:
   - id: api.cache.drop-every-page
-    version: 2
+    version: 3
     status: live
     family: cwa-html-purge
     level: advanced
@@ -28,18 +28,18 @@ questions:
       correct: [b, d, f]
       explanation: >-
         A site config write purges `cwa-html`, the tag on every page Nuxt caches, and `purge-rendered-html`
-        purges the same tag. A fixture load sends no tag purges while it writes and flushes the whole cache
+        purges the same tag. A fixture load sends no tag purges while it writes and purges the whole cache
         when it ends, pages included. A component write purges only its own IRI, and a reorder purges only the
         records it wrote and the home page's manifest.
       optionNotes:
         a: A component write purges its IRI, so only the pages that rendered it are dropped.
         c: A reorder purges the group and positions it wrote and the home page's manifest, so only the home page is dropped.
-        e: '`--path` purges only that route''s tag, `/_api/_/routes//about-us`, and never flushes.'
-        d: A load flushes the whole HTTP cache once at the end, API responses and pages together.
+        e: '`--path` purges only that route''s tag, `/_api/_/routes//about-us`, and nothing else.'
+        d: A load purges the whole HTTP cache once at the end, API responses and pages together.
     sources:
       - { kind: docs, page: /api/http-caching, anchor: purging-every-rendered-page, sectionHash: 'sha256:1d0f9c0ce794f05e', title: 'HTTP Caching › Purging Every Rendered Page' }
-      - { kind: docs, page: /api/http-caching, anchor: flushing-the-whole-http-cache, sectionHash: 'sha256:237107efa003b598', title: 'HTTP Caching › Flushing the Whole HTTP Cache' }
-      - { kind: docs, page: /api/http-caching, anchor: purging-one-page-or-tag, sectionHash: 'sha256:3ffbc94ad3aca208', title: 'HTTP Caching › Purging One Page or Tag' }
+      - { kind: docs, page: /api/http-caching, anchor: purging-everything, sectionHash: 'sha256:0892c0fee4cb540c', title: 'HTTP Caching › Purging Everything' }
+      - { kind: docs, page: /api/http-caching, anchor: purging-one-page-or-tag, sectionHash: 'sha256:d38d6826603c74a6', title: 'HTTP Caching › Purging One Page or Tag' }
     author: llm-draft
 
   - id: api.cache.private-responses

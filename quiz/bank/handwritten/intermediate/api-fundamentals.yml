@@ -385,7 +385,7 @@ questions:
       optionNotes:
         d: That removes the whole component, and its files with it.
     sources:
-      - { kind: docs, page: /api/components/annotations/uploadable, anchor: deleting-a-file, sectionHash: 'sha256:9d391cdd5497c4cc', title: 'Uploadable › Deleting a File' }
+      - { kind: docs, page: /api/components/annotations/uploadable, anchor: deleting-a-file, sectionHash: 'sha256:cf1becf76daf4fd7', title: 'Uploadable › Deleting a File' }
     author: llm-draft
 
   - id: api.auth.cookie-extractor

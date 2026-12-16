@@ -1340,6 +1340,8 @@ questions:
   - id: gen.mistake.is-editing-value.11
     version: 1
     status: retired
+    retired:
+      reason: "stale-source: the source block is gone or no longer matches the catalogue entry"
     level: intermediate
     area: nuxt-module
     tags:
@@ -1381,8 +1383,6 @@ questions:
       fix: '  v-if="$cwa.admin.isEditing"'
       explanation: "`$cwa.admin.isEditing` is a plain boolean on a reactive object, not a ref. Reading `.value` on
         it gives `undefined`, so the check never sees edit mode."
-    retired:
-      reason: "stale-source: the source block is gone or no longer matches the catalogue entry"
   - id: gen.mistake.is-editing-value.1
     version: 3
     status: retired

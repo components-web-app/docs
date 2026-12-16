@@ -311,7 +311,7 @@ questions:
     since: [{ repo: api-components-bundle, version: '2.0.0-alpha.23' }]
     sources:
       - { kind: docs, page: /api/components/annotations/uploadable, anchor: capping-uploads-to-fit-the-budget, sectionHash: 'sha256:f54505b1d8ed2e4e', title: 'Uploadable › Capping Uploads to Fit the Budget' }
-      - { kind: docs, page: /api/components/annotations/uploadable, anchor: liipimaginebundle-integration, sectionHash: 'sha256:dd9ce223808c764c', title: 'Uploadable › LiipImagineBundle Integration' }
+      - { kind: docs, page: /api/components/annotations/uploadable, anchor: liipimaginebundle-integration, sectionHash: 'sha256:d09490da60733107', title: 'Uploadable › LiipImagineBundle Integration' }
     author: llm-draft
 
   - id: api.real-time.draft-updates
@@ -690,7 +690,7 @@ questions:
     author: llm-draft
 
   - id: api.cache.flush-502
-    version: 1
+    version: 2
     status: live
     level: intermediate
     area: api
@@ -704,17 +704,17 @@ questions:
       The status tells you whether to look at the cache or at the configuration: a `502` is the cache, a `501`
       is a site with no purger set up.
     options:
-      - { id: a, text: 'The cache refused the flush or couldn''t be reached' }
+      - { id: a, text: 'The cache refused the purge or couldn''t be reached' }
       - { id: b, text: 'The purger isn''t Souin, or no invalidation URL is set' }
-      - { id: c, text: 'The admin lacks `ROLE_CMS_ADMIN` for the flush' }
-      - { id: d, text: 'The flush worked, but the warm after it failed' }
+      - { id: c, text: 'The admin lacks `ROLE_CMS_ADMIN` for the purge' }
+      - { id: d, text: 'The purge worked, but the warm after it failed' }
     answer:
       correct: a
       explanation: >-
-        A `502` means the cache refused the flush or couldn't be reached; the command exits `1` in the same case.
-        A purger that isn't Souin, or no invalidation URL, is a `501`. Fix the cache and flush again.
+        A `502` means the cache refused the purge or couldn't be reached; the command exits `1` in the same case.
+        A purger that isn't Souin, or no invalidation URL, is a `501`. Fix the cache and purge again.
       optionNotes:
-        b: That's a `501`, and the command exits `0`, saying it flushed nothing.
+        b: That's a `501`, and the command exits `0`, saying it purged nothing.
     sources:
-      - { kind: docs, page: /api/http-caching, anchor: flushing-the-whole-http-cache, sectionHash: 'sha256:237107efa003b598', title: 'HTTP Caching › Flushing the Whole HTTP Cache' }
+      - { kind: docs, page: /api/http-caching, anchor: purging-everything, sectionHash: 'sha256:0892c0fee4cb540c', title: 'HTTP Caching › Purging Everything' }
     author: llm-draft

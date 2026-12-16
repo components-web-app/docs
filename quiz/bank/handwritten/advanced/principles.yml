@@ -61,12 +61,12 @@ questions:
         Nothing retries the purge, so those responses stay stale until they expire. Fix the cache, then purge
         the logged tags with `purge-http-cache --tag`.
     sources:
-      - { kind: docs, page: /api/http-caching, anchor: cache-tags-and-purging, sectionHash: 'sha256:7d7bf39d975627dd', title: 'HTTP Caching › Cache Tags and Purging' }
-      - { kind: docs, page: /api/http-caching, anchor: purging-one-page-or-tag, sectionHash: 'sha256:3ffbc94ad3aca208', title: 'HTTP Caching › Purging One Page or Tag' }
+      - { kind: docs, page: /api/http-caching, anchor: cache-tags-and-purging, sectionHash: 'sha256:9864059a570b7c9b', title: 'HTTP Caching › Cache Tags and Purging' }
+      - { kind: docs, page: /api/http-caching, anchor: purging-one-page-or-tag, sectionHash: 'sha256:d38d6826603c74a6', title: 'HTTP Caching › Purging One Page or Tag' }
     author: llm-draft
 
   - id: api.cache.direct-database-edit
-    version: 2
+    version: 3
     status: live
     level: advanced
     area: api
@@ -77,10 +77,10 @@ questions:
       A developer fixes a typo in one component by running SQL against the production database. Visitors keep
       seeing the typo. What's the least disruptive way to make them see the fix?
     why: >-
-      After a direct database edit nothing purges the cache for you. Purge what you changed, and keep the full
-      flush for when you can't say what changed.
+      After a direct database edit nothing purges the cache for you. Purge what you changed, and keep purging
+      everything for when you can't say what changed.
     options:
-      - { id: a, text: 'Flush the whole HTTP cache with `purge-http-cache`' }
+      - { id: a, text: 'Purge the whole HTTP cache with `purge-http-cache --all`' }
       - { id: b, text: 'Run `purge-http-cache --tag` with the component''s IRI' }
       - { id: c, text: 'Run `purge-rendered-html` to drop the cached pages' }
       - { id: d, text: 'Wait for the daily orphan scan to notice the change' }
@@ -89,13 +89,13 @@ questions:
       explanation: >-
         Tag purges only follow writes the API sees, and a direct database edit goes around it. Purging the
         component's IRI drops its cached API response and every cached page tagged with it, and nothing else.
-        A full flush works too, but sends every request back to PHP and Nuxt until the cache refills.
+        Purging everything works too, but sends every request back to PHP and Nuxt until the cache refills.
       optionNotes:
         a: It works, but it's the last resort. Every page then renders cold at once.
         c: This drops the pages, but leaves the cached API response for the component, typo and all.
     sources:
-      - { kind: docs, page: /api/http-caching, anchor: purging-one-page-or-tag, sectionHash: 'sha256:3ffbc94ad3aca208', title: 'HTTP Caching › Purging One Page or Tag' }
-      - { kind: docs, page: /api/http-caching, anchor: flushing-the-whole-http-cache, sectionHash: 'sha256:237107efa003b598', title: 'HTTP Caching › Flushing the Whole HTTP Cache' }
+      - { kind: docs, page: /api/http-caching, anchor: purging-one-page-or-tag, sectionHash: 'sha256:d38d6826603c74a6', title: 'HTTP Caching › Purging One Page or Tag' }
+      - { kind: docs, page: /api/http-caching, anchor: purging-everything, sectionHash: 'sha256:0892c0fee4cb540c', title: 'HTTP Caching › Purging Everything' }
     author: llm-draft
 
   - id: api.cache.route-go-live-all-pages
@@ -213,7 +213,7 @@ questions:
         request and deletes only what is orphaned now. The placed component comes back in `rejected` as
         `not_orphaned`, and one refusal doesn't stop the rest.
     sources:
-      - { kind: docs, page: /api/orphaned-data, anchor: deleting-orphans, sectionHash: 'sha256:8a2dc7ae42b960a0', title: 'Orphaned Data › Deleting Orphans' }
+      - { kind: docs, page: /api/orphaned-data, anchor: deleting-orphans, sectionHash: 'sha256:04c1742d4dd2523f', title: 'Orphaned Data › Deleting Orphans' }
     author: llm-draft
 
   # ---------------------------------------------------------------- Nuxt module

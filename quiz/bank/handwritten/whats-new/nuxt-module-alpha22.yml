@@ -121,7 +121,7 @@ questions:
     author: llm-draft
 
   - id: nuxt.page-cache.purge-page-scope
-    version: 3
+    version: 4
     status: live
     level: advanced
     area: nuxt-module
@@ -132,12 +132,12 @@ questions:
       An admin opens the About page's settings and clicks **Purge this page's cache**. Which other pages are
       rendered again on their next visit?
     why: >-
-      A one-page purge is cheaper than a full flush but not free: shared layouts and components spread it to
+      A one-page purge is cheaper than purging everything but not free: shared layouts and components spread it to
       every page built from them.
     since: [{ repo: cwa-nuxt-module, version: '2.0.0-alpha.20' }]
     options:
       - { id: a, text: 'The About page alone, as its HTML is the one dropped' }
-      - { id: b, text: 'The whole site, as the purge flushes the cache' }
+      - { id: b, text: 'The whole site, as the purge empties the cache' }
       - { id: c, text: 'Pages whose routes sit under `/about`' }
       - { id: d, text: 'Pages sharing its layout or components' }
     answer:
@@ -146,7 +146,7 @@ questions:
         The purge sends the page's route paths and every IRI in its manifest as tags. Other pages that share its
         layout or components carry the same tags, so they're dropped too.
     sources:
-      - { kind: docs, page: /nuxt-module/page-caching, anchor: from-the-pages-settings, sectionHash: 'sha256:23efa65bb0ac96ff', title: 'Page Caching › From the page''s settings' }
+      - { kind: docs, page: /nuxt-module/page-caching, anchor: from-the-pages-settings, sectionHash: 'sha256:6f141590e931565c', title: 'Page Caching › From the page''s settings' }
     author: llm-draft
 
   - id: nuxt.page-cache.missing-component

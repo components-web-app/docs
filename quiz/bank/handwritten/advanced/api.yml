@@ -96,11 +96,11 @@ questions:
         and that IRI hasn't changed, so no manifest is purged.
     sources:
       - { kind: docs, page: /api/http-caching, anchor: resource-manifests-are-tagged-per-page, sectionHash: 'sha256:cf8bc12a84550f21', title: 'HTTP Caching › Resource Manifests Are Tagged per Page' }
-      - { kind: docs, page: /api/http-caching, anchor: cache-tags-and-purging, sectionHash: 'sha256:7d7bf39d975627dd', title: 'HTTP Caching › Cache Tags and Purging' }
+      - { kind: docs, page: /api/http-caching, anchor: cache-tags-and-purging, sectionHash: 'sha256:9864059a570b7c9b', title: 'HTTP Caching › Cache Tags and Purging' }
     author: llm-draft
 
   - id: api.cache.scheduled-publish
-    version: 3
+    version: 4
     status: live
     level: advanced
     area: api
@@ -115,7 +115,7 @@ questions:
       It's why a long cache lifetime is safe with scheduled content: you don't need a short `s-maxage` or a
       job of your own to make a scheduled publish show on time.
     options:
-      - { id: a, text: 'A scheduled job runs `purge-http-cache` at 09:00' }
+      - { id: a, text: 'A scheduled job runs `purge-http-cache --all` at 09:00' }
       - { id: b, text: 'Mercure sends Souin a `PURGE` for the component at 09:00' }
       - { id: c, text: 'The API sends `Expires` and lowers `s-maxage` to the time left' }
       - { id: d, text: 'Souin sends php a conditional `GET` each minute to recheck' }
@@ -780,7 +780,7 @@ questions:
         so a quoted number is refused, while an `int:` variable is fine. A variable inside a longer string works
         anywhere else.
     sources:
-      - { kind: docs, page: /api/configuration, anchor: environment-variables-in-the-configuration, sectionHash: 'sha256:aa15caf13bcbea96', title: 'Configuration Reference › Environment Variables in the Configuration' }
+      - { kind: docs, page: /api/configuration, anchor: environment-variables-in-the-configuration, sectionHash: 'sha256:2d87b964a4bd5c16', title: 'Configuration Reference › Environment Variables in the Configuration' }
     author: llm-draft
 
   - id: api.concurrency.own-entity-lock
@@ -867,7 +867,7 @@ questions:
         `default_uri` every write from the CLI purges unprefixed tags and misses the cache. A route import
         prefix, such as the template's `/_api`, needs nothing.
     sources:
-      - { kind: docs, page: /api/http-caching, anchor: cache-tags-and-purging, sectionHash: 'sha256:7d7bf39d975627dd', title: 'HTTP Caching › Cache Tags and Purging' }
+      - { kind: docs, page: /api/http-caching, anchor: cache-tags-and-purging, sectionHash: 'sha256:9864059a570b7c9b', title: 'HTTP Caching › Cache Tags and Purging' }
     author: llm-draft
 
   - id: api.symfony.unique-violation-status
@@ -896,7 +896,7 @@ questions:
         it stays a `500`. Both are supported by the bundle. Map it yourself in `exception_to_status` if you need
         the same answer on both.
     sources:
-      - { kind: docs, page: /api/debugging, anchor: error-status-codes, sectionHash: 'sha256:bd85efeb2fcc7f7f', title: 'Debugging & Errors › Error Status Codes' }
+      - { kind: docs, page: /api/debugging, anchor: error-status-codes, sectionHash: 'sha256:a50971a8c10fb4d0', title: 'Debugging & Errors › Error Status Codes' }
       - { kind: docs, page: /api/bundle-setup, anchor: prerequisites, sectionHash: 'sha256:7e5adfa97c1010c3', title: 'Bundle Setup › Prerequisites' }
     author: llm-draft
 
