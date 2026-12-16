@@ -156,7 +156,7 @@
     },
     "api.cache.layout-manifest-purge": {
       "status": "live",
-      "version": 2,
+      "version": 3,
       "versions": {
         "1": {
           "fingerprint": "sha256:60efd647407696a7",
@@ -165,6 +165,10 @@
         "2": {
           "fingerprint": "sha256:66c7a8251e90b2f7",
           "docsCommit": "df523ac04c98b7901aa248004a9bbb7c3aa47af1"
+        },
+        "3": {
+          "fingerprint": "sha256:66c7a8251e90b2f7",
+          "docsCommit": "e559df558f86abbae832ed71208b2ad9cbc68a04"
         }
       }
     },
