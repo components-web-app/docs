@@ -200,7 +200,7 @@
     },
     "api.cache.personalised-classes": {
       "status": "retired",
-      "version": 3,
+      "version": 4,
       "versions": {
         "1": {
           "fingerprint": "sha256:d9ad5e2b991cf4a2",
@@ -213,6 +213,10 @@
         "3": {
           "fingerprint": "sha256:1e11edaec4c9b17b",
           "docsCommit": "a5d0e4477162913a68401f8ac8ab3b5ccf1ac1d2+dirty"
+        },
+        "4": {
+          "fingerprint": "sha256:baab9c94b97b48eb",
+          "docsCommit": "ca667b94507f7e67f314fdb0c385537d52b7ad8a"
         }
       }
     },
@@ -496,17 +500,21 @@
     },
     "api.console.maintenance-already-on": {
       "status": "live",
-      "version": 1,
+      "version": 2,
       "versions": {
         "1": {
           "fingerprint": "sha256:844d7cf45e96d00c",
           "docsCommit": "a922e093061fa1ec590408d5e373f4c2f525e6dc"
+        },
+        "2": {
+          "fingerprint": "sha256:2c5a36fbcb4a4cf8",
+          "docsCommit": "ca667b94507f7e67f314fdb0c385537d52b7ad8a"
         }
       }
     },
     "api.console.maintenance-exit-codes": {
       "status": "live",
-      "version": 2,
+      "version": 3,
       "versions": {
         "1": {
           "fingerprint": "sha256:3d726e86642b500b",
@@ -515,6 +523,10 @@
         "2": {
           "fingerprint": "sha256:7d96f4a11cfb2043",
           "docsCommit": "df523ac04c98b7901aa248004a9bbb7c3aa47af1"
+        },
+        "3": {
+          "fingerprint": "sha256:dc42e821e810dbcd",
+          "docsCommit": "ca667b94507f7e67f314fdb0c385537d52b7ad8a"
         }
       }
     },
@@ -1492,21 +1504,29 @@
     },
     "api.publishable.what-it-adds": {
       "status": "live",
-      "version": 1,
+      "version": 2,
       "versions": {
         "1": {
           "fingerprint": "sha256:c285206a29053945",
           "docsCommit": "52428f4f633480572077f2ac32607e2c801e37aa+dirty"
+        },
+        "2": {
+          "fingerprint": "sha256:2c8e642e9fda673e",
+          "docsCommit": "ca667b94507f7e67f314fdb0c385537d52b7ad8a"
         }
       }
     },
     "api.real-time.async-routing": {
       "status": "retired",
-      "version": 1,
+      "version": 2,
       "versions": {
         "1": {
           "fingerprint": "sha256:8aeede466f5a25d0",
           "docsCommit": "df523ac04c98b7901aa248004a9bbb7c3aa47af1"
+        },
+        "2": {
+          "fingerprint": "sha256:bcbb40f12c8a01ba",
+          "docsCommit": "ca667b94507f7e67f314fdb0c385537d52b7ad8a"
         }
       }
     },
@@ -1628,7 +1648,7 @@
     },
     "api.real-time.secure-subscriptions": {
       "status": "live",
-      "version": 3,
+      "version": 4,
       "versions": {
         "1": {
           "fingerprint": "sha256:d51cef3e61ddbef4",
@@ -1641,6 +1661,10 @@
         "3": {
           "fingerprint": "sha256:7492fb8c6768bc88",
           "docsCommit": "df523ac04c98b7901aa248004a9bbb7c3aa47af1"
+        },
+        "4": {
+          "fingerprint": "sha256:7a95d4a4e2a845a7",
+          "docsCommit": "ca667b94507f7e67f314fdb0c385537d52b7ad8a"
         }
       }
     },
@@ -1912,11 +1936,15 @@
     },
     "api.routes.required-start": {
       "status": "live",
-      "version": 1,
+      "version": 2,
       "versions": {
         "1": {
           "fingerprint": "sha256:e280a352ab258ff1",
           "docsCommit": "585e3007317c81be3473a5204641ee9463772fb7"
+        },
+        "2": {
+          "fingerprint": "sha256:91c95ff32ea9730f",
+          "docsCommit": "ca667b94507f7e67f314fdb0c385537d52b7ad8a"
         }
       }
     },
@@ -2120,11 +2148,15 @@
     },
     "api.symfony.compile-time-options": {
       "status": "live",
-      "version": 1,
+      "version": 2,
       "versions": {
         "1": {
           "fingerprint": "sha256:2b125ac3589668ce",
           "docsCommit": "df523ac04c98b7901aa248004a9bbb7c3aa47af1"
+        },
+        "2": {
+          "fingerprint": "sha256:3960f8a01e42ef0b",
+          "docsCommit": "ca667b94507f7e67f314fdb0c385537d52b7ad8a"
         }
       }
     },
@@ -2296,11 +2328,15 @@
     },
     "api.uploads.image-max-pixels-config": {
       "status": "live",
-      "version": 1,
+      "version": 2,
       "versions": {
         "1": {
           "fingerprint": "sha256:1c3dc20bf86b6080",
           "docsCommit": "b49338190931bcda931feed91ba6bca5e8f67440"
+        },
+        "2": {
+          "fingerprint": "sha256:5eeb56d2c8e69c87",
+          "docsCommit": "ca667b94507f7e67f314fdb0c385537d52b7ad8a"
         }
       }
     },
@@ -3614,7 +3650,7 @@
     },
     "core.stack.api-resource-attribute": {
       "status": "live",
-      "version": 2,
+      "version": 3,
       "versions": {
         "1": {
           "fingerprint": "sha256:ca156ab7e956c92e",
@@ -3623,6 +3659,10 @@
         "2": {
           "fingerprint": "sha256:5601b83780262ff8",
           "docsCommit": "df523ac04c98b7901aa248004a9bbb7c3aa47af1"
+        },
+        "3": {
+          "fingerprint": "sha256:2ba1f33365c03698",
+          "docsCommit": "ca667b94507f7e67f314fdb0c385537d52b7ad8a"
         }
       }
     },
@@ -3648,11 +3688,15 @@
     },
     "core.stack.doctrine-entity-attribute": {
       "status": "live",
-      "version": 1,
+      "version": 2,
       "versions": {
         "1": {
           "fingerprint": "sha256:76e926f2b364c877",
           "docsCommit": "5a77f55ee091789ec3f314638209e92ca359558c"
+        },
+        "2": {
+          "fingerprint": "sha256:32bf5e11b5ee1368",
+          "docsCommit": "ca667b94507f7e67f314fdb0c385537d52b7ad8a"
         }
       }
     },
@@ -5598,7 +5642,7 @@
     },
     "gen.mistake.layout-builder-prefix.1": {
       "status": "live",
-      "version": 2,
+      "version": 3,
       "versions": {
         "1": {
           "fingerprint": "sha256:9aa186cc6e4e8740",
@@ -5607,6 +5651,10 @@
         "2": {
           "fingerprint": "sha256:7b178b2b72b66b34",
           "docsCommit": "2f5de9f8a3c7b39593bef4e8eaea18a2517b42a2"
+        },
+        "3": {
+          "fingerprint": "sha256:4eab13065927d1aa",
+          "docsCommit": "ca667b94507f7e67f314fdb0c385537d52b7ad8a"
         }
       }
     },
@@ -5772,31 +5820,43 @@
     },
     "gen.mistake.publish-group-name.1": {
       "status": "live",
-      "version": 1,
+      "version": 2,
       "versions": {
         "1": {
           "fingerprint": "sha256:9ef4a12246c810d8",
           "docsCommit": "52428f4f633480572077f2ac32607e2c801e37aa+dirty"
+        },
+        "2": {
+          "fingerprint": "sha256:e1d72da08067c743",
+          "docsCommit": "ca667b94507f7e67f314fdb0c385537d52b7ad8a"
         }
       }
     },
     "gen.mistake.publish-group-name.2": {
       "status": "live",
-      "version": 1,
+      "version": 2,
       "versions": {
         "1": {
           "fingerprint": "sha256:7fec018d2dde6060",
           "docsCommit": "52428f4f633480572077f2ac32607e2c801e37aa+dirty"
+        },
+        "2": {
+          "fingerprint": "sha256:75c60b62d8aba800",
+          "docsCommit": "ca667b94507f7e67f314fdb0c385537d52b7ad8a"
         }
       }
     },
     "gen.mistake.publish-group-name.3": {
       "status": "live",
-      "version": 1,
+      "version": 2,
       "versions": {
         "1": {
           "fingerprint": "sha256:e9acc1b920db60ca",
           "docsCommit": "52428f4f633480572077f2ac32607e2c801e37aa+dirty"
+        },
+        "2": {
+          "fingerprint": "sha256:beb078216f582b8d",
+          "docsCommit": "ca667b94507f7e67f314fdb0c385537d52b7ad8a"
         }
       }
     },
@@ -6294,11 +6354,15 @@
     },
     "gen.mistake.user-factory-overwrite.1": {
       "status": "live",
-      "version": 2,
+      "version": 3,
       "versions": {
         "2": {
           "fingerprint": "sha256:0a3c8e28c6916a3c",
           "docsCommit": "52428f4f633480572077f2ac32607e2c801e37aa+dirty"
+        },
+        "3": {
+          "fingerprint": "sha256:1036ec6f73d036ef",
+          "docsCommit": "ca667b94507f7e67f314fdb0c385537d52b7ad8a"
         }
       }
     },
@@ -6696,7 +6760,7 @@
     },
     "gen.target.mercure-flag.2": {
       "status": "live",
-      "version": 3,
+      "version": 4,
       "versions": {
         "2": {
           "fingerprint": "sha256:16b85f1f5b53bbda",
@@ -6705,6 +6769,10 @@
         "3": {
           "fingerprint": "sha256:70e218f0ce792e26",
           "docsCommit": "a1056e349c0674125d27aa7e59429f1d171722cf+dirty"
+        },
+        "4": {
+          "fingerprint": "sha256:be3e58044870d0fe",
+          "docsCommit": "ca667b94507f7e67f314fdb0c385537d52b7ad8a"
         }
       }
     },
@@ -6738,7 +6806,7 @@
     },
     "gen.target.mercure-flag.5": {
       "status": "live",
-      "version": 3,
+      "version": 4,
       "versions": {
         "2": {
           "fingerprint": "sha256:3bf982a4fde935db",
@@ -6747,6 +6815,10 @@
         "3": {
           "fingerprint": "sha256:8bb5a26d4cd19a31",
           "docsCommit": "a1056e349c0674125d27aa7e59429f1d171722cf+dirty"
+        },
+        "4": {
+          "fingerprint": "sha256:24d3b785bea1ea6d",
+          "docsCommit": "ca667b94507f7e67f314fdb0c385537d52b7ad8a"
         }
       }
     },
@@ -6868,31 +6940,43 @@
     },
     "gen.target.publish-validation-group.1": {
       "status": "live",
-      "version": 2,
+      "version": 3,
       "versions": {
         "2": {
           "fingerprint": "sha256:85c5b9aeaf922fca",
           "docsCommit": "52428f4f633480572077f2ac32607e2c801e37aa+dirty"
+        },
+        "3": {
+          "fingerprint": "sha256:cef40d7cc127714c",
+          "docsCommit": "ca667b94507f7e67f314fdb0c385537d52b7ad8a"
         }
       }
     },
     "gen.target.publish-validation-group.2": {
       "status": "live",
-      "version": 2,
+      "version": 3,
       "versions": {
         "2": {
           "fingerprint": "sha256:2392090660513f1b",
           "docsCommit": "52428f4f633480572077f2ac32607e2c801e37aa+dirty"
+        },
+        "3": {
+          "fingerprint": "sha256:f35eb16a74d0cda7",
+          "docsCommit": "ca667b94507f7e67f314fdb0c385537d52b7ad8a"
         }
       }
     },
     "gen.target.publish-validation-group.3": {
       "status": "live",
-      "version": 2,
+      "version": 3,
       "versions": {
         "2": {
           "fingerprint": "sha256:597e97c0733fc87b",
           "docsCommit": "52428f4f633480572077f2ac32607e2c801e37aa+dirty"
+        },
+        "3": {
+          "fingerprint": "sha256:beedb030d12a0013",
+          "docsCommit": "ca667b94507f7e67f314fdb0c385537d52b7ad8a"
         }
       }
     },
@@ -7452,7 +7536,7 @@
     },
     "nuxt.admin.draft-dot": {
       "status": "live",
-      "version": 2,
+      "version": 3,
       "versions": {
         "1": {
           "fingerprint": "sha256:37ff7ead359bad4f",
@@ -7461,6 +7545,10 @@
         "2": {
           "fingerprint": "sha256:d737f2c5802c086d",
           "docsCommit": "df523ac04c98b7901aa248004a9bbb7c3aa47af1"
+        },
+        "3": {
+          "fingerprint": "sha256:d737f2c5802c086d",
+          "docsCommit": "ca667b94507f7e67f314fdb0c385537d52b7ad8a"
         }
       }
     },
@@ -9182,11 +9270,15 @@
     },
     "nuxt.real-time.scheduled-component": {
       "status": "live",
-      "version": 1,
+      "version": 2,
       "versions": {
         "1": {
           "fingerprint": "sha256:2db64d0c0ba39846",
           "docsCommit": "05b8fc2ca14701fb4ad6cfac54b44420eaf729fa"
+        },
+        "2": {
+          "fingerprint": "sha256:15491850edefcf1e",
+          "docsCommit": "ca667b94507f7e67f314fdb0c385537d52b7ad8a"
         }
       }
     },
