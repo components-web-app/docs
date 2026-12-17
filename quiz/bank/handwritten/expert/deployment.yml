@@ -32,8 +32,8 @@ questions:
       optionNotes:
         b: That's the fallback when the edge-only purge fails, and it warms `/_api` again afterwards.
     sources:
-      - { kind: code, repo: components-web-app, path: bin/devops/k8s.sh, lines: [1862, 1879], commit: 3c189634fe13d395b729d8496e7124fb7f89e0a0, linesHash: 'sha256:57262d81213ff43c' }
-      - { kind: docs, page: /deployment/ci-cd, anchor: why-every-deploy-clears-the-page-cache, sectionHash: 'sha256:efa29d03b6a2e05d', title: 'CI/CD › Why every deploy clears the page cache' }
+      - { kind: code, repo: components-web-app, path: bin/devops/k8s.sh, lines: [1862, 1879], commit: 5a515e7e9736c53838475b8888a54c5eb92d8787, linesHash: 'sha256:7205bae5e08da75f' }
+      - { kind: docs, page: /deployment/ci-cd, anchor: why-every-deploy-clears-the-page-cache, sectionHash: 'sha256:7703542aa349732d', title: 'CI/CD › Why every deploy clears the page cache' }
     author: llm-draft
 
   - id: deploy.internals.fixtures-purge-production

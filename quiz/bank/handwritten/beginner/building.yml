@@ -24,7 +24,7 @@ questions:
         The Vue file defines how a layout looks, but it doesn't create the layout in the API. Pages are
         assigned to a saved layout, and the layout's component groups need it as their owner.
     sources:
-      - { kind: docs, page: /guides/your-first-layout, anchor: create-the-layout-in-the-api, sectionHash: 'sha256:ffe77a857bd6a51c', title: 'Your First Layout › Create the Layout in the API' }
+      - { kind: docs, page: /guides/your-first-layout, anchor: create-the-layout-in-the-api, sectionHash: 'sha256:09051b592dc2ede0', title: 'Your First Layout › Create the Layout in the API' }
     author: llm-draft
 
   - id: core.guides.layout-then-page-template
@@ -361,7 +361,7 @@ questions:
         Fixtures give you a consistent, repeatable starting state, which helps when you switch feature branches
         or set up a new environment.
     sources:
-      - { kind: docs, page: /guides/your-first-layout, anchor: via-fixtures, sectionHash: 'sha256:addc381965f5dafb', title: 'Your First Layout › Via fixtures' }
+      - { kind: docs, page: /guides/your-first-layout, anchor: via-fixtures, sectionHash: 'sha256:b6fe8cbcaeee156b', title: 'Your First Layout › Via fixtures' }
     author: llm-draft
 
   - id: nuxt.cli.where-to-run
@@ -408,7 +408,7 @@ questions:
         which you run yourself; in the template, through the `php` container.
     sources:
       - { kind: docs, page: /nuxt-module/building-your-ui/cwa-cli, anchor: next-steps-printed-after-generation, sectionHash: 'sha256:61fc411d6dd7c7b4', title: 'CLI Generator › Next Steps Printed After Generation' }
-      - { kind: docs, page: /guides/your-first-component, anchor: the-api-entity, sectionHash: 'sha256:6d8a35181d50b68a', title: 'Your First Component › The API entity' }
+      - { kind: docs, page: /guides/your-first-component, anchor: the-api-entity, sectionHash: 'sha256:cf0a4a247c17896f', title: 'Your First Component › The API entity' }
     author: llm-draft
 
   - id: nuxt.component.admin-tab-file
@@ -717,7 +717,7 @@ questions:
         The Vue file already exists: articles are displayed with `TwoColumnPageTemplate.vue`. The new file is
         the PHP class (a Doctrine entity), `NewsArticleData`, that holds each article's data.
     sources:
-      - { kind: docs, page: /guides/your-first-dynamic-page, anchor: the-file, sectionHash: 'sha256:fd4134050fe8c59f', title: 'Your First Dynamic Page › The File' }
+      - { kind: docs, page: /guides/your-first-dynamic-page, anchor: the-file, sectionHash: 'sha256:8682444849933701', title: 'Your First Dynamic Page › The File' }
     author: llm-draft
 
   - id: core.dynamic.component-field-type
@@ -742,7 +742,7 @@ questions:
         The property holds the component each article shows, so its type must be a component class. In the
         guide it's a `ManyToOne` to `Quote`.
     sources:
-      - { kind: docs, page: /guides/your-first-dynamic-page, anchor: the-file, sectionHash: 'sha256:fd4134050fe8c59f', title: 'Your First Dynamic Page › The File' }
+      - { kind: docs, page: /guides/your-first-dynamic-page, anchor: the-file, sectionHash: 'sha256:8682444849933701', title: 'Your First Dynamic Page › The File' }
     author: llm-draft
 
   - id: core.dynamic.quote-per-article

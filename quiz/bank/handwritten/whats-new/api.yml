@@ -32,7 +32,7 @@ questions:
         a: '`liveAt()` is the route''s go-live date. A page on a live route still hides its unpublished components.'
         d: '`draft()` links a pending draft to a component that is already published.'
     sources:
-      - { kind: docs, page: /api/data-fixtures/writing-a-scaffold, anchor: publishing-and-drafts, sectionHash: 'sha256:dc72bece4cfd1a62', title: 'Writing a Scaffold › Publishing and Drafts' }
+      - { kind: docs, page: /api/data-fixtures/writing-a-scaffold, anchor: publishing-and-drafts, sectionHash: 'sha256:647718ea0369d89a', title: 'Writing a Scaffold › Publishing and Drafts' }
     author: llm-draft
 
   - id: api.fixtures.component-draft
@@ -65,7 +65,7 @@ questions:
         a: The docs say not to. The draft belongs to the published component, not to a group.
         c: A pending draft needs no publish date. A future date would schedule it to replace the live version.
     sources:
-      - { kind: docs, page: /api/data-fixtures/writing-a-scaffold, anchor: publishing-and-drafts, sectionHash: 'sha256:dc72bece4cfd1a62', title: 'Writing a Scaffold › Publishing and Drafts' }
+      - { kind: docs, page: /api/data-fixtures/writing-a-scaffold, anchor: publishing-and-drafts, sectionHash: 'sha256:647718ea0369d89a', title: 'Writing a Scaffold › Publishing and Drafts' }
     author: llm-draft
 
   - id: api.fixtures.link-route-group-owner
@@ -131,11 +131,11 @@ questions:
         d: 'A data URI that fails the field''s checks is a `422` with a violation on the field, the same as a multipart upload.'
     sources:
       - { kind: docs, page: /api/components/annotations/uploadable, anchor: uploading-a-file, sectionHash: 'sha256:84634783ef4231d0', title: 'Uploadable › Uploading a File' }
-      - { kind: docs, page: /api/components/annotations/uploadable, anchor: capping-uploads-to-fit-the-budget, sectionHash: 'sha256:f54505b1d8ed2e4e', title: 'Uploadable › Capping Uploads to Fit the Budget' }
+      - { kind: docs, page: /api/components/annotations/uploadable, anchor: capping-uploads-to-fit-the-budget, sectionHash: 'sha256:11574a6ae024f712', title: 'Uploadable › Capping Uploads to Fit the Budget' }
     author: llm-draft
 
   - id: api.uploads.image-max-pixels-config
-    version: 1
+    version: 2
     status: live
     level: advanced
     area: api
@@ -152,8 +152,8 @@ questions:
     code:
       lang: yaml
       text: |-
-        # config/packages/silverback_api_components.yaml
-        silverback_api_components:
+        # config/packages/cwa_api.yaml
+        cwa_api:
             imagine:
                 image_max_pixels: 20000000
     answer:
@@ -164,7 +164,7 @@ questions:
         the limit has to fit. The 30,000,000 default fits that budget with vips, so on GD or Imagick the docs set
         it to 20,000,000.
     sources:
-      - { kind: docs, page: /api/components/annotations/uploadable, anchor: capping-uploads-to-fit-the-budget, sectionHash: 'sha256:f54505b1d8ed2e4e', title: 'Uploadable › Capping Uploads to Fit the Budget', block: 1, blockHash: 'sha256:9e4c03469999e83f' }
+      - { kind: docs, page: /api/components/annotations/uploadable, anchor: capping-uploads-to-fit-the-budget, sectionHash: 'sha256:11574a6ae024f712', title: 'Uploadable › Capping Uploads to Fit the Budget', block: 1, blockHash: 'sha256:0363bec47b72547b' }
     author: llm-draft
 
   - id: api.orphans.invalid-files-groups

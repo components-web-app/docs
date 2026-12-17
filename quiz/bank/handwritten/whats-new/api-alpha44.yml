@@ -4,7 +4,7 @@
 
 questions:
   - id: api.routes.required-start
-    version: 1
+    version: 2
     status: live
     level: intermediate
     area: api
@@ -12,7 +12,7 @@ questions:
     type: multiple-choice
     difficulty: 3
     prompt: >-
-      `UpdateData` has `#[Silverback\RoutePrefix('/updates')]`. An update record's parent is the announcement
+      `UpdateData` has `#[Cwa\RoutePrefix('/updates')]`. An update record's parent is the announcement
       at `/announcements/summer-fair`. Which path can its new route have?
     why: >-
       The API refuses a route outside its required start, so a path that ignores the parent or the prefix

@@ -124,7 +124,7 @@ questions:
       optionNotes:
         a: The load already purges the whole cache once when it ends. The variants still don't exist.
     sources:
-      - { kind: docs, page: /api/data-fixtures/getting-started, anchor: what-a-load-leaves-until-later, sectionHash: 'sha256:33e3ef5181f12118', title: 'Getting Started with Fixtures › What a Load Leaves Until Later' }
+      - { kind: docs, page: /api/data-fixtures/getting-started, anchor: what-a-load-leaves-until-later, sectionHash: 'sha256:6e0498ff69d645d0', title: 'Getting Started with Fixtures › What a Load Leaves Until Later' }
     author: llm-draft
 
   - id: api.fixtures.asset-store-load
@@ -154,7 +154,7 @@ questions:
         `--assets-store` and `--assets-dir` change only where the command writes. The load always reads the
         configured store, which without config is `assets/` beside the class, so it can't find the files.
     sources:
-      - { kind: docs, page: /api/data-fixtures/generating-fixtures, anchor: keeping-files-in-an-asset-store, sectionHash: 'sha256:859535af4cb726ce', title: 'Generating Fixtures › Keeping Files in an Asset Store' }
+      - { kind: docs, page: /api/data-fixtures/generating-fixtures, anchor: keeping-files-in-an-asset-store, sectionHash: 'sha256:5896b4e4ee2c8dc2', title: 'Generating Fixtures › Keeping Files in an Asset Store' }
     author: llm-draft
 
   - id: api.fixtures.page-own-redirect
@@ -216,5 +216,5 @@ questions:
         `delete-stored-files` deletes files only. The components that hold the deleted paths, and their file info,
         stay as they are, so each one is listed as a missing file.
     sources:
-      - { kind: docs, page: /api/console-commands, anchor: delete-stored-files, sectionHash: 'sha256:b0ad49b257e8b2d7', title: 'Console Commands › delete-stored-files' }
+      - { kind: docs, page: /api/console-commands, anchor: delete-stored-files, sectionHash: 'sha256:5dbe86dbd9679fc6', title: 'Console Commands › delete-stored-files' }
     author: llm-draft

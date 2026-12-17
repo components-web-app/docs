@@ -1,6 +1,6 @@
 …
 
-#[Silverback\Publishable]
+#[Cwa\Publishable]
 #[ApiResource(mercure: true)]
 #[ORM\Entity]
 class Sign extends AbstractComponent

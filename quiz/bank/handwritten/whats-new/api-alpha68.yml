@@ -68,5 +68,5 @@ questions:
         a: The field sets no `mimeTypes`, so the profile's list applies and a text file is refused.
         c: The field's own `maxSize` wins over the profile's `max_size`.
     sources:
-      - { kind: docs, page: /api/components/annotations/uploadable, anchor: upload-profiles, sectionHash: 'sha256:e03656fc54cd2cb3', title: 'Uploadable › Upload Profiles' }
+      - { kind: docs, page: /api/components/annotations/uploadable, anchor: upload-profiles, sectionHash: 'sha256:735f29c18da49ac1', title: 'Uploadable › Upload Profiles' }
     author: llm-draft

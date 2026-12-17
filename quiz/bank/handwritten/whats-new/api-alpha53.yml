@@ -330,7 +330,7 @@ questions:
       optionNotes:
         a: That's what the defaults give once `purge-audit-log` runs every day.
     sources:
-      - { kind: docs, page: /api/users/security-audit-log, anchor: keeping-and-purging-entries, sectionHash: 'sha256:f0e39644707eaf24', title: 'Security Audit Log › Keeping and Purging Entries' }
+      - { kind: docs, page: /api/users/security-audit-log, anchor: keeping-and-purging-entries, sectionHash: 'sha256:ade34a8509898d72', title: 'Security Audit Log › Keeping and Purging Entries' }
     author: llm-draft
 
   - id: api.passwords.sign-in-throttle
@@ -360,7 +360,7 @@ questions:
         One user can have 5 wrong passwords from one network in 15 minutes. Past that, a sign-in is a
         `private, no-store` `429` with `Retry-After`, until the window allows another.
     sources:
-      - { kind: docs, page: /api/users/passwords-and-sign-in-limits, anchor: limits-on-wrong-passwords, sectionHash: 'sha256:1d0e2c22a3c9ac51', title: 'Passwords and Sign-In Limits › Limits on Wrong Passwords' }
+      - { kind: docs, page: /api/users/passwords-and-sign-in-limits, anchor: limits-on-wrong-passwords, sectionHash: 'sha256:53f54134945a78c1', title: 'Passwords and Sign-In Limits › Limits on Wrong Passwords' }
     author: llm-draft
 
   - id: api.passwords.breach-check
@@ -422,8 +422,8 @@ questions:
       optionNotes:
         c: '`session_revoked` is for a session ended any other way, such as signing out everywhere.'
     sources:
-      - { kind: docs, page: /api/users/sessions, anchor: what-counts-as-activity, sectionHash: 'sha256:1bcd9c09e1faec27', title: 'Sessions › What counts as activity' }
-      - { kind: docs, page: /api/users/sessions, anchor: the-idle-timeout, sectionHash: 'sha256:0fae564ab0746373', title: 'Sessions › The Idle Timeout' }
+      - { kind: docs, page: /api/users/sessions, anchor: what-counts-as-activity, sectionHash: 'sha256:c7f6ca511587d832', title: 'Sessions › What counts as activity' }
+      - { kind: docs, page: /api/users/sessions, anchor: the-idle-timeout, sectionHash: 'sha256:69cb00e7299b00d0', title: 'Sessions › The Idle Timeout' }
     author: llm-draft
 
   - id: api.privacy.export-another-user
@@ -485,5 +485,5 @@ questions:
         pseudonym on every entry.
     sources:
       - { kind: docs, page: /api/users/deleting-and-forgetting-users, anchor: what-deleting-a-user-does, sectionHash: 'sha256:7dd56d79a7017384', title: 'Deleting and Forgetting Users › What Deleting a User Does' }
-      - { kind: docs, page: /api/users/deleting-and-forgetting-users, anchor: the-pseudonym, sectionHash: 'sha256:bada60ae09176bbb', title: 'Deleting and Forgetting Users › The Pseudonym' }
+      - { kind: docs, page: /api/users/deleting-and-forgetting-users, anchor: the-pseudonym, sectionHash: 'sha256:1f4ef32fa665fc79', title: 'Deleting and Forgetting Users › The Pseudonym' }
     author: llm-draft

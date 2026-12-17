@@ -180,7 +180,7 @@ questions:
     author: llm-draft
 
   - id: nuxt.real-time.scheduled-component
-    version: 1
+    version: 2
     status: live
     level: intermediate
     area: nuxt-module
@@ -191,10 +191,10 @@ questions:
       A component in a page's component position is scheduled to go live at 09:00. A visitor has the page open
       from 08:55 and stays on it. When do they see the component?
     why: >-
-      Editors who schedule content shouldn't expect it to pop in on open pages; only a publish now sends a live
-      update.
+      Editors who schedule content should know an open page picks it up at that time, but visitors still choose
+      when to show it.
     since:
-      - { repo: cwa-nuxt-module, version: '2.0.0-alpha.21' }
+      - { repo: cwa-nuxt-module, version: '2.0.0-alpha.58' }
       - { repo: api-components-bundle, version: '2.0.0-alpha.27' }
     options:
       - { id: a, text: 'At 09:00, behind the **Update** notice' }
@@ -202,12 +202,14 @@ questions:
       - { id: c, text: 'On their next page load' }
       - { id: d, text: 'Only after an admin purges the page' }
     answer:
-      correct: c
+      correct: a
       explanation: >-
-        A scheduled component sends no update when it goes live, so an open page doesn't change. The next page
-        load shows it, and a cached page expires at that time.
+        The position's response carries the go-live time in its `Expires` header. Within a few seconds of 09:00
+        the module fetches the position again and stages the component, like any other update, so the visitor
+        sees it when they click **Update**.
       optionNotes:
-        a: That's what happens when an editor publishes the component now.
+        b: Editors see a change in place. Visitors get the **Update** notice, so the page doesn't move under them.
+        c: A page load shows it too, but an open page doesn't have to wait for one.
     sources:
-      - { kind: docs, page: /nuxt-module/component-helpers/real-time-updates, anchor: unpublished-components, sectionHash: 'sha256:35d1cd4439879d6a', title: 'Real-Time Updates in Components › Unpublished Components' }
+      - { kind: docs, page: /nuxt-module/component-helpers/real-time-updates, anchor: unpublished-components, sectionHash: 'sha256:3cc8a16729e58b90', title: 'Real-Time Updates in Components › Unpublished Components' }
     author: llm-draft

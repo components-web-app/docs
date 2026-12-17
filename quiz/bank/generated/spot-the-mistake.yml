@@ -600,7 +600,7 @@ questions:
       name: spot-the-mistake
       ref: subpath-import
   - id: gen.mistake.layout-builder-prefix.1
-    version: 2
+    version: 3
     status: live
     level: intermediate
     area: api
@@ -621,8 +621,8 @@ questions:
 
         namespace App\DataFixtures;
 
-        use Silverback\ApiComponentsBundle\Fixture\AbstractCwaScaffold;
-        use Silverback\ApiComponentsBundle\Fixture\CwaFixtureBuilder;
+        use Cwa\ApiBundle\Fixture\AbstractCwaScaffold;
+        use Cwa\ApiBundle\Fixture\CwaFixtureBuilder;
 
         class LandingScaffold extends AbstractCwaScaffold
         {
@@ -645,10 +645,10 @@ questions:
       - kind: docs
         page: /guides/your-first-layout
         anchor: via-fixtures
-        sectionHash: sha256:addc381965f5dafb
+        sectionHash: sha256:b6fe8cbcaeee156b
         title: Your First Layout › Via fixtures
         block: 0
-        blockHash: sha256:47d97dec89a10cd7
+        blockHash: sha256:d6adb4f4af242908
     generator:
       name: spot-the-mistake
       ref: layout-builder-prefix
@@ -833,7 +833,7 @@ questions:
       name: spot-the-mistake
       ref: page-title-property
   - id: gen.mistake.user-factory-overwrite.1
-    version: 2
+    version: 3
     status: live
     level: advanced
     area: api
@@ -848,7 +848,7 @@ questions:
     code:
       lang: php
       text: |-
-        use Silverback\ApiComponentsBundle\Factory\User\UserFactory;
+        use Cwa\ApiBundle\Factory\User\UserFactory;
 
         class UsersFixture extends AbstractCwaScaffold
         {
@@ -878,10 +878,10 @@ questions:
       - kind: docs
         page: /api/data-fixtures/getting-started
         anchor: seeding-users
-        sectionHash: sha256:fbc7033a8924a7cc
+        sectionHash: sha256:290380e4f631346b
         title: Getting Started with Fixtures › Seeding Users
         block: 0
-        blockHash: sha256:c397d856800f4dcc
+        blockHash: sha256:575d6ed46f54966b
     generator:
       name: spot-the-mistake
       ref: user-factory-overwrite
@@ -1170,7 +1170,7 @@ questions:
       name: spot-the-mistake
       ref: component-without-props
   - id: gen.mistake.publish-group-name.1
-    version: 1
+    version: 2
     status: live
     level: intermediate
     area: api
@@ -1183,7 +1183,7 @@ questions:
     code:
       lang: php
       text: |-
-        #[Silverback\Publishable]
+        #[Cwa\Publishable]
         #[ApiResource(mercure: true)]
         #[ORM\Entity]
         class Title extends AbstractComponent
@@ -1209,15 +1209,15 @@ questions:
       - kind: docs
         page: /core-concepts/draft-and-publish
         anchor: the-php-side
-        sectionHash: sha256:211687be683a3bec
+        sectionHash: sha256:b0a32a1504143286
         title: Draft & Publish Workflow › The PHP Side
         block: 0
-        blockHash: sha256:742d418cba68d146
+        blockHash: sha256:263ad5e315013089
     generator:
       name: spot-the-mistake
       ref: publish-group-name
   - id: gen.mistake.publish-group-name.2
-    version: 1
+    version: 2
     status: live
     level: intermediate
     area: api
@@ -1236,12 +1236,12 @@ questions:
 
         use ApiPlatform\Metadata\ApiResource;
         use Doctrine\ORM\Mapping as ORM;
-        use Silverback\ApiComponentsBundle\Annotation as Silverback;
-        use Silverback\ApiComponentsBundle\Entity\Core\AbstractComponent;
-        use Silverback\ApiComponentsBundle\Entity\Utility\PublishableTrait;
+        use Cwa\ApiBundle\Annotation as Cwa;
+        use Cwa\ApiBundle\Entity\Core\AbstractComponent;
+        use Cwa\ApiBundle\Entity\Utility\PublishableTrait;
         use Symfony\Component\Validator\Constraints as Assert;
 
-        #[Silverback\Publishable]
+        #[Cwa\Publishable]
         #[ApiResource(mercure: true)]
         #[ORM\Entity]
         class Quote extends AbstractComponent
@@ -1271,15 +1271,15 @@ questions:
       - kind: docs
         page: /guides/your-first-component
         anchor: the-api-entity
-        sectionHash: sha256:6d8a35181d50b68a
+        sectionHash: sha256:cf0a4a247c17896f
         title: Your First Component › The API entity
         block: 1
-        blockHash: sha256:e1ea68436e541e9c
+        blockHash: sha256:5ac443192b3c607f
     generator:
       name: spot-the-mistake
       ref: publish-group-name
   - id: gen.mistake.publish-group-name.3
-    version: 1
+    version: 2
     status: live
     level: intermediate
     area: api
@@ -1296,14 +1296,14 @@ questions:
 
         use ApiPlatform\Metadata\ApiResource;
         use Doctrine\ORM\Mapping as ORM;
-        use Silverback\ApiComponentsBundle\Annotation as Silverback;
-        use Silverback\ApiComponentsBundle\Entity\Core\AbstractComponent;
-        use Silverback\ApiComponentsBundle\Entity\Utility\PublishableTrait;
-        use Silverback\ApiComponentsBundle\Entity\Utility\TimestampedTrait;
+        use Cwa\ApiBundle\Annotation as Cwa;
+        use Cwa\ApiBundle\Entity\Core\AbstractComponent;
+        use Cwa\ApiBundle\Entity\Utility\PublishableTrait;
+        use Cwa\ApiBundle\Entity\Utility\TimestampedTrait;
         use Symfony\Component\Validator\Constraints as Assert;
 
-        #[Silverback\Publishable]
-        #[Silverback\Timestamped]
+        #[Cwa\Publishable]
+        #[Cwa\Timestamped]
         #[ORM\Entity]
         #[ApiResource(mercure: true)]
         class Title extends AbstractComponent
@@ -1330,10 +1330,10 @@ questions:
       - kind: docs
         page: /api/components/creating-components
         anchor: a-complete-example
-        sectionHash: sha256:a7d66fe3ad78d78e
+        sectionHash: sha256:fe9df85f07d51d96
         title: Creating Components › A Complete Example
         block: 0
-        blockHash: sha256:dac33d6b7f3af303
+        blockHash: sha256:030dc71256bb5979
     generator:
       name: spot-the-mistake
       ref: publish-group-name

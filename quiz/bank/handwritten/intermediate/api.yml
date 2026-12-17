@@ -184,7 +184,7 @@ questions:
         Creating page data doesn't create a route by itself. Create one with `POST /_/routes`, or embed a new
         route in the article's `POST`.
     sources:
-      - { kind: docs, page: /api/routes, anchor: creating-a-route, sectionHash: 'sha256:13f61e20241191f0', title: 'Routes › Creating a Route' }
+      - { kind: docs, page: /api/routes, anchor: creating-a-route, sectionHash: 'sha256:cbd8245a258290bd', title: 'Routes › Creating a Route' }
     author: llm-draft
 
   - id: api.fixtures.after-routes
@@ -310,8 +310,8 @@ questions:
         d: '`allowSvg` is `true` by default. Set it to `false` to refuse SVGs.'
     since: [{ repo: api-components-bundle, version: '2.0.0-alpha.23' }]
     sources:
-      - { kind: docs, page: /api/components/annotations/uploadable, anchor: capping-uploads-to-fit-the-budget, sectionHash: 'sha256:f54505b1d8ed2e4e', title: 'Uploadable › Capping Uploads to Fit the Budget' }
-      - { kind: docs, page: /api/components/annotations/uploadable, anchor: liipimaginebundle-integration, sectionHash: 'sha256:d09490da60733107', title: 'Uploadable › LiipImagineBundle Integration' }
+      - { kind: docs, page: /api/components/annotations/uploadable, anchor: capping-uploads-to-fit-the-budget, sectionHash: 'sha256:11574a6ae024f712', title: 'Uploadable › Capping Uploads to Fit the Budget' }
+      - { kind: docs, page: /api/components/annotations/uploadable, anchor: liipimaginebundle-integration, sectionHash: 'sha256:b3b72e52aebe8ca7', title: 'Uploadable › LiipImagineBundle Integration' }
     author: llm-draft
 
   - id: api.real-time.draft-updates
@@ -392,12 +392,12 @@ questions:
     answer:
       correct: a
       explanation: >-
-        `change_history.max_age_days` is 30 by default (1 to 60). `silverback:api-components:purge-change-history`
+        `change_history.max_age_days` is 30 by default (1 to 60). `cwa:api:purge-change-history`
         deletes older entries, but the bundle never runs it on its own: schedule it daily. The template does, on
         production. Deleting an account keeps its edits, under a pseudonym.
     sources:
-      - { kind: docs, page: /api/console-commands, anchor: purge-change-history, sectionHash: 'sha256:b8e04a351973d59b', title: 'Console Commands › purge-change-history' }
-      - { kind: docs, page: /deployment/privacy-facts, anchor: the-change-history, sectionHash: 'sha256:5f520f755b2437f0', title: 'Privacy Facts › The Change History' }
+      - { kind: docs, page: /api/console-commands, anchor: purge-change-history, sectionHash: 'sha256:e0093e5408db536b', title: 'Console Commands › purge-change-history' }
+      - { kind: docs, page: /deployment/privacy-facts, anchor: the-change-history, sectionHash: 'sha256:d4090eed2f68e83f', title: 'Privacy Facts › The Change History' }
     author: llm-draft
 
   - id: api.privacy.deleted-user-change-history
@@ -483,7 +483,7 @@ questions:
         `private, no-store`. Reading one component by its IRI is unaffected. To make one class's list public, set
         the `publishable_permission` extra property to `false` on its `GetCollection`.
     sources:
-      - { kind: docs, page: /api/users/access-control, anchor: lists-count-only-what-you-may-read, sectionHash: 'sha256:e70cbe98240ce25a', title: 'Access Control › Lists Count Only What You May Read' }
+      - { kind: docs, page: /api/users/access-control, anchor: lists-count-only-what-you-may-read, sectionHash: 'sha256:809e5203307f55d9', title: 'Access Control › Lists Count Only What You May Read' }
     author: llm-draft
 
   - id: api.symfony.operations-replace-defaults
@@ -514,7 +514,7 @@ questions:
       optionNotes:
         b: The extra property on `GetCollection` opts out that operation only.
     sources:
-      - { kind: docs, page: /api/users/access-control, anchor: lists-count-only-what-you-may-read, sectionHash: 'sha256:e70cbe98240ce25a', title: 'Access Control › Lists Count Only What You May Read' }
+      - { kind: docs, page: /api/users/access-control, anchor: lists-count-only-what-you-may-read, sectionHash: 'sha256:809e5203307f55d9', title: 'Access Control › Lists Count Only What You May Read' }
     author: llm-draft
 
   - id: api.symfony.decorate-not-extend
@@ -541,10 +541,10 @@ questions:
       explanation: >-
         Its commands, listeners, normalizers, providers, processors and metadata factories are `final` or
         `@internal`. Decorate the service id with a class of your own that calls the inner service for
-        everything you don't change. `bin/console debug:container silverback` lists the ids.
+        everything you don't change. `bin/console debug:container cwa_api` lists the ids.
     sources:
-      - { kind: docs, page: /api/extension-points, anchor: changing-anything-else, sectionHash: 'sha256:0ec1216cecccd175', title: 'Extension Points › Changing Anything Else' }
-      - { kind: docs, page: /api/extension-points, anchor: what-you-can-build-on, sectionHash: 'sha256:c5427a24f319cc96', title: 'Extension Points › What You Can Build On' }
+      - { kind: docs, page: /api/extension-points, anchor: changing-anything-else, sectionHash: 'sha256:6fdf242c5d8a8023', title: 'Extension Points › Changing Anything Else' }
+      - { kind: docs, page: /api/extension-points, anchor: what-you-can-build-on, sectionHash: 'sha256:55427f2c95fc04c5', title: 'Extension Points › What You Can Build On' }
     author: llm-draft
 
   - id: api.symfony.user-put
@@ -599,7 +599,7 @@ questions:
         The `make:` commands use Symfony MakerBundle and are only registered when it's installed, which is a dev
         dependency in most projects. Run them where the dev dependencies are, then commit what they write.
     sources:
-      - { kind: docs, page: /api/console-commands, anchor: maker-commands, sectionHash: 'sha256:4dd6d57caf89a05a', title: 'Console Commands › Maker Commands' }
+      - { kind: docs, page: /api/console-commands, anchor: maker-commands, sectionHash: 'sha256:dbf3e7bcdea8b5e3', title: 'Console Commands › Maker Commands' }
     author: llm-draft
 
   - id: api.symfony.graphql
@@ -657,7 +657,7 @@ questions:
         above it, as the template does for form submissions.
     sources:
       - { kind: docs, page: /api/users/non-admin-users, anchor: your-access-rules-still-run-first, sectionHash: 'sha256:6ce1c7399a1dc259', title: 'Sites with Non-Admin Users › Your Access Rules Still Run First' }
-      - { kind: docs, page: /api/users/non-admin-users, anchor: opening-a-resource-to-signed-in-users, sectionHash: 'sha256:23948c34187b8f07', title: 'Sites with Non-Admin Users › Opening a Resource to Signed-In Users' }
+      - { kind: docs, page: /api/users/non-admin-users, anchor: opening-a-resource-to-signed-in-users, sectionHash: 'sha256:fec116dd10d5fe85', title: 'Sites with Non-Admin Users › Opening a Resource to Signed-In Users' }
     author: llm-draft
 
   - id: api.symfony.security-adds-to-permission
@@ -716,5 +716,5 @@ questions:
       optionNotes:
         b: That's a `501`, and the command exits `0`, saying it purged nothing.
     sources:
-      - { kind: docs, page: /api/http-caching, anchor: purging-everything, sectionHash: 'sha256:0892c0fee4cb540c', title: 'HTTP Caching › Purging Everything' }
+      - { kind: docs, page: /api/http-caching, anchor: purging-everything, sectionHash: 'sha256:caa59dce9e54701d', title: 'HTTP Caching › Purging Everything' }
     author: llm-draft

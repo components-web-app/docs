@@ -4,12 +4,12 @@ namespace App\Entity\Component;
 
 use ApiPlatform\Metadata\ApiResource;
 use Doctrine\ORM\Mapping as ORM;
-use Silverback\ApiComponentsBundle\Annotation as Silverback;
-use Silverback\ApiComponentsBundle\Entity\Core\AbstractComponent;
-use Silverback\ApiComponentsBundle\Entity\Utility\PublishableTrait;
+use Cwa\ApiBundle\Annotation as Cwa;
+use Cwa\ApiBundle\Entity\Core\AbstractComponent;
+use Cwa\ApiBundle\Entity\Utility\PublishableTrait;
 use Symfony\Component\Validator\Constraints as Assert;
 
-#[Silverback\Publishable]
+#[Cwa\Publishable]
 #[ApiResource(mercure: true)]
 #[ORM\Entity]
 class Sign extends AbstractComponent

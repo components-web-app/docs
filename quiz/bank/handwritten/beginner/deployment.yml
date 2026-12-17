@@ -70,7 +70,7 @@ questions:
         `--admin` gives `ROLE_ADMIN`, which includes `ROLE_CMS_ADMIN`, the content admin role the admin panel
         needs. Without the flag the account gets only `ROLE_USER` and can't open the admin panel.
     sources:
-      - { kind: docs, page: /getting-started/installation, anchor: _2-let-binup-start-the-site, sectionHash: 'sha256:5bc52d9826f1e284', title: 'Installation › 2. Let bin/up start the site' }
+      - { kind: docs, page: /getting-started/installation, anchor: _2-let-binup-start-the-site, sectionHash: 'sha256:34b7bcd15570fb44', title: 'Installation › 2. Let bin/up start the site' }
       - { kind: docs, page: /getting-started/key-ideas, anchor: editing, sectionHash: 'sha256:15120813e4e935ca', title: 'Key Ideas › Editing' }
     author: llm-draft
 
@@ -116,7 +116,7 @@ questions:
         It's expected. The database starts empty, so nothing answers at `/` until you build a page with that
         route. Sign in and start with your first layout.
     sources:
-      - { kind: docs, page: /getting-started/installation, anchor: _2-let-binup-start-the-site, sectionHash: 'sha256:5bc52d9826f1e284', title: 'Installation › 2. Let bin/up start the site' }
+      - { kind: docs, page: /getting-started/installation, anchor: _2-let-binup-start-the-site, sectionHash: 'sha256:34b7bcd15570fb44', title: 'Installation › 2. Let bin/up start the site' }
     author: llm-draft
 
   - id: deploy.install.console-commands

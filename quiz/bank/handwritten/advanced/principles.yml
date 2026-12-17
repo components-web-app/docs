@@ -62,7 +62,7 @@ questions:
         the logged tags with `purge-http-cache --tag`.
     sources:
       - { kind: docs, page: /api/http-caching, anchor: cache-tags-and-purging, sectionHash: 'sha256:9864059a570b7c9b', title: 'HTTP Caching › Cache Tags and Purging' }
-      - { kind: docs, page: /api/http-caching, anchor: purging-one-page-or-tag, sectionHash: 'sha256:d38d6826603c74a6', title: 'HTTP Caching › Purging One Page or Tag' }
+      - { kind: docs, page: /api/http-caching, anchor: purging-one-page-or-tag, sectionHash: 'sha256:ecf5fab540c7b2d5', title: 'HTTP Caching › Purging One Page or Tag' }
     author: llm-draft
 
   - id: api.cache.direct-database-edit
@@ -94,8 +94,8 @@ questions:
         a: It works, but it's the last resort. Every page then renders cold at once.
         c: This drops the pages, but leaves the cached API response for the component, typo and all.
     sources:
-      - { kind: docs, page: /api/http-caching, anchor: purging-one-page-or-tag, sectionHash: 'sha256:d38d6826603c74a6', title: 'HTTP Caching › Purging One Page or Tag' }
-      - { kind: docs, page: /api/http-caching, anchor: purging-everything, sectionHash: 'sha256:0892c0fee4cb540c', title: 'HTTP Caching › Purging Everything' }
+      - { kind: docs, page: /api/http-caching, anchor: purging-one-page-or-tag, sectionHash: 'sha256:ecf5fab540c7b2d5', title: 'HTTP Caching › Purging One Page or Tag' }
+      - { kind: docs, page: /api/http-caching, anchor: purging-everything, sectionHash: 'sha256:caa59dce9e54701d', title: 'HTTP Caching › Purging Everything' }
     author: llm-draft
 
   - id: api.cache.route-go-live-all-pages
@@ -123,7 +123,7 @@ questions:
         going live can change pages that never mention it, such as a navigation menu, and no cache tag can
         express that. A page then inherits the lowest lifetime of the responses it used.
     sources:
-      - { kind: docs, page: /api/http-caching, anchor: scheduled-publication-and-cache-lifetime, sectionHash: 'sha256:04204dca9b6bc8c8', title: 'HTTP Caching › Scheduled Publication and Cache Lifetime' }
+      - { kind: docs, page: /api/http-caching, anchor: scheduled-publication-and-cache-lifetime, sectionHash: 'sha256:646dda21d0caa3be', title: 'HTTP Caching › Scheduled Publication and Cache Lifetime' }
       - { kind: docs, page: /nuxt-module/page-caching, anchor: how-long-a-page-is-kept, sectionHash: 'sha256:b5d720b0d4a95b63', title: 'Page Caching › How Long a Page Is Kept' }
     author: llm-draft
 
@@ -156,7 +156,7 @@ questions:
     author: llm-draft
 
   - id: api.real-time.secure-subscriptions
-    version: 3
+    version: 4
     status: live
     level: advanced
     area: api
@@ -164,7 +164,7 @@ questions:
     type: multiple-choice
     difficulty: 4
     prompt: >-
-      `MemberNotice` is an ordinary Doctrine entity of your own, with no `#[Silverback\Publishable]`. It has
+      `MemberNotice` is an ordinary Doctrine entity of your own, with no `#[Cwa\Publishable]`. It has
       `mercure: true`, the security expression `is_granted('ROLE_MEMBER')` and no extra properties. `mercure.secure_subscriptions`
       is left at its default. Who receives its real-time updates?
     why: >-
@@ -186,8 +186,8 @@ questions:
         a: '`secure_subscriptions` only narrows the grants. It never adds a topic to the cookie.'
         b: The draft permission grants the topics of CWA content, site config and publishable classes only.
     sources:
-      - { kind: docs, page: /api/real-time, anchor: secure-subscriptions, sectionHash: 'sha256:c0acf869c3005e4c', title: 'Real-Time Updates (Mercure) › Secure Subscriptions' }
-      - { kind: docs, page: /api/real-time, anchor: private-updates-of-your-own-resources, sectionHash: 'sha256:df5b0b19a2e0fdc3', title: 'Real-Time Updates (Mercure) › Private updates of your own resources' }
+      - { kind: docs, page: /api/real-time, anchor: secure-subscriptions, sectionHash: 'sha256:e50daabf9295ac1a', title: 'Real-Time Updates (Mercure) › Secure Subscriptions' }
+      - { kind: docs, page: /api/real-time, anchor: private-updates-of-your-own-resources, sectionHash: 'sha256:a2467535847e303a', title: 'Real-Time Updates (Mercure) › Private updates of your own resources' }
     author: llm-draft
 
   - id: api.orphans.delete-rescan
@@ -242,7 +242,7 @@ questions:
         isn't a leak. The module sends no `Vary: Cookie`, so the cache serves that anonymous copy to the admin,
         who sees no admin controls or draft content.
     sources:
-      - { kind: docs, page: /nuxt-module/page-caching, anchor: deployment-requirements, sectionHash: 'sha256:0cb8d50ea477f803', title: 'Page Caching › Deployment Requirements' }
+      - { kind: docs, page: /nuxt-module/page-caching, anchor: deployment-requirements, sectionHash: 'sha256:6af9aef97842391e', title: 'Page Caching › Deployment Requirements' }
     author: llm-draft
 
   - id: nuxt.page-cache.accept-key
@@ -269,7 +269,7 @@ questions:
         browser, and a page cached for one browser misses for the next. API responses do depend on it, and
         Swagger UI's response sends no `Vary: Accept`, so without it a hit could serve HTML to a JSON-LD client.
     sources:
-      - { kind: docs, page: /nuxt-module/page-caching, anchor: deployment-requirements, sectionHash: 'sha256:0cb8d50ea477f803', title: 'Page Caching › Deployment Requirements' }
+      - { kind: docs, page: /nuxt-module/page-caching, anchor: deployment-requirements, sectionHash: 'sha256:6af9aef97842391e', title: 'Page Caching › Deployment Requirements' }
     author: llm-draft
 
   - id: nuxt.page-cache.nitro-route-rules
@@ -297,7 +297,7 @@ questions:
         The API purges Souin by tag. Nitro's own cache isn't purged by the API, so edits don't appear until the
         route rule expires. The module warns at build time when both are on.
     sources:
-      - { kind: docs, page: /nuxt-module/page-caching, anchor: deployment-requirements, sectionHash: 'sha256:0cb8d50ea477f803', title: 'Page Caching › Deployment Requirements' }
+      - { kind: docs, page: /nuxt-module/page-caching, anchor: deployment-requirements, sectionHash: 'sha256:6af9aef97842391e', title: 'Page Caching › Deployment Requirements' }
     author: llm-draft
 
   - id: nuxt.page-cache.warm-on-server
@@ -522,7 +522,7 @@ questions:
         external `DATABASE_URL` it can use production's database, so a fixture load there would write to
         production.
     sources:
-      - { kind: docs, page: /deployment/ci-cd, anchor: fixtures-on-a-deploy, sectionHash: 'sha256:6af08c2286ac37bb', title: 'CI/CD › Fixtures on a deploy' }
+      - { kind: docs, page: /deployment/ci-cd, anchor: fixtures-on-a-deploy, sectionHash: 'sha256:7ed182b03c4dc752', title: 'CI/CD › Fixtures on a deploy' }
     author: llm-draft
 
   - id: deploy.cloudflare.api-accept

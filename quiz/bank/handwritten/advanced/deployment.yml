@@ -53,7 +53,7 @@ questions:
         While an old pod is still serving, it could render a page that points at the old build and put it back
         in the cache. Only then does the deploy purge the cached pages from the php pod (`purge-rendered-html`).
     sources:
-      - { kind: docs, page: /deployment/ci-cd, anchor: why-every-deploy-clears-the-page-cache, sectionHash: 'sha256:efa29d03b6a2e05d', title: 'CI/CD › Why every deploy clears the page cache' }
+      - { kind: docs, page: /deployment/ci-cd, anchor: why-every-deploy-clears-the-page-cache, sectionHash: 'sha256:7703542aa349732d', title: 'CI/CD › Why every deploy clears the page cache' }
     author: llm-draft
 
   - id: deploy.cloudflare.option-a-rules
@@ -204,7 +204,7 @@ questions:
         d: GitLab retries the job only when CI itself failed, such as a lost runner.
     sources:
       - { kind: docs, page: /deployment/migrations-and-backups, anchor: restoring-a-backup, sectionHash: 'sha256:39e9be8f70899770', title: 'Migrations and Backups › Restoring a backup' }
-      - { kind: docs, page: /deployment/migrations-and-backups, anchor: when-the-window-fails, sectionHash: 'sha256:45499c30eab5cc79', title: 'Migrations and Backups › When the window fails' }
+      - { kind: docs, page: /deployment/migrations-and-backups, anchor: when-the-window-fails, sectionHash: 'sha256:65670f368ae038d4', title: 'Migrations and Backups › When the window fails' }
       - { kind: docs, page: /deployment/troubleshooting, anchor: the-deploy-stops-with-migrations-plan-failed-database-backup-failed-or-migrations-failed, sectionHash: 'sha256:7324e77e6e61ac7c', title: 'Troubleshooting › The deploy stops with MIGRATIONS PLAN FAILED, DATABASE BACKUP FAILED or MIGRATIONS FAILED' }
     author: llm-draft
 
@@ -236,7 +236,7 @@ questions:
         turns maintenance off, whoever turned it on. Maintenance an admin turns on leaves no marker of its own, so
         without the leftover the deploy would have left it alone.
     sources:
-      - { kind: docs, page: /deployment/migrations-and-backups, anchor: when-the-window-fails, sectionHash: 'sha256:45499c30eab5cc79', title: 'Migrations and Backups › When the window fails' }
+      - { kind: docs, page: /deployment/migrations-and-backups, anchor: when-the-window-fails, sectionHash: 'sha256:65670f368ae038d4', title: 'Migrations and Backups › When the window fails' }
     author: llm-draft
 
   - id: deploy.oncall.redis-not-shared-visitors
@@ -540,6 +540,6 @@ questions:
         `0`. After a successful load, the fixture job flushes the whole HTTP cache in a ready API pod, then warms
         `/_api`.
     sources:
-      - { kind: docs, page: /deployment/ci-cd, anchor: fixtures-on-a-deploy, sectionHash: 'sha256:6af08c2286ac37bb', title: 'CI/CD › Fixtures on a deploy' }
+      - { kind: docs, page: /deployment/ci-cd, anchor: fixtures-on-a-deploy, sectionHash: 'sha256:7ed182b03c4dc752', title: 'CI/CD › Fixtures on a deploy' }
       - { kind: docs, page: /deployment/troubleshooting, anchor: the-fixture-load-fails-in-its-console-job, sectionHash: 'sha256:13676f3b4280785f', title: 'Troubleshooting › The fixture load fails in its console Job' }
     author: llm-draft

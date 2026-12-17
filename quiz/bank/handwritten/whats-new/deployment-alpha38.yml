@@ -129,7 +129,7 @@ questions:
         The job doesn't check out its branch (`GIT_STRATEGY: none`), because the branch may already be deleted. It
         fetches `bin/devops` from the default branch, so the stop runs that branch's scripts.
     sources:
-      - { kind: docs, page: /deployment/ci-cd, anchor: review-apps, sectionHash: 'sha256:1fe8e48092eec8e1', title: 'CI/CD › Review Apps' }
+      - { kind: docs, page: /deployment/ci-cd, anchor: review-apps, sectionHash: 'sha256:17c64e5c0d2064a9', title: 'CI/CD › Review Apps' }
     author: llm-draft
 
   - id: deploy.review.storage-path
@@ -255,5 +255,5 @@ questions:
         The first pass warms the `gzip` entries server-side rendering reads. The cache stores one entry per
         encoding, so the `br` pass warms the entries browsers and Cloudflare read.
     sources:
-      - { kind: docs, page: /deployment/kubernetes, anchor: warming-the-api-cache-on-start, sectionHash: 'sha256:bbe841591d0ff8dc', title: 'Kubernetes & Helm › Warming the API cache on start' }
+      - { kind: docs, page: /deployment/kubernetes, anchor: warming-the-api-cache-on-start, sectionHash: 'sha256:ec3cac44e250502b', title: 'Kubernetes & Helm › Warming the API cache on start' }
     author: llm-draft

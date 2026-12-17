@@ -323,7 +323,7 @@ questions:
         resources that came in the payload are fetched again on mount. You set `staticRender` yourself only to
         override the detection.
     sources:
-      - { kind: docs, page: /nuxt-module/configuration/nuxt-config, anchor: config-key-reference, sectionHash: 'sha256:f5262cbb1905615e', title: 'Nuxt Config › Config Key Reference' }
+      - { kind: docs, page: /nuxt-module/configuration/nuxt-config, anchor: config-key-reference, sectionHash: 'sha256:9b52597426473fe5', title: 'Nuxt Config › Config Key Reference' }
     author: llm-draft
 
   - id: nuxt.seam.server-or-browser
@@ -357,7 +357,7 @@ questions:
         d: On a full page load the server fetches them, and hydration doesn't fetch the route again.
     sources:
       - { kind: docs, page: /nuxt-module/cwa-api/auth, anchor: init, sectionHash: 'sha256:45a1911cd45c6801', title: 'cwa.auth › init()' }
-      - { kind: docs, page: /nuxt-module/component-helpers/real-time-updates, anchor: no-front-end-code-needed, sectionHash: 'sha256:004087a724593437', title: 'Real-Time Updates in Components › No Front-End Code Needed' }
+      - { kind: docs, page: /nuxt-module/component-helpers/real-time-updates, anchor: no-front-end-code-needed, sectionHash: 'sha256:abe24be9d668eee2', title: 'Real-Time Updates in Components › No Front-End Code Needed' }
       - { kind: docs, page: /nuxt-module/cwa-layer/admin-panel, anchor: admin-routes, sectionHash: 'sha256:1de3b00803312e79', title: 'Admin Panel Reference › Admin Routes' }
     author: llm-draft
 
@@ -388,7 +388,7 @@ questions:
       optionNotes:
         b: 'The module sends no `Vary: Cookie` on purpose, because it would ruin the hit rate.'
     sources:
-      - { kind: docs, page: /nuxt-module/page-caching, anchor: deployment-requirements, sectionHash: 'sha256:0cb8d50ea477f803', title: 'Page Caching › Deployment Requirements' }
+      - { kind: docs, page: /nuxt-module/page-caching, anchor: deployment-requirements, sectionHash: 'sha256:6af9aef97842391e', title: 'Page Caching › Deployment Requirements' }
     author: llm-draft
 
   - id: nuxt.page-cache.redirect-response

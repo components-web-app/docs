@@ -151,7 +151,7 @@ questions:
         b: An SVG is `image/svg+xml`, which the filters skip.
         e: WebP is `image/webp`, a raster image, so it gets the variant.
     sources:
-      - { kind: docs, page: /api/components/annotations/uploadable, anchor: liipimaginebundle-integration, sectionHash: 'sha256:d09490da60733107', title: 'Uploadable › LiipImagineBundle Integration' }
+      - { kind: docs, page: /api/components/annotations/uploadable, anchor: liipimaginebundle-integration, sectionHash: 'sha256:b3b72e52aebe8ca7', title: 'Uploadable › LiipImagineBundle Integration' }
     author: llm-draft
 
   - id: api.security.component-readable
@@ -187,7 +187,7 @@ questions:
         d: A page that nothing routes to is private, and so are the components only it places.
         e: Page data is displayed with its template page, so the template page's components are reachable through the article.
     sources:
-      - { kind: docs, page: /api/users/access-control, anchor: component-security, sectionHash: 'sha256:ff39b31526d9086e', title: 'Access Control › Component Security' }
+      - { kind: docs, page: /api/users/access-control, anchor: component-security, sectionHash: 'sha256:da96b3babff5e37f', title: 'Access Control › Component Security' }
       - { kind: docs, page: /api/users/access-control, anchor: public-access-follows-routes, sectionHash: 'sha256:7e019e767bd9ac08', title: 'Access Control › Public Access Follows Routes' }
     author: llm-draft
 

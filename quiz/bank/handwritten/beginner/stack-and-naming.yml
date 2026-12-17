@@ -247,7 +247,7 @@ questions:
     author: llm-draft
 
   - id: core.stack.api-resource-attribute
-    version: 2
+    version: 3
     status: live
     level: beginner
     area: core-concepts
@@ -261,7 +261,7 @@ questions:
       text: |-
         use ApiPlatform\Metadata\ApiResource;
         use Doctrine\ORM\Mapping as ORM;
-        use Silverback\ApiComponentsBundle\Entity\Core\AbstractComponent;
+        use Cwa\ApiBundle\Entity\Core\AbstractComponent;
         use Symfony\Component\Validator\Constraints as Assert;
 
         #[ORM\Entity]
@@ -279,13 +279,13 @@ questions:
         the component groups it owns and the component positions that place it. Don't redefine those
         properties. `#[ApiResource]` and `#[ORM\Entity]` make it an API resource and a database entity.
     sources:
-      - { kind: docs, page: /api/components/creating-components, anchor: step-1-create-the-entity, sectionHash: 'sha256:68cda38f922dc3a1', title: 'Creating Components › Step 1: Create the Entity', block: 0, blockHash: 'sha256:8eee9ab76bc59a52' }
+      - { kind: docs, page: /api/components/creating-components, anchor: step-1-create-the-entity, sectionHash: 'sha256:7b077cae81ae0bb0', title: 'Creating Components › Step 1: Create the Entity', block: 0, blockHash: 'sha256:a97c3300c3ad2f8a' }
       - { kind: docs, page: /api/components/creating-components, anchor: what-abstractcomponent-gives-you, sectionHash: 'sha256:0d66b1a463ed2bc6', title: 'Creating Components › What AbstractComponent Gives You' }
       - { kind: docs, page: /core-concepts/architecture, anchor: what-cwa-is-built-on, sectionHash: 'sha256:5a1b8352e317b360', title: 'How It All Works › What CWA Is Built On' }
     author: llm-draft
 
   - id: core.stack.doctrine-entity-attribute
-    version: 1
+    version: 2
     status: live
     level: beginner
     area: core-concepts
@@ -299,7 +299,7 @@ questions:
       text: |-
         use ApiPlatform\Metadata\ApiResource;
         use Doctrine\ORM\Mapping as ORM;
-        use Silverback\ApiComponentsBundle\Entity\Core\AbstractComponent;
+        use Cwa\ApiBundle\Entity\Core\AbstractComponent;
         use Symfony\Component\Validator\Constraints as Assert;
 
         #[ORM\Entity]
@@ -316,7 +316,7 @@ questions:
         `#[ORM\Entity]` is Doctrine's mapping attribute, imported as `ORM` from `Doctrine\ORM\Mapping`. The
         `#[ORM\Column]` lower down maps one property to a column of that entity.
     sources:
-      - { kind: docs, page: /api/components/creating-components, anchor: step-1-create-the-entity, sectionHash: 'sha256:68cda38f922dc3a1', title: 'Creating Components › Step 1: Create the Entity', block: 0, blockHash: 'sha256:8eee9ab76bc59a52' }
+      - { kind: docs, page: /api/components/creating-components, anchor: step-1-create-the-entity, sectionHash: 'sha256:7b077cae81ae0bb0', title: 'Creating Components › Step 1: Create the Entity', block: 0, blockHash: 'sha256:a97c3300c3ad2f8a' }
       - { kind: docs, page: /core-concepts/architecture, anchor: what-cwa-is-built-on, sectionHash: 'sha256:5a1b8352e317b360', title: 'How It All Works › What CWA Is Built On' }
     author: llm-draft
 
@@ -444,7 +444,7 @@ questions:
         Files in `app/app/cwa/pages/` are registered with the `CwaPage` prefix in front of the PascalCased file
         name, so `BlogDetail.vue` is `CwaPageBlogDetail`.
     sources:
-      - { kind: docs, page: /nuxt-module/building-your-ui/creating-layouts, anchor: how-uicomponent-names-resolve, sectionHash: 'sha256:7cfcf6390a43aa12', title: 'Layouts › How uiComponent Names Resolve' }
+      - { kind: docs, page: /nuxt-module/building-your-ui/creating-layouts, anchor: how-uicomponent-names-resolve, sectionHash: 'sha256:25b9ed643cd29f1c', title: 'Layouts › How uiComponent Names Resolve' }
     author: llm-draft
 
   - id: core.naming.file-name-casing
@@ -467,7 +467,7 @@ questions:
         Nuxt builds the name from the `CwaLayout` prefix and the PascalCased file name, so `site-header.vue`
         becomes `CwaLayoutSiteHeader`.
     sources:
-      - { kind: docs, page: /nuxt-module/building-your-ui/creating-layouts, anchor: how-uicomponent-names-resolve, sectionHash: 'sha256:7cfcf6390a43aa12', title: 'Layouts › How uiComponent Names Resolve' }
+      - { kind: docs, page: /nuxt-module/building-your-ui/creating-layouts, anchor: how-uicomponent-names-resolve, sectionHash: 'sha256:25b9ed643cd29f1c', title: 'Layouts › How uiComponent Names Resolve' }
     author: llm-draft
 
   - id: core.naming.nuxt-config-keys
@@ -545,7 +545,7 @@ questions:
       optionNotes:
         b: That is the name of `primary.vue`. The module doesn't strip a `Layout` suffix from the file name.
     sources:
-      - { kind: docs, page: /nuxt-module/building-your-ui/creating-layouts, anchor: how-uicomponent-names-resolve, sectionHash: 'sha256:7cfcf6390a43aa12', title: 'Layouts › How uiComponent Names Resolve' }
+      - { kind: docs, page: /nuxt-module/building-your-ui/creating-layouts, anchor: how-uicomponent-names-resolve, sectionHash: 'sha256:25b9ed643cd29f1c', title: 'Layouts › How uiComponent Names Resolve' }
     author: llm-draft
 
   - id: core.naming.page-short-name
@@ -574,7 +574,7 @@ questions:
       optionNotes:
         a: That is what happens for a layout. Layouts are stored as sent, with no prefix added.
     sources:
-      - { kind: docs, page: /nuxt-module/building-your-ui/creating-layouts, anchor: how-uicomponent-names-resolve, sectionHash: 'sha256:7cfcf6390a43aa12', title: 'Layouts › How uiComponent Names Resolve' }
+      - { kind: docs, page: /nuxt-module/building-your-ui/creating-layouts, anchor: how-uicomponent-names-resolve, sectionHash: 'sha256:25b9ed643cd29f1c', title: 'Layouts › How uiComponent Names Resolve' }
     author: llm-draft
 
   - id: core.naming.layout-short-name
@@ -601,7 +601,7 @@ questions:
         sent, with no prefix added, and rendered by the name as stored, so `Primary` doesn't resolve. The module
         falls back to the default layout and logs that the layout component cannot be resolved.
     sources:
-      - { kind: docs, page: /nuxt-module/building-your-ui/creating-layouts, anchor: how-uicomponent-names-resolve, sectionHash: 'sha256:7cfcf6390a43aa12', title: 'Layouts › How uiComponent Names Resolve' }
+      - { kind: docs, page: /nuxt-module/building-your-ui/creating-layouts, anchor: how-uicomponent-names-resolve, sectionHash: 'sha256:25b9ed643cd29f1c', title: 'Layouts › How uiComponent Names Resolve' }
       - { kind: docs, page: /nuxt-module/building-your-ui/creating-layouts, anchor: renaming-or-deleting-a-layout, sectionHash: 'sha256:43e00385522aa433', title: 'Layouts › Renaming or Deleting a Layout' }
     author: llm-draft
 
@@ -630,5 +630,5 @@ questions:
         `Title/Title.vue`.
     sources:
       - { kind: docs, page: /api/components/creating-components, anchor: the-class-name-vue-component-convention, sectionHash: 'sha256:22b4c3a09af7ba18', title: 'Creating Components › The Class Name → Vue Component Convention' }
-      - { kind: docs, page: /nuxt-module/building-your-ui/creating-layouts, anchor: how-uicomponent-names-resolve, sectionHash: 'sha256:7cfcf6390a43aa12', title: 'Layouts › How uiComponent Names Resolve' }
+      - { kind: docs, page: /nuxt-module/building-your-ui/creating-layouts, anchor: how-uicomponent-names-resolve, sectionHash: 'sha256:25b9ed643cd29f1c', title: 'Layouts › How uiComponent Names Resolve' }
     author: llm-draft

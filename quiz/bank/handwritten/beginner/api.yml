@@ -128,14 +128,14 @@ questions:
     author: llm-draft
 
   - id: api.publishable.what-it-adds
-    version: 1
+    version: 2
     status: live
     level: beginner
     area: api
     tags: [draft-and-publish]
     type: multiple-choice
     difficulty: 1
-    prompt: What does adding `#[Silverback\Publishable]` to a component class give it?
+    prompt: What does adding `#[Cwa\Publishable]` to a component class give it?
     options:
       - { id: a, text: 'A route of its own, so it has a URL' }
       - { id: b, text: 'Real-time updates to every open browser' }

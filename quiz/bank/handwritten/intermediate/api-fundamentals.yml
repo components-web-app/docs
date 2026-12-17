@@ -58,7 +58,7 @@ questions:
         data property its serialization groups, so `headline` appears in responses as `null`. A value you send
         is accepted and even echoed in that write's response, then lost on the next read.
     sources:
-      - { kind: docs, page: /api/dynamic-pages, anchor: creating-a-pagedata-entity, sectionHash: 'sha256:8275c57ccec98222', title: 'Page Data & Nested Pages › Creating a PageData Entity' }
+      - { kind: docs, page: /api/dynamic-pages, anchor: creating-a-pagedata-entity, sectionHash: 'sha256:882d2edcf20725c4', title: 'Page Data & Nested Pages › Creating a PageData Entity' }
     author: llm-draft
 
   - id: api.page-data.current-record
@@ -145,7 +145,7 @@ questions:
         Only generated routes are prefixed with the parent's path. An explicit `route:` is used as written, so
         include the parent's segments to nest it.
     sources:
-      - { kind: docs, page: /api/dynamic-pages, anchor: route-auto-prefixing, sectionHash: 'sha256:0c59a76b7e197e2b', title: 'Page Data & Nested Pages › Route Auto-Prefixing' }
+      - { kind: docs, page: /api/dynamic-pages, anchor: route-auto-prefixing, sectionHash: 'sha256:9cd28ca6a52d921f', title: 'Page Data & Nested Pages › Route Auto-Prefixing' }
     author: llm-draft
 
   - id: api.nested.parent-reference
@@ -229,7 +229,7 @@ questions:
         A route can only be generated when the parent has one. Give the parent a route, or give the child an
         explicit `route:`.
     sources:
-      - { kind: docs, page: /api/routes, anchor: route-generation, sectionHash: 'sha256:a0b5f26fc269b8b5', title: 'Routes › Route Generation' }
+      - { kind: docs, page: /api/routes, anchor: route-generation, sectionHash: 'sha256:44e0fb7bf0077895', title: 'Routes › Route Generation' }
     author: llm-draft
 
   - id: api.routes.generate-replaces
@@ -297,7 +297,7 @@ questions:
         `pageData(template: …)` takes the template page's reference, the first argument of `page()`:
         `'blog-template'`. `'BlogPageTemplate'` is the UI name, which the builder stores as the `uiComponent` `CwaPageBlogPageTemplate`.
     sources:
-      - { kind: docs, page: /api/data-fixtures/getting-started, anchor: complete-example, sectionHash: 'sha256:bf3d624568ee73b6', title: 'Getting Started with Fixtures › Complete Example', block: 0, blockHash: 'sha256:80311eeb89bf5f14' }
+      - { kind: docs, page: /api/data-fixtures/getting-started, anchor: complete-example, sectionHash: 'sha256:f04ebd267c6c37af', title: 'Getting Started with Fixtures › Complete Example', block: 0, blockHash: 'sha256:6f77f38c7f0e210b' }
       - { kind: docs, page: /api/data-fixtures/writing-a-scaffold, anchor: references-route-names-and-paths, sectionHash: 'sha256:03d81e735ac1b09c', title: 'Writing a Scaffold › References, Route Names and Paths' }
     author: llm-draft
 
@@ -433,5 +433,5 @@ questions:
         Lexik's cookie provider for `refresh_token.cookie_name`. Here the extractor looks for a cookie that is
         never set.
     sources:
-      - { kind: docs, page: /api/users/authentication, anchor: lexik_jwt_authentication-configuration, sectionHash: 'sha256:a5d241283881b2f1', title: 'API Authentication › lexikjwtauthentication Configuration', block: 0, blockHash: 'sha256:8f5c05746c1d7ae7' }
+      - { kind: docs, page: /api/users/authentication, anchor: lexik_jwt_authentication-configuration, sectionHash: 'sha256:faef15b3b6fc45a0', title: 'API Authentication › lexikjwtauthentication Configuration', block: 0, blockHash: 'sha256:8f5c05746c1d7ae7' }
     author: llm-draft

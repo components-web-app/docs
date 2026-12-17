@@ -125,7 +125,7 @@ questions:
         The module registers the files in `app/app/cwa/layouts/` as global components with the `CwaLayout`
         prefix. Nuxt's own layouts are something else: a CWA layout renders inside the module's root layout.
     sources:
-      - { kind: docs, page: /nuxt-module/building-your-ui/creating-layouts, anchor: how-uicomponent-names-resolve, sectionHash: 'sha256:7cfcf6390a43aa12', title: 'Layouts › How uiComponent Names Resolve' }
+      - { kind: docs, page: /nuxt-module/building-your-ui/creating-layouts, anchor: how-uicomponent-names-resolve, sectionHash: 'sha256:25b9ed643cd29f1c', title: 'Layouts › How uiComponent Names Resolve' }
     author: llm-draft
 
   - id: nuxt.admin.start-editing
@@ -200,7 +200,7 @@ questions:
         component once an editor clicks **Publish now**. The rest of the page shows as usual.
     sources:
       - { kind: docs, page: /core-concepts/admin-panel, anchor: adding-a-component, sectionHash: 'sha256:01779d0b4065d02f', title: 'The Admin Panel › Adding a Component' }
-      - { kind: docs, page: /core-concepts/admin-panel, anchor: the-manager-panel, sectionHash: 'sha256:d7fc562fd9194d4a', title: 'The Admin Panel › The Manager Panel' }
+      - { kind: docs, page: /core-concepts/admin-panel, anchor: the-manager-panel, sectionHash: 'sha256:53e03877cfb504cb', title: 'The Admin Panel › The Manager Panel' }
     author: llm-draft
 
   - id: nuxt.styling.global-element

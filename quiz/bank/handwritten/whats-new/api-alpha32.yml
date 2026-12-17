@@ -214,7 +214,7 @@ questions:
     author: llm-draft
 
   - id: api.console.maintenance-already-on
-    version: 1
+    version: 2
     status: live
     level: intermediate
     area: api
@@ -223,7 +223,7 @@ questions:
     difficulty: 3
     prompt: >-
       An admin turned maintenance mode on in the site settings. A deploy then runs
-      `silverback:api-components:maintenance on`. What does the command do?
+      `cwa:api:maintenance on`. What does the command do?
     why: >-
       A deploy can run the command without checking the current state first, and still rely on the cached pages
       being gone.
@@ -239,11 +239,11 @@ questions:
         It prints `Maintenance mode is already on` and writes nothing, then purges the rendered pages' `cwa-html` tag
         and the site config's tags as it always does, and exits `0`.
     sources:
-      - { kind: docs, page: /api/console-commands, anchor: maintenance, sectionHash: 'sha256:79b4f4c90bac528c', title: 'Console Commands › maintenance' }
+      - { kind: docs, page: /api/console-commands, anchor: maintenance, sectionHash: 'sha256:acf7bb0b7a14b2f2', title: 'Console Commands › maintenance' }
     author: llm-draft
 
   - id: api.console.maintenance-exit-codes
-    version: 2
+    version: 3
     status: live
     level: intermediate
     area: api
@@ -251,7 +251,7 @@ questions:
     type: multiple-choice
     difficulty: 3
     prompt: >-
-      A deploy script runs `silverback:api-components:maintenance on --quiet` before migrating, and the command
+      A deploy script runs `cwa:api:maintenance on --quiet` before migrating, and the command
       prints nothing. How should the script tell whether it worked?
     why: >-
       A failed purge or database write must stop the deploy before it migrates, and with `--quiet` the exit code is
@@ -269,7 +269,7 @@ questions:
         read or written, `2` for an argument other than `on`, `off` or `status`, and `0` when it's done. A
         `status` check can say `on` even when the purge failed.
     sources:
-      - { kind: docs, page: /api/console-commands, anchor: maintenance, sectionHash: 'sha256:79b4f4c90bac528c', title: 'Console Commands › maintenance' }
+      - { kind: docs, page: /api/console-commands, anchor: maintenance, sectionHash: 'sha256:acf7bb0b7a14b2f2', title: 'Console Commands › maintenance' }
     author: llm-draft
 
   - id: api.uploads.manifest-no-variants
@@ -299,5 +299,5 @@ questions:
         manifest doesn't generate variants or write file info rows, because the manifest's body has no
         `mediaObjects`. `imagine:generate` makes them before visitors ask.
     sources:
-      - { kind: docs, page: /api/components/annotations/uploadable, anchor: liipimaginebundle-integration, sectionHash: 'sha256:d09490da60733107', title: 'Uploadable › LiipImagineBundle Integration' }
+      - { kind: docs, page: /api/components/annotations/uploadable, anchor: liipimaginebundle-integration, sectionHash: 'sha256:b3b72e52aebe8ca7', title: 'Uploadable › LiipImagineBundle Integration' }
     author: llm-draft

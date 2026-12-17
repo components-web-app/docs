@@ -39,7 +39,7 @@ questions:
     author: llm-draft
 
   - id: nuxt.admin.draft-dot
-    version: 2
+    version: 3
     status: live
     level: intermediate
     area: nuxt-module
@@ -63,11 +63,11 @@ questions:
       correct: d
       explanation: >-
         The orange dot marks each component you're seeing as a draft. Hovering it says *Draft. Visitors don't see
-        this version.*, or when it's scheduled to go live. The selected component has no dot, because the manager
+        this version.* A draft scheduled to go live has a blue dot instead, which says when. The selected component has no dot, because the manager
         panel already shows its status. The dots in another admin's colour are different: they show where that
         admin is.
     sources:
-      - { kind: docs, page: /core-concepts/admin-panel, anchor: edit-mode, sectionHash: 'sha256:5c887eb4592b8604', title: 'The Admin Panel › Edit Mode' }
+      - { kind: docs, page: /core-concepts/admin-panel, anchor: edit-mode, sectionHash: 'sha256:fd0f5bd8ec38fcf6', title: 'The Admin Panel › Edit Mode' }
     author: llm-draft
 
   - id: nuxt.admin.editing-attribute
@@ -163,7 +163,7 @@ questions:
         b: '`cwa-auth` sends signed-out people to the login page. It doesn''t send signed-in people on.'
         d: 'The `cwa-login` middleware reads only the `?redirect=` query parameter, not a `redirect` given to `useCwaLogin()`.'
     sources:
-      - { kind: docs, page: /nuxt-module/authentication, anchor: moving-the-login-page, sectionHash: 'sha256:ad4744fbb8a262e2', title: 'Front-End Authentication › Moving the Login Page' }
+      - { kind: docs, page: /nuxt-module/authentication, anchor: moving-the-login-page, sectionHash: 'sha256:cad4de7792e414d6', title: 'Front-End Authentication › Moving the Login Page' }
       - { kind: docs, page: /nuxt-module/authentication, anchor: opening-the-login-page-while-signed-in, sectionHash: 'sha256:7307da8606680e54', title: 'Front-End Authentication › Opening the Login Page While Signed In' }
     author: llm-draft
 

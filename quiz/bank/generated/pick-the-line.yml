@@ -314,10 +314,10 @@ questions:
       - kind: docs
         page: /api/data-fixtures/getting-started
         anchor: complete-example
-        sectionHash: sha256:bf3d624568ee73b6
+        sectionHash: sha256:f04ebd267c6c37af
         title: Getting Started with Fixtures › Complete Example
         block: 0
-        blockHash: sha256:80311eeb89bf5f14
+        blockHash: sha256:6f77f38c7f0e210b
     generator:
       name: pick-the-line
       ref: page-data-position
@@ -516,7 +516,7 @@ questions:
       name: pick-the-line
       ref: mercure-flag
   - id: gen.target.mercure-flag.2
-    version: 3
+    version: 4
     status: live
     level: intermediate
     area: api
@@ -531,7 +531,7 @@ questions:
     code:
       lang: php
       text: |-
-        #[Silverback\Publishable]
+        #[Cwa\Publishable]
         #[ApiResource(mercure: true)]
         #[ORM\Entity]
         class Title extends AbstractComponent
@@ -556,15 +556,15 @@ questions:
       - kind: docs
         page: /core-concepts/components
         anchor: _1-the-php-entity-the-data
-        sectionHash: sha256:6786fd99b735348b
+        sectionHash: sha256:a8e43707f695069b
         title: Components › 1. The PHP entity (the data)
         block: 0
-        blockHash: sha256:972681e3c48c5ba7
+        blockHash: sha256:0b5d3a01c5b41dc9
     generator:
       name: pick-the-line
       ref: mercure-flag
   - id: gen.target.mercure-flag.5
-    version: 3
+    version: 4
     status: live
     level: intermediate
     area: api
@@ -588,7 +588,7 @@ questions:
         use ApiPlatform\Metadata\ApiResource;
         use App\Entity\Component\Quote;
         use Doctrine\ORM\Mapping as ORM;
-        use Silverback\ApiComponentsBundle\Entity\Core\AbstractPageData;
+        use Cwa\ApiBundle\Entity\Core\AbstractPageData;
 
         #[ApiResource(mercure: true)]
         #[ORM\Entity]
@@ -613,15 +613,15 @@ questions:
       - kind: docs
         page: /guides/your-first-dynamic-page
         anchor: the-file
-        sectionHash: sha256:fd4134050fe8c59f
+        sectionHash: sha256:8682444849933701
         title: Your First Dynamic Page › The File
         block: 0
-        blockHash: sha256:b5bf9e2ca8eaac7e
+        blockHash: sha256:47f7a03c07cd7af6
     generator:
       name: pick-the-line
       ref: mercure-flag
   - id: gen.target.publish-validation-group.1
-    version: 2
+    version: 3
     status: live
     level: beginner
     area: api
@@ -636,7 +636,7 @@ questions:
     code:
       lang: php
       text: |-
-        #[Silverback\Publishable]
+        #[Cwa\Publishable]
         #[ApiResource(mercure: true)]
         #[ORM\Entity]
         class Title extends AbstractComponent
@@ -661,15 +661,15 @@ questions:
       - kind: docs
         page: /core-concepts/draft-and-publish
         anchor: the-php-side
-        sectionHash: sha256:211687be683a3bec
+        sectionHash: sha256:b0a32a1504143286
         title: Draft & Publish Workflow › The PHP Side
         block: 0
-        blockHash: sha256:742d418cba68d146
+        blockHash: sha256:263ad5e315013089
     generator:
       name: pick-the-line
       ref: publish-validation-group
   - id: gen.target.publish-validation-group.2
-    version: 2
+    version: 3
     status: live
     level: beginner
     area: api
@@ -690,12 +690,12 @@ questions:
 
         use ApiPlatform\Metadata\ApiResource;
         use Doctrine\ORM\Mapping as ORM;
-        use Silverback\ApiComponentsBundle\Annotation as Silverback;
-        use Silverback\ApiComponentsBundle\Entity\Core\AbstractComponent;
-        use Silverback\ApiComponentsBundle\Entity\Utility\PublishableTrait;
+        use Cwa\ApiBundle\Annotation as Cwa;
+        use Cwa\ApiBundle\Entity\Core\AbstractComponent;
+        use Cwa\ApiBundle\Entity\Utility\PublishableTrait;
         use Symfony\Component\Validator\Constraints as Assert;
 
-        #[Silverback\Publishable]
+        #[Cwa\Publishable]
         #[ApiResource(mercure: true)]
         #[ORM\Entity]
         class Quote extends AbstractComponent
@@ -724,15 +724,15 @@ questions:
       - kind: docs
         page: /guides/your-first-component
         anchor: the-api-entity
-        sectionHash: sha256:6d8a35181d50b68a
+        sectionHash: sha256:cf0a4a247c17896f
         title: Your First Component › The API entity
         block: 1
-        blockHash: sha256:e1ea68436e541e9c
+        blockHash: sha256:5ac443192b3c607f
     generator:
       name: pick-the-line
       ref: publish-validation-group
   - id: gen.target.publish-validation-group.3
-    version: 2
+    version: 3
     status: live
     level: beginner
     area: api
@@ -751,14 +751,14 @@ questions:
 
         use ApiPlatform\Metadata\ApiResource;
         use Doctrine\ORM\Mapping as ORM;
-        use Silverback\ApiComponentsBundle\Annotation as Silverback;
-        use Silverback\ApiComponentsBundle\Entity\Core\AbstractComponent;
-        use Silverback\ApiComponentsBundle\Entity\Utility\PublishableTrait;
-        use Silverback\ApiComponentsBundle\Entity\Utility\TimestampedTrait;
+        use Cwa\ApiBundle\Annotation as Cwa;
+        use Cwa\ApiBundle\Entity\Core\AbstractComponent;
+        use Cwa\ApiBundle\Entity\Utility\PublishableTrait;
+        use Cwa\ApiBundle\Entity\Utility\TimestampedTrait;
         use Symfony\Component\Validator\Constraints as Assert;
 
-        #[Silverback\Publishable]
-        #[Silverback\Timestamped]
+        #[Cwa\Publishable]
+        #[Cwa\Timestamped]
         #[ORM\Entity]
         #[ApiResource(mercure: true)]
         class Title extends AbstractComponent
@@ -784,10 +784,10 @@ questions:
       - kind: docs
         page: /api/components/creating-components
         anchor: a-complete-example
-        sectionHash: sha256:a7d66fe3ad78d78e
+        sectionHash: sha256:fe9df85f07d51d96
         title: Creating Components › A Complete Example
         block: 0
-        blockHash: sha256:dac33d6b7f3af303
+        blockHash: sha256:030dc71256bb5979
     generator:
       name: pick-the-line
       ref: publish-validation-group
@@ -821,7 +821,7 @@ questions:
       - kind: docs
         page: /nuxt-module/cwa-components/cwa-component-group
         anchor: allowed-components
-        sectionHash: sha256:d7e01f344819de44
+        sectionHash: sha256:b2aa61bdf0371671
         title: <CwaComponentGroup /> › Allowed Components
       - kind: docs
         page: /guides/your-first-component
@@ -863,7 +863,7 @@ questions:
       - kind: docs
         page: /nuxt-module/cwa-components/cwa-component-group
         anchor: allowed-components
-        sectionHash: sha256:d7e01f344819de44
+        sectionHash: sha256:b2aa61bdf0371671
         title: <CwaComponentGroup /> › Allowed Components
         block: 0
         blockHash: sha256:5671f480ab1307de
@@ -903,7 +903,7 @@ questions:
       - kind: docs
         page: /nuxt-module/cwa-components/cwa-component-group
         anchor: allowed-components
-        sectionHash: sha256:d7e01f344819de44
+        sectionHash: sha256:b2aa61bdf0371671
         title: <CwaComponentGroup /> › Allowed Components
       - kind: docs
         page: /nuxt-module/cwa-components/cwa-component-group

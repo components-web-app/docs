@@ -6,10 +6,10 @@ namespace App\Entity;
 use ApiPlatform\Metadata\ApiResource;
 use App\Entity\Component\Sign;
 use Doctrine\ORM\Mapping as ORM;
-use Silverback\ApiComponentsBundle\Annotation as Silverback;
-use Silverback\ApiComponentsBundle\Entity\Core\AbstractPageData;
+use Cwa\ApiBundle\Annotation as Cwa;
+use Cwa\ApiBundle\Entity\Core\AbstractPageData;
 
-#[Silverback\RoutePrefix('/products')]
+#[Cwa\RoutePrefix('/products')]
 #[ApiResource(mercure: true)]
 #[ORM\Entity]
 class ProductData extends AbstractPageData
