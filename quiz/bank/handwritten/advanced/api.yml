@@ -533,7 +533,7 @@ questions:
         it always keeps the latest publish of each component. So the history can hold one entry more per
         published component than the limit.
     sources:
-      - { kind: docs, page: /api/console-commands, anchor: purge-change-history, sectionHash: 'sha256:e0093e5408db536b', title: 'Console Commands › purge-change-history' }
+      - { kind: docs, page: /api/console-commands, anchor: purge-change-history, sectionHash: 'sha256:3aafb69f087c96aa', title: 'Console Commands › purge-change-history' }
     author: llm-draft
 
   - id: api.privacy.forget-whole-values
@@ -780,7 +780,7 @@ questions:
         so a quoted number is refused, while an `int:` variable is fine. A variable inside a longer string works
         anywhere else.
     sources:
-      - { kind: docs, page: /api/configuration, anchor: environment-variables-in-the-configuration, sectionHash: 'sha256:7b8f0f3baf1d9a02', title: 'Configuration Reference › Environment Variables in the Configuration' }
+      - { kind: docs, page: /api/configuration, anchor: environment-variables-in-the-configuration, sectionHash: 'sha256:e0f57b2200ee4924', title: 'Configuration Reference › Environment Variables in the Configuration' }
     author: llm-draft
 
   - id: api.concurrency.own-entity-lock

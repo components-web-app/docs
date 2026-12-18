@@ -396,8 +396,8 @@ questions:
         deletes older entries, but the bundle never runs it on its own: schedule it daily. The template does, on
         production. Deleting an account keeps its edits, under a pseudonym.
     sources:
-      - { kind: docs, page: /api/console-commands, anchor: purge-change-history, sectionHash: 'sha256:e0093e5408db536b', title: 'Console Commands › purge-change-history' }
-      - { kind: docs, page: /deployment/privacy-facts, anchor: the-change-history, sectionHash: 'sha256:d4090eed2f68e83f', title: 'Privacy Facts › The Change History' }
+      - { kind: docs, page: /api/console-commands, anchor: purge-change-history, sectionHash: 'sha256:3aafb69f087c96aa', title: 'Console Commands › purge-change-history' }
+      - { kind: docs, page: /deployment/privacy-facts, anchor: the-change-history, sectionHash: 'sha256:575f06578607853e', title: 'Privacy Facts › The Change History' }
     author: llm-draft
 
   - id: api.privacy.deleted-user-change-history
