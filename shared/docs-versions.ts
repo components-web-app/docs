@@ -141,3 +141,20 @@ export function versionRewrites(channelId: string, channels: DocsChannel[] = DOC
       return { src: `^${prefix}(/.*)?$`, dest: `${channel.origin.replace(/\/+$/, '')}${channelPrefix(channel, channels)}$1` }
     })
 }
+
+/**
+ * The current release's own path (`/2.0/...`) redirects to the root while it's current, so a link
+ * that names the version keeps working when a newer line takes over. Temporary (307), because the
+ * path is served again then. The path after it never starts with a slash, so it can't name a host.
+ */
+export function currentVersionRedirects(channelId: string, channels: DocsChannel[] = DOCS_CHANNELS) {
+  const current = currentChannel(channels)
+  if (current.id !== channelId || current.kind !== 'release') {
+    return []
+  }
+  return [{
+    src: `^/${current.id.replace(/\./g, '\\.')}(?:/+([^/\\\\].*)?)?$`,
+    status: 307,
+    headers: { Location: '/$1' }
+  }]
+}

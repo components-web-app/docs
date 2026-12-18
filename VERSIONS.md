@@ -55,6 +55,8 @@ all need splitting by version by hand. Separate builds get all of that for free.
 - Notices appear on every version that isn't current. Edge says the pages describe unreleased
   changes; an older line says it's an older version. Both link the current version's same page.
   Each can be dismissed, per version.
+- `/2.0/...` redirects (307) to the root while 2.0 is current, so links that name the version keep working
+  when 2.1 takes over.
 - The switcher is hidden while only one channel is live.
 - Only the current version uses Vercel's image optimiser. `/_vercel/image` on `cwa.rocks` belongs to the
   current version's project, which may not have another version's images, so the others resize theirs at

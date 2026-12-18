@@ -1,6 +1,6 @@
 import { fileURLToPath } from 'node:url'
 import { codeDark, codeLight } from './shared/code-themes'
-import { SITE_ORIGIN, channelPrefix, findChannel, resolveChannelId, versionRewrites } from './shared/docs-versions'
+import { SITE_ORIGIN, channelPrefix, currentVersionRedirects, findChannel, resolveChannelId, versionRewrites } from './shared/docs-versions'
 import { vipRoute } from './shared/vip'
 
 // Which documentation version this build is, and the path it's served under: '' for the
@@ -167,7 +167,7 @@ export default defineNuxtConfig({
     // come before Vercel's filesystem check.
     vercel: {
       config: {
-        routes: [vipRoute, ...versionRewrites(docsChannelId), ...vercelRedirects(routeRules)]
+        routes: [vipRoute, ...currentVersionRedirects(docsChannelId), ...versionRewrites(docsChannelId), ...vercelRedirects(routeRules)]
       }
     },
     // The quiz bank (quiz/config.yml and quiz/bank/**) for the /api/quiz/* routes (server/utils/quiz-bank.ts)
