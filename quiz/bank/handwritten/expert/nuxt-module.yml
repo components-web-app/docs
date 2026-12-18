@@ -280,7 +280,7 @@ questions:
         resource whose `@id` is the IRI it was fetched by. With none left it sets no `Cache-Control` and no
         `Surrogate-Key`.
     sources:
-      - { kind: code, repo: cwa-nuxt-module, path: src/runtime/api/site/http-cache.ts, lines: [107, 119], commit: ba8a588d4a61ae41d1ef0925625ceaae8d2878f2, linesHash: 'sha256:8377207cf0947683' }
+      - { kind: code, repo: cwa-nuxt-module, path: src/runtime/api/site/http-cache.ts, lines: [107, 119], commit: f5791d9ed6e8b08720ea47c2b44a96c7e3cf7dfb, linesHash: 'sha256:03bee2e138a5169d' }
     author: llm-draft
 
   - id: nuxt.internals.site-config-on-server

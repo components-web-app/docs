@@ -120,7 +120,7 @@ questions:
         migrated or rolled out and the live site is unchanged. The log above that line shows the error.
     sources:
       - { kind: docs, page: /deployment/troubleshooting, anchor: the-deploy-stops-with-migrations-plan-failed-database-backup-failed-or-migrations-failed, sectionHash: 'sha256:7324e77e6e61ac7c', title: 'Troubleshooting › The deploy stops with MIGRATIONS PLAN FAILED, DATABASE BACKUP FAILED or MIGRATIONS FAILED' }
-      - { kind: docs, page: /deployment/migrations-and-backups, anchor: the-migrations-plan, sectionHash: 'sha256:64e698f63468fc62', title: 'Migrations and Backups › The migrations plan' }
+      - { kind: docs, page: /deployment/migrations-and-backups, anchor: the-migrations-plan, sectionHash: 'sha256:9d692495abbc0d9c', title: 'Migrations and Backups › The migrations plan' }
     author: llm-draft
 
   - id: deploy.oncall.rollout-did-not-finish
