@@ -155,7 +155,7 @@ questions:
         and each position holds one component. The page also names its layout, which has groups of its own.
     sources:
       - { kind: docs, page: /core-concepts/the-data-model, anchor: the-resource-chain, sectionHash: 'sha256:023f6eb636d90d06', title: 'The Data Model › The Resource Chain' }
-      - { kind: docs, page: /core-concepts/layouts-and-pages, anchor: pages, sectionHash: 'sha256:9301abbda6ad87a7', title: 'Layouts & Pages › Pages' }
+      - { kind: docs, page: /core-concepts/layouts-and-pages, anchor: pages, sectionHash: 'sha256:5cb4ff5622b775ee', title: 'Layouts & Pages › Pages' }
     author: llm-draft
 
   - id: core.data-model.position-holds
@@ -358,7 +358,7 @@ questions:
         A template page has no URL of its own. Each article's page data has its own route, and is displayed
         with the shared template page.
     sources:
-      - { kind: docs, page: /core-concepts/layouts-and-pages, anchor: template-pages-istemplate-true, sectionHash: 'sha256:aa5e8d6598a23a66', title: 'Layouts & Pages › Template Pages (isTemplate: true)' }
+      - { kind: docs, page: /core-concepts/layouts-and-pages, anchor: template-pages-istemplate-true, sectionHash: 'sha256:c3325ecde7ef243a', title: 'Layouts & Pages › Template Pages (isTemplate: true)' }
     author: llm-draft
 
   - id: core.dynamic.blog-records
@@ -388,7 +388,7 @@ questions:
         the component groups. Each article is saved as page data, with its own route and properties.
     sources:
       - { kind: docs, page: /core-concepts/dynamic-pages, anchor: the-problem, sectionHash: 'sha256:f0023694490ba751', title: 'Dynamic Pages › The Problem' }
-      - { kind: docs, page: /core-concepts/layouts-and-pages, anchor: template-pages-istemplate-true, sectionHash: 'sha256:aa5e8d6598a23a66', title: 'Layouts & Pages › Template Pages (isTemplate: true)' }
+      - { kind: docs, page: /core-concepts/layouts-and-pages, anchor: template-pages-istemplate-true, sectionHash: 'sha256:c3325ecde7ef243a', title: 'Layouts & Pages › Template Pages (isTemplate: true)' }
     author: llm-draft
 
   - id: core.pages.shared-page-template
@@ -663,7 +663,7 @@ questions:
         A template page is displayed by a page template like any other page, such as
         `PrimaryPageTemplate.vue`. What makes it a template page is that many page data items share it.
     sources:
-      - { kind: docs, page: /core-concepts/layouts-and-pages, anchor: template-pages-istemplate-true, sectionHash: 'sha256:aa5e8d6598a23a66', title: 'Layouts & Pages › Template Pages (isTemplate: true)' }
+      - { kind: docs, page: /core-concepts/layouts-and-pages, anchor: template-pages-istemplate-true, sectionHash: 'sha256:c3325ecde7ef243a', title: 'Layouts & Pages › Template Pages (isTemplate: true)' }
     author: llm-draft
 
   - id: core.data-model.group-reference
@@ -718,7 +718,7 @@ questions:
         The template page holds the shared structure, its component groups, for every article that uses it.
         Only a position bound to a page data property shows each article's own component.
     sources:
-      - { kind: docs, page: /core-concepts/layouts-and-pages, anchor: template-pages-istemplate-true, sectionHash: 'sha256:aa5e8d6598a23a66', title: 'Layouts & Pages › Template Pages (isTemplate: true)' }
+      - { kind: docs, page: /core-concepts/layouts-and-pages, anchor: template-pages-istemplate-true, sectionHash: 'sha256:c3325ecde7ef243a', title: 'Layouts & Pages › Template Pages (isTemplate: true)' }
       - { kind: docs, page: /core-concepts/dynamic-pages, anchor: how-it-works, sectionHash: 'sha256:84e223903937ce11', title: 'Dynamic Pages › How It Works' }
     author: llm-draft
 
@@ -793,7 +793,7 @@ questions:
         products: one page structure, many URLs.
     sources:
       - { kind: docs, page: /core-concepts/dynamic-pages, anchor: the-problem, sectionHash: 'sha256:f0023694490ba751', title: 'Dynamic Pages › The Problem' }
-      - { kind: docs, page: /core-concepts/layouts-and-pages, anchor: template-pages-istemplate-true, sectionHash: 'sha256:aa5e8d6598a23a66', title: 'Layouts & Pages › Template Pages (isTemplate: true)' }
+      - { kind: docs, page: /core-concepts/layouts-and-pages, anchor: template-pages-istemplate-true, sectionHash: 'sha256:c3325ecde7ef243a', title: 'Layouts & Pages › Template Pages (isTemplate: true)' }
     author: llm-draft
 
   - id: core.draft.publish-one

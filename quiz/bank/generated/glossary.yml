@@ -94,14 +94,14 @@ questions:
       correct: c
       explanation: "A page that is the shared design for one type of page data, such as every blog article. It has
         `isTemplate: true` and no route of its own: each [page data](/core-concepts/glossary#page-data) item
-        of that type is shown through it. In the admin it's a **Dynamic** page. Not the same as a [page
+        of that type is shown through it. In the admin, its type is **Template**. Not the same as a [page
         template](/core-concepts/glossary#page-template). See [Layouts & Pages › Template
         Pages](/core-concepts/layouts-and-pages#template-pages-istemplate-true)."
     sources:
       - kind: docs
         page: /core-concepts/glossary
         anchor: template-page
-        sectionHash: sha256:3706c492ca3a9542
+        sectionHash: sha256:b64a8194da0f45dc
         title: Glossary › Template page
     generator:
       name: glossary

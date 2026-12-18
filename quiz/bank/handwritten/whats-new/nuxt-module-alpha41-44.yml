@@ -33,7 +33,7 @@ questions:
         b: 'There''s no `/_cwa/extensions` parent: each extension has its own area at the top of `/_cwa`.'
         d: The prefix is turned into kebab-case for the URL.
     sources:
-      - { kind: docs, page: /extending-the-cwa/admin-pages, anchor: the-extensions-area, sectionHash: 'sha256:e6b23303d13d0ea7', title: 'Admin Pages › The Extension''s Area' }
+      - { kind: docs, page: /extending-the-cwa/admin-pages, anchor: the-extensions-area, sectionHash: 'sha256:78495645ee5f1a0f', title: 'Admin Pages › The Extension''s Area' }
     author: llm-draft
 
   - id: nuxt.extend.reserved-area-names
@@ -69,7 +69,7 @@ questions:
         c: '`/_cwa/blog` isn''t a built-in page, so an extension can have it.'
         d: '`/_cwa/reports` isn''t a built-in page. An extension can also have a page called `reports` inside its own area.'
     sources:
-      - { kind: docs, page: /extending-the-cwa/admin-pages, anchor: the-extensions-area, sectionHash: 'sha256:e6b23303d13d0ea7', title: 'Admin Pages › The Extension''s Area' }
+      - { kind: docs, page: /extending-the-cwa/admin-pages, anchor: the-extensions-area, sectionHash: 'sha256:78495645ee5f1a0f', title: 'Admin Pages › The Extension''s Area' }
     author: llm-draft
 
   - id: nuxt.extend.admin-route-helper
@@ -132,7 +132,7 @@ questions:
         `ROLE_CMS_ADMIN` alone doesn't include that.
     sources:
       - { kind: docs, page: /extending-the-cwa/page-data-tabs-and-lists, anchor: a-tab-in-the-page-data-dialog, sectionHash: 'sha256:0920b72b68e56b5e', title: 'Page Data Tabs and Lists › A Tab in the Page Data Dialog' }
-      - { kind: docs, page: /extending-the-cwa/page-data-tabs-and-lists, anchor: a-list-of-page-data-in-the-extensions-area, sectionHash: 'sha256:241549596a906059', title: 'Page Data Tabs and Lists › A List of Page Data in the Extension''s Area' }
+      - { kind: docs, page: /extending-the-cwa/page-data-tabs-and-lists, anchor: a-list-of-page-data-in-the-extensions-area, sectionHash: 'sha256:5f2f0b5c57ece116', title: 'Page Data Tabs and Lists › A List of Page Data in the Extension''s Area' }
     author: llm-draft
 
   - id: nuxt.extend.hide-page-data-tab
