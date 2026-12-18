@@ -11,7 +11,7 @@ definePageMeta({
 
 const route = useRoute()
 const { toc, seo } = useAppConfig()
-const { siteUrl, channel, plainPath, docsPath } = useDocsChannel()
+const { siteUrl, channel, plainPath, docsPath, indexed } = useDocsChannel()
 const version = channel.value
 const collection = docsCollection(version) as 'docs'
 
@@ -44,10 +44,13 @@ useSeoMeta({
   ogDescription: page.value.description
 })
 
-defineOgImage('Docs.satori', {
-  title: page.value.title,
-  description: page.value.description
-})
+// Other versions aren't indexed, so they use the site's own card and the build draws one per page only once
+if (indexed.value) {
+  defineOgImage('Docs.satori', {
+    title: page.value.title,
+    description: page.value.description
+  })
+}
 
 const headline = computed(() => findPageHeadline(navigation?.value, page.value?.path))
 

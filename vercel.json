@@ -1,3 +1,8 @@
 {
-  "buildCommand": "pnpm run generate"
+  "buildCommand": "pnpm run generate",
+  "git": {
+    "deploymentEnabled": {
+      "[0-9]*.[0-9]*": false
+    }
+  }
 }

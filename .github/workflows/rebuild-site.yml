@@ -1,0 +1,19 @@
+# The site is built from main, and each release line's docs are read from its own branch
+# (VERSIONS.md). A push to one of those branches rebuilds cwa.rocks so the change shows.
+name: Rebuild the site
+
+on:
+  push:
+    branches:
+      - '[0-9]+.[0-9]+'
+
+permissions: {}
+
+jobs:
+  rebuild:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ask Vercel for a production build of main
+        env:
+          DEPLOY_HOOK: ${{ secrets.VERCEL_DEPLOY_HOOK }}
+        run: curl --fail --silent --show-error --output /dev/null --request POST "$DEPLOY_HOOK"
