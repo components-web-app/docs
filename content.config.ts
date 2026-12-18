@@ -1,24 +1,30 @@
 import { defineContentConfig, defineCollection, z } from '@nuxt/content'
+import { docsSources } from './shared/docs-sources'
+import { docsCollection } from './shared/docs-versions'
+
+// One collection per docs version: `docs` is the current one, `docs_edge` and so on the others.
+const docsCollections = Object.fromEntries(docsSources().map(({ channel, cwd }) => [docsCollection(channel), defineCollection({
+  type: 'page',
+  source: {
+    cwd,
+    // Each section's .navigation.yml gives its sidebar title.
+    include: '**/{*.md,.navigation.yml}',
+    // Pages outside the docs (privacy, why CWA) are their own collection, so they stay out of the sidebar and search.
+    exclude: ['standalone/**']
+  },
+  schema: z.object({
+    badge: z.object({
+      label: z.string(),
+      color: z.string().optional(),
+      variant: z.string().optional()
+    }).optional(),
+    links: z.array(z.record(z.string(), z.any())).optional()
+  })
+})]))
 
 export default defineContentConfig({
   collections: {
-    docs: defineCollection({
-      type: 'page',
-      source: {
-        // Each section's .navigation.yml gives its sidebar title.
-        include: '**/{*.md,.navigation.yml}',
-        // Pages outside the docs (privacy, why CWA) are their own collection, so they stay out of the sidebar and search.
-        exclude: ['standalone/**']
-      },
-      schema: z.object({
-        badge: z.object({
-          label: z.string(),
-          color: z.string().optional(),
-          variant: z.string().optional()
-        }).optional(),
-        links: z.array(z.record(z.string(), z.any())).optional()
-      })
-    }),
+    ...docsCollections,
     // content/standalone/<name>.md is served by app/pages/<name>.vue (accessibility-report.md by app/pages/accessibility/report.vue).
     standalone: defineCollection({
       type: 'page',

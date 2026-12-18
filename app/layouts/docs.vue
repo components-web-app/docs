@@ -20,6 +20,8 @@ onMounted(() => {
 const topNavKey = computed(() => (!mounted.value || isDesktop.value) ? 'open' : 'mobile')
 const topNavDefaultOpen = computed(() => (!mounted.value || isDesktop.value) ? undefined : false)
 
+const { docsPath } = useDocsChannel()
+const isOpenSection = (item: ContentNavigationItem) => ALWAYS_OPEN_ON_DESKTOP.some(p => item.path?.startsWith(docsPath(p)))
 const ALWAYS_OPEN_ON_DESKTOP = ['/getting-started', '/guides', '/core-concepts']
 
 // The quiz is a page of its own, not a content file, so it's added at the top of the sidebar here.
@@ -27,13 +29,11 @@ const QUIZ_ITEM: ContentNavigationItem = { title: 'Quiz', path: '/quiz', icon: '
 
 const topNavigation = computed<ContentNavigationItem[]>(() => [
   QUIZ_ITEM,
-  ...(navigation?.value?.filter(item => ALWAYS_OPEN_ON_DESKTOP.some(p => item.path?.startsWith(p))) ?? [])
+  ...(navigation?.value?.filter(isOpenSection) ?? [])
 ])
 
 const bottomNavigation = computed<ContentNavigationItem[]>(() =>
-  navigation?.value?.filter(item =>
-    !ALWAYS_OPEN_ON_DESKTOP.some(p => item.path?.startsWith(p))
-  ) ?? []
+  navigation?.value?.filter(item => !isOpenSection(item)) ?? []
 )
 </script>
 

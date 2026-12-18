@@ -7,7 +7,8 @@ import type { ContentNavigationItem } from '@nuxt/content'
  * 1120px the links move into a small panel on the right, which on docs pages starts with the
  * docs' own menu where the sidebar is hidden.
  */
-const { data: navigation } = useNuxtData<ContentNavigationItem[]>('navigation')
+const { docsPath } = useDocsChannel()
+const navigation = inject<Ref<ContentNavigationItem[]>>('navigation')
 
 const route = useRoute()
 const { open: searchOpen } = useContentSearch()
@@ -20,15 +21,15 @@ const isQuiz = computed(() => /^\/quiz(\/|$)/.test(route.path))
 // The docs and the quiz have the docs bar: search, the docs' sections, the site's pages in one small menu
 const docsBar = computed(() => isDocsPage.value || isQuiz.value)
 
-/** The docs' main sections, for the docs bar */
-const docsSections = [
+/** The docs' main sections, for the docs bar, on the version being read */
+const docsSections = computed(() => [
   { label: 'Getting started', to: '/getting-started' },
   { label: 'Guides', to: '/guides' },
   { label: 'Core concepts', to: '/core-concepts' },
   { label: 'API', to: '/api' },
   { label: 'Nuxt module', to: '/nuxt-module' },
   { label: 'Deployment', to: '/deployment' }
-]
+].map(section => ({ ...section, to: docsPath(section.to) })))
 // The docs bar has the search, so the sidebar's goes
 useHead({ htmlAttrs: { class: computed(() => docsBar.value ? 'with-docs-bar' : '') } })
 const inSection = (to: string) => route.path === to || route.path.startsWith(`${to}/`)

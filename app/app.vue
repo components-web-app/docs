@@ -1,17 +1,14 @@
 <script setup lang="ts">
 const { seo } = useAppConfig()
 const route = useRoute()
-// Each documentation version is its own build, served under its own path on the one origin
-// (shared/docs-versions.ts). Only the current version is indexed; the others say noindex.
+// Each documentation version has its own path (shared/docs-versions.ts). Only the current one
+// is indexed; the others say noindex.
 const { siteUrl: SITE_URL, indexed } = useDocsChannel()
 const { baseURL } = useRuntimeConfig().app
 const canonicalUrl = computed(() => absoluteUrl(route.path, SITE_URL))
 
-const { data: navigation } = await useAsyncData('navigation', () => queryCollectionNavigation('docs'))
-const { data: files } = useLazyFetch('/api/search.json', {
-  default: () => [],
-  server: false
-})
+const { data: navigation } = await useDocsNavigation()
+const { data: files } = useDocsSearch()
 
 // The docs chat assistant only ships when the build had an Anthropic key (nuxt.config.ts)
 const chatEnabled = useRuntimeConfig().public.chat?.enabled
@@ -20,7 +17,6 @@ useHead({
     { name: 'viewport', content: 'width=device-width, initial-scale=1' }
   ],
   link: [
-    // Under a version's path (/edge), its own copies: app.baseURL ends with /
     { rel: 'icon', href: `${baseURL}favicon.ico` },
     { rel: 'apple-touch-icon', href: `${baseURL}apple-touch-icon-180x180.png` },
     { rel: 'manifest', href: `${baseURL}site.webmanifest` },
@@ -44,7 +40,7 @@ useSeoMeta({
   twitterCard: 'summary_large_image',
   twitterSite: '@cwa_rocks',
   themeColor: '#000000',
-  robots: indexed ? undefined : 'noindex, follow'
+  robots: () => indexed.value ? undefined : 'noindex, follow'
 })
 
 // Structured data for the home page: who publishes the site, and the site itself.

@@ -19,11 +19,8 @@ useHead({
   }
 })
 
-const { data: navigation } = await useAsyncData('navigation', () => queryCollectionNavigation('docs'))
-const { data: files } = useLazyFetch('/api/search.json', {
-  default: () => [],
-  server: false
-})
+const { data: navigation } = await useDocsNavigation()
+const { data: files } = useDocsSearch()
 
 provide('navigation', navigation)
 </script>

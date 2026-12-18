@@ -3,19 +3,15 @@ import type { DropdownMenuItem } from '@nuxt/ui'
 import type { DocsChannel } from '#shared/docs-versions'
 
 /**
- * Switches between documentation versions (shared/docs-versions.ts). Each version is its own
- * build under its own path, so a switch is a full page load, onto the same page when that
- * version has it. Hidden while only one version is live.
+ * Switches between documentation versions (shared/docs-versions.ts), onto the same page when
+ * the other version has it. Hidden while only one version is live.
  */
 withDefaults(defineProps<{
   size?: 'xs' | 'sm' | 'md'
   block?: boolean
 }>(), { size: 'sm', block: false })
 
-const route = useRoute()
-const { channel, switchable, refreshChannels, urlOn } = useDocsChannel()
-
-onMounted(refreshChannels)
+const { channel, switchable, urlOn } = useDocsChannel()
 
 function describe(target: DocsChannel) {
   if (target.kind === 'edge') {
@@ -28,11 +24,10 @@ async function go(target: DocsChannel) {
   if (target.id === channel.value.id) {
     return
   }
-  // Ask the version whether it has this page first
-  window.location.href = await urlOn(target, route.path, route.hash)
+  await navigateTo(await urlOn(target))
 }
 
-const items = computed<DropdownMenuItem[]>(() => switchable.value.map(target => ({
+const items = computed<DropdownMenuItem[]>(() => switchable.map(target => ({
   label: target.label,
   description: describe(target),
   type: 'checkbox' as const,

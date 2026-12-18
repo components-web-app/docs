@@ -1,20 +1,17 @@
 /**
- * The documentation versions ("channels"). This file is the single source: nuxt.config.ts,
- * the app (version switcher, notices, canonical URLs) and the server routes (sitemap,
- * robots.txt, llms.txt, /api/docs-version.json) all read it. See VERSIONS.md.
+ * The documentation versions ("channels"). This file is the single source: the content
+ * collections (content.config.ts), the app (version switcher, notices, links) and the server
+ * routes all read it. See VERSIONS.md.
  *
- * Every version is served from cwa.rocks, and the path says which one: the current release
- * line at the root (`/getting-started/...`), edge under `/edge/...`, older release lines
- * under `/2.0/...`. Each channel is one git branch, built on its own with its prefix as
- * `app.baseURL`. The current release's build sends the other prefixes on to the other
- * builds (Vercel rewrites, nuxt.config.ts).
+ * One build of `main` makes the whole site. `main` holds the site itself, the marketing pages,
+ * the quiz and edge's docs; each release line's markdown and images are read from its own
+ * branch (shared/docs-sources.ts). The path says which version a docs page is: the current
+ * release line at the root (`/getting-started/...`), edge under `/edge/...`, older lines
+ * under `/2.0/...`.
  *
- * A build documents one channel: NUXT_PUBLIC_DOCS_CHANNEL names it, otherwise the branch
- * Vercel builds (VERCEL_GIT_COMMIT_REF) is matched against `branch`, otherwise it's edge.
- *
- * Keep this list the same on every live branch: change it on `main` and carry the change
- * to the others. Older versions also read the list from the current one at run time, so a
- * version cut after them still appears in their switcher.
+ * In content and in the collections every path is the plain one (`/api/routes`). The app adds
+ * the version's prefix when it shows a page, so a release branch needs no edits when its line
+ * stops being the current one.
  */
 
 export type DocsChannelKind = 'edge' | 'release'
@@ -25,14 +22,9 @@ export interface DocsChannel {
   kind: DocsChannelKind
   /** Shown in the switcher. Change it (not the id) as a line moves from alpha to beta to 2.0.0. */
   label: string
-  /** The docs git branch the channel is built from: `main` for edge, the line (`2.0`) otherwise. */
+  /** The docs git branch the channel's markdown is read from: `main` for edge, the line (`2.0`) otherwise. */
   branch: string
-  /**
-   * A public URL of this channel's own deployment, without a trailing slash. The current
-   * release's build rewrites `/<id>/...` to it. Not needed for the current release line.
-   */
-  origin?: string
-  /** False until a deployment exists. Channels that aren't live are left out everywhere. */
+  /** False until its branch exists. Channels that aren't live are left out everywhere. */
   live: boolean
   /** What the channel documents. */
   sources: {
@@ -51,8 +43,6 @@ export const DOCS_CHANNELS: DocsChannel[] = [
     kind: 'edge',
     label: 'Edge',
     branch: 'main',
-    // The edge Vercel project's production URL (VERSIONS.md › What Vercel needs)
-    origin: 'https://cwa-docs-edge.vercel.app',
     live: true,
     sources: {
       template: 'main',
@@ -65,7 +55,7 @@ export const DOCS_CHANNELS: DocsChannel[] = [
     kind: 'release',
     label: '2.0.0-alpha.45',
     branch: '2.0',
-    // Set to true once the `2.0` branch is deployed as the site (VERSIONS.md › Turning on the 2.0 line).
+    // Set to true once the `2.0` branch exists (VERSIONS.md › Turning on the 2.0 line).
     live: false,
     sources: {
       template: '2.0.0-alpha.45',
@@ -74,8 +64,6 @@ export const DOCS_CHANNELS: DocsChannel[] = [
     }
   }
 ]
-
-export const DEFAULT_CHANNEL_ID = 'edge'
 
 export function findChannel(id: string | undefined | null, channels: DocsChannel[] = DOCS_CHANNELS): DocsChannel | undefined {
   return channels.find(channel => channel.id === id)
@@ -109,52 +97,58 @@ export function liveChannels(channels: DocsChannel[] = DOCS_CHANNELS): DocsChann
     .sort((a, b) => a.kind === b.kind ? compareLines(b.id, a.id) : (a.kind === 'edge' ? -1 : 1))
 }
 
-/**
- * Which channel a build documents. An explicit id wins and must exist; then the git branch;
- * then edge. Used by nuxt.config.ts at build time.
- */
-export function resolveChannelId(explicit?: string, gitBranch?: string): string {
-  if (explicit) {
-    if (!findChannel(explicit)) {
-      throw new Error(`NUXT_PUBLIC_DOCS_CHANNEL="${explicit}" isn't a channel in shared/docs-versions.ts (${DOCS_CHANNELS.map(c => c.id).join(', ')})`)
+/** The top-level folders of the docs: the only paths that have versions. Everything else is one page for all of them. */
+const DOCS_SECTIONS = ['getting-started', 'core-concepts', 'guides', 'api', 'nuxt-module', 'extending-the-cwa', 'deployment']
+
+/** True for a plain path (no version prefix) in the docs, such as `/api/routes#paths`. */
+export function isDocsSection(path: string): boolean {
+  return DOCS_SECTIONS.includes(path.match(/^\/([^/?#]+)/)?.[1] ?? '')
+}
+
+/** Which version a URL's path belongs to, and the path without the prefix. Pages outside the docs belong to the current one. */
+export function splitVersionPath(path: string): { channel: DocsChannel, path: string } {
+  for (const channel of liveChannels()) {
+    const prefix = channelPrefix(channel)
+    if (prefix && (path === prefix || path.startsWith(`${prefix}/`))) {
+      return { channel, path: path.slice(prefix.length) || '/' }
     }
-    return explicit
   }
-  return DOCS_CHANNELS.find(channel => channel.branch === gitBranch)?.id ?? DEFAULT_CHANNEL_ID
+  return { channel: currentChannel(), path }
+}
+
+/** A plain path on this version: docs paths get its prefix, everything else is left alone. */
+export function versionPath(path: string, channel: DocsChannel): string {
+  return isDocsSection(path) ? `${channelPrefix(channel)}${path}` : path
+}
+
+/** The content collection of a version. The current one is `docs`, which the quiz, chat, sitemap and llms.txt use. */
+export function docsCollection(channel: DocsChannel): string {
+  return currentChannel().id === channel.id ? 'docs' : `docs_${channel.id.replace(/\W/g, '_')}`
+}
+
+/** Where a release branch's images are served: each version keeps its own, under public/. */
+export function docsImagesBase(channel: DocsChannel): string {
+  return channel.kind === 'edge' ? '' : `/_docs/${channel.id}`
 }
 
 /**
- * Vercel routes the current version's build adds: each other live version's prefix is sent
- * on to that version's own deployment, which is built with the prefix as its base URL.
+ * Vercel routes for addresses that aren't pages. The current release's own path (`/2.0/...`)
+ * redirects to the root while it's current, so a link that names the version keeps working when
+ * a newer line takes over; temporary (307), because the path is served again then. It never
+ * starts with a slash after that, so it can't name a host. Another version's bare prefix
+ * (`/edge`) goes to its Getting Started.
  */
-export function versionRewrites(channelId: string, channels: DocsChannel[] = DOCS_CHANNELS) {
-  if (currentChannel(channels).id !== channelId) {
-    return []
-  }
-  return channels
-    .filter(channel => channel.live && channel.id !== channelId)
-    .map((channel) => {
-      if (!channel.origin) {
-        throw new Error(`Channel "${channel.id}" is live but has no origin in shared/docs-versions.ts, so /${channel.id}/ can't be served`)
-      }
-      const prefix = channelPrefix(channel, channels).replace(/\./g, '\\.')
-      return { src: `^${prefix}(/.*)?$`, dest: `${channel.origin.replace(/\/+$/, '')}${channelPrefix(channel, channels)}$1` }
-    })
-}
-
-/**
- * The current release's own path (`/2.0/...`) redirects to the root while it's current, so a link
- * that names the version keeps working when a newer line takes over. Temporary (307), because the
- * path is served again then. The path after it never starts with a slash, so it can't name a host.
- */
-export function currentVersionRedirects(channelId: string, channels: DocsChannel[] = DOCS_CHANNELS) {
-  const current = currentChannel(channels)
-  if (current.id !== channelId || current.kind !== 'release') {
-    return []
-  }
-  return [{
-    src: `^/${current.id.replace(/\./g, '\\.')}(?:/+([^/\\\\].*)?)?$`,
-    status: 307,
-    headers: { Location: '/$1' }
-  }]
+export function versionRedirects() {
+  const current = currentChannel()
+  const escape = (id: string) => id.replace(/\./g, '\\.')
+  return [
+    ...(current.kind === 'release'
+      ? [{ src: `^/${escape(current.id)}(?:/+([^/\\\\].*)?)?$`, status: 307, headers: { Location: '/$1' } }]
+      : []),
+    ...liveChannels().filter(channel => channelPrefix(channel)).map(channel => ({
+      src: `^/${escape(channel.id)}/?$`,
+      status: 307,
+      headers: { Location: `/${channel.id}/getting-started` }
+    }))
+  ]
 }

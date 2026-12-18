@@ -1,13 +1,12 @@
-import { DOCS_CHANNELS, SITE_ORIGIN } from './docs-versions.ts'
+import { SITE_ORIGIN } from './docs-versions.ts'
 
 /**
  * Links to other websites open in a new tab (app/plugins/external-links.client.ts). This site is
- * cwa.rocks with or without www, every docs version's own deployment, and the host the page is on.
+ * cwa.rocks with or without www, and the host the page is on.
  */
 const OWN_HOSTS = new Set([
   new URL(SITE_ORIGIN).host,
-  `www.${new URL(SITE_ORIGIN).host}`,
-  ...DOCS_CHANNELS.filter(channel => channel.origin).map(channel => new URL(channel.origin!).host)
+  `www.${new URL(SITE_ORIGIN).host}`
 ])
 
 /** The words a screen reader hears after an external link's own. */

@@ -4,10 +4,9 @@
  * (shared/docs-versions.ts): edge describes unreleased changes, an older line is old. There
  * is none while edge is the only version. Dismissing it is remembered in this browser.
  */
-const route = useRoute()
-const { channel, current, prefixOf, urlOn } = useDocsChannel()
+const { channel, current, urlOn } = useDocsChannel()
 
-const shown = computed(() => channel.value.id !== current.value.id)
+const shown = computed(() => channel.value.id !== current.id)
 const storageKey = computed(() => `cwa-docs-channel-notice-dismissed:${channel.value.id}`)
 const open = ref(true)
 
@@ -33,15 +32,13 @@ function dismiss(isOpen: boolean) {
   }
 }
 
-// A plain link: the current version is another build, so the router can't navigate to it
-const currentHref = computed(() => `${prefixOf(current.value)}${route.path}`)
-
+// The same page when the current version has it, worked out on the click
 async function goToCurrent(event: MouseEvent) {
   if (event.metaKey || event.ctrlKey || event.shiftKey || event.button !== 0) {
     return
   }
   event.preventDefault()
-  window.location.href = await urlOn(current.value, route.path, route.hash)
+  await navigateTo(await urlOn(current))
 }
 </script>
 
@@ -63,7 +60,7 @@ async function goToCurrent(event: MouseEvent) {
         You're reading the docs for an older version, CWA {{ channel.label }}.
       </template>
       For the current release, read the <a
-        :href="currentHref"
+        href="/getting-started"
         class="underline"
         @click="goToCurrent"
       >{{ current.label }} docs</a>.

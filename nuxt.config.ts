@@ -1,47 +1,11 @@
 import { fileURLToPath } from 'node:url'
 import { codeDark, codeLight } from './shared/code-themes'
-import { SITE_ORIGIN, channelPrefix, currentVersionRedirects, findChannel, resolveChannelId, versionRewrites } from './shared/docs-versions'
+import { SITE_ORIGIN, docsCollection, liveChannels, versionRedirects } from './shared/docs-versions'
 import { vipRoute } from './shared/vip'
-
-// Which documentation version this build is, and the path it's served under: '' for the
-// current version, `/edge` or `/2.0` for the others (shared/docs-versions.ts, VERSIONS.md)
-const docsChannelId = resolveChannelId(process.env.NUXT_PUBLIC_DOCS_CHANNEL, process.env.VERCEL_GIT_COMMIT_REF)
-const docsPrefix = channelPrefix(findChannel(docsChannelId)!)
-// The chat and the contact form post to the current version's functions, which hold the keys. Another version's
-// project has only the public Turnstile key.
-const usesCurrentFunctions = Boolean(docsPrefix && process.env.NUXT_PUBLIC_TURNSTILE_SITE_KEY)
 
 type RouteRulesMap = Record<string, { prerender?: boolean, redirect?: { to: string, statusCode: 301 | 302 | 307 | 308 } }>
 
-/**
- * A version under a path (/edge, /2.0) redirects to pages under the same path. Nitro matches
- * the rule's key without the base URL, so only the target gets the prefix here.
- */
-function withVersionPrefix(rules: RouteRulesMap): RouteRulesMap {
-  if (!docsPrefix) {
-    return rules
-  }
-  return Object.fromEntries(Object.entries(rules).map(([path, rule]) => [path, rule.redirect
-    ? { ...rule, redirect: { ...rule.redirect, to: `${docsPrefix}${rule.redirect.to}` } }
-    : rule]))
-}
-
-/**
- * Vercel's routes match the full URL, base included, while the routes Nitro writes for
- * redirect rules leave the base out. So a version under a path adds its own.
- */
-function vercelRedirects(rules: RouteRulesMap) {
-  if (!docsPrefix) {
-    return []
-  }
-  return Object.entries(rules).filter(([, rule]) => rule.redirect).map(([path, rule]) => ({
-    src: `^${`${docsPrefix}${path}`.replace(/[.]/g, '\\.')}/?$`,
-    status: rule.redirect!.statusCode,
-    headers: { Location: rule.redirect!.to }
-  }))
-}
-
-const routeRules = withVersionPrefix({
+const routeRules: RouteRulesMap = {
   '/api/search.json': { prerender: true },
   // Built for Business became the agencies page
   '/built-for-business': { redirect: { to: '/built-for/agencies', statusCode: 301 } },
@@ -67,7 +31,7 @@ const routeRules = withVersionPrefix({
   '/deployment/upgrading-the-template': { redirect: { to: '/getting-started/releases', statusCode: 301 } },
   // The base theme was split into the themes repository's components (#466)
   '/extensions-and-themes/base': { redirect: { to: '/extensions-and-themes', statusCode: 301 } }
-})
+}
 
 // https://nuxt.com/docs/api/configuration/nuxt-config
 export default defineNuxtConfig({
@@ -85,11 +49,6 @@ export default defineNuxtConfig({
 
   devtools: {
     enabled: true
-  },
-
-  // Every version is served from one origin, under its own path (app.baseURL)
-  app: {
-    baseURL: `${docsPrefix}/`
   },
 
   css: ['~/assets/css/main.css'],
@@ -122,17 +81,12 @@ export default defineNuxtConfig({
 
   runtimeConfig: {
     public: {
-      // The documentation version this build documents (shared/docs-versions.ts). Not named
-      // docsChannel: NUXT_PUBLIC_DOCS_CHANNEL would override it at run time, and "2.0" would
-      // be read as the number 2.
-      docsVersion: docsChannelId,
       // The docs chat assistant (docs #1). Decided at build time, so a deploy without an
       // Anthropic key ships no chat button. The key itself is only read by /api/chat.
       // Cloudflare Turnstile's site key for the chat's bot check; the secret is only read by /api/chat
       turnstileSiteKey: '',
       chat: {
         enabled: Boolean(process.env.NUXT_ANTHROPIC_API_KEY || process.env.ANTHROPIC_API_KEY)
-          || usesCurrentFunctions
           || ['1', 'true'].includes(process.env.NUXT_CHAT_MOCK ?? '')
       },
       // The contact form (shared/contact/handler.ts). Like the chat, decided at build time: it needs
@@ -140,7 +94,6 @@ export default defineNuxtConfig({
       // messages without the bot check. Mock mode (local testing) needs neither.
       contact: {
         enabled: Boolean(process.env.NUXT_CONTACT_AWS_ACCESS_KEY_ID && process.env.NUXT_CONTACT_AWS_SECRET_ACCESS_KEY && process.env.NUXT_PUBLIC_TURNSTILE_SITE_KEY)
-          || usesCurrentFunctions
           || ['1', 'true'].includes(process.env.NUXT_CONTACT_MOCK ?? '')
       },
       scripts: {
@@ -162,12 +115,11 @@ export default defineNuxtConfig({
   compatibilityDate: '2024-07-11',
 
   nitro: {
-    // On Vercel, the current version's build sends /edge/... and older versions' paths on to
-    // their own deployments (shared/docs-versions.ts › versionRewrites). Routes listed here
+    // Addresses that aren't pages (shared/docs-versions.ts › versionRedirects). Routes listed here
     // come before Vercel's filesystem check.
     vercel: {
       config: {
-        routes: [vipRoute, ...currentVersionRedirects(docsChannelId), ...versionRewrites(docsChannelId), ...vercelRedirects(routeRules)]
+        routes: [vipRoute, ...versionRedirects()]
       }
     },
     // The quiz bank (quiz/config.yml and quiz/bank/**) for the /api/quiz/* routes (server/utils/quiz-bank.ts)
@@ -185,8 +137,13 @@ export default defineNuxtConfig({
         '/robots.txt',
         '/api/stats.json',
         '/api/releases.json',
-        // The version switcher reads it from the other versions' deployments
+        // The version switcher asks it whether the other version has the same page
         '/api/docs-version.json',
+        // Every other docs version: its first page (the rest are crawled from there) and its search
+        ...liveChannels().filter(channel => docsCollection(channel) !== 'docs').flatMap(channel => [
+          `/${channel.id}/getting-started`,
+          `/api/search/${channel.id}.json`
+        ]),
         // The chat assistant's retrieval corpus, fetched by the /api/chat edge function
         '/api/chat-index.json',
         // The marketing pages' code (useCodeSamples)
@@ -283,15 +240,9 @@ export default defineNuxtConfig({
     ]
   },
 
-  // Under a path (/edge, /2.0), image sources carry the base URL, so the image server would
-  // read `/edge/logo.svg` as `public/edge/logo.svg`. The alias sends it to `public/logo.svg`.
   // Contributors' GitHub pictures are fetched and resized when the site is built, then served from
   // here, so a visitor's browser never asks GitHub for them.
   image: {
-    // /_vercel/image on cwa.rocks is the current version's optimiser, and it may not have another version's images.
-    // So the other versions resize theirs when they're built, under their own path.
-    ...(docsPrefix ? { provider: 'ipxStatic' } : {}),
-    alias: docsPrefix ? { [`${docsPrefix}/`]: '/' } : {},
     domains: ['avatars.githubusercontent.com']
   },
 

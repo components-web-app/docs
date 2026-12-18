@@ -2,6 +2,7 @@
 import type { ContentNavigationItem } from '@nuxt/content'
 import { findPageBreadcrumb, findPageHeadline } from '@nuxt/content/utils'
 import { withoutTrailingSlash } from 'ufo'
+import { docsCollection, versionPath } from '#shared/docs-versions'
 
 definePageMeta({
   layout: 'docs',
@@ -10,20 +11,30 @@ definePageMeta({
 
 const route = useRoute()
 const { toc, seo } = useAppConfig()
-const { siteUrl, channel } = useDocsChannel()
+const { siteUrl, channel, plainPath, docsPath } = useDocsChannel()
+const version = channel.value
+const collection = docsCollection(version) as 'docs'
 
 const navigation = inject<Ref<ContentNavigationItem[]>>('navigation')
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
-const { data: page } = await useAsyncData<any>(route.path, () => queryCollection('docs').path(route.path).first())
+const { data: page } = await useAsyncData<any>(route.path, async () => {
+  const found = await queryCollection(collection).path(plainPath.value).first()
+  return found && {
+    ...found,
+    path: versionPath(found.path, version),
+    links: found.links?.map(link => typeof link.to === 'string' ? { ...link, to: versionPath(link.to, version) } : link),
+    body: { ...found.body, value: versionBody(found.body.value, version) }
+  }
+})
 if (!page.value) {
   throw createError({ statusCode: 404, statusMessage: 'Page not found', fatal: true })
 }
 
-const { data: surround } = await useAsyncData(`${route.path}-surround`, () =>
-  queryCollectionItemSurroundings('docs', withoutTrailingSlash(route.path), {
+const { data: surround } = await useAsyncData(`${route.path}-surround`, async () =>
+  (await queryCollectionItemSurroundings(collection, withoutTrailingSlash(plainPath.value), {
     fields: ['title', 'description']
-  })
+  })).map(item => item && { ...item, path: versionPath(item.path, version) })
 )
 
 useSeoMeta({
@@ -124,7 +135,7 @@ const pageUi = computed(() => page.value?.toc !== false
     >
       <template #title>
         CWA 2 is a prerelease (2.0.0-alpha), heading for a beta. It runs production sites; configuration can still change between releases, always with upgrade notes. <NuxtLink
-          to="/getting-started/releases#versions-and-support"
+          :to="docsPath('/getting-started/releases#versions-and-support')"
           class="underline underline-offset-[.22em] text-(--cwa-teal) decoration-(--cwa-link-line)"
         >View versions and support</NuxtLink>
       </template>
