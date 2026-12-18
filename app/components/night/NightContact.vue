@@ -53,7 +53,7 @@ const order: ContactField[] = ['name', 'email', 'company', 'topic', 'message']
 
 async function fetchTicket() {
   try {
-    const result = await $fetch<{ available: boolean, ticket?: string }>('/api/contact')
+    const result = await $fetch<{ available: boolean, ticket?: string }>('/api/contact', { baseURL: '/' })
     unavailable.value = !result.available
     ticket.value = result.ticket
   } catch {

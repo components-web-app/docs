@@ -7,6 +7,9 @@ import { vipRoute } from './shared/vip'
 // current version, `/edge` or `/2.0` for the others (shared/docs-versions.ts, VERSIONS.md)
 const docsChannelId = resolveChannelId(process.env.NUXT_PUBLIC_DOCS_CHANNEL, process.env.VERCEL_GIT_COMMIT_REF)
 const docsPrefix = channelPrefix(findChannel(docsChannelId)!)
+// The chat and the contact form post to the current version's functions, which hold the keys. Another version's
+// project has only the public Turnstile key.
+const usesCurrentFunctions = Boolean(docsPrefix && process.env.NUXT_PUBLIC_TURNSTILE_SITE_KEY)
 
 type RouteRulesMap = Record<string, { prerender?: boolean, redirect?: { to: string, statusCode: 301 | 302 | 307 | 308 } }>
 
@@ -129,6 +132,7 @@ export default defineNuxtConfig({
       turnstileSiteKey: '',
       chat: {
         enabled: Boolean(process.env.NUXT_ANTHROPIC_API_KEY || process.env.ANTHROPIC_API_KEY)
+          || usesCurrentFunctions
           || ['1', 'true'].includes(process.env.NUXT_CHAT_MOCK ?? '')
       },
       // The contact form (shared/contact/handler.ts). Like the chat, decided at build time: it needs
@@ -136,6 +140,7 @@ export default defineNuxtConfig({
       // messages without the bot check. Mock mode (local testing) needs neither.
       contact: {
         enabled: Boolean(process.env.NUXT_CONTACT_AWS_ACCESS_KEY_ID && process.env.NUXT_CONTACT_AWS_SECRET_ACCESS_KEY && process.env.NUXT_PUBLIC_TURNSTILE_SITE_KEY)
+          || usesCurrentFunctions
           || ['1', 'true'].includes(process.env.NUXT_CONTACT_MOCK ?? '')
       },
       scripts: {
@@ -283,6 +288,9 @@ export default defineNuxtConfig({
   // Contributors' GitHub pictures are fetched and resized when the site is built, then served from
   // here, so a visitor's browser never asks GitHub for them.
   image: {
+    // /_vercel/image on cwa.rocks is the current version's optimiser, and it may not have another version's images.
+    // So the other versions resize theirs when they're built, under their own path.
+    ...(docsPrefix ? { provider: 'ipxStatic' } : {}),
     alias: docsPrefix ? { [`${docsPrefix}/`]: '/' } : {},
     domains: ['avatars.githubusercontent.com']
   },

@@ -56,6 +56,13 @@ all need splitting by version by hand. Separate builds get all of that for free.
   changes; an older line says it's an older version. Both link the current version's same page.
   Each can be dismissed, per version.
 - The switcher is hidden while only one channel is live.
+- Only the current version uses Vercel's image optimiser. `/_vercel/image` on `cwa.rocks` belongs to the
+  current version's project, which may not have another version's images, so the others resize theirs at
+  build time, under `<prefix>/_ipx/`.
+- The chat, the contact form and the usage endpoint are functions of the `cwa.rocks` project, whichever version
+  the reader is on. So the chat answers from the current version's docs, and `2.0` must always have the current
+  `api/` and `shared/` code. The other projects need none of the secret keys, only
+  `NUXT_PUBLIC_TURNSTILE_SITE_KEY`: without it they're built with no chat and no contact form.
 - The `routeRules` redirects get the path on their target, and a version under a path adds its own
   Vercel routes for them (`vercelRedirects()` in `nuxt.config.ts`). `@nuxt/image` gets an alias so
   `/edge/logo.svg` reads `public/logo.svg`. Head links (favicon, manifest) use `app.baseURL`.
@@ -65,16 +72,23 @@ commit to the other branches (see [Fixes between branches](#fixes-between-branch
 
 ## Turning on the 2.0 line (once)
 
-1. On `main`, check the `2.0` entry: `label` and `sources` match the newest template release
-   (Releases › Versions and support has the bundle and module it pins). Check that the `edge` entry's
-   `origin` is the edge project's public URL (see [What Vercel needs](#what-vercel-needs)).
-2. Create `2.0` from the docs commit that matches that release: the last commit before the first
-   "On `main` after template <release>" change. Bring in the site code from `main` that the content
-   doesn't depend on (at least the versioning commits) with `git cherry-pick -x`.
-3. On `2.0`, follow [Moving 2.0 to a new release](#moving-20-to-a-new-release-before-200) steps 3 and 4.
-4. Set `live: true` on the `2.0` entry, on `2.0` **and** on `main`, then push both.
-5. In Vercel, set up the edge project, then make `2.0` the production branch of the `cwa.rocks`
-   project (see [What Vercel needs](#what-vercel-needs)).
+**The order matters.** Once `2.0` is `live`, a build of `main` has nothing at its root, only `/edge/`. So
+`main` must not get that change while it's still the production branch of the `cwa.rocks` project.
+
+1. Set up the edge project (see [What Vercel needs](#what-vercel-needs)), and check its production URL opens
+   without signing in to Vercel. Check that the `edge` entry's `origin` is that URL.
+2. Create `2.0` from the commit of `main` that matches the release. In `shared/docs-versions.ts` set the
+   `2.0` entry's `label` and `sources` to the release (Releases has the bundle and module it pins) and
+   `live: true`. Follow [Moving 2.0 to a new release](#moving-20-to-a-new-release-before-200) steps 3 to 5,
+   then push `2.0` only. Vercel builds it as a preview: check that.
+3. In the `cwa.rocks` project, change the production branch to `2.0` and deploy it. `cwa.rocks/` is now 2.0.
+   `/edge/` is a 404 until the next step.
+4. Carry the `shared/docs-versions.ts` commit to `main` and push. The edge project builds `main` under
+   `/edge/`, and the `cwa.rocks` project builds it only as a preview.
+5. Check `cwa.rocks/`, `cwa.rocks/edge/`, the switcher both ways, an image on an edge page and the chat.
+
+To go back, change the production branch to `main` again, revert the `shared/docs-versions.ts` commit on
+`main` and push.
 
 From then on `cwa.rocks/` is 2.0 and `cwa.rocks/edge/` is `main`.
 
@@ -133,8 +147,9 @@ version that has the change, and "On `main` after …" only exists on `main`.
 
 ## What Vercel needs
 
-Vercel's GitHub integration builds every pushed branch. Nothing in the repo needs a token, and no
-environment variables are needed, because the branch picks the channel. System environment
+Vercel's GitHub integration builds every pushed branch. The branch picks the channel, so no environment
+variable does. Each project other than `cwa.rocks`'s needs `NUXT_PUBLIC_TURNSTILE_SITE_KEY` (the chat and the
+contact form) and `NUXT_GITHUB_TOKEN` (release notes and repo stats, read when the site is built). System environment
 variables must stay exposed (Vercel's default), so the build sees `VERCEL_GIT_COMMIT_REF`.
 
 **Now:** nothing changes. The existing project keeps `cwa.rocks` and production branch `main`.
