@@ -61,5 +61,5 @@ questions:
         role the user reaches. A super admin reaches roles a user admin doesn't, so the edit is a `403`.
         The `422` on `roles` is for adding a role the caller doesn't reach.
     sources:
-      - { kind: docs, page: /api/users/admin-roles, anchor: managing-users, sectionHash: 'sha256:ac893d49153e4bd0', title: 'Admin Roles › Managing Users' }
+      - { kind: docs, page: /api/users/admin-roles, anchor: managing-users, sectionHash: 'sha256:0e86e0ef2489faa8', title: 'Admin Roles › Managing Users' }
     author: llm-draft
