@@ -297,7 +297,7 @@ questions:
         Only a user who reaches `ROLE_USER_ADMIN` can read it. An anonymous request gets a `401` and any other
         user a `403`, and no route writes to the log.
     sources:
-      - { kind: docs, page: /api/users/security-audit-log, anchor: reading-the-log, sectionHash: 'sha256:468dedf0ab3b0ec7', title: 'Security Audit Log › Reading the Log' }
+      - { kind: docs, page: /api/users/security-audit-log, anchor: reading-the-log, sectionHash: 'sha256:ab2c5d4b906c4291', title: 'Security Audit Log › Reading the Log' }
     author: llm-draft
 
   - id: api.audit-log.purge
