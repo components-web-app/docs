@@ -356,7 +356,7 @@ questions:
         The Security log is a tab of Site settings for user admins. A user admin who isn't a content admin gets
         the log alone: the Dashboard and the menu call it **Security log**, and the page has no other tabs.
     sources:
-      - { kind: docs, page: /nuxt-module/cwa-layer/account-security, anchor: the-security-log, sectionHash: 'sha256:238d5ec96d8b45fb', title: 'Accounts and Security › The Security Log' }
+      - { kind: docs, page: /nuxt-module/cwa-layer/account-security, anchor: the-security-log, sectionHash: 'sha256:6478ab23a35c505c', title: 'Accounts and Security › The Security Log' }
     author: llm-draft
 
   - id: nuxt.account.download-their-data
