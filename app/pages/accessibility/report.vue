@@ -1,6 +1,6 @@
 <template>
   <StandalonePage
-    path="/accessibility-report"
+    path="/accessibility/report"
     wide
   />
 </template>

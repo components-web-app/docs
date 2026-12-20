@@ -25,11 +25,11 @@ const docsCollections = Object.fromEntries(docsSources().map(({ channel, cwd }) 
 export default defineContentConfig({
   collections: {
     ...docsCollections,
-    // content/standalone/<name>.md is served by app/pages/<name>.vue (accessibility-report.md by app/pages/accessibility/report.vue).
+    // content/standalone/<path>.md is served by app/pages/<path>.vue.
     standalone: defineCollection({
       type: 'page',
       source: {
-        include: 'standalone/*.md',
+        include: 'standalone/**/*.md',
         prefix: '/'
       }
     }),
@@ -38,7 +38,7 @@ export default defineContentConfig({
       source: {
         include: '**/*.yml',
         // Section titles for the docs sidebar, and the list of themes and extensions (its own collection)
-        exclude: ['**/_dir.yml', 'extensions.yml']
+        exclude: ['**/.navigation.yml', '**/_dir.yml', 'extensions.yml']
       },
       schema: z.object({
         hero: z.record(z.string(), z.any()).optional(),
