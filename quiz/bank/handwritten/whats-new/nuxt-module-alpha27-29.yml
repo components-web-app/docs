@@ -63,7 +63,7 @@ questions:
         b: '`presence` is reserved for the module''s own events: `send` refuses it.'
         d: '`onRemoteChange` hears other admins'' saves, not where they are.'
     sources:
-      - { kind: docs, page: /nuxt-module/composables/admin-manager/use-cwa-resource-model, anchor: your-own-field-editor, sectionHash: 'sha256:d480238d18652b80', title: 'useCwaResourceModel › Your Own Field Editor' }
+      - { kind: docs, page: /nuxt-module/composables/admin-manager/use-cwa-resource-model, anchor: your-own-field-editor, sectionHash: 'sha256:e3930cdde5f238c8', title: 'useCwaResourceModel › Your Own Field Editor' }
     author: llm-draft
 
   - id: nuxt.realtime.send-keeps-newest
