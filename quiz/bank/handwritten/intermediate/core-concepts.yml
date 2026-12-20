@@ -80,7 +80,7 @@ questions:
         **Delete draft** discards the unpublished changes, and the live version stays. To remove both, the
         same dialog offers **Delete entire component**.
     sources:
-      - { kind: docs, page: /core-concepts/admin-panel, anchor: deleting-a-component, sectionHash: 'sha256:054c823de925dbab', title: 'The Admin Panel › Deleting a component' }
+      - { kind: docs, page: /core-concepts/admin-panel, anchor: deleting-a-component, sectionHash: 'sha256:2e2c2cd63c4a9fe8', title: 'The Admin Panel › Deleting a component' }
     author: llm-draft
 
   - id: core.admin.rename-child-routes

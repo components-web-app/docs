@@ -513,7 +513,7 @@ questions:
         Adding a component creates its component position at once, but the component starts as a draft, so
         visitors don't see it. Publishing the component makes it visible.
     sources:
-      - { kind: docs, page: /core-concepts/draft-and-publish, anchor: adding-removing-and-reordering-are-immediate, sectionHash: 'sha256:177d97708ef53e97', title: 'Draft & Publish Workflow › Adding, Removing and Reordering Are Immediate' }
+      - { kind: docs, page: /core-concepts/draft-and-publish, anchor: adding-removing-and-reordering-are-immediate, sectionHash: 'sha256:22663d74a3cc4719', title: 'Draft & Publish Workflow › Adding, Removing and Reordering Are Immediate' }
     author: llm-draft
 
   - id: core.draft.whole-page
@@ -818,6 +818,6 @@ questions:
         The draft and published versions live on each component, so each one is published on its own. The
         other two keep their published versions until an editor publishes their drafts.
     sources:
-      - { kind: docs, page: /core-concepts/draft-and-publish, anchor: adding-removing-and-reordering-are-immediate, sectionHash: 'sha256:177d97708ef53e97', title: 'Draft & Publish Workflow › Adding, Removing and Reordering Are Immediate' }
+      - { kind: docs, page: /core-concepts/draft-and-publish, anchor: adding-removing-and-reordering-are-immediate, sectionHash: 'sha256:22663d74a3cc4719', title: 'Draft & Publish Workflow › Adding, Removing and Reordering Are Immediate' }
       - { kind: docs, page: /core-concepts/draft-and-publish, anchor: how-it-works, sectionHash: 'sha256:bafa42963b5d779b', title: 'Draft & Publish Workflow › How It Works' }
     author: llm-draft

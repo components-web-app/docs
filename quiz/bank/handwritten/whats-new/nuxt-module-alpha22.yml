@@ -62,7 +62,7 @@ questions:
     author: llm-draft
 
   - id: nuxt.admin.delete-shared-component
-    version: 4
+    version: 5
     status: live
     level: intermediate
     area: nuxt-module
@@ -73,20 +73,20 @@ questions:
       A component shows in three places on the site. An editor selects it in one of them, clicks **Delete**,
       and chooses **Remove from here**. What happens?
     why: >-
-      Taking a shared component off one page doesn't delete it from the others, which a plain delete would.
+      Taking a shared component off one page leaves it on the others, which deleting it from every place wouldn't.
     since: [{ repo: cwa-nuxt-module, version: '2.0.0-alpha.22' }]
     options:
       - { id: a, text: 'The component is deleted, so the three places lose it' }
       - { id: b, text: 'The position stays, empty, until the next publish' }
       - { id: c, text: 'The component''s draft is deleted' }
-      - { id: d, text: 'That position is deleted; the other two keep it' }
+      - { id: d, text: 'That place moves to Trash; the other two keep it' }
     answer:
       correct: d
       explanation: >-
-        **Remove from here** keeps the component and deletes the component position it was selected in.
+        **Remove from here** keeps the component and moves the component position it was selected in to Trash, where it can be restored.
         For a dynamic component position, it clears the page data's property instead.
     sources:
-      - { kind: docs, page: /core-concepts/admin-panel, anchor: deleting-a-component, sectionHash: 'sha256:054c823de925dbab', title: 'The Admin Panel › Deleting a component' }
+      - { kind: docs, page: /core-concepts/admin-panel, anchor: deleting-a-component, sectionHash: 'sha256:2e2c2cd63c4a9fe8', title: 'The Admin Panel › Deleting a component' }
     author: llm-draft
 
   - id: nuxt.config.route-cache-cost

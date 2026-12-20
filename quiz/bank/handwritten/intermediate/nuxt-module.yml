@@ -387,7 +387,7 @@ questions:
         The module adds the route rule `ssr: false` (and `robots: false`) for `/_cwa/**`, so the server sends
         Nuxt's empty app shell and the admin page renders in the browser.
     sources:
-      - { kind: docs, page: /nuxt-module/cwa-layer/admin-panel, anchor: admin-routes, sectionHash: 'sha256:fbc397b2be8e9306', title: 'Admin Panel Reference › Admin Routes' }
+      - { kind: docs, page: /nuxt-module/cwa-layer/admin-panel, anchor: admin-routes, sectionHash: 'sha256:e010d71a69701c48', title: 'Admin Panel Reference › Admin Routes' }
     author: llm-draft
 
   - id: nuxt.seam.own-page-root-layout

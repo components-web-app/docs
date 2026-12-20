@@ -173,7 +173,7 @@ questions:
       optionNotes:
         a: The components have drafts, but their positions in the group don't. Moving one changes the live order.
     sources:
-      - { kind: docs, page: /core-concepts/draft-and-publish, anchor: adding-removing-and-reordering-are-immediate, sectionHash: 'sha256:177d97708ef53e97', title: 'Draft & Publish Workflow › Adding, Removing and Reordering Are Immediate' }
+      - { kind: docs, page: /core-concepts/draft-and-publish, anchor: adding-removing-and-reordering-are-immediate, sectionHash: 'sha256:22663d74a3cc4719', title: 'Draft & Publish Workflow › Adding, Removing and Reordering Are Immediate' }
     author: llm-draft
 
   - id: core.admin.link-in-edit-mode

@@ -358,7 +358,7 @@ questions:
     sources:
       - { kind: docs, page: /nuxt-module/cwa-api/auth, anchor: init, sectionHash: 'sha256:45a1911cd45c6801', title: 'cwa.auth › init()' }
       - { kind: docs, page: /nuxt-module/component-helpers/real-time-updates, anchor: no-front-end-code-needed, sectionHash: 'sha256:abe24be9d668eee2', title: 'Real-Time Updates in Components › No Front-End Code Needed' }
-      - { kind: docs, page: /nuxt-module/cwa-layer/admin-panel, anchor: admin-routes, sectionHash: 'sha256:fbc397b2be8e9306', title: 'Admin Panel Reference › Admin Routes' }
+      - { kind: docs, page: /nuxt-module/cwa-layer/admin-panel, anchor: admin-routes, sectionHash: 'sha256:e010d71a69701c48', title: 'Admin Panel Reference › Admin Routes' }
     author: llm-draft
 
   - id: nuxt.page-cache.admin-gets-cached-page
