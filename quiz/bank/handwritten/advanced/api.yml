@@ -503,7 +503,7 @@ questions:
         change history with a pseudonym. Database backups keep deleted users until each backup is deleted, as do
         logs and the mail provider's records: those are left to whoever runs the site.
     sources:
-      - { kind: docs, page: /deployment/privacy-facts, anchor: retention-controls, sectionHash: 'sha256:92aded1141587f32', title: 'Privacy Facts › Retention Controls' }
+      - { kind: docs, page: /deployment/privacy-facts, anchor: retention-controls, sectionHash: 'sha256:ff66ef658e68d9b3', title: 'Privacy Facts › Retention Controls' }
       - { kind: docs, page: /api/users/deleting-and-forgetting-users, anchor: what-forgetting-adds, sectionHash: 'sha256:1ec8def6aab3b280', title: 'Deleting and Forgetting Users › What Forgetting Adds' }
     author: llm-draft
 
