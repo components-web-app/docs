@@ -11,7 +11,7 @@ for (const path of ['/', '/built-for/developers', '/getting-started/installation
         try {
           const url = new URL(link.getAttribute('href')!, location.href)
           return /^https?:$/.test(url.protocol) && /^(?:https?:)?\/\//.test(link.getAttribute('href')!.trim())
-            && url.host !== location.host && !/(^|\.)cwa\.rocks$/.test(url.hostname) && url.hostname !== 'cwa-docs-edge.vercel.app'
+            && url.host !== location.host && !/(^|\.)cwa\.rocks$/.test(url.hostname)
         } catch {
           return false
         }
