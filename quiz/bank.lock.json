@@ -7514,7 +7514,7 @@
     },
     "nuxt.admin.delete-shared-component": {
       "status": "live",
-      "version": 4,
+      "version": 5,
       "versions": {
         "1": {
           "fingerprint": "sha256:2547bef8ab67601d",
@@ -7531,6 +7531,10 @@
         "4": {
           "fingerprint": "sha256:d45c4f3bda98cfad",
           "docsCommit": "df523ac04c98b7901aa248004a9bbb7c3aa47af1"
+        },
+        "5": {
+          "fingerprint": "sha256:993c22cd78f29db6",
+          "docsCommit": "d2bc6a2566973894c053bce8849cd2fafc72a0d0"
         }
       }
     },
