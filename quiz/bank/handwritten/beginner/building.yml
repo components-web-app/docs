@@ -664,7 +664,7 @@ questions:
         A template page (a page that many articles share) holds the structure. Each article is saved as page
         data that names the template page, and each has its own route.
     sources:
-      - { kind: docs, page: /guides/your-first-dynamic-page, anchor: create-in-the-api, sectionHash: 'sha256:1f2ca26a94e32d5d', title: 'Your First Dynamic Page › Create in the API' }
+      - { kind: docs, page: /guides/your-first-dynamic-page, anchor: create-in-the-api, sectionHash: 'sha256:b9a5c9834e46e68f', title: 'Your First Dynamic Page › Create in the API' }
     author: llm-draft
 
   - id: core.dynamic.position-shows
@@ -692,7 +692,7 @@ questions:
         It's a dynamic component position. Instead of holding one component, it shows whatever component the
         current article holds in its `quote` property.
     sources:
-      - { kind: docs, page: /guides/your-first-dynamic-page, anchor: create-in-the-api, sectionHash: 'sha256:1f2ca26a94e32d5d', title: 'Your First Dynamic Page › Create in the API' }
+      - { kind: docs, page: /guides/your-first-dynamic-page, anchor: create-in-the-api, sectionHash: 'sha256:b9a5c9834e46e68f', title: 'Your First Dynamic Page › Create in the API' }
     author: llm-draft
 
   - id: core.dynamic.new-file
@@ -767,7 +767,7 @@ questions:
         The Quote is saved in this article's `quote` property, so it belongs to this article. The next article you
         create gets its own.
     sources:
-      - { kind: docs, page: /guides/your-first-dynamic-page, anchor: via-the-admin, sectionHash: 'sha256:5b658035565774f5', title: 'Your First Dynamic Page › Via the admin' }
+      - { kind: docs, page: /guides/your-first-dynamic-page, anchor: via-the-admin, sectionHash: 'sha256:0dbe0473dcb7cc9b', title: 'Your First Dynamic Page › Via the admin' }
     author: llm-draft
 
   - id: core.dynamic.page-data-fixture

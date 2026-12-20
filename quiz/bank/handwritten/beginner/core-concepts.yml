@@ -121,7 +121,7 @@ questions:
         A page template is the Vue file that displays a page, in `app/app/cwa/pages/`. A template page is a
         page saved in the API with `isTemplate: true`, which many page data items share.
     sources:
-      - { kind: docs, page: /getting-started/key-ideas, anchor: repeating-content, sectionHash: 'sha256:a0948f9c10d4d955', title: 'Key Ideas › Repeating content' }
+      - { kind: docs, page: /getting-started/key-ideas, anchor: repeating-content, sectionHash: 'sha256:4efed17e35576f83', title: 'Key Ideas › Repeating content' }
     author: llm-draft
 
   - id: core.draft.who-sees-drafts
@@ -198,7 +198,7 @@ questions:
         In edit mode a click on a link opens a menu at the click point. **Edit** selects the component the link
         is in, and **Visit** saves any field still waiting to be saved, then follows the link.
     sources:
-      - { kind: docs, page: /core-concepts/admin-panel, anchor: edit-mode, sectionHash: 'sha256:b611ee9bda01e60e', title: 'The Admin Panel › Edit Mode' }
+      - { kind: docs, page: /core-concepts/admin-panel, anchor: edit-mode, sectionHash: 'sha256:6f7b8cff2b6f3924', title: 'The Admin Panel › Edit Mode' }
     author: llm-draft
 
   - id: core.components.two-sides

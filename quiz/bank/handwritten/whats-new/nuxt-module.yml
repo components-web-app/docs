@@ -158,5 +158,5 @@ questions:
       optionNotes:
         c: Creating page data never makes a route by itself. The editor types the path in the Routes tab.
     sources:
-      - { kind: docs, page: /nuxt-module/cwa-layer/admin-panel, anchor: linking-to-the-add-page-data-form, sectionHash: 'sha256:850d6ea23a4d4098', title: 'Admin Panel Reference › Linking to the add page data form' }
+      - { kind: docs, page: /nuxt-module/cwa-layer/admin-panel, anchor: linking-to-the-add-page-data-form, sectionHash: 'sha256:be2d8be189c8ce51', title: 'Admin Panel Reference › Linking to the add page data form' }
     author: llm-draft

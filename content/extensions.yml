@@ -31,8 +31,9 @@ items:
     text: The theme the I Like Cheese demo site is built on, with a small shop’s pages, pictures and order form.
     summary: A small cheese shop, with its own pages, pictures and order form. The I Like Cheese demo site is built on it.
     adds:
-      - Its own home, cheese list and product page templates, layout, Title look, footer text and logo
+      - Its own page templates for the home page, the cheese list, a cheese, an article and ordinary pages, with its own layout, Title look, footer text and logo
       - The shop’s pages and cheese pictures, as example pages
+      - A cheese list that shows each new cheese by itself, and cheese pages with where it’s from, its milk and what it’s good with
       - An order form, a Sign component for chalkboard and price ticket signs, and a banner look for images
       - The components it uses, which come with it, the text editor among them
     shots:
@@ -58,7 +59,8 @@ items:
       - A basket page and a one-page checkout
       - Payment through the shop’s payment methods, with an offline method built in
       - The customer’s account, with their orders, downloads and receipts
-      - An E-commerce area in the admin, with orders, refunds, coupons, payment methods and products
+      - Product reviews from signed-in customers, shown once you accept them
+      - An E-commerce area in the admin, with orders, refunds, coupons, reviews, payment methods and products
       - Sales reports, with charts, comparisons with the period before and a CSV download
     providers: 'Payments go through the shop’s payment methods, which the admin sets up. An offline method, with your own instructions for paying, is built in, and each payment provider adds its own methods with its own extension. Opayo is added this way, by <a href="/extensions-and-themes/ecommerce-opayo">Opayo payments</a>.'
     shots:
