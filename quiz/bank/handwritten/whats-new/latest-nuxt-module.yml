@@ -139,3 +139,32 @@ questions:
       - { kind: docs, page: /api/components/component-groups, anchor: how-positions-are-ordered, sectionHash: 'sha256:d7e0c98fd80b6fed', title: 'Component Groups & Positions › How Positions Are Ordered' }
       - { kind: docs, page: /core-concepts/admin-panel, anchor: reordering, sectionHash: 'sha256:79205840ead0914d', title: 'The Admin Panel › Reordering' }
     author: llm-draft
+
+  - id: nuxt.admin.publish-after-failed-save
+    version: 1
+    status: live
+    level: intermediate
+    area: nuxt-module
+    tags: [admin, draft-and-publish]
+    type: multiple-choice
+    difficulty: 2
+    prompt: >-
+      An editor changes a field in a component's manager panel, and the save fails. The field offers **Retry**
+      and **Reset**. They click **Publish now** straight away. What happens?
+    why: >-
+      Publishing a draft that's missing the newest typing would put an older version live, so the admin refuses
+      until the field is saved or reset.
+    since: [{ repo: cwa-nuxt-module, version: '2.0.0-alpha.76' }]
+    options:
+      - { id: a, text: 'The last saved draft goes live, without the change' }
+      - { id: b, text: 'The field is saved again first, then the draft goes live' }
+      - { id: c, text: 'The publish doesn''t go ahead' }
+      - { id: d, text: 'The change is dropped and the draft goes live' }
+    answer:
+      correct: c
+      explanation: >-
+        While a field of the component is unsaved after a failed save, or holds a conflict, Publish doesn't go
+        ahead. **Retry** or **Reset** the field first.
+    sources:
+      - { kind: docs, page: /core-concepts/admin-panel, anchor: the-manager-panel, sectionHash: 'sha256:28aeb9872cfbf3f5', title: 'The Admin Panel › The Manager Panel' }
+    author: llm-draft

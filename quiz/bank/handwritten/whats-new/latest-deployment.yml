@@ -126,3 +126,61 @@ questions:
       - { kind: docs, page: /deployment/ci-cd, anchor: review-app-storage, sectionHash: 'sha256:226f79017026d23d', title: 'CI/CD › Review app storage' }
       - { kind: docs, page: /deployment/variables, anchor: review-app-paths, sectionHash: 'sha256:195ec15f8d383372', title: 'CI/CD Variables › Review app paths' }
     author: llm-draft
+
+  - id: deploy.kubernetes.collaboration-ingress
+    version: 1
+    status: live
+    level: advanced
+    area: deployment
+    tags: [kubernetes]
+    type: multiple-choice
+    difficulty: 3
+    prompt: >-
+      On Kubernetes, the chart's main Ingress cuts a proxied connection that's quiet for 60 seconds. Live
+      co-editing keeps a WebSocket open on `/_cwa/collaboration`. How does the chart keep it open?
+    why: >-
+      Without its own timeouts, an editor who stops typing for a minute would lose the connection.
+    since: [{ repo: components-web-app, version: '2.0.0-alpha.73', unreleased: true }]
+    options:
+      - { id: a, text: 'A second Ingress for that path, with an hour''s timeouts, to the php Service' }
+      - { id: b, text: 'A rule on the main Ingress that sends that path to the Nuxt Service' }
+      - { id: c, text: 'The main Ingress itself waits an hour on quiet connections' }
+      - { id: d, text: 'The editor reconnects before the 60 seconds are up' }
+    answer:
+      correct: a
+      explanation: >-
+        The chart adds `<fullname>-collaboration`, an Ingress for `/_cwa/collaboration` on the same hosts, with an
+        hour's proxy timeouts (`ingress.collaboration`). It goes to the php Service like every other request.
+      optionNotes:
+        b: 'A rule to the Nuxt Service would bypass Caddy, and with it the API, the Mercure hub and the page cache.'
+    sources:
+      - { kind: docs, page: /deployment/kubernetes, anchor: ingress-with-tls, sectionHash: 'sha256:69945efd6c715f5c', title: 'Kubernetes & Helm › Ingress with TLS' }
+    author: llm-draft
+
+  - id: deploy.scaled.collaboration-redis
+    version: 1
+    status: live
+    level: advanced
+    area: deployment
+    tags: [kubernetes, page-caching]
+    type: multiple-choice
+    difficulty: 4
+    prompt: >-
+      In scaled mode, the Nuxt pods share live co-editing's messages and locks through the release's Redis. A
+      full flush of the page cache then runs. Why don't the co-editing messages and locks go with it?
+    why: >-
+      Souin's flush and the Redis watch empty a whole Redis database, so anything else kept there would vanish.
+    since: [{ repo: components-web-app, version: '2.0.0-alpha.73', unreleased: true }]
+    options:
+      - { id: a, text: 'They''re kept in the Mercure hub, not in Redis' }
+      - { id: b, text: 'They''re in database 1, and the flush empties database 0' }
+      - { id: c, text: 'Each Nuxt pod keeps its own copy in memory' }
+      - { id: d, text: 'Scaled mode starts a second Redis just for them' }
+    answer:
+      correct: b
+      explanation: >-
+        The page cache is in database 0, which a full flush and the Redis watch empty. The Nuxt pods use database 1
+        (`NUXT_CWA_REDIS_URL`), which a flush leaves alone.
+    sources:
+      - { kind: docs, page: /deployment/scaled-mode, anchor: the-shared-cache, sectionHash: 'sha256:960717f312691458', title: 'Scaled Mode › The shared cache' }
+    author: llm-draft
