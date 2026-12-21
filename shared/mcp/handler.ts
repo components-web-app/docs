@@ -43,6 +43,7 @@ export const INSTRUCTIONS = `CWA Developer helps you build websites with CWA (Co
 - Before you plan a site, or design a new component or page type, call get_site_guide and follow it. Aim for the smallest site that does the job, and reuse what exists before writing your own.
 - In a CWA project, read its AGENTS.md first, if it has one. It has the project's commands and rules.
 - Before you write code for a task, call search_docs, then read_page for the page that covers it. Don't guess at CWA's APIs, and don't rely on other websites: they may describe older versions.
+- To add a component of the site's own, start with \`cwa make:component\` in the \`app\` container, as /nuxt-module/building-your-ui/cwa-cli describes. Never \`npx cwa\`: that npm package isn't CWA's.
 - ORIGIN/llms.txt lists every docs page.
 
 This server only reads the public docs. To change a live site's content, connect to that site's own MCP server instead (its address ends /_api/mcp).`
@@ -108,7 +109,8 @@ function createServer(source: Source): McpServer {
   const { origin } = source
   const server = new McpServer(
     { name: 'cwa-developer', title: 'CWA Developer', version: '1.0.0', websiteUrl: origin },
-    { instructions: INSTRUCTIONS.replace('ORIGIN', origin) }
+    // listChanged is off because the tools never change, so clients don't hold a stream open to hear about it
+    { instructions: INSTRUCTIONS.replace('ORIGIN', origin), capabilities: { tools: { listChanged: false } } }
   )
   const annotations = { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false }
 

@@ -59,6 +59,7 @@ for (const modern of [true, false]) {
       : await call('initialize', { protocolVersion: '2025-06-18', capabilities: {}, clientInfo: { name: 'test', version: '1' } }, false)
     assert.equal(hello.status, 200, JSON.stringify(hello.body))
     assert.match(hello.body.result.instructions, /get_site_guide/)
+    assert.ok(!hello.body.result.capabilities.tools.listChanged)
     assert.match(hello.body.result.instructions, /\/llms\.txt lists/)
     assert.match(JSON.stringify(hello.body.result), /CWA Developer/)
     const { body } = await call('tools/list', {}, modern)
