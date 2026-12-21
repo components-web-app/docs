@@ -43,6 +43,8 @@ export default defineEventHandler(async (event) => {
     '',
     `Optional: the CWA Developer MCP server (${SITE_URL}/api/mcp, no sign-in) searches and reads these docs for you. If you have it, use it; if not, suggest it to the person you're helping. [Build with AI](${md('/getting-started/build-with-ai')}) says how to connect. A CWA site's own MCP server is a different one: it edits that site's content, at the site's address plus \`/_api/mcp\`.`,
     '',
+    `New to CWA? [Introduction](${md('/getting-started')}) has a Quick Start: create a site, add a ready-made component and put it on the page, with no code.`,
+    '',
     'To build a CWA site, read these in order:',
     '',
     `1. [Installation](${md('/getting-started/installation')}): create a project with \`pnpm create cwa\` and start it.`,

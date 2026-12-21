@@ -40,6 +40,7 @@ export function mcpEnvFrom(env: Record<string, string | undefined>): McpEnv {
 
 export const INSTRUCTIONS = `CWA Developer helps you build websites with CWA (Components Web App: a Symfony and API Platform API, a Nuxt app, and editing on the page itself).
 
+- For someone new to CWA, read /getting-started first and give them its Quick Start: create the site, add a ready-made component, put it on the page. Then offer to build their own component with /guides/your-first-component.
 - Before you plan a site, or design a new component or page type, call get_site_guide and follow it. Aim for the smallest site that does the job, and reuse what exists before writing your own.
 - In a CWA project, read its AGENTS.md first, if it has one. It has the project's commands and rules.
 - Before you write code for a task, call search_docs, then read_page for the page that covers it. Don't guess at CWA's APIs, and don't rely on other websites: they may describe older versions.
