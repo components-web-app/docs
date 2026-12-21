@@ -187,7 +187,7 @@ questions:
     options:
       - { id: a, text: 'Publishes the version the browser last had in its store' }
       - { id: b, text: 'Waits for a live update from the API, then publishes' }
-      - { id: c, text: 'Calls `flush`, then publishes the version it answered with' }
+      - { id: c, text: 'Asks the server to save, then publishes what it saved' }
       - { id: d, text: 'Asks the admin to reload the page, then publish again' }
     answer:
       correct: c
@@ -195,5 +195,5 @@ questions:
         Publish calls the saver's `flush` and waits for it. If `flush` answers `false`, throws, or takes more than
         10 seconds, the publish doesn't go ahead.
     sources:
-      - { kind: docs, page: /nuxt-module/composables/admin-manager/use-cwa-field-saver, anchor: publishing-and-leaving-the-page, sectionHash: 'sha256:0000000000000000' }
+      - { kind: docs, page: /nuxt-module/composables/admin-manager/use-cwa-field-saver, anchor: publishing-and-leaving-the-page, sectionHash: 'sha256:3784cb14858f5770', title: 'useCwaFieldSaver › Publishing and Leaving the Page' }
     author: llm-draft
