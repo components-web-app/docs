@@ -2454,7 +2454,7 @@
     },
     "core.admin.delete-one-version": {
       "status": "live",
-      "version": 4,
+      "version": 5,
       "versions": {
         "1": {
           "fingerprint": "sha256:26d3bc191ffbf340",
@@ -2471,6 +2471,10 @@
         "4": {
           "fingerprint": "sha256:e2c6f482d7e005dd",
           "docsCommit": "df523ac04c98b7901aa248004a9bbb7c3aa47af1"
+        },
+        "5": {
+          "fingerprint": "sha256:3072ba776f175e2f",
+          "docsCommit": "4c589d35f5c74331d7fbf3a287867fdae4d2bc99"
         }
       }
     },

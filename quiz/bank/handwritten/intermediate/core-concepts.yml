@@ -57,7 +57,7 @@ questions:
     author: llm-draft
 
   - id: core.admin.delete-one-version
-    version: 4
+    version: 5
     status: live
     level: intermediate
     area: core-concepts
@@ -66,9 +66,9 @@ questions:
     difficulty: 3
     prompt: >-
       A component has a published version and a draft. An editor selects the draft, clicks **Delete** on its
-      Info tab and chooses **Delete draft**. What is removed?
+      Info tab and chooses **Permanently delete draft**. What is removed?
     why: >-
-      Delete draft is how to throw away unpublished changes without taking the component off the site.
+      This is how to throw away unpublished changes without taking the component off the site.
     options:
       - { id: a, text: The draft and the live version together }
       - { id: b, text: Only the draft; the live version stays }
@@ -77,10 +77,10 @@ questions:
     answer:
       correct: b
       explanation: >-
-        **Delete draft** discards the unpublished changes, and the live version stays. To remove both, the
-        same dialog offers **Delete entire component**.
+        **Permanently delete draft** discards the unpublished changes, and the live version stays. To remove
+        both, the same dialog offers **Move to Trash**.
     sources:
-      - { kind: docs, page: /core-concepts/admin-panel, anchor: deleting-a-component, sectionHash: 'sha256:2e2c2cd63c4a9fe8', title: 'The Admin Panel › Deleting a component' }
+      - { kind: docs, page: /core-concepts/admin-panel, anchor: deleting-a-component, sectionHash: 'sha256:4038f420e699a025', title: 'The Admin Panel › Deleting a component' }
     author: llm-draft
 
   - id: core.admin.rename-child-routes
