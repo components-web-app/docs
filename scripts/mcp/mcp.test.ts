@@ -5,6 +5,7 @@ import { createServer, type Server } from 'node:http'
 import { existsSync, readFileSync } from 'node:fs'
 import type { AddressInfo } from 'node:net'
 import { handleMcpRequest, mcpRateLimited, pageAddress, GUIDE_PATH, MCP_LIMITS } from '../../shared/mcp/handler'
+import { currentChannel } from '../../shared/docs-versions'
 import { sectionsOf } from '../../shared/mcp/markdown'
 import type { ChatIndex } from '../../shared/chat/types'
 
@@ -118,6 +119,8 @@ test('addresses are read whichever way they are written', () => {
     assert.deepEqual(pageAddress(each), { path: '/api/routes', section: '' })
   }
   assert.deepEqual(pageAddress('/api/routes#redirects'), { path: '/api/routes', section: 'redirects' })
+  // The current version's own address, which the site redirects to the plain one
+  assert.deepEqual(pageAddress(`https://cwa.rocks/${currentChannel().id}/api/routes#redirects`), { path: '/api/routes', section: 'redirects' })
 })
 
 test('refuses bad input, large requests and floods', async () => {

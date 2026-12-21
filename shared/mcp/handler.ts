@@ -12,7 +12,7 @@ import { z } from 'zod'
 import type { ChatChunk, ChatIndex } from '../chat/types'
 import { createRetriever, sourceTitle, type Retriever } from '../chat/retrieval'
 import { clientIp } from '../turnstile'
-import { isDocsSection } from '../docs-versions'
+import { currentChannel, isDocsSection, liveChannels, versionPath } from '../docs-versions'
 import { sectionOf, sectionsOf } from './markdown'
 
 export const GUIDE_PATH = '/getting-started/plan-your-site-with-ai'
@@ -96,11 +96,24 @@ const text = (value: string) => ({ content: [{ type: 'text' as const, text: valu
 const failure = (value: string) => ({ ...text(value), isError: true })
 const UNAVAILABLE = 'The CWA docs can\'t be read right now. Try again in a minute.'
 
-/** `https://cwa.rocks/api/routes.md#x`, `/api/routes` and `api/routes/` all name the same page. */
+/**
+ * `https://cwa.rocks/api/routes.md#x`, `/api/routes` and `api/routes/` all name the same page, and
+ * so does the current version's own address (`/2.0/api/routes`), as it does on the site.
+ */
 export function pageAddress(value: string): { path: string, section: string } {
   const [address = '', section = ''] = value.trim().replace(/^https?:\/\/[^/]+/, '').split('#')
-  const path = `/${address.split('?')[0]!.replace(/^\/+|\/+$/g, '').replace(/\.md$/, '')}`
+  const plain = `/${address.split('?')[0]!.replace(/^\/+|\/+$/g, '').replace(/\.md$/, '')}`
+  const current = `/${currentChannel().id}/`
+  const path = plain.startsWith(current) ? plain.slice(current.length - 1) : plain
   return { path, section }
+}
+
+/** For an address in a version this server doesn't read, such as `/edge/api/routes`: what to do instead. */
+function otherVersion(origin: string, path: string): string | undefined {
+  const channel = liveChannels().find(({ id }) => id !== currentChannel().id && path.startsWith(`/${id}/`))
+  if (!channel) return undefined
+  const plain = path.slice(channel.id.length + 1)
+  return `This server reads the ${currentChannel().label} docs, not ${channel.label}. Read ${plain} instead, or open ${origin}${versionPath(plain, channel)} for the ${channel.label} page.`
 }
 
 function passages(origin: string, chunks: ChatChunk[]): string {
@@ -156,7 +169,7 @@ function createServer(source: Source): McpServer {
     try {
       const { pages } = await loadDocs(source)
       if (!pages.has(path)) {
-        return failure(`There's no docs page at ${path}. Use search_docs to find it, or read ${origin}/llms.txt for the list of pages.`)
+        return failure(otherVersion(origin, path) ?? `There's no docs page at ${path}. Use search_docs to find it, or read ${origin}/llms.txt for the list of pages.`)
       }
       const markdown = await markdownOf(source, path)
       const part = section ? sectionOf(markdown, section) : markdown
