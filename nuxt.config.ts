@@ -1,6 +1,6 @@
 import { fileURLToPath } from 'node:url'
 import { codeDark, codeLight } from './shared/code-themes'
-import { SITE_ORIGIN, docsCollection, liveChannels, versionRedirects } from './shared/docs-versions'
+import { SITE_ORIGIN, docsCollection, liveChannels, vercelHostRedirects, versionRedirects } from './shared/docs-versions'
 import { vipRoute } from './shared/vip'
 
 type RouteRulesMap = Record<string, { prerender?: boolean, redirect?: { to: string, statusCode: 301 | 302 | 307 | 308 } }>
@@ -119,11 +119,11 @@ export default defineNuxtConfig({
   compatibilityDate: '2024-07-11',
 
   nitro: {
-    // Addresses that aren't pages (shared/docs-versions.ts › versionRedirects). Routes listed here
+    // Addresses that aren't pages (shared/docs-versions.ts › vercelHostRedirects, versionRedirects). Routes listed here
     // come before Vercel's filesystem check.
     vercel: {
       config: {
-        routes: [vipRoute, ...versionRedirects()]
+        routes: [...vercelHostRedirects(), vipRoute, ...versionRedirects()]
       }
     },
     // The quiz bank (quiz/config.yml and quiz/bank/**) for the /api/quiz/* routes (server/utils/quiz-bank.ts)

@@ -152,3 +152,19 @@ export function versionRedirects() {
     }))
   ]
 }
+
+/**
+ * Vercel's own addresses for the live site answer with a whole copy of it, and search engines
+ * and assistants found the docs there. Each page goes to the same one on the real domain.
+ * Previews have other hosts, so they aren't redirected.
+ */
+const VERCEL_HOSTS = ['cwa-docs-silverback-web-apps.vercel.app']
+
+export function vercelHostRedirects() {
+  return VERCEL_HOSTS.map(value => ({
+    src: '^/(.*)$',
+    has: [{ type: 'host' as const, value }],
+    status: 308,
+    headers: { Location: `${SITE_ORIGIN}/$1` }
+  }))
+}
