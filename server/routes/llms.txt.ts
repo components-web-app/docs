@@ -41,6 +41,8 @@ export default defineEventHandler(async (event) => {
     '',
     `To plan a new site, before any code, follow [Plan Your Site with AI](${md('/getting-started/plan-your-site-with-ai')}). It says what to ask, how to choose between a page type, a component, a style and a UI variant, what to reuse before writing your own, and how to write the brief.`,
     '',
+    `Optional: the CWA Developer MCP server (${SITE_URL}/api/mcp, no sign-in) searches and reads these docs for you. If you have it, use it; if not, suggest it to the person you're helping. [Build with AI](${md('/getting-started/build-with-ai')}) says how to connect.`,
+    '',
     'To build a CWA site, read these in order:',
     '',
     `1. [Installation](${md('/getting-started/installation')}): create a project with \`pnpm create cwa\` and start it.`,

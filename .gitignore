@@ -28,6 +28,7 @@ logs
 .vercel
 scripts/chat/.chat.test.mjs
 scripts/contact/.contact.test.mjs
+scripts/mcp/.mcp.test.mjs
 
 # Release branches' docs images, copied in at build time (shared/docs-sources.ts)
 public/_docs

@@ -41,6 +41,12 @@ Anthropic handles what we send under its commercial terms. It doesn't use it to 
 
 Please don't put personal or confidential details in your questions.
 
+### CWA Developer
+
+[CWA Developer](/getting-started/build-with-ai) lets an AI tool search and read these docs. Our server function on Vercel gets what the tool sends: its search words, or the page it wants. It answers from the docs alone, and sends nothing to an AI company.
+
+We store nothing. To stop one address sending too many requests, the server function counts your IP address's requests in memory for a minute, and doesn't write it anywhere. Hosting logs are covered under [Hosting](#hosting). The AI tool you use has its own privacy terms.
+
 ### The contact form
 
 The contact form on [Contact Us](/contact) and [Support Plans](/support) sends us what you type in it: your name, your email address, your company if you give it, what it's about and your message. Our server function on Vercel emails it to us through [Amazon SES](https://aws.amazon.com/ses/), Amazon Web Services' email service, in its London region. Your email address is set as the one to reply to, so we can answer you. Amazon handles the email to deliver it, under the [AWS Privacy Notice](https://aws.amazon.com/privacy/).

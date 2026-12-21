@@ -40,9 +40,10 @@ export function stem(word: string): string {
 /**
  * Lowercased, stemmed terms. Identifiers count both whole and in parts, so a question
  * that says "use cwa component" and one that says "useCwaComponent" both match.
+ * A command's name (`make:component`) counts whole too: "make" alone is a stopword.
  */
 export function tokenize(text: string): string[] {
-  const out: string[] = []
+  const out: string[] = (text.match(/\b[a-z][a-z-]*(?::[a-z][a-z-]*)+/g) ?? [])
   for (const raw of text.split(/[^A-Za-z0-9_]+/)) {
     if (!raw) continue
     const parts = raw.split('_').flatMap(splitCamel).filter(Boolean)
