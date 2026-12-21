@@ -39,6 +39,8 @@ export default defineEventHandler(async (event) => {
     '',
     '## Start Here',
     '',
+    `To plan a new site, before any code, follow [Plan Your Site with AI](${md('/getting-started/plan-your-site-with-ai')}). It says what to ask, how to choose between a page type, a component, a style and a UI variant, what to reuse before writing your own, and how to write the brief.`,
+    '',
     'To build a CWA site, read these in order:',
     '',
     `1. [Installation](${md('/getting-started/installation')}): create a project with \`pnpm create cwa\` and start it.`,
