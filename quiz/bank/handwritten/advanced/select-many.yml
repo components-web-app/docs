@@ -75,7 +75,7 @@ questions:
         e: The API marks a manifest private for signed-in requests, not anonymous ones.
         f: An admin's view of a publishable component can be the draft, which visitors mustn't get.
     sources:
-      - { kind: docs, page: /api/http-caching, anchor: http-cache-safety, sectionHash: 'sha256:67656c56094074f4', title: 'HTTP Caching › HTTP Cache Safety' }
+      - { kind: docs, page: /api/http-caching, anchor: http-cache-safety, sectionHash: 'sha256:229aa209bee99a84', title: 'HTTP Caching › HTTP Cache Safety' }
     author: llm-draft
 
   - id: deploy.secrets.kept

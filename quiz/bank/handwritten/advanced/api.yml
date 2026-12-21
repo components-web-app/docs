@@ -32,7 +32,7 @@ questions:
           The bundle sets this header. The template's Souin does skip requests with the auth cookie, but it
           doesn't change their headers: that's the second layer, for Souin only.
     sources:
-      - { kind: docs, page: /api/http-caching, anchor: http-cache-safety, sectionHash: 'sha256:67656c56094074f4', title: 'HTTP Caching › HTTP Cache Safety' }
+      - { kind: docs, page: /api/http-caching, anchor: http-cache-safety, sectionHash: 'sha256:229aa209bee99a84', title: 'HTTP Caching › HTTP Cache Safety' }
     author: llm-draft
 
   - id: api.cache.vary-cookie
@@ -65,7 +65,7 @@ questions:
         c: Drafts and published views share one URL. The API picks the view from who is signed in.
         d: The cookie reaches php, which reads it to sign the admin in. That's how the admin gets drafts.
     sources:
-      - { kind: docs, page: /api/http-caching, anchor: http-cache-safety, sectionHash: 'sha256:67656c56094074f4', title: 'HTTP Caching › HTTP Cache Safety' }
+      - { kind: docs, page: /api/http-caching, anchor: http-cache-safety, sectionHash: 'sha256:229aa209bee99a84', title: 'HTTP Caching › HTTP Cache Safety' }
     author: llm-draft
 
   - id: api.cache.component-save-purge

@@ -574,7 +574,7 @@ questions:
         `path` request header, and the API sends `Vary: path`. Souin honours it, but Cloudflare ignores `Vary`.
         The API rule must leave out `/_api/_/component_positions/`.
     sources:
-      - { kind: docs, page: /deployment/cloudflare, anchor: api-responses-optional, sectionHash: 'sha256:366339605f2fe48d', title: 'Cloudflare › API responses (optional)' }
+      - { kind: docs, page: /deployment/cloudflare, anchor: api-responses-optional, sectionHash: 'sha256:4404e36c09e352c8', title: 'Cloudflare › API responses (optional)' }
     author: llm-draft
 
   - id: deploy.cloudflare.edge-ttl-override
@@ -652,5 +652,5 @@ questions:
         Mercure uses server-sent events under `/.well-known/mercure`. A cached SSE response never finishes, so
         connections build up and the site looks like it has gone down.
     sources:
-      - { kind: docs, page: /deployment/docker, anchor: what-the-page-cache-stores, sectionHash: 'sha256:05b5ea4747c68066', title: 'Docker › What the page cache stores' }
+      - { kind: docs, page: /deployment/docker, anchor: what-the-page-cache-stores, sectionHash: 'sha256:a8d8d956aa36a5d8', title: 'Docker › What the page cache stores' }
     author: llm-draft

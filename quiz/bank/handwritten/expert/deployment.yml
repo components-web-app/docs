@@ -95,8 +95,8 @@ questions:
         fails when Go would get under 64Mi, and the log shows the sum. Raise `CWA_CI_API_MEMORY_LIMIT` with the
         workers.
     sources:
-      - { kind: code, repo: components-web-app, path: bin/devops/k8s.sh, lines: [1153, 1184], commit: 3c189634fe13d395b729d8496e7124fb7f89e0a0, linesHash: 'sha256:0fbedb863b5d2572' }
-      - { kind: docs, page: /deployment/variables, anchor: php-memory-budget, sectionHash: 'sha256:4e39ed971f73ef07', title: 'CI/CD Variables › php memory budget' }
+      - { kind: code, repo: components-web-app, path: bin/devops/k8s.sh, lines: [1153, 1184], commit: fc15c35b769e1a324ce65bb211a6c568acafb211, linesHash: 'sha256:0fbedb863b5d2572' }
+      - { kind: docs, page: /deployment/variables, anchor: php-memory-budget, sectionHash: 'sha256:3a70fc04ef4af317', title: 'CI/CD Variables › php memory budget' }
     author: llm-draft
 
   - id: deploy.internals.fixtures-mercure
