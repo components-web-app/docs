@@ -167,7 +167,7 @@ questions:
         d: Vue files are code in your app. The admin's **Page UI** select only picks which page template a page uses.
     sources:
       - { kind: docs, page: /nuxt-module/cwa-layer/admin-panel, anchor: admin-routes, sectionHash: 'sha256:e010d71a69701c48', title: 'Admin Panel Reference › Admin Routes' }
-      - { kind: docs, page: /core-concepts/admin-panel, anchor: the-admin-bar, sectionHash: 'sha256:caa4c13bb11a6352', title: 'The Admin Panel › The Admin Bar' }
+      - { kind: docs, page: /core-concepts/admin-panel, anchor: the-admin-bar, sectionHash: 'sha256:87c7200b5d217891', title: 'The Admin Panel › The Admin Bar' }
     author: llm-draft
 
   - id: core.admin.edit-mode-effects

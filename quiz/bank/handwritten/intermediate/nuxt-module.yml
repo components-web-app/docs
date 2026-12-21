@@ -34,7 +34,7 @@ questions:
       - kind: docs
         page: /nuxt-module/module-setup
         anchor: install
-        sectionHash: sha256:b842ac773fe5ed21
+        sectionHash: sha256:be07d232ea5ebdc5
         title: 'Module Setup › Install'
         block: 1
         blockHash: sha256:4452d03e14874b65
