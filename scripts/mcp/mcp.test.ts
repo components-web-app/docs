@@ -87,6 +87,21 @@ test('search finds the page a developer needs', async () => {
   assert.match((await tool('search_docs', { query: 'zzqqxx' })).text, /Nothing in the docs matches/)
 })
 
+test('finds and reads the pages about CWA, for what it is and who it\'s for', async () => {
+  for (const [query, expected] of [
+    ['what is CWA, its features and benefits', '/features'],
+    ['is CWA right for an agency building client websites', '/built-for/agencies'],
+    ['how does CWA compare with WordPress', '/compare']
+  ] as const) {
+    const { text } = await tool('search_docs', { query })
+    assert.ok(text.match(/^http.*$/gm)?.some(url => url.endsWith(expected)), `${query}: ${text.match(/^http.*$/gm)?.join(' ')}`)
+  }
+  for (const page of ['/features', 'https://cwa.rocks/built-for/agencies', 'compare/']) {
+    const { text, isError } = await tool('read_page', { page })
+    assert.ok(!isError && text.startsWith('# ') && text.length > 500, `${page}: ${text.slice(0, 300)}`)
+  }
+})
+
 test('reads a page, one section, and says what to do when neither is there', async () => {
   const page = await tool('read_page', { page: 'https://cwa.rocks/guides/your-first-component.md' })
   assert.match(page.text, /^# Your First Component/)

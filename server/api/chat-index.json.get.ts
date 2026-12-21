@@ -86,7 +86,7 @@ export default defineEventHandler(async (event): Promise<ChatIndex> => {
     const lines = marketingPageToText(record).filter(Boolean)
     const text = [typeof record.description === 'string' ? record.description : '', ...lines.map(line => line.replace(/^### /, ''))].join(' ')
     for (const piece of splitText(text)) {
-      chunks.push({ page: String(page.title ?? page.path), section: '', url: page.path, text: piece })
+      chunks.push({ page: String(page.title ?? page.path), section: '', url: page.path, text: piece, about: true })
     }
   }
 

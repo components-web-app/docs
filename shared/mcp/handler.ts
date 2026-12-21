@@ -46,6 +46,7 @@ export const INSTRUCTIONS = `CWA Developer helps you build websites with CWA (Co
 - Before you write code for a task, call search_docs, then read_page for the page that covers it. Don't guess at CWA's APIs, and don't rely on other websites: they may describe older versions.
 - To add a component of the site's own, start with \`cwa make:component\` in the \`app\` container, as /nuxt-module/building-your-ui/cwa-cli describes. Never \`npx cwa\`: that npm package isn't CWA's.
 - Build safely. Validate every field in the API, and keep permission checks there too, not only in the browser. Never ask for or write down passwords, keys or customers' details. Work on a local copy, and ask the person before you deploy, delete data or change a live site.
+- To say what CWA is, who it's for, its features or how it compares, use search_docs: it finds the pages about CWA too (the home page, Features, Compare, the Built for pages and Support plans).
 - ORIGIN/llms.txt lists every docs page.
 
 This server only reads the public docs. To change a live site's content, connect to that site's own MCP server instead (its address ends /_api/mcp).`
@@ -61,8 +62,10 @@ const readFrom = ({ origin, cookie }: Source, path: string) =>
 
 interface Docs {
   retriever: Retriever
-  /** Every docs page's path. Only these can be read. */
+  /** Every docs page's path. Only these, and the pages about CWA, can be read. */
   pages: Set<string>
+  /** The pages about CWA (Features, Compare…), as the index's plain text: they have no markdown copy. */
+  about: Map<string, { title: string, text: string }>
 }
 
 // Kept for the life of the edge instance, and tried again after a failure
@@ -75,8 +78,16 @@ function loadDocs(source: Source): Promise<Docs> {
     docs = readFrom(source, '/api/chat-index.json').then(async (response) => {
       if (!response.ok) throw new Error(`The docs index returned ${response.status}`)
       const index = await response.json() as ChatIndex
-      const chunks = index.chunks.filter(chunk => isDocsSection(chunk.url))
-      return { retriever: createRetriever(chunks), pages: new Set(chunks.map(chunk => chunk.url.split('#')[0]!)) }
+      const chunks = index.chunks.filter(chunk => chunk.about || isDocsSection(chunk.url))
+      const about = new Map<string, { title: string, text: string }>()
+      // Not the home page: a bare https://example.com/ would read as it. Search still returns its passages.
+      for (const chunk of chunks.filter(chunk => chunk.about && chunk.url !== '/')) {
+        const page = about.get(chunk.url) ?? { title: chunk.page, text: '' }
+        page.text += `${page.text ? '\n\n' : ''}${chunk.text}`
+        about.set(chunk.url, page)
+      }
+      const pages = new Set(chunks.filter(chunk => !chunk.about).map(chunk => chunk.url.split('#')[0]!))
+      return { retriever: createRetriever(chunks), pages, about }
     })
     docs.catch(() => docsByOrigin.delete(origin))
     docsByOrigin.set(origin, docs)
@@ -145,7 +156,7 @@ function createServer(source: Source): McpServer {
 
   server.registerTool('search_docs', {
     title: 'Search the CWA docs',
-    description: 'Search the CWA documentation. Returns the best matching passages, each with its address. Use CWA\'s own words where you know them (component group, page data, page template, publishable, UI variant). A passage is plain text and can leave code out: call read_page before you write code from it.',
+    description: 'Search the CWA documentation, and the pages about CWA: what it is, who it\'s for, its features and how it compares. Returns the best matching passages, each with its address. Use CWA\'s own words where you know them (component group, page data, page template, publishable, UI variant). A passage is plain text and can leave code out: call read_page before you write code from it.',
     inputSchema: z.object({ query: z.string().min(2).max(300).describe('A few keywords, such as "restrict component group" or "useCwaResourceModel"') }),
     annotations
   }, async ({ query }) => {
@@ -161,13 +172,17 @@ function createServer(source: Source): McpServer {
 
   server.registerTool('read_page', {
     title: 'Read a CWA docs page',
-    description: 'Read one CWA docs page as markdown, with its code. Give an address from search_docs or llms.txt. End it with #section to read only that section.',
+    description: 'Read one CWA docs page as markdown, with its code, or the text of a page about CWA such as /features. Give an address from search_docs or llms.txt. End it with #section to read only that section.',
     inputSchema: z.object({ page: z.string().min(2).max(300).describe('A docs address, such as "/guides/your-first-component" or "/api/routes#redirects"') }),
     annotations
   }, async ({ page }) => {
     const { path, section } = pageAddress(page)
     try {
-      const { pages } = await loadDocs(source)
+      const { pages, about } = await loadDocs(source)
+      const aboutPage = about.get(path)
+      if (aboutPage) {
+        return text(`# ${aboutPage.title}\n${origin}${path}\n\nThe text of this page about CWA, without its pictures or layout.\n\n${aboutPage.text}`)
+      }
       if (!pages.has(path)) {
         return failure(otherVersion(origin, path) ?? `There's no docs page at ${path}. Use search_docs to find it, or read ${origin}/llms.txt for the list of pages.`)
       }

@@ -8,6 +8,8 @@ export interface ChatChunk {
   url: string
   /** Plain text of the passage. */
   text: string
+  /** A page about CWA (content/*.yml), such as Features or Compare, rather than the docs. */
+  about?: boolean
   /** Precomputed term counts (see encodeTerms); computed on load when absent. */
   terms?: string
 }
