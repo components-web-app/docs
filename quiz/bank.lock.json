@@ -7626,6 +7626,16 @@
         }
       }
     },
+    "nuxt.admin.field-saver-publish": {
+      "status": "live",
+      "version": 1,
+      "versions": {
+        "1": {
+          "fingerprint": "sha256:92de37261cd1664e",
+          "docsCommit": "c4844e0fd0c836a586acf9c2592a6baa282efe22"
+        }
+      }
+    },
     "nuxt.admin.instant-add": {
       "status": "live",
       "version": 4,
