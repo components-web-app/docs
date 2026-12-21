@@ -410,7 +410,7 @@
     },
     "api.components.migrations": {
       "status": "live",
-      "version": 4,
+      "version": 5,
       "versions": {
         "1": {
           "fingerprint": "sha256:cc7ba259f83d72ed",
@@ -427,6 +427,10 @@
         "4": {
           "fingerprint": "sha256:c61e0ad594f7345e",
           "docsCommit": "df523ac04c98b7901aa248004a9bbb7c3aa47af1"
+        },
+        "5": {
+          "fingerprint": "sha256:7c8cba6657c07531",
+          "docsCommit": "a8bc3fa5148ba25a7c440fb89e8dda352be754b1"
         }
       }
     },
@@ -3888,11 +3892,15 @@
     },
     "deploy.browser-tests.sitemap-pages": {
       "status": "live",
-      "version": 1,
+      "version": 2,
       "versions": {
         "1": {
           "fingerprint": "sha256:4520f0fa79069994",
           "docsCommit": "4667755e4a6ab9bc4416bec7c41a386534cc1623"
+        },
+        "2": {
+          "fingerprint": "sha256:a996c345dcbcf337",
+          "docsCommit": "a8bc3fa5148ba25a7c440fb89e8dda352be754b1"
         }
       }
     },
