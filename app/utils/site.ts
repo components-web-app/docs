@@ -157,13 +157,13 @@ export const footerColumns: FooterColumn[] = [
   {
     heading: 'Docs',
     links: [
+      { label: 'AI assistants: start here', to: '/llms.txt' },
       { label: 'Getting started', to: '/getting-started' },
       { label: 'Plan your site with AI', to: '/getting-started/plan-your-site-with-ai' },
       { label: 'Guides', to: '/guides' },
       { label: 'API', to: '/api' },
       { label: 'Nuxt module', to: '/nuxt-module' },
       { label: 'Deployment', to: '/deployment' },
-      { label: 'llms.txt', to: '/llms.txt' },
       { label: 'llms-full.txt', to: '/llms-full.txt' }
     ]
   },
