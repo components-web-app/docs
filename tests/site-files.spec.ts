@@ -12,7 +12,11 @@ test('sitemap - every address is a page', async ({ request }) => {
   expect(paths.length).toBeGreaterThan(100)
   expect(paths).toContain('/accessibility/report')
   for (const path of paths) {
-    expect((await request.get(path)).status(), path).toBe(200)
+    const response = await request.get(path)
+    expect(response.status(), path).toBe(200)
+    // Every page has a description of its own: a YAML value with ': ' in it becomes [object Object]
+    const description = (await response.text()).match(/<meta[^>]+name="description"[^>]+content="([^"]*)"/)?.[1] ?? ''
+    expect(description.length > 20 && !description.includes('[object'), `${path}: ${description}`).toBe(true)
   }
 })
 
