@@ -168,3 +168,32 @@ questions:
     sources:
       - { kind: docs, page: /core-concepts/admin-panel, anchor: the-manager-panel, sectionHash: 'sha256:28aeb9872cfbf3f5', title: 'The Admin Panel › The Manager Panel' }
     author: llm-draft
+
+  - id: nuxt.admin.field-saver-publish
+    version: 1
+    status: live
+    level: advanced
+    area: nuxt-module
+    tags: [admin, internals]
+    type: multiple-choice
+    difficulty: 3
+    prompt: >-
+      Your own field editor's text is saved by the site's Nuxt server, and the editor tells the module with
+      `useCwaFieldSaver`. An admin types, then clicks **Publish now** before the server has saved. What does the
+      module do?
+    why: >-
+      Without the flush, Publish would put the last saved version live and leave the newest typing in a draft.
+    since: [{ repo: cwa-nuxt-module, version: '2.0.0-alpha.77' }]
+    options:
+      - { id: a, text: 'Publishes the version the browser last had in its store' }
+      - { id: b, text: 'Waits for a live update from the API, then publishes' }
+      - { id: c, text: 'Calls `flush`, then publishes the version it answered with' }
+      - { id: d, text: 'Asks the admin to reload the page, then publish again' }
+    answer:
+      correct: c
+      explanation: >-
+        Publish calls the saver's `flush` and waits for it. If `flush` answers `false`, throws, or takes more than
+        10 seconds, the publish doesn't go ahead.
+    sources:
+      - { kind: docs, page: /nuxt-module/composables/admin-manager/use-cwa-field-saver, anchor: publishing-and-leaving-the-page, sectionHash: 'sha256:0000000000000000' }
+    author: llm-draft
