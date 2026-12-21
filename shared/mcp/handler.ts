@@ -10,7 +10,7 @@
 import { McpServer, createMcpHandler } from '@modelcontextprotocol/server'
 import { z } from 'zod'
 import type { ChatChunk, ChatIndex } from '../chat/types'
-import { createRetriever, sourceTitle, type Retriever } from '../chat/retrieval'
+import { createRetriever, sourceTitle, tokenize, type Retriever } from '../chat/retrieval'
 import { clientIp } from '../turnstile'
 import { currentChannel, isDocsSection, liveChannels, versionPath } from '../docs-versions'
 import { sectionOf, sectionsOf } from './markdown'
@@ -62,6 +62,8 @@ const readFrom = ({ origin, cookie }: Source, path: string) =>
 
 interface Docs {
   retriever: Retriever
+  /** The home page's and Features' passages: the answer to "what is CWA?", whose words are too common to search on. */
+  overview: ChatChunk[]
   /** Every docs page's path. Only these, and the pages about CWA, can be read. */
   pages: Set<string>
   /** The pages about CWA (Features, Compare…), as the index's plain text: they have no markdown copy. */
@@ -87,7 +89,8 @@ function loadDocs(source: Source): Promise<Docs> {
         about.set(chunk.url, page)
       }
       const pages = new Set(chunks.filter(chunk => !chunk.about).map(chunk => chunk.url.split('#')[0]!))
-      return { retriever: createRetriever(chunks), pages, about }
+      const overview = ['/', '/features'].flatMap(url => chunks.filter(chunk => chunk.about && chunk.url === url).slice(0, 2))
+      return { retriever: createRetriever(chunks), overview, pages, about }
     })
     docs.catch(() => docsByOrigin.delete(origin))
     docsByOrigin.set(origin, docs)
@@ -161,8 +164,11 @@ function createServer(source: Source): McpServer {
     annotations
   }, async ({ query }) => {
     try {
-      const { retriever } = await loadDocs(source)
-      const found = retriever.search(query, { maxChars: MCP_LIMITS.searchChars, limit: MCP_LIMITS.searchResults })
+      const { retriever, overview } = await loadDocs(source)
+      // "What is CWA?" has nothing to search on once its common words are gone
+      const found = tokenize(query).length
+        ? retriever.search(query, { maxChars: MCP_LIMITS.searchChars, limit: MCP_LIMITS.searchResults })
+        : overview
       return text(found.length ? passages(origin, found) : `Nothing in the docs matches "${query}". Try other words, or read ${origin}/llms.txt for the list of pages.`)
     } catch (error) {
       console.error('[mcp]', error)

@@ -96,6 +96,10 @@ test('finds and reads the pages about CWA, for what it is and who it\'s for', as
     const { text } = await tool('search_docs', { query })
     assert.ok(text.match(/^http.*$/gm)?.some(url => url.endsWith(expected)), `${query}: ${text.match(/^http.*$/gm)?.join(' ')}`)
   }
+  for (const query of ['what is CWA', 'What is the CWA?']) {
+    const urls = (await tool('search_docs', { query })).text.match(/^http.*$/gm) ?? []
+    assert.ok(urls.some(url => url.endsWith('/features')) && urls.some(url => /\/$/.test(url)), `${query}: ${urls.join(' ')}`)
+  }
   for (const page of ['/features', 'https://cwa.rocks/built-for/agencies', 'compare/']) {
     const { text, isError } = await tool('read_page', { page })
     assert.ok(!isError && text.startsWith('# ') && text.length > 500, `${page}: ${text.slice(0, 300)}`)
