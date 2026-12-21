@@ -89,5 +89,5 @@ questions:
         stored under the published component, and publishing keeps it. A draft that was never published is stored
         as itself.
     sources:
-      - { kind: docs, page: /api/versions-and-conflicts, anchor: drafts-and-deletes, sectionHash: 'sha256:fa1959b52bd3c09b', title: 'Versions & Conflicts › Drafts and deletes' }
+      - { kind: docs, page: /api/versions-and-conflicts, anchor: drafts-and-deletes, sectionHash: 'sha256:1bce98819187b9e7', title: 'Versions & Conflicts › Drafts and deletes' }
     author: llm-draft

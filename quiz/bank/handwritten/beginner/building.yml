@@ -408,7 +408,7 @@ questions:
         which you run yourself; in the template, through the `php` container.
     sources:
       - { kind: docs, page: /nuxt-module/building-your-ui/cwa-cli, anchor: next-steps-printed-after-generation, sectionHash: 'sha256:efbe104014b37e44', title: 'CLI Generator › Next Steps Printed After Generation' }
-      - { kind: docs, page: /guides/your-first-component, anchor: the-api-entity, sectionHash: 'sha256:82c174f75a86ddb7', title: 'Your First Component › The API entity' }
+      - { kind: docs, page: /guides/your-first-component, anchor: the-api-entity, sectionHash: 'sha256:25ea94fec6aa614d', title: 'Your First Component › The API entity' }
     author: llm-draft
 
   - id: nuxt.component.admin-tab-file
@@ -717,7 +717,7 @@ questions:
         The Vue file already exists: articles are displayed with `TwoColumnPageTemplate.vue`. The new file is
         the PHP class (a Doctrine entity), `NewsArticleData`, that holds each article's data.
     sources:
-      - { kind: docs, page: /guides/your-first-dynamic-page, anchor: the-file, sectionHash: 'sha256:2c022d84aca5edfe', title: 'Your First Dynamic Page › The File' }
+      - { kind: docs, page: /guides/your-first-dynamic-page, anchor: the-file, sectionHash: 'sha256:ebea4f2843bc1346', title: 'Your First Dynamic Page › The File' }
     author: llm-draft
 
   - id: core.dynamic.component-field-type
@@ -742,7 +742,7 @@ questions:
         The property holds the component each article shows, so its type must be a component class. In the
         guide it's a `ManyToOne` to `Quote`.
     sources:
-      - { kind: docs, page: /guides/your-first-dynamic-page, anchor: the-file, sectionHash: 'sha256:2c022d84aca5edfe', title: 'Your First Dynamic Page › The File' }
+      - { kind: docs, page: /guides/your-first-dynamic-page, anchor: the-file, sectionHash: 'sha256:ebea4f2843bc1346', title: 'Your First Dynamic Page › The File' }
     author: llm-draft
 
   - id: core.dynamic.quote-per-article

@@ -205,7 +205,7 @@ questions:
   items:
     - title: Is testing built in?
       icon: i-heroicons-beaker
-      text: Yes. PHPUnit for the API and Playwright for the browser. The pipeline runs unit and functional tests. Turn on the browser tests and every deploy waits while they open your pages, sign in and reset a password. There’s no unit test runner for your Vue components yet; add Vitest with <code>@nuxt/test-utils</code> (see <a href="/nuxt-module/building-your-ui/testing-your-components">Testing Your Components</a>).
+      text: Yes. PHPUnit for the API and Playwright for the browser. A new project starts with one browser test, which opens the home page, and the tools to write your own. The pipeline runs your API tests. Turn on the browser tests and every deploy waits for them to pass. There’s no unit test runner for your Vue components yet; add Vitest with <code>@nuxt/test-utils</code> (see <a href="/nuxt-module/building-your-ui/testing-your-components">Testing Your Components</a>).
     - title: Why is it so fast?
       icon: i-heroicons-bolt
       text: Pages are rendered on the server and cached, and a cached page never reaches PHP. Publishing clears only what changed. Your project comes with a Lighthouse job and a k6 load test, so you can measure your own site.

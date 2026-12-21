@@ -132,7 +132,7 @@ questions:
         e: 'The browser tests run on the production configuration, where admins must use two-factor sign-in.'
     sources:
       - { kind: docs, page: /deployment/variables, anchor: two-factor-sign-in, sectionHash: 'sha256:4619541a4156ed7f', title: 'CI/CD Variables › Two-factor sign-in' }
-      - { kind: docs, page: /deployment/browser-tests, anchor: the-test-stack, sectionHash: 'sha256:ab0eaa890ef5b817', title: 'Browser Tests › The test stack' }
+      - { kind: docs, page: /deployment/browser-tests, anchor: the-test-stack, sectionHash: 'sha256:4e8c4795267b3902', title: 'Browser Tests › The test stack' }
     author: llm-draft
 
   - id: deploy.docker.php-user
@@ -315,5 +315,5 @@ questions:
         presses **Verify**. A code can't be used twice, so a second sign-in in the same 30-second step waits for
         the next one.
     sources:
-      - { kind: docs, page: /deployment/browser-tests, anchor: writing-your-own-tests, sectionHash: 'sha256:560d5db875e198fe', title: 'Browser Tests › Writing your own tests' }
+      - { kind: docs, page: /deployment/browser-tests, anchor: writing-your-own-tests, sectionHash: 'sha256:98eef35829cd3b9f', title: 'Browser Tests › Writing your own tests' }
     author: llm-draft

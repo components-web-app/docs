@@ -613,7 +613,7 @@ questions:
       - kind: docs
         page: /guides/your-first-dynamic-page
         anchor: the-file
-        sectionHash: sha256:2c022d84aca5edfe
+        sectionHash: sha256:ebea4f2843bc1346
         title: Your First Dynamic Page › The File
         block: 0
         blockHash: sha256:47f7a03c07cd7af6
@@ -724,7 +724,7 @@ questions:
       - kind: docs
         page: /guides/your-first-component
         anchor: the-api-entity
-        sectionHash: sha256:82c174f75a86ddb7
+        sectionHash: sha256:25ea94fec6aa614d
         title: Your First Component › The API entity
         block: 1
         blockHash: sha256:5ac443192b3c607f

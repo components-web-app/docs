@@ -34,7 +34,7 @@ questions:
     author: llm-draft
 
   - id: deploy.browser-tests.sitemap-pages
-    version: 1
+    version: 2
     status: live
     level: intermediate
     area: deployment
@@ -42,8 +42,8 @@ questions:
     type: multiple-choice
     difficulty: 3
     prompt: >-
-      A new project keeps the template's `e2e/` tests unchanged. Its sitemap lists only the home page. What
-      happens when the browser tests run?
+      You copy `public.spec.ts`, one of the template's own browser tests, into your project. Its sitemap lists
+      only the home page. What happens when the browser tests run?
     why: >-
       The template's tests rely on the admin user and the sitemap, not on sample content, so the sitemap is what
       a project must get right for them to pass.
@@ -59,7 +59,7 @@ questions:
         The loading bar test navigates from the first sitemap page to the second, so the sitemap needs at least
         two pages. The tests don't use the template's sample content.
     sources:
-      - { kind: docs, page: /deployment/browser-tests, anchor: what-they-check, sectionHash: 'sha256:58eb6cc1d0cd8cca', title: 'Browser Tests › What they check' }
+      - { kind: docs, page: /deployment/browser-tests, anchor: the-templates-own-tests, sectionHash: 'sha256:d0d52db7af87a668', title: 'Browser Tests › The template''s own tests' }
     author: llm-draft
 
   - id: deploy.cicd.warm-after-fixtures

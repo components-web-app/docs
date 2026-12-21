@@ -79,7 +79,7 @@ questions:
     author: llm-draft
 
   - id: api.components.migrations
-    version: 4
+    version: 5
     status: live
     level: beginner
     area: api
@@ -90,15 +90,15 @@ questions:
     options:
       - { id: a, text: 'Restart the php container, so the bundle creates the table' }
       - { id: b, text: '`cache:clear`, so the API reads the new class' }
-      - { id: c, text: '`doctrine:migrations:diff`, then `doctrine:migrations:migrate`' }
+      - { id: c, text: '`cwa:api:generate-migration`, then `doctrine:migrations:migrate`' }
       - { id: d, text: '`make:api-component` again, to register the class' }
     answer:
       correct: c
       explanation: >-
-        The diff writes a migration that creates the component's table, and `migrate` runs it. Review it first.
-        The template keeps its migrations upward-only, so delete the generated `down()`.
+        `cwa:api:generate-migration` writes a migration that creates the component's table, and `migrate` runs it.
+        Review it first. Doctrine's own `doctrine:migrations:diff` works too, but adds a `down()` for you to delete.
     sources:
-      - { kind: docs, page: /api/components/creating-components, anchor: step-2-run-migrations, sectionHash: 'sha256:72d186aa86631c49', title: 'Creating Components › Step 2: Run Migrations' }
+      - { kind: docs, page: /api/components/creating-components, anchor: step-2-run-migrations, sectionHash: 'sha256:ef043323a6aa6023', title: 'Creating Components › Step 2: Run Migrations' }
     author: llm-draft
 
   - id: api.components.inherited-properties
