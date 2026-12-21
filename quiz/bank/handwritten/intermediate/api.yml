@@ -599,7 +599,7 @@ questions:
         The `make:` commands use Symfony MakerBundle and are only registered when it's installed, which is a dev
         dependency in most projects. Run them where the dev dependencies are, then commit what they write.
     sources:
-      - { kind: docs, page: /api/console-commands, anchor: maker-commands, sectionHash: 'sha256:dbf3e7bcdea8b5e3', title: 'Console Commands › Maker Commands' }
+      - { kind: docs, page: /api/console-commands, anchor: maker-commands, sectionHash: 'sha256:6441d5d3c9ed6877', title: 'Console Commands › Maker Commands' }
     author: llm-draft
 
   - id: api.symfony.graphql

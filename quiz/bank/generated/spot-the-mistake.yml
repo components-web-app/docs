@@ -1227,7 +1227,7 @@ questions:
       - kind: docs
         page: /guides/your-first-component
         anchor: the-api-entity
-        sectionHash: sha256:cf0a4a247c17896f
+        sectionHash: sha256:348c6a7ea405e12e
         title: Your First Component › The API entity
         block: 1
         blockHash: sha256:5ac443192b3c607f

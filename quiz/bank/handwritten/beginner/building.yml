@@ -408,7 +408,7 @@ questions:
         which you run yourself; in the template, through the `php` container.
     sources:
       - { kind: docs, page: /nuxt-module/building-your-ui/cwa-cli, anchor: next-steps-printed-after-generation, sectionHash: 'sha256:61fc411d6dd7c7b4', title: 'CLI Generator › Next Steps Printed After Generation' }
-      - { kind: docs, page: /guides/your-first-component, anchor: the-api-entity, sectionHash: 'sha256:cf0a4a247c17896f', title: 'Your First Component › The API entity' }
+      - { kind: docs, page: /guides/your-first-component, anchor: the-api-entity, sectionHash: 'sha256:348c6a7ea405e12e', title: 'Your First Component › The API entity' }
     author: llm-draft
 
   - id: nuxt.component.admin-tab-file
