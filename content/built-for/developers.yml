@@ -214,7 +214,7 @@ questions:
       text: 'Yes. The API bundle, the Nuxt module and the template are public on GitHub, under the <a href="https://github.com/components-web-app/components-web-app/blob/main/LICENSE">MIT licence</a>. Your site runs on your servers, with your content in your database.'
     - title: Can AI build this for me?
       icon: i-heroicons-sparkles
-      text: 'It can help. CWA is ordinary PHP, Vue and CSS in predictable places, so an assistant can follow it. Point yours at <a href="/llms.txt"><code>llms.txt</code></a>, or <a href="/llms-full.txt"><code>llms-full.txt</code></a> for all of these docs as plain text. <code>pnpm create cwa</code> takes an option for every question, so it runs without prompts.'
+      text: 'It can help. CWA is ordinary PHP, Vue and CSS in predictable places, so an assistant can follow it. Connect yours to CWA Developer, a free MCP server that searches these docs and plans the site with you (see <a href="/getting-started/build-with-ai">Build with AI</a>). New projects already list it. For a tool without MCP, there’s <a href="/llms.txt"><code>llms.txt</code></a>. <code>pnpm create cwa</code> takes an option for every question, so it runs without prompts.'
 extend:
   title: Extend <em>it.</em>
   text: Extensions add a feature to any CWA site, such as a shop. Themes bring a look and example pages with the components they use, and your project changes any file it wants.

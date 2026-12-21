@@ -221,5 +221,20 @@ useDottedLine(art, line => root.value && homeLine(root.value, line))
       :samples="samples"
       :brief="brief"
     />
+
+    <section class="plan">
+      <NightHtml
+        as="h2"
+        :html="page.plan.title"
+      />
+      <p>{{ page.plan.description }}</p>
+      <div class="ask">
+        <span>{{ page.plan.message }}</span><NightCopy :text="page.plan.message" />
+      </div>
+      <NightLinks
+        :links="page.plan.links"
+        :solid="false"
+      />
+    </section>
   </div>
 </template>

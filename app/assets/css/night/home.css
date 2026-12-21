@@ -996,6 +996,58 @@
       grid-template-columns: repeat(3,1fr);
     }
   }
+  /* Plan your site with AI: a message to copy */
+  .plan {
+    max-width: 46em;
+    margin: 0 auto;
+    padding: 0 var(--side) 140px;
+    text-align: center;
+  }
+  .plan>p {
+    max-width: 34em;
+    margin: 0 auto;
+  }
+  .plan .ask {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.2em;
+    margin: 2em 0 1.6em;
+    padding: 1em 1em 1em 1.3em;
+    border: 1px solid #2b9d8f;
+    background: rgba(94,234,212,.06);
+    font-size: 18px;
+    line-height: 1.5;
+    text-align: left;
+  }
+  .plan .ask span {
+    overflow-wrap: anywhere;
+  }
+  .plan .ask .cb-copy {
+    flex: none;
+    min-width: 72px;
+    min-height: 44px;
+    margin: 0;
+    border: 1px solid #52525b;
+    background: #050505;
+  }
+  .plan .ask .cb-copy:hover {
+    border-color: #5eead4;
+  }
+  .plan .go {
+    justify-content: center;
+  }
+  @media (max-width: 767px) {
+    .plan {
+      padding-bottom: 64px;
+      text-align: left;
+    }
+    .plan .ask {
+      flex-direction: column;
+      align-items: stretch;
+      font-size: 16px;
+    }
+  }
   @media(prefers-reduced-motion:reduce) {
     .live *,
     .swap * {

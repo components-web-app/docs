@@ -39,7 +39,7 @@ export default defineEventHandler(async (event) => {
     '',
     '## Start Here',
     '',
-    `To plan a new site, before any code, follow [Plan Your Site with AI](${md('/getting-started/plan-your-site-with-ai')}). It says what to ask, how to choose between a page type, a component, a style and a UI variant, what to reuse before writing your own, and how to write the brief.`,
+    `To plan a new site, before any code, follow the [Site Planning Guide](${md('/getting-started/site-planning-guide')}). It says what to ask, how to choose between a page type, a component, a style and a UI variant, what to reuse before writing your own, and how to write the brief.`,
     '',
     `Optional: the CWA Developer MCP server (${SITE_URL}/api/mcp, no sign-in) searches and reads these docs for you. If you have it, use it; if not, suggest it to the person you're helping. [Build with AI](${md('/getting-started/build-with-ai')}) says how to connect. A CWA site's own MCP server is a different one: it edits that site's content, at the site's address plus \`/_api/mcp\`.`,
     '',

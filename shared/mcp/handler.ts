@@ -15,7 +15,7 @@ import { clientIp } from '../turnstile'
 import { currentChannel, isDocsSection, liveChannels, versionPath } from '../docs-versions'
 import { sectionOf, sectionsOf } from './markdown'
 
-export const GUIDE_PATH = '/getting-started/plan-your-site-with-ai'
+export const GUIDE_PATH = '/getting-started/site-planning-guide'
 
 export const MCP_LIMITS = {
   /** Bytes in one request: a tool call is a few hundred. */
