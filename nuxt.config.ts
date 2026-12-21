@@ -137,7 +137,7 @@ export default defineNuxtConfig({
         '/',
         '/llms.txt',
         '/llms-full.txt',
-        // llms-full.txt by section (server/utils/agent-markdown.ts › LLMS_PARTS). llms.txt names every page's .md copy
+        // llms-full.txt by section (server/utils/agent-markdown.ts › LLMS_PARTS)
         '/llms-basics.txt',
         '/llms-api.txt',
         '/llms-nuxt.txt',

@@ -20,13 +20,12 @@ export default defineEventHandler(async (event) => {
       .all()
   ])
 
-  // The build writes each page's markdown copy: Nitro prerenders the routes this header names
-  const pagePaths = (items: NavItem[]): string[] => items.flatMap(item => item.children ? pagePaths(item.children) : [item.path])
-  setResponseHeader(event, 'x-nitro-prerender', [...new Set(pagePaths(navigation))].map(path => encodeURIComponent(`${path}.md`)).join(','))
-
   const entry = (page: NavItem) => `- [${page.title}](${md(page.path)})${page.description ? `: ${page.description}` : ''}`
   // A folder's pages, its own index first and any deeper folders' pages after
   const pagesIn = (folder: NavItem): NavItem[] => (folder.children ?? []).flatMap(child => child.children ? pagesIn(child) : [child])
+
+  // Folder names become titles with only their first letters in capitals
+  const folderTitle = (title: string) => title.replace(/\b(Ui|Cwa|Api)\b/g, word => word.toUpperCase())
 
   const lines: string[] = [
     '# CWA (Components Web App)',
@@ -71,7 +70,7 @@ export default defineEventHandler(async (event) => {
     const folders = section.children.filter(child => child.children)
     lines.push(...pages.map(entry), '')
     for (const folder of folders) {
-      lines.push(`### ${folder.title}`, '', ...pagesIn(folder).map(entry), '')
+      lines.push(`### ${folderTitle(folder.title)}`, '', ...pagesIn(folder).map(entry), '')
     }
   }
 

@@ -2,7 +2,7 @@ import { queryCollection } from '@nuxt/content/server'
 import { setResponseHeader } from 'h3'
 
 // A docs page's address plus .md: the page as plain markdown, for AI agents (server/utils/agent-markdown.ts).
-// The build writes one for every page of the current version (nuxt.config.ts › prerender:routes).
+// The build writes one for every page of the current version (app/pages/[...slug].vue › prerenderRoutes).
 export default defineEventHandler(async (event) => {
   const address = event.path.split('?')[0] ?? ''
   if (!address.endsWith('.md')) {

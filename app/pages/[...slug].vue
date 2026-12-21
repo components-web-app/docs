@@ -58,6 +58,10 @@ const headline = computed(() => findPageHeadline(navigation?.value, page.value?.
 const breadcrumb = computed(() => findPageBreadcrumb(navigation?.value, page.value?.path))
 
 // The page as markdown for AI agents, on the current version only (server/middleware/agent-markdown.ts)
+// The build writes the copy because the page names it here.
+if (indexed.value && page.value?.path) {
+  prerenderRoutes(`${page.value.path}.md`)
+}
 useHead({
   link: computed(() => indexed.value && page.value?.path
     ? [{ rel: 'alternate', type: 'text/markdown', href: `${siteUrl}${page.value.path}.md` }]
