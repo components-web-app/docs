@@ -7,6 +7,10 @@ type RouteRulesMap = Record<string, { prerender?: boolean, redirect?: { to: stri
 
 const routeRules: RouteRulesMap = {
   '/api/search.json': { prerender: true },
+  // The first docs site's Basic Usage section, still in search results
+  '/basic-usage': { redirect: { to: '/guides', statusCode: 301 } },
+  '/basic-usage/create-your-first-component': { redirect: { to: '/guides/your-first-component', statusCode: 301 } },
+  '/basic-usage/pages-and-layouts': { redirect: { to: '/core-concepts/layouts-and-pages', statusCode: 301 } },
   // Built for Business became the agencies page
   '/built-for-business': { redirect: { to: '/built-for/agencies', statusCode: 301 } },
   // Why CWA became the comparison page
@@ -133,6 +137,11 @@ export default defineNuxtConfig({
         '/',
         '/llms.txt',
         '/llms-full.txt',
+        // llms-full.txt by section (server/utils/agent-markdown.ts › LLMS_PARTS). llms.txt names every page's .md copy
+        '/llms-basics.txt',
+        '/llms-api.txt',
+        '/llms-nuxt.txt',
+        '/llms-deployment.txt',
         '/sitemap.xml',
         '/robots.txt',
         '/api/stats.json',

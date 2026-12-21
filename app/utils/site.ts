@@ -161,7 +161,9 @@ export const footerColumns: FooterColumn[] = [
       { label: 'Guides', to: '/guides' },
       { label: 'API', to: '/api' },
       { label: 'Nuxt module', to: '/nuxt-module' },
-      { label: 'Deployment', to: '/deployment' }
+      { label: 'Deployment', to: '/deployment' },
+      { label: 'llms.txt', to: '/llms.txt' },
+      { label: 'llms-full.txt', to: '/llms-full.txt' }
     ]
   },
   {

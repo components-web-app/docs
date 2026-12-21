@@ -26,3 +26,45 @@ test('robots.txt - blocks no page in the sitemap, and blocks the site\'s own end
     expect(blocked(path), path).toBe(true)
   }
 })
+
+// The docs for AI agents: llms.txt, its parts, and each page as markdown (server/utils/agent-markdown.ts)
+test('llms.txt - names every docs page in the sitemap, as its markdown copy', async ({ request }) => {
+  const llms = await (await request.get('/llms.txt')).text()
+  expect(llms).toMatch(/^## Start Here$/m)
+  expect(llms).toMatch(/^## Optional$/m)
+  const linked = new Set([...llms.matchAll(/\]\(https:\/\/cwa\.rocks([^)]+)\.md\)/g)].map(match => match[1]))
+  const docs = (await sitemapPaths(request)).filter(path => /^\/(getting-started|guides|core-concepts|api|nuxt-module|extending-the-cwa|deployment)(\/|$)/.test(path))
+  expect(docs.length).toBeGreaterThan(100)
+  expect(docs.filter(path => !linked.has(path))).toEqual([])
+  for (const path of linked) {
+    const copy = await request.get(`${path}.md`)
+    expect(copy.status(), path).toBe(200)
+    const text = await copy.text()
+    expect(text.startsWith('# '), path).toBe(true)
+    // None of the site's own components, and no image placeholders
+    expect(text, path).not.toMatch(/^\s*:{2,}[a-z]/m)
+    expect(text, path).not.toContain('i-heroicons-photo')
+  }
+})
+
+test('llms-full.txt - is the four parts, and keeps code blocks', async ({ request }) => {
+  const full = await (await request.get('/llms-full.txt')).text()
+  for (const part of ['llms-basics.txt', 'llms-api.txt', 'llms-nuxt.txt', 'llms-deployment.txt']) {
+    const response = await request.get(`/${part}`)
+    expect(response.status(), part).toBe(200)
+    const text = await response.text()
+    const pages = [...text.matchAll(/^Page: (\S+)$/gm)].map(match => match[1])
+    expect(pages.length, part).toBeGreaterThan(5)
+    for (const page of pages) {
+      expect(full, `${part} ${page}`).toContain(`Page: ${page}\n`)
+    }
+  }
+  expect(full).toContain('```bash\ndocker compose exec app pnpm exec cwa make:component\n```')
+})
+
+test('docs pages - link their markdown copy and llms.txt', async ({ page }) => {
+  await page.goto('/guides/your-first-component')
+  await expect(page.locator('link[rel="alternate"][type="text/markdown"]')).toHaveAttribute('href', 'https://cwa.rocks/guides/your-first-component.md')
+  await expect(page.locator('link[rel="alternate"][title="llms.txt"]')).toHaveAttribute('href', 'https://cwa.rocks/llms.txt')
+  await expect(page.locator('footer a[href="/llms.txt"]')).toBeVisible()
+})

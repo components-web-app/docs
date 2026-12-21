@@ -1,37 +1,32 @@
-import { queryCollection } from '@nuxt/content/server'
+import { queryCollection, queryCollectionNavigation } from '@nuxt/content/server'
 import { setResponseHeader } from 'h3'
+
+// llms.txt (https://llmstxt.org): where an agent starts, every docs page by section from the
+// sidebar's own navigation, the full text in parts, and the marketing pages as Optional.
+// Each docs link is the page's markdown copy (server/middleware/agent-markdown.ts).
+
+interface NavItem { title: string, path: string, description?: string, children?: NavItem[] }
 
 export default defineEventHandler(async (event) => {
   setResponseHeader(event, 'Content-Type', 'text/plain; charset=utf-8')
   const { siteUrl: SITE_URL, versionLine } = docsSite()
+  const md = (path: string) => `${SITE_URL}${path}.md`
 
-  const [docs, marketing] = await Promise.all([
-    queryCollection(event, 'docs')
-      .where('extension', '=', 'md')
-      .select('title', 'description', 'path')
-      .order('path', 'ASC')
-      .all(),
+  const [navigation, marketing] = await Promise.all([
+    queryCollectionNavigation(event, 'docs', ['description']) as Promise<NavItem[]>,
     queryCollection(event, 'pages')
       .select('title', 'description', 'path')
       .order('path', 'ASC')
       .all()
   ])
 
-  const sections: Record<string, typeof docs> = {}
-  for (const doc of docs) {
-    const segment = doc.path?.split('/')[1] ?? 'other'
-    if (!sections[segment]) sections[segment] = []
-    sections[segment].push(doc)
-  }
+  // The build writes each page's markdown copy: Nitro prerenders the routes this header names
+  const pagePaths = (items: NavItem[]): string[] => items.flatMap(item => item.children ? pagePaths(item.children) : [item.path])
+  setResponseHeader(event, 'x-nitro-prerender', [...new Set(pagePaths(navigation))].map(path => encodeURIComponent(`${path}.md`)).join(','))
 
-  const sectionLabels: Record<string, string> = {
-    'getting-started': 'Getting Started',
-    'guides': 'Guides',
-    'core-concepts': 'Core Concepts',
-    'api': 'API Bundle',
-    'nuxt-module': 'Nuxt Module',
-    'deployment': 'Deployment'
-  }
+  const entry = (page: NavItem) => `- [${page.title}](${md(page.path)})${page.description ? `: ${page.description}` : ''}`
+  // A folder's pages, its own index first and any deeper folders' pages after
+  const pagesIn = (folder: NavItem): NavItem[] => (folder.children ?? []).flatMap(child => child.children ? pagesIn(child) : [child])
 
   const lines: string[] = [
     '# CWA (Components Web App)',
@@ -41,25 +36,47 @@ export default defineEventHandler(async (event) => {
     '> The Nuxt module provides the frontend layer with inline CMS editing, reactive resource binding, and admin tooling.',
     ...(versionLine ? [versionLine] : []),
     '',
-    `Full documentation: ${SITE_URL}/getting-started`,
-    `Full text for AI ingestion: ${SITE_URL}/llms-full.txt`,
+    'Every docs link below is the page as markdown. Drop `.md` for the web page.',
+    '',
+    '## Start Here',
+    '',
+    'To build a CWA site, read these in order:',
+    '',
+    `1. [Installation](${md('/getting-started/installation')}): create a project with \`pnpm create cwa\` and start it.`,
+    `2. [Key Ideas](${md('/getting-started/key-ideas')}): layouts, pages, component groups, IRIs and page data, a few lines each.`,
+    `3. [Your First Layout](${md('/guides/your-first-layout')}), [Your First Page Template](${md('/guides/your-first-page-template')}) and [Your First Component](${md('/guides/your-first-component')}): the guides build a site one piece at a time.`,
+    `4. [CWA CLI](${md('/nuxt-module/building-your-ui/cwa-cli')}): \`cwa make:component\` writes a component's Vue file and prints the command for its PHP entity.`,
+    `5. [Creating Components](${md('/api/components/creating-components')}): the PHP side of a component in full.`,
+    '',
+    'In a template project:',
+    '',
+    '- Run the Nuxt tools in the `app` container (`docker compose exec app pnpm exec cwa make:component`) and PHP in the `php` container (`docker compose exec php bin/console …`). Never `npx cwa`: the npm package called `cwa` isn\'t CWA\'s.',
+    '- A component is a PHP entity in `api/src/Entity/Component/`, a Vue file at `app/app/cwa/components/<Name>/<Name>.vue` and an admin tab at `app/app/cwa/components/<Name>/admin/<Name>.vue`.',
+    '- After a new entity, run `doctrine:migrations:diff`, review the migration and delete its `down()`: the template\'s migrations only go up.',
+    '',
+    'The full text, in parts:',
+    '',
+    ...LLMS_PARTS.map(part => `- [${part.file}](${SITE_URL}/${part.file}): ${part.title}`),
+    `- [llms-full.txt](${SITE_URL}/llms-full.txt): every part in one file, with the overview pages first`,
     ''
   ]
 
-  if (marketing.length) {
-    lines.push('## Overview', '')
-    for (const page of marketing) {
-      const desc = page.description ? `: ${page.description}` : ''
-      lines.push(`- [${page.title}](${SITE_URL}${page.path})${desc}`)
+  for (const section of navigation) {
+    if (!section.children) {
+      continue
     }
-    lines.push('')
+    lines.push(`## ${section.title}`, '')
+    const pages = section.children.filter(child => !child.children)
+    const folders = section.children.filter(child => child.children)
+    lines.push(...pages.map(entry), '')
+    for (const folder of folders) {
+      lines.push(`### ${folder.title}`, '', ...pagesIn(folder).map(entry), '')
+    }
   }
 
-  for (const [key, label] of Object.entries(sectionLabels)) {
-    const pages = sections[key]
-    if (!pages?.length) continue
-    lines.push(`## ${label}`, '')
-    for (const page of pages) {
+  if (marketing.length) {
+    lines.push('## Optional', '', 'What CWA is and who it\'s for. Skip these to build a site.', '')
+    for (const page of marketing) {
       const desc = page.description ? `: ${page.description}` : ''
       lines.push(`- [${page.title}](${SITE_URL}${page.path})${desc}`)
     }

@@ -57,6 +57,13 @@ const headline = computed(() => findPageHeadline(navigation?.value, page.value?.
 // The parent pages, shown above the title. Folders with no page of their own (`page: false`) have no link.
 const breadcrumb = computed(() => findPageBreadcrumb(navigation?.value, page.value?.path))
 
+// The page as markdown for AI agents, on the current version only (server/middleware/agent-markdown.ts)
+useHead({
+  link: computed(() => indexed.value && page.value?.path
+    ? [{ rel: 'alternate', type: 'text/markdown', href: `${siteUrl}${page.value.path}.md` }]
+    : [])
+})
+
 // Breadcrumb structured data: the parent pages, then this page. Folders with no page
 // of their own (`page: false`) are left out, because their URL doesn't exist.
 useHead({

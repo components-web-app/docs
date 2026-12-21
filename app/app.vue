@@ -20,6 +20,8 @@ useHead({
     { rel: 'icon', href: `${baseURL}favicon.ico` },
     { rel: 'apple-touch-icon', href: `${baseURL}apple-touch-icon-180x180.png` },
     { rel: 'manifest', href: `${baseURL}site.webmanifest` },
+    // The index of the docs for AI agents (server/routes/llms.txt.ts)
+    { rel: 'alternate', type: 'text/plain', title: 'llms.txt', href: `${SITE_URL}/llms.txt` },
     // One URL per page for search engines, without a trailing slash.
     { rel: 'canonical', href: canonicalUrl }
   ],
