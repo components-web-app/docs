@@ -47,6 +47,15 @@ export const INSTRUCTIONS = `CWA Developer helps you build websites with CWA (Co
 
 This server only reads the public docs. To change a live site's content, connect to that site's own MCP server instead (its address ends /_api/mcp).`
 
+/**
+ * Where to read the docs, and the caller's cookie when that's this same site: on a preview
+ * behind Vercel Authentication, the sign-in cookie lets the function read its own site.
+ */
+interface Source { origin: string, cookie?: string }
+
+const readFrom = ({ origin, cookie }: Source, path: string) =>
+  fetch(`${origin}${path}`, { headers: cookie ? { cookie } : {}, redirect: 'manual' })
+
 interface Docs {
   retriever: Retriever
   /** Every docs page's path. Only these can be read. */
@@ -56,10 +65,11 @@ interface Docs {
 // Kept for the life of the edge instance, and tried again after a failure
 const docsByOrigin = new Map<string, Promise<Docs>>()
 
-function loadDocs(origin: string): Promise<Docs> {
+function loadDocs(source: Source): Promise<Docs> {
+  const { origin } = source
   let docs = docsByOrigin.get(origin)
   if (!docs) {
-    docs = fetch(`${origin}/api/chat-index.json`, { redirect: 'manual' }).then(async (response) => {
+    docs = readFrom(source, '/api/chat-index.json').then(async (response) => {
       if (!response.ok) throw new Error(`The docs index returned ${response.status}`)
       const index = await response.json() as ChatIndex
       const chunks = index.chunks.filter(chunk => isDocsSection(chunk.url))
@@ -71,8 +81,8 @@ function loadDocs(origin: string): Promise<Docs> {
   return docs
 }
 
-async function markdownOf(origin: string, path: string): Promise<string> {
-  const response = await fetch(`${origin}${path}.md`, { redirect: 'manual' })
+async function markdownOf(source: Source, path: string): Promise<string> {
+  const response = await readFrom(source, `${path}.md`)
   if (!response.ok || !response.headers.get('content-type')?.includes('markdown')) {
     throw new Error(`${path}.md returned ${response.status}`)
   }
@@ -94,7 +104,8 @@ function passages(origin: string, chunks: ChatChunk[]): string {
   return chunks.map(chunk => `## ${sourceTitle(chunk)}\n${origin}${chunk.url}\n\n${chunk.text}`).join('\n\n---\n\n')
 }
 
-function createServer(origin: string): McpServer {
+function createServer(source: Source): McpServer {
+  const { origin } = source
   const server = new McpServer(
     { name: 'cwa-developer', title: 'CWA Developer', version: '1.0.0', websiteUrl: origin },
     { instructions: INSTRUCTIONS.replace('ORIGIN', origin) }
@@ -108,7 +119,7 @@ function createServer(origin: string): McpServer {
     annotations
   }, async () => {
     try {
-      return text(await markdownOf(origin, GUIDE_PATH))
+      return text(await markdownOf(source, GUIDE_PATH))
     } catch (error) {
       console.error('[mcp]', error)
       return failure(UNAVAILABLE)
@@ -122,7 +133,7 @@ function createServer(origin: string): McpServer {
     annotations
   }, async ({ query }) => {
     try {
-      const { retriever } = await loadDocs(origin)
+      const { retriever } = await loadDocs(source)
       const found = retriever.search(query, { maxChars: MCP_LIMITS.searchChars, limit: MCP_LIMITS.searchResults })
       return text(found.length ? passages(origin, found) : `Nothing in the docs matches "${query}". Try other words, or read ${origin}/llms.txt for the list of pages.`)
     } catch (error) {
@@ -139,11 +150,11 @@ function createServer(origin: string): McpServer {
   }, async ({ page }) => {
     const { path, section } = pageAddress(page)
     try {
-      const { pages } = await loadDocs(origin)
+      const { pages } = await loadDocs(source)
       if (!pages.has(path)) {
         return failure(`There's no docs page at ${path}. Use search_docs to find it, or read ${origin}/llms.txt for the list of pages.`)
       }
-      const markdown = await markdownOf(origin, path)
+      const markdown = await markdownOf(source, path)
       const part = section ? sectionOf(markdown, section) : markdown
       const sections = () => sectionsOf(markdown).map(({ title, id, level }) => `${'  '.repeat(level - 2)}- ${title}: ${path}#${id}`).join('\n')
       if (part === undefined) {
@@ -199,8 +210,10 @@ export async function handleMcpRequest(request: Request, env: McpEnv = {}): Prom
   if (mcpRateLimited(clientIp(request))) {
     return withHeaders(Response.json({ jsonrpc: '2.0', id: null, error: { code: -32000, message: 'Too many requests. Wait a minute.' } }, { status: 429, headers: { 'Retry-After': '60' } }))
   }
-  const origin = env.docsOrigin ?? new URL(request.url).origin
-  const handler = createMcpHandler(() => createServer(origin), {
+  const source: Source = env.docsOrigin
+    ? { origin: env.docsOrigin }
+    : { origin: new URL(request.url).origin, cookie: request.headers.get('cookie') ?? undefined }
+  const handler = createMcpHandler(() => createServer(source), {
     maxRequestBodySize: MCP_LIMITS.requestBytes,
     // Nothing here ever changes while a client is connected
     maxSubscriptions: 1,
