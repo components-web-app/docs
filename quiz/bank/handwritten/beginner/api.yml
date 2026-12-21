@@ -98,7 +98,7 @@ questions:
         The diff writes a migration that creates the component's table, and `migrate` runs it. Review it first.
         The template keeps its migrations upward-only, so delete the generated `down()`.
     sources:
-      - { kind: docs, page: /api/components/creating-components, anchor: step-2-run-migrations, sectionHash: 'sha256:4a1f146f4f1f6d5c', title: 'Creating Components › Step 2: Run Migrations' }
+      - { kind: docs, page: /api/components/creating-components, anchor: step-2-run-migrations, sectionHash: 'sha256:72d186aa86631c49', title: 'Creating Components › Step 2: Run Migrations' }
     author: llm-draft
 
   - id: api.components.inherited-properties

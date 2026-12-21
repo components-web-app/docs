@@ -53,7 +53,7 @@ export default defineEventHandler(async (event) => {
     '- A component is a PHP entity in `api/src/Entity/Component/`, a Vue file at `app/app/cwa/components/<Name>/<Name>.vue` and an admin tab at `app/app/cwa/components/<Name>/admin/<Name>.vue`.',
     '- With a name and `--type`, `cwa make:component` asks nothing. If it still asks, update `@cwa/nuxt`.',
     '- Add `--no-interaction` to `make:api-component`, or it asks about every behaviour flag you didn\'t pass.',
-    '- After a new entity, run `doctrine:migrations:diff`, review the migration and delete its `down()`: the template\'s migrations only go up.',
+    '- After a new or changed entity, run `cwa:api:generate-migration` (api-components-bundle 2.0.0-alpha.80 or later), review the SQL, then run `doctrine:migrations:migrate --no-interaction`. On an earlier bundle, run `doctrine:migrations:diff` instead and delete the `down()` it writes: the template\'s migrations only go up.',
     '',
     'The full text, in parts:',
     '',
