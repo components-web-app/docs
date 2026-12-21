@@ -74,7 +74,6 @@ export default defineContentConfig({
         flood: z.record(z.string(), z.any()).optional(),
         live: z.record(z.string(), z.any()).optional(),
         audience: z.record(z.string(), z.any()).optional(),
-        plan: z.record(z.string(), z.any()).optional(),
         sites: z.record(z.string(), z.any()).optional(),
         costs: z.record(z.string(), z.any()).optional(),
         // content/built-for/content-managers.yml: the next step for a reader who wants a site built

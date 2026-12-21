@@ -84,11 +84,3 @@ audience:
     - label: Try it live
       to: demo
   note: No sign-up.
-# After the steps on every screen. The message is what a visitor sends to their own assistant
-plan:
-  title: Plan your site <em>with AI.</em>
-  description: Send this to your AI assistant. It asks what you need, suggests a simple site, and writes a brief that’s ready to build from.
-  message: Read https://cwa.rocks/getting-started/site-planning-guide.md and help me plan my website.
-  links:
-    - label: How it works
-      to: /getting-started/plan-your-site-with-ai
