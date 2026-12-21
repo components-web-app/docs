@@ -652,5 +652,5 @@ questions:
         Mercure uses server-sent events under `/.well-known/mercure`. A cached SSE response never finishes, so
         connections build up and the site looks like it has gone down.
     sources:
-      - { kind: docs, page: /deployment/docker, anchor: what-the-page-cache-stores, sectionHash: 'sha256:a8d8d956aa36a5d8', title: 'Docker › What the page cache stores' }
+      - { kind: docs, page: /deployment/docker, anchor: what-the-page-cache-stores, sectionHash: 'sha256:502fb8812b3531de', title: 'Docker › What the page cache stores' }
     author: llm-draft
