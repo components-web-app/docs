@@ -58,7 +58,7 @@ export default defineEventHandler(async (event) => {
     '- Run the Nuxt tools in the `app` container (`docker compose exec -T app pnpm exec cwa make:component HeroBlock --type basic --publishable --json`) and PHP in the `php` container (`docker compose exec php bin/console …`). Never `npx cwa`: the npm package called `cwa` isn\'t CWA\'s.',
     '- A component is a PHP entity in `api/src/Entity/Component/`, a Vue file at `app/app/cwa/components/<Name>/<Name>.vue` and an admin tab at `app/app/cwa/components/<Name>/admin/<Name>.vue`.',
     '- With a name and `--type`, `cwa make:component` asks nothing. If it still asks, update `@cwa/nuxt`.',
-    '- Add `--no-interaction` to `make:api-component`, or it asks about every behaviour flag you didn\'t pass.',
+    '- Add `--no-interaction` to `make:api-component`, or it asks about every behaviour flag you didn\'t pass. Ignore its warning that it isn\'t meant to run in non-interactive mode: every choice is an option.',
     '- After a new or changed entity, run `cwa:api:generate-migration` (api-components-bundle 2.0.0-alpha.80 or later), review the SQL, then run `doctrine:migrations:migrate --no-interaction`. On an earlier bundle, run `doctrine:migrations:diff` instead and delete the `down()` it writes: the template\'s migrations only go up.',
     '',
     'The full text, in parts:',
