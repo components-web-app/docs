@@ -1005,7 +1005,7 @@
   }
   .plan>p {
     max-width: 34em;
-    margin: 0 auto;
+    margin: 1em auto 0;
   }
   .plan .ask {
     display: flex;
@@ -1041,6 +1041,10 @@
     .plan {
       padding-bottom: 64px;
       text-align: left;
+    }
+    .plan .go a {
+      flex: 1;
+      text-align: center;
     }
     .plan .ask {
       flex-direction: column;

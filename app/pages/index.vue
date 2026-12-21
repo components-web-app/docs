@@ -222,7 +222,7 @@ useDottedLine(art, line => root.value && homeLine(root.value, line))
       :brief="brief"
     />
 
-    <section class="plan">
+    <div class="plan">
       <NightHtml
         as="h2"
         :html="page.plan.title"
@@ -235,6 +235,6 @@ useDottedLine(art, line => root.value && homeLine(root.value, line))
         :links="page.plan.links"
         :solid="false"
       />
-    </section>
+    </div>
   </div>
 </template>
