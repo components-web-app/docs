@@ -195,5 +195,5 @@ questions:
         Publish calls the saver's `flush` and waits for it. If `flush` answers `false`, throws, or takes more than
         10 seconds, the publish doesn't go ahead.
     sources:
-      - { kind: docs, page: /nuxt-module/composables/admin-manager/use-cwa-field-saver, anchor: publishing-and-leaving-the-page, sectionHash: 'sha256:3784cb14858f5770', title: 'useCwaFieldSaver › Publishing and Leaving the Page' }
+      - { kind: docs, page: /nuxt-module/composables/admin-manager/use-cwa-field-saver, anchor: publishing-and-leaving-the-page, sectionHash: 'sha256:6518d8788b20f723', title: 'useCwaFieldSaver › Publishing and Leaving the Page' }
     author: llm-draft
