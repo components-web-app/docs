@@ -3358,11 +3358,15 @@
     },
     "core.naming.admin-tab-folder": {
       "status": "live",
-      "version": 1,
+      "version": 2,
       "versions": {
         "1": {
           "fingerprint": "sha256:0512495b0605d47d",
           "docsCommit": "5a77f55ee091789ec3f314638209e92ca359558c"
+        },
+        "2": {
+          "fingerprint": "sha256:fe24257ee9aa078f",
+          "docsCommit": "25474d87a12e6dffcca87fb1ce940e8652357e48"
         }
       }
     },
@@ -8078,17 +8082,21 @@
     },
     "nuxt.component.admin-tab-file": {
       "status": "live",
-      "version": 1,
+      "version": 2,
       "versions": {
         "1": {
           "fingerprint": "sha256:c9fe59dfd001c77f",
           "docsCommit": "5a77f55ee091789ec3f314638209e92ca359558c"
+        },
+        "2": {
+          "fingerprint": "sha256:d7f73c6a89813027",
+          "docsCommit": "25474d87a12e6dffcca87fb1ce940e8652357e48"
         }
       }
     },
     "nuxt.component.admin-tab-model": {
       "status": "live",
-      "version": 4,
+      "version": 5,
       "versions": {
         "1": {
           "fingerprint": "sha256:6c26cd9dba9a5f2d",
@@ -8105,6 +8113,10 @@
         "4": {
           "fingerprint": "sha256:c7e4ac2eb0466a8e",
           "docsCommit": "39101df1c9ddc88e6c4fe8baa80a0c5a0152eef6"
+        },
+        "5": {
+          "fingerprint": "sha256:5ccc1aebaeeedb38",
+          "docsCommit": "25474d87a12e6dffcca87fb1ce940e8652357e48"
         }
       }
     },
@@ -9368,7 +9380,7 @@
     },
     "nuxt.resource-model.iri-argument": {
       "status": "live",
-      "version": 3,
+      "version": 4,
       "versions": {
         "1": {
           "fingerprint": "sha256:7e18f8346ba6b110",
@@ -9381,6 +9393,10 @@
         "3": {
           "fingerprint": "sha256:83649ebd185b2e1e",
           "docsCommit": "b06fd78f7a7fe84878bc89a6ac7215d18253040c+dirty"
+        },
+        "4": {
+          "fingerprint": "sha256:746e4fda039048ad",
+          "docsCommit": "25474d87a12e6dffcca87fb1ce940e8652357e48"
         }
       }
     },
