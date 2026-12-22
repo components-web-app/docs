@@ -80,7 +80,7 @@ We don't use advertising or tracking cookies. cwa.rocks stores these small value
 | Name | Type | What it's for | How long |
 |------|------|---------------|----------|
 | `nuxt-color-mode` | Local storage | Remembers light or dark mode, if you choose one | Until you clear it |
-| `cwa-docs-alpha-notice-dismissed` | Local storage | Remembers that you closed the alpha notice in the docs | Until you clear it |
+| `cwa-docs-beta-notice-dismissed` | Local storage | Remembers that you closed the beta notice in the docs | Until you clear it |
 
 None of these leave your browser.
 

@@ -94,26 +94,26 @@ useHead({
   })
 })
 
-// The alpha notice is shown until the reader dismisses it. The choice is kept in this
+// The prerelease notice is shown until the reader dismisses it. The choice is kept in this
 // browser only; storage can be unavailable (private windows), so every access is guarded.
-const ALPHA_NOTICE_KEY = 'cwa-docs-alpha-notice-dismissed'
-const showAlphaNotice = ref(true)
+const PRERELEASE_NOTICE_KEY = 'cwa-docs-beta-notice-dismissed'
+const showPrereleaseNotice = ref(true)
 onMounted(() => {
   try {
-    if (localStorage.getItem(ALPHA_NOTICE_KEY) === '1') {
-      showAlphaNotice.value = false
+    if (localStorage.getItem(PRERELEASE_NOTICE_KEY) === '1') {
+      showPrereleaseNotice.value = false
     }
   } catch {
     // storage unavailable: keep showing the notice
   }
 })
-function dismissAlphaNotice(open: boolean) {
+function dismissPrereleaseNotice(open: boolean) {
   if (open) {
     return
   }
-  showAlphaNotice.value = false
+  showPrereleaseNotice.value = false
   try {
-    localStorage.setItem(ALPHA_NOTICE_KEY, '1')
+    localStorage.setItem(PRERELEASE_NOTICE_KEY, '1')
   } catch {
     // storage unavailable: the notice comes back on the next page load
   }
@@ -138,17 +138,17 @@ const pageUi = computed(() => page.value?.toc !== false
     <DocsChannelNotice class="mt-6" />
 
     <UAlert
-      v-if="showAlphaNotice"
+      v-if="showPrereleaseNotice"
       icon="i-heroicons-beaker"
       color="warning"
       variant="subtle"
       close
       class="mt-6 docs-notice"
       :ui="{ root: 'py-2.5 px-4 border-0 border-s-2 border-(--cwa-warn) bg-(--cwa-warn-bg)', title: 'text-sm/6 font-normal text-(--cwa-para)', icon: 'size-4 mt-1 text-(--cwa-warn)', close: 'text-(--cwa-muted)' }"
-      @update:open="dismissAlphaNotice"
+      @update:open="dismissPrereleaseNotice"
     >
       <template #title>
-        CWA 2 is a prerelease (2.0.0-alpha), heading for a beta. It runs production sites; configuration can still change between releases, always with upgrade notes. <NuxtLink
+        CWA 2 is in beta (2.0.0-beta), heading for 2.0.0. It runs production sites; configuration can still change between releases, always with upgrade notes. <NuxtLink
           :to="docsPath('/getting-started/releases#versions-and-support')"
           class="underline underline-offset-[.22em] text-(--cwa-teal) decoration-(--cwa-link-line)"
         >View versions and support</NuxtLink>
