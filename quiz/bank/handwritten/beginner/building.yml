@@ -407,8 +407,8 @@ questions:
         It writes only the Vue file. Then it prints the matching `php bin/console make:api-component` command,
         which you run yourself; in the template, through the `php` container.
     sources:
-      - { kind: docs, page: /nuxt-module/building-your-ui/cwa-cli, anchor: next-steps-printed-after-generation, sectionHash: 'sha256:efbe104014b37e44', title: 'CLI Generator › Next Steps Printed After Generation' }
-      - { kind: docs, page: /guides/your-first-component, anchor: the-api-entity, sectionHash: 'sha256:25ea94fec6aa614d', title: 'Your First Component › The API entity' }
+      - { kind: docs, page: /nuxt-module/building-your-ui/cwa-cli, anchor: next-steps-printed-after-generation, sectionHash: 'sha256:79cbbd2896d14b30', title: 'CLI Generator › Next Steps Printed After Generation' }
+      - { kind: docs, page: /guides/your-first-component, anchor: the-api-entity, sectionHash: 'sha256:aa958bbbc09bcdd2', title: 'Your First Component › The API entity' }
     author: llm-draft
 
   - id: nuxt.component.admin-tab-file
