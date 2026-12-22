@@ -294,7 +294,7 @@ questions:
         warning, because a public value is published in every page. The browser also falls back to it when no
         `apiUrlBrowser` is set, so it would try the internal address.
     sources:
-      - { kind: docs, page: /nuxt-module/configuration/nuxt-config, anchor: runtime-config, sectionHash: 'sha256:9d3370c64c839364', title: 'Nuxt Config › Runtime Config' }
+      - { kind: docs, page: /nuxt-module/configuration/nuxt-config, anchor: runtime-config, sectionHash: 'sha256:c810aba6ce8b70b5', title: 'Nuxt Config › Runtime Config' }
     author: llm-draft
 
   - id: nuxt.seam.static-render
