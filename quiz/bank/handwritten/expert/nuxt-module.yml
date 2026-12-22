@@ -340,7 +340,7 @@ questions:
         carries on.
     sources:
       - { kind: code, repo: cwa-nuxt-module, path: src/runtime/middleware/route-middleware.ts, lines: [28, 31], commit: 5ebe76cb6cb762573e57a41793c13d17d6da8ed0, linesHash: 'sha256:41d40238906ac0f0' }
-      - { kind: code, repo: cwa-nuxt-module, path: src/runtime/resources/resources-manager.ts, lines: [613, 622], commit: d1e7205191f71a7bfbe5a5ac337a7b0a9b4c3ab0, linesHash: 'sha256:0c7c8d823040a6a1' }
+      - { kind: code, repo: cwa-nuxt-module, path: src/runtime/resources/resources-manager.ts, lines: [644, 653], commit: 66a44c482d1238208b3de4b302d0ae9aec9f0507, linesHash: 'sha256:0c7c8d823040a6a1' }
     author: llm-draft
 
   - id: nuxt.internals.page-cache-fallback

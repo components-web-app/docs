@@ -435,7 +435,7 @@ questions:
         Admin tabs live in the component's `admin/` folder, one file per tab. The CLI doesn't write it, so you
         create `app/app/cwa/components/Quote/admin/Quote.vue` yourself.
     sources:
-      - { kind: docs, page: /guides/your-first-component, anchor: the-admin-tab, sectionHash: 'sha256:9356627d9c23011b', title: 'Your First Component › The admin tab' }
+      - { kind: docs, page: /guides/your-first-component, anchor: the-admin-tab, sectionHash: 'sha256:0e2fd0e224b5f00e', title: 'Your First Component › The admin tab' }
       - { kind: docs, page: /nuxt-module/building-your-ui/creating-components, anchor: file-convention, sectionHash: 'sha256:e483f44a690aa2ca', title: 'Component Files › File Convention' }
     author: llm-draft
 
@@ -496,7 +496,7 @@ questions:
         `field="author"` binds the input to the `author` property of the component the tab is editing. It shows
         the saved value, and each change is sent to the API a moment after the editor stops typing.
     sources:
-      - { kind: docs, page: /guides/your-first-component, anchor: the-admin-tab, sectionHash: 'sha256:9356627d9c23011b', title: 'Your First Component › The admin tab', block: 0, blockHash: 'sha256:3d1f7c6ebc3564b4' }
+      - { kind: docs, page: /guides/your-first-component, anchor: the-admin-tab, sectionHash: 'sha256:0e2fd0e224b5f00e', title: 'Your First Component › The admin tab', block: 0, blockHash: 'sha256:3d1f7c6ebc3564b4' }
     author: llm-draft
 
   - id: core.guides.fixture-add-to-group
