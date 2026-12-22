@@ -7740,11 +7740,15 @@
     },
     "nuxt.admin.publish-after-failed-save": {
       "status": "live",
-      "version": 1,
+      "version": 2,
       "versions": {
         "1": {
           "fingerprint": "sha256:9666f55228ef8384",
           "docsCommit": "437dca0949f009b8dd56f2c608af9a076370898f"
+        },
+        "2": {
+          "fingerprint": "sha256:9666f55228ef8384",
+          "docsCommit": "adcca0dc66ba63ceb21227b3f20b6ddb071648fd"
         }
       }
     },
