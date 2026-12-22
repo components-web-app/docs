@@ -33,7 +33,7 @@ questions:
     author: llm-draft
 
   - id: nuxt.resource-model.iri-argument
-    version: 3
+    version: 4
     status: live
     level: intermediate
     area: nuxt-module
@@ -49,7 +49,7 @@ questions:
     code:
       lang: vue
       text: |-
-        <!-- app/app/cwa/components/Title/admin/Title.vue -->
+        <!-- app/app/cwa/components/Title/admin/Content.vue -->
         <template>
             <CwaUiManagerTab>
                 <CwaUiInput :model="titleModel" label="Title text" />
@@ -74,7 +74,7 @@ questions:
         is saved.
     sources:
       - { kind: docs, page: /nuxt-module/building-your-ui/creating-components, anchor: binding-a-field, sectionHash: 'sha256:57aae5b3c0aa13e2', title: 'Component Files › Binding a Field' }
-      - { kind: docs, page: /nuxt-module/composables/admin-manager/use-cwa-resource-manager-tab, anchor: return-values, sectionHash: 'sha256:28ac3107ed2e0142', title: 'useCwaResourceManagerTab › Return Values' }
+      - { kind: docs, page: /nuxt-module/composables/admin-manager/use-cwa-resource-manager-tab, anchor: return-values, sectionHash: 'sha256:e72fd76caa988651', title: 'useCwaResourceManagerTab › Return Values' }
     author: llm-draft
 
   - id: nuxt.component.style-name-check
