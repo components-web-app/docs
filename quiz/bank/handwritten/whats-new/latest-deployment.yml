@@ -140,7 +140,7 @@ questions:
       co-editing keeps a WebSocket open on `/_cwa/collaboration`. How does the chart keep it open?
     why: >-
       Without its own timeouts, an editor who stops typing for a minute would lose the connection.
-    since: [{ repo: components-web-app, version: '2.0.0-alpha.73', unreleased: true }]
+    since: [{ repo: components-web-app, version: '2.0.0-beta.1' }]
     options:
       - { id: a, text: 'A second Ingress for that path, with an hour''s timeouts, to the php Service' }
       - { id: b, text: 'A rule on the main Ingress that sends that path to the Nuxt Service' }
@@ -170,7 +170,7 @@ questions:
       full flush of the page cache then runs. Why don't the co-editing messages and locks go with it?
     why: >-
       Souin's flush and the Redis watch empty a whole Redis database, so anything else kept there would vanish.
-    since: [{ repo: components-web-app, version: '2.0.0-alpha.73', unreleased: true }]
+    since: [{ repo: components-web-app, version: '2.0.0-beta.1' }]
     options:
       - { id: a, text: 'They''re kept in the Mercure hub, not in Redis' }
       - { id: b, text: 'They''re in database 1, and the flush empties database 0' }
