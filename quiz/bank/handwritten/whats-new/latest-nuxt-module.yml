@@ -166,7 +166,7 @@ questions:
         While a field of the component is unsaved after a failed save, or holds a conflict, Publish doesn't go
         ahead: pressing it opens the field's **Retry** and **Reset**, so you can sort it out first.
     sources:
-      - { kind: docs, page: /core-concepts/admin-panel, anchor: the-manager-panel, sectionHash: 'sha256:a0f0cc17631ada9a', title: 'The Admin Panel › The Manager Panel' }
+      - { kind: docs, page: /core-concepts/admin-panel, anchor: the-manager-panel, sectionHash: 'sha256:ba44338fe7a95e0f', title: 'The Admin Panel › The Manager Panel' }
     author: llm-draft
 
   - id: nuxt.admin.field-saver-publish
