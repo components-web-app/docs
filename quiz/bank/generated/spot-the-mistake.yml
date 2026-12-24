@@ -86,7 +86,7 @@ questions:
       - kind: docs
         page: /nuxt-module/cwa-layer/admin-panel
         anchor: edit-mode
-        sectionHash: sha256:a805e4389e67bb6f
+        sectionHash: sha256:65ec37710d3a5ca6
         title: Admin Panel Reference › Edit Mode
       - kind: docs
         page: /nuxt-module/component-helpers/images-and-uploads
@@ -137,7 +137,7 @@ questions:
       - kind: docs
         page: /nuxt-module/cwa-layer/admin-panel
         anchor: edit-mode
-        sectionHash: sha256:a805e4389e67bb6f
+        sectionHash: sha256:65ec37710d3a5ca6
         title: Admin Panel Reference › Edit Mode
       - kind: docs
         page: /nuxt-module/pwa

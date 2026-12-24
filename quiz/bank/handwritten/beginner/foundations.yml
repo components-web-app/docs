@@ -566,7 +566,7 @@ questions:
         b: A route's go-live date holds back the whole page, not one component's change.
     sources:
       - { kind: docs, page: /core-concepts/draft-and-publish, anchor: how-it-works, sectionHash: 'sha256:bafa42963b5d779b', title: 'Draft & Publish Workflow › How It Works' }
-      - { kind: docs, page: /core-concepts/admin-panel, anchor: scheduling-a-publish, sectionHash: 'sha256:5dd3f472670d7619', title: 'The Admin Panel › Scheduling a Publish' }
+      - { kind: docs, page: /core-concepts/admin-panel, anchor: scheduling-a-publish, sectionHash: 'sha256:bea924579971140f', title: 'The Admin Panel › Scheduling a Publish' }
     author: llm-draft
 
   - id: core.draft.publish-promotes
