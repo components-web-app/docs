@@ -4,7 +4,7 @@
 
 questions:
   - id: nuxt.auth.signed-in-method
-    version: 1
+    version: 2
     status: live
     level: advanced
     area: nuxt-module
@@ -13,7 +13,7 @@ questions:
     difficulty: 3
     prompt: >-
       A plugin listens to `cwa:auth:signed-in` and records how each user signed in. A user signs in with Google,
-      then enters a two-factor code. What is `method` in the hook's argument?
+      then enters a two-factor code. What is `method` in the event's payload?
     why: >-
       Code that reacts to a provider sign-in, such as analytics, should read the provider from `method`, which
       stays the same whether or not a code was asked for.
@@ -32,7 +32,7 @@ questions:
         and the name the API gives it. A provider sign-in is still `{ provider, name }` when the user also
         entered a two-factor code.
     sources:
-      - { kind: docs, page: /extending-the-cwa/auth-events, anchor: listening-from-a-plugin, sectionHash: 'sha256:6e77aab5fe62a7d1', title: 'Sign-In and Sign-Out Events › Listening From a Plugin' }
+      - { kind: docs, page: /extending-the-cwa/auth-events, anchor: listening-from-a-plugin, sectionHash: 'sha256:5e4c85fd14a9a00e', title: 'Sign-In and Sign-Out Events › Listening From a Plugin' }
     author: llm-draft
 
   - id: nuxt.auth.own-login-two-factor
@@ -93,11 +93,11 @@ questions:
       correct: c
       explanation: >-
         A provider sign-in that needs no code goes straight back to the page the user asked for, never to the
-        login page, so the component's `signed-in` event doesn't hear it. The `cwa:auth:signed-in` hook is
-        called once for every sign-in, on whichever page the user returns to, so put tracking there.
+        login page, so the component's `signed-in` event doesn't hear it. The `cwa:auth:signed-in` event is
+        told once for every sign-in, on whichever page the user returns to, so put tracking there.
     sources:
       - { kind: docs, page: /nuxt-module/authentication, anchor: the-sign-in-component, sectionHash: 'sha256:7b138be824dd1358', title: 'Front-End Authentication › The Sign-In Component' }
-      - { kind: docs, page: /extending-the-cwa/auth-events, anchor: when-each-is-called, sectionHash: 'sha256:e747cb69bbabdfc4', title: 'Sign-In and Sign-Out Events › When Each Is Called' }
+      - { kind: docs, page: /extending-the-cwa/auth-events, anchor: when-each-is-called, sectionHash: 'sha256:0b5dac43a0669e4e', title: 'Sign-In and Sign-Out Events › When Each Is Called' }
     author: llm-draft
 
   - id: nuxt.admin.editor-publish-disabled
