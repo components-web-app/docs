@@ -7954,11 +7954,15 @@
     },
     "nuxt.auth.signed-in-method": {
       "status": "live",
-      "version": 1,
+      "version": 2,
       "versions": {
         "1": {
           "fingerprint": "sha256:d855c7da24e7c741",
           "docsCommit": "b2984f8b61e7be386bea3e3c1cc7c9f87e19e0df"
+        },
+        "2": {
+          "fingerprint": "sha256:851a3badd6f380ba",
+          "docsCommit": "dfe9e16c8efbbdee8cf28c231b9f47ff9851c2b9"
         }
       }
     },
@@ -8514,7 +8518,7 @@
     },
     "nuxt.extend.signed-in-hook": {
       "status": "live",
-      "version": 2,
+      "version": 3,
       "versions": {
         "1": {
           "fingerprint": "sha256:042fc20f4e600fbc",
@@ -8523,6 +8527,10 @@
         "2": {
           "fingerprint": "sha256:5d6114d889c837b3",
           "docsCommit": "b2984f8b61e7be386bea3e3c1cc7c9f87e19e0df"
+        },
+        "3": {
+          "fingerprint": "sha256:40d17270ca3ed5b5",
+          "docsCommit": "dfe9e16c8efbbdee8cf28c231b9f47ff9851c2b9"
         }
       }
     },
