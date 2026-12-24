@@ -91,9 +91,19 @@
   border-radius: 0;
 }
 
-/* Trial: with the docs bar, its search replaces the sidebar's */
-.with-docs-bar .docs-aside [data-slot=top] {
-  display: none;
+/* The version, at the top of the sidebar */
+.docs-version {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.docs-version > span {
+  font-size: var(--cwa-small);
+  color: var(--cwa-muted);
+}
+.docs-version button {
+  border-radius: 0;
+  justify-content: space-between;
 }
 
 /* Pictures take the whole column, not just the text's width */

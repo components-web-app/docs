@@ -20,7 +20,7 @@ onMounted(() => {
 const topNavKey = computed(() => (!mounted.value || isDesktop.value) ? 'open' : 'mobile')
 const topNavDefaultOpen = computed(() => (!mounted.value || isDesktop.value) ? undefined : false)
 
-const { docsPath } = useDocsChannel()
+const { docsPath, switchable } = useDocsChannel()
 const isOpenSection = (item: ContentNavigationItem) => ALWAYS_OPEN_ON_DESKTOP.some(p => item.path?.startsWith(docsPath(p)))
 const ALWAYS_OPEN_ON_DESKTOP = ['/getting-started', '/guides', '/core-concepts']
 
@@ -45,14 +45,18 @@ const bottomNavigation = computed<ContentNavigationItem[]>(() =>
           class="docs-aside"
           :ui="{ root: 'lg:pe-3' }"
         >
-          <template #top>
-            <UContentSearchButton
-              size="lg"
-              :collapsed="false"
-              variant="outline"
-              color="neutral"
-              :ui="{ base: 'ring-(--cwa-line-strong) hover:ring-(--cwa-line-bold) text-(--cwa-muted) bg-(--cwa-bg)' }"
-            />
+          <!-- The version sits with the navigation it changes; the docs bar has the search -->
+          <template
+            v-if="switchable.length > 1"
+            #top
+          >
+            <div class="docs-version">
+              <span aria-hidden="true">Version</span>
+              <DocsVersionSwitcher
+                size="md"
+                block
+              />
+            </div>
           </template>
           <UContentNavigation
             :key="topNavKey"

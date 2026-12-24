@@ -18,21 +18,12 @@ const chatEnabled = useRuntimeConfig().public.chat?.enabled
 const isDocsPage = computed(() => isDocsPath(route.path))
 const isQuiz = computed(() => /^\/quiz(\/|$)/.test(route.path))
 
-// The docs and the quiz have the docs bar: search, the docs' sections, the site's pages in one small menu
+// The docs and the quiz have the docs bar: the logo, search, Ask AI and GitHub, nothing else.
+// The sidebar has the docs' sections and the version; the footer has the site's pages.
 const docsBar = computed(() => isDocsPage.value || isQuiz.value)
-
-/** The docs' main sections, for the docs bar, on the version being read */
-const docsSections = computed(() => [
-  { label: 'Getting started', to: '/getting-started' },
-  { label: 'Guides', to: '/guides' },
-  { label: 'Core concepts', to: '/core-concepts' },
-  { label: 'API', to: '/api' },
-  { label: 'Nuxt module', to: '/nuxt-module' },
-  { label: 'Deployment', to: '/deployment' }
-].map(section => ({ ...section, to: docsPath(section.to) })))
+const docsHome = computed(() => docsPath('/getting-started'))
 // The docs bar has the search, so the sidebar's goes
 useHead({ htmlAttrs: { class: computed(() => docsBar.value ? 'with-docs-bar' : '') } })
-const inSection = (to: string) => route.path === to || route.path.startsWith(`${to}/`)
 // The assistant isn't shown on the quiz, but its place is kept so nothing moves
 const canAsk = computed(() => chatEnabled && !/^\/quiz(\/|$)/.test(route.path))
 
@@ -207,32 +198,12 @@ function askAi() {
       /></svg>
     </NuxtLink>
     <template v-if="docsBar">
-      <div
-        class="menu site-menu"
-        @keydown="onMenuKey('site', $event)"
-        @focusout="onMenuBlur"
-        @pointerenter="hoverIn('site', $event)"
-        @pointerleave="hoverOut"
+      <NuxtLink
+        :to="docsHome"
+        class="docs-name"
       >
-        <button
-          type="button"
-          :aria-expanded="openMenu === 'site'"
-          aria-controls="menu-site"
-          aria-label="cwa.rocks: the CWA site"
-          @click="toggleMenu('site')"
-        >
-          cwa.rocks<svg
-            viewBox="0 0 12 8"
-            aria-hidden="true"
-          ><path d="M1 1.5l5 5 5-5" /></svg>
-        </button>
-        <SiteMenuPanel
-          v-show="openMenu === 'site'"
-          id="menu-site"
-          :menu="siteMenu"
-        />
-      </div>
-      <DocsVersionSwitcher class="version" />
+        Docs
+      </NuxtLink>
 
       <button
         type="button"
@@ -245,21 +216,6 @@ function askAi() {
         <span class="label">Search the docs</span>
         <kbd aria-hidden="true">⌘K</kbd>
       </button>
-
-      <nav
-        aria-label="Docs sections"
-        class="sections"
-      >
-        <NuxtLink
-          v-for="section in docsSections"
-          :key="section.to"
-          :to="section.to"
-          :class="{ here: inSection(section.to) }"
-          :aria-current="inSection(section.to) ? 'true' : undefined"
-        >
-          {{ section.label }}
-        </NuxtLink>
-      </nav>
 
       <div class="icons">
         <button
@@ -285,9 +241,6 @@ function askAi() {
       </div>
     </template>
     <template v-else>
-      <!-- Documentation versions (shared/docs-versions.ts); hidden while only one is live -->
-      <DocsVersionSwitcher class="version" />
-
       <nav aria-label="Main">
         <div
           v-for="menu in headerMenus"

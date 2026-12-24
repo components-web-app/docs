@@ -505,9 +505,9 @@ html.menu-open body {
   }
 }
 /*
- * The docs bar, on the docs and the quiz: the same logo, height, colours and type, built for
- * reading. Search is wide and first, the docs' sections are the links, and the site's own pages
- * sit in the small cwa.rocks menu.
+ * The docs bar, on the docs and the quiz: the same logo, height, colours and type, with one
+ * job. The logo and "Docs", search in the middle, then Ask AI and GitHub. The docs' sections
+ * and the version are in the sidebar, and the site's pages in the footer and the phone menu.
  */
 .site-header.docs-bar {
   gap: 18px;
@@ -515,14 +515,13 @@ html.menu-open body {
 .docs-bar .logo {
   margin-right: 0;
 }
-.docs-bar .site-menu button {
-  gap: 6px;
-  padding: 8px 2px;
-  font-size: 14px;
+.docs-name {
+  padding: 8px 0;
+  font-size: 16px;
   color: var(--shell-muted);
 }
-.docs-bar .site-menu button:hover {
-  color: var(--shell-teal);
+.docs-name:hover {
+  color: var(--shell-text);
 }
 .docs-search {
   display: flex;
@@ -530,7 +529,7 @@ html.menu-open body {
   gap: 10px;
   flex: 1 1 300px;
   min-width: 180px;
-  max-width: 460px;
+  max-width: 560px;
   height: 40px;
   margin: 0 auto;
   padding: 0 10px 0 12px;
@@ -556,29 +555,6 @@ html.menu-open body {
   font: 12px/20px var(--cwa-font);
   color: var(--shell-muted);
 }
-.docs-bar .sections {
-  gap: 22px;
-  margin-right: 0;
-  font-size: 15px;
-}
-.docs-bar .sections a {
-  position: relative;
-  padding: 8px 0;
-  color: var(--shell-muted);
-}
-.docs-bar .sections a:hover,
-.docs-bar .sections a.here {
-  color: var(--shell-text);
-}
-.docs-bar .sections a.here::after {
-  content: '';
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: -14px;
-  height: 2px;
-  background: var(--shell-teal);
-}
 .docs-bar .icons {
   gap: 4px;
 }
@@ -589,14 +565,9 @@ html.menu-open body {
   font-size: 15px;
   color: var(--shell-muted);
 }
-.site-header.docs-bar :is(.docs-search, .site-menu button):focus-visible {
+.site-header.docs-bar :is(.docs-search, .docs-name):focus-visible {
   outline: 2px solid var(--shell-text);
   outline-offset: 3px;
-}
-@media (max-width: 1359px) {
-  .docs-bar .sections {
-    display: none;
-  }
 }
 @media (min-width: 1024px) {
   .site-header.docs-bar ~ .site-burger {
@@ -615,9 +586,6 @@ html.menu-open body {
   }
 }
 @media (max-width: 900px) {
-  .docs-bar .site-menu {
-    display: none;
-  }
   .docs-search {
     flex: none;
     min-width: 0;
