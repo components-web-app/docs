@@ -25,6 +25,8 @@ const routeRules: RouteRulesMap = {
   '/api/data-fixtures': { redirect: { to: '/api/data-fixtures/getting-started', statusCode: 301 } },
   '/api/overview': { redirect: { to: '/api', statusCode: 301 } },
   // The form composables moved out of component/ into their own form/ folder
+  '/nuxt-module/component-helpers/rich-text-editor': { redirect: { to: '/nuxt-module/component-helpers/html-content#a-rich-text-editor', statusCode: 301 } },
+  '/edge/nuxt-module/component-helpers/rich-text-editor': { redirect: { to: '/edge/nuxt-module/component-helpers/html-content#a-rich-text-editor', statusCode: 301 } },
   '/nuxt-module/composables/component/use-cwa-form': { redirect: { to: '/nuxt-module/composables/form/use-cwa-form', statusCode: 301 } },
   '/nuxt-module/composables/component/use-cwa-form-input': { redirect: { to: '/nuxt-module/composables/form/use-cwa-form-input', statusCode: 301 } },
   '/nuxt-module/composables/component/use-cwa-form-repeated': { redirect: { to: '/nuxt-module/composables/form/use-cwa-form-repeated', statusCode: 301 } },
