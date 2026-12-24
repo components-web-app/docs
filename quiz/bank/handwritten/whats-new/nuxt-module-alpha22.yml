@@ -86,7 +86,7 @@ questions:
         **Remove from here** keeps the component and moves the component position it was selected in to Trash, where it can be restored.
         For a dynamic component position, it clears the page data's property instead.
     sources:
-      - { kind: docs, page: /core-concepts/admin-panel, anchor: deleting-a-component, sectionHash: 'sha256:166c97f6e689a379', title: 'The Admin Panel › Deleting a component' }
+      - { kind: docs, page: /core-concepts/admin-panel, anchor: deleting-a-component, sectionHash: 'sha256:66feae4eae33fdd0', title: 'The Admin Panel › Deleting a component' }
     author: llm-draft
 
   - id: nuxt.config.route-cache-cost

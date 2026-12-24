@@ -80,7 +80,7 @@ questions:
         **Permanently delete draft** discards the unpublished changes, and the live version stays. To remove
         both, the same dialog offers **Move to Trash**.
     sources:
-      - { kind: docs, page: /core-concepts/admin-panel, anchor: deleting-a-component, sectionHash: 'sha256:166c97f6e689a379', title: 'The Admin Panel › Deleting a component' }
+      - { kind: docs, page: /core-concepts/admin-panel, anchor: deleting-a-component, sectionHash: 'sha256:66feae4eae33fdd0', title: 'The Admin Panel › Deleting a component' }
     author: llm-draft
 
   - id: core.admin.rename-child-routes
