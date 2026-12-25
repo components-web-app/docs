@@ -368,11 +368,15 @@
     },
     "api.collaboration-states.draft": {
       "status": "live",
-      "version": 1,
+      "version": 2,
       "versions": {
         "1": {
           "fingerprint": "sha256:04e524efac3e426f",
           "docsCommit": "4fd8ae35a7b840e26a1fd46d6c9b49d570ff2cd2+dirty"
+        },
+        "2": {
+          "fingerprint": "sha256:b252ca9903d268ca",
+          "docsCommit": "5fadf58a5959f4c04d01bc98796cebf2bde8ff37"
         }
       }
     },
