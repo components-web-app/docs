@@ -53,13 +53,13 @@ export const DOCS_CHANNELS: DocsChannel[] = [
   {
     id: '2.0',
     kind: 'release',
-    label: '2.0.0-beta.1',
+    label: '2.0.0-beta.2',
     branch: '2.0',
     live: true,
     sources: {
       template: '2.0.0-beta.1',
-      bundle: '2.0.0-beta.1',
-      module: '2.0.0-beta.1'
+      bundle: '2.0.0-beta.2',
+      module: '2.0.0-beta.2'
     }
   }
 ]
