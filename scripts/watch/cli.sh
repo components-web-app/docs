@@ -12,7 +12,7 @@ watch=(
   "themes|themes|origin/main|README.md */theme.json components/*/component.json"
   "extensions|extensions|origin/main|README.md bin"
   "module-changelog|cwa-nuxt-3-module|origin/dev|CHANGELOG.md"
-  "bundle-changelog|api-components-bundle|origin/main|CHANGELOG.md"
+  "bundle-changelog|api-components-bundle|origin/dev|CHANGELOG.md"
   "template-changelog|components-web-app|upstream/main|CHANGELOG.md"
   "tiptap|cwa-nuxt-tiptap|origin/main|README.md CHANGELOG.md src"
 )

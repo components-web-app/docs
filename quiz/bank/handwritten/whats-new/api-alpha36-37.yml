@@ -63,7 +63,7 @@ questions:
     author: llm-draft
 
   - id: api.collaboration-states.draft
-    version: 1
+    version: 2
     status: live
     level: advanced
     area: api
@@ -75,7 +75,7 @@ questions:
       `/_/collaboration_states`, naming the draft of a published component. Which component is the state stored
       under?
     why: >-
-      To find the state again, look it up with the published component's IRI, even while a draft exists.
+      A draft's state is found with the draft's own IRI.
     since: [{ repo: api-components-bundle, version: '2.0.0-alpha.37' }]
     options:
       - { id: a, text: 'The draft, and it''s deleted when the draft is published' }
@@ -83,11 +83,10 @@ questions:
       - { id: c, text: 'Both, as two states that are kept in step' }
       - { id: d, text: 'The published component, shared with its draft' }
     answer:
-      correct: d
+      correct: a
       explanation: >-
-        A draft and its published component share one state per field: a state posted with the draft's IRI is
-        stored under the published component, and publishing keeps it. A draft that was never published is stored
-        as itself.
+        A draft of a published component has its own state, separate from the published component's. Publishing
+        the draft deletes the draft, and its state with it.
     sources:
-      - { kind: docs, page: /api/versions-and-conflicts, anchor: drafts-and-deletes, sectionHash: 'sha256:1bce98819187b9e7', title: 'Versions & Conflicts › Drafts and deletes' }
+      - { kind: docs, page: /api/versions-and-conflicts, anchor: drafts-and-deletes, sectionHash: 'sha256:63cd048e4785e71e', title: 'Versions & Conflicts › Drafts and deletes' }
     author: llm-draft

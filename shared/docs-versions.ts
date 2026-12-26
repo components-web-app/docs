@@ -53,14 +53,13 @@ export const DOCS_CHANNELS: DocsChannel[] = [
   {
     id: '2.0',
     kind: 'release',
-    label: '2.0.0-alpha.45',
+    label: '2.0.0-beta.2',
     branch: '2.0',
-    // Set to true once the `2.0` branch exists (VERSIONS.md › Turning on the 2.0 line).
-    live: false,
+    live: true,
     sources: {
-      template: '2.0.0-alpha.45',
-      bundle: '2.0.0-alpha.34',
-      module: '2.0.0-alpha.25'
+      template: '2.0.0-beta.1',
+      bundle: '2.0.0-beta.2',
+      module: '2.0.0-beta.2'
     }
   }
 ]
