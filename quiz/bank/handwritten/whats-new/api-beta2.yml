@@ -1,0 +1,38 @@
+# Hand-written What's new questions about the API bundle: changes in 2.0.0-beta.2 (collaboration states record forVersion).
+# Each one has a `since` naming the release that brought the change in.
+# Format: quiz/README.md. Run `pnpm quiz:stamp <id>` to fill in or refresh the hashes.
+
+questions:
+  - id: api.collaboration-states.for-version
+    version: 1
+    status: live
+    level: advanced
+    area: api
+    tags: [real-time]
+    type: multiple-choice
+    difficulty: 3
+    prompt: >-
+      Your own rich-text editor creates a collaboration state for a component's `html` field with
+      `POST /_/collaboration_states`, sending `"forVersion": 6`. Someone has since saved the component, which
+      is now at version 7. What does the API do?
+    why: >-
+      An editor that builds its state from content it read earlier has to read the component again before it
+      stores a state.
+    since: [{ repo: api-components-bundle, version: '2.0.0-beta.2' }]
+    options:
+      - { id: a, text: 'Stores the state, and updates its `forVersion` to 7' }
+      - { id: b, text: 'Refuses it with a 412, returning the current state' }
+      - { id: c, text: 'Refuses it with a 422 on `forVersion`' }
+      - { id: d, text: 'Stores it, marked out of date, for the next editor' }
+    answer:
+      correct: c
+      explanation: >-
+        `forVersion` must be the resource's current version. A `POST`, and a `PATCH` of a state that has none
+        stored, must send it, and a value that isn't current is a 422 on `forVersion`: "This state is for version 6, but the
+        content is now at version 7."
+      optionNotes:
+        a: 'The API sets `forVersion` for you only when the state is saved with its field''s write.'
+        b: 'A 412 is a stale `If-Match` on a `PATCH`, not a wrong `forVersion`.'
+    sources:
+      - { kind: docs, page: /api/versions-and-conflicts, anchor: reading-and-writing-a-state, sectionHash: 'sha256:470aff25eee57abf', title: 'Versions & Conflicts › Reading and writing a state' }
+    author: llm-draft

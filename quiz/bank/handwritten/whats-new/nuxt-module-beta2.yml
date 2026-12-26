@@ -1,0 +1,190 @@
+# Hand-written What's new questions about the Nuxt module: the event system in 2.0.0-beta.2
+# (useCwaEvents, wrapping an action, CwaActionRefused, the form and real-time events, cwa:build:extend).
+# Each one has a `since` naming the release that brought the change in.
+# Format: quiz/README.md. Run `pnpm quiz:stamp <id>` to fill in or refresh the hashes.
+
+questions:
+  - id: nuxt.events.wrapper-priority
+    version: 1
+    status: live
+    level: advanced
+    area: nuxt-module
+    tags: [cwa-api, admin]
+    type: multiple-choice
+    difficulty: 3
+    prompt: >-
+      Two packages wrap the same Publish with `wrap()`. One passes `{ priority: CWA_PRIORITY.OUTERMOST }`, the
+      other `{ priority: CWA_PRIORITY.INNERMOST }`. Which order does their code run in?
+    why: >-
+      A package that has to save its own text before anything else looks at the component needs to know
+      where its wrapper sits.
+    since: [{ repo: cwa-nuxt-module, version: '2.0.0-beta.2' }]
+    options:
+      - { id: a, text: 'Outermost before, innermost before, the publish, innermost after, outermost after' }
+      - { id: b, text: 'Innermost before, outermost before, the publish, outermost after, innermost after' }
+      - { id: c, text: 'Outermost before and after, then innermost before and after, then the publish' }
+      - { id: d, text: 'Both run at the same time, before the publish' }
+    answer:
+      correct: a
+      explanation: >-
+        A wrapper with a higher priority sits further out, so it runs first before the action and last after
+        it. OUTERMOST is 1000 and INNERMOST is -1000.
+      optionNotes:
+        b: 'That''s the order with the priorities swapped: a lower priority sits further in.'
+        d: 'Wrappers nest: each one''s `next()` runs the wrappers inside it, then the action.'
+    sources:
+      - { kind: docs, page: /nuxt-module/cwa-api/events, anchor: wrap, sectionHash: 'sha256:a148c4817121adb0', title: 'Events › wrap()' }
+    author: llm-draft
+
+  - id: nuxt.events.next-refused
+    version: 1
+    status: live
+    level: advanced
+    area: nuxt-module
+    tags: [cwa-api, admin]
+    type: multiple-choice
+    difficulty: 4
+    prompt: >-
+      Your wrapper around Delete calls `await next()`, then clears your editor's copy of the text. The
+      module refuses the delete, because the API said no. What does `await next()` do?
+    why: >-
+      Code after `next()` that assumes the action worked would throw away text that is still on the page.
+    since: [{ repo: cwa-nuxt-module, version: '2.0.0-beta.2' }]
+    options:
+      - { id: a, text: 'It resolves, and the code after it runs as if the delete had worked' }
+      - { id: b, text: 'It rejects with `CwaActionRefused`, so the code after it is skipped' }
+      - { id: c, text: 'It never settles, and the wrapper times out after 15 seconds' }
+      - { id: d, text: 'It resolves with `false`, so you have to check its value' }
+    answer:
+      correct: b
+      explanation: >-
+        `next()` resolves once the action has worked. When the module refuses a publish, add or delete, it
+        rejects with `CwaActionRefused`, which is auto-imported, so a wrapper can catch it and keep its copy.
+      optionNotes:
+        c: 'The 15-second limit covers only the time before the wrapper calls `next()`.'
+        d: '`next()` doesn''t resolve with a success flag; a refusal is a rejection.'
+    sources:
+      - { kind: docs, page: /nuxt-module/cwa-api/events, anchor: wrapping-an-action, sectionHash: 'sha256:25e81cefcc78f82e', title: 'Events › Wrapping an Action' }
+    author: llm-draft
+
+  - id: nuxt.events.handled-answer
+    version: 1
+    status: live
+    level: advanced
+    area: nuxt-module
+    tags: [cwa-api, admin]
+    type: multiple-choice
+    difficulty: 3
+    prompt: >-
+      You listen to a handled event, such as `cwa:mercure:received`, and your listener returns nothing for
+      messages it doesn't want. What does the module do with those messages?
+    why: >-
+      A listener that answers every message by mistake would stop the module processing any of them.
+    since: [{ repo: cwa-nuxt-module, version: '2.0.0-beta.2' }]
+    options:
+      - { id: a, text: 'It waits 2 seconds, then drops the message' }
+      - { id: b, text: 'It treats returning nothing as an answer, and the listeners after yours don''t run' }
+      - { id: c, text: 'It asks the next listener, and with no answer from any, processes the message itself' }
+      - { id: d, text: 'It logs an error, because a handled listener must return a value' }
+    answer:
+      correct: c
+      explanation: >-
+        Returning nothing, `null` or `false`, throwing, or running out of time counts as no answer. The module
+        asks the listeners in priority order until one answers, and with no answer does what it would do with
+        no listeners.
+      optionNotes:
+        a: 'The 2-second limit is per listener, and running out of time is no answer: the module goes on.'
+        b: 'Only a value counts as an answer. Nothing, `null` and `false` don''t.'
+    sources:
+      - { kind: docs, page: /nuxt-module/cwa-api/events, anchor: three-kinds-of-event, sectionHash: 'sha256:3582f3eb9e7e8862', title: 'Events › Three Kinds of Event' }
+    author: llm-draft
+
+  - id: nuxt.events.form-submitted
+    version: 1
+    status: live
+    level: intermediate
+    area: nuxt-module
+    tags: [cwa-api]
+    type: multiple-choice
+    difficulty: 2
+    prompt: >-
+      You want to show a thank-you message when a visitor's newsletter form submits successfully. Which
+      event do you listen to?
+    why: >-
+      Listening to the right event saves you watching the form's state yourself.
+    since: [{ repo: cwa-nuxt-module, version: '2.0.0-beta.2' }]
+    options:
+      - { id: a, text: '`cwa:form:submitted`, checking `formName` and `success`' }
+      - { id: b, text: '`cwa:remote:changed`, for the form''s IRI' }
+      - { id: c, text: '`cwa:api:request:succeeded`, for any POST' }
+      - { id: d, text: 'There''s no event; watch the form''s fields instead' }
+    answer:
+      correct: a
+      explanation: >-
+        `cwa:form:submitted` is told once a form's final submit has answered, with `{ iri, formName, success,
+        status? }`. Checking a field when it loses focus tells nothing.
+      optionNotes:
+        b: '`cwa:remote:changed` is another admin''s save, heard over Mercure.'
+    sources:
+      - { kind: docs, page: /nuxt-module/cwa-api/events, anchor: forms, sectionHash: 'sha256:e8cbcffbe43f7e55', title: 'Events › Forms' }
+    author: llm-draft
+
+  - id: nuxt.events.wrapper-own-window
+    version: 1
+    status: live
+    level: advanced
+    area: nuxt-module
+    tags: [cwa-api, real-time]
+    type: multiple-choice
+    difficulty: 3
+    prompt: >-
+      Your package wraps Publish. Another admin, in another browser, publishes the draft you have open. Does
+      your wrapper run?
+    why: >-
+      A package that only wraps actions misses what other admins do, and has to listen as well.
+    since: [{ repo: cwa-nuxt-module, version: '2.0.0-beta.2' }]
+    options:
+      - { id: a, text: 'Yes, in every window that has the component open' }
+      - { id: b, text: 'No: only this window''s own actions are wrapped' }
+      - { id: c, text: 'Yes, once their publish has been saved' }
+      - { id: d, text: 'No, and nothing tells your window it happened' }
+    answer:
+      correct: b
+      explanation: >-
+        Wrappers run only around this window's own actions. Another admin publishing a draft that's still
+        stored here asks `cwa:remote:removed`, with `published: true`.
+      optionNotes:
+        d: 'The Real-Time events, heard over Mercure, tell an admin''s browser.'
+    sources:
+      - { kind: docs, page: /nuxt-module/cwa-api/events, anchor: wrapping-an-action, sectionHash: 'sha256:25e81cefcc78f82e', title: 'Events › Wrapping an Action' }
+      - { kind: docs, page: /nuxt-module/cwa-api/events, anchor: real-time, sectionHash: 'sha256:5d5723b6a3666e6c', title: 'Events › Real-Time' }
+    author: llm-draft
+
+  - id: nuxt.extend.build-hook
+    version: 1
+    status: live
+    level: intermediate
+    area: nuxt-module
+    tags: [module-setup]
+    type: multiple-choice
+    difficulty: 2
+    prompt: >-
+      You're writing a CWA extension's Nuxt module. In which hook does it call `register()`?
+    why: >-
+      The extension's admin pages and components only appear if it registers in the hook CWA reads.
+    since: [{ repo: cwa-nuxt-module, version: '2.0.0-beta.2' }]
+    options:
+      - { id: a, text: '`nuxt.hook(''cwa:build:extend'', (register) => …)`' }
+      - { id: b, text: '`nuxt.hook(''modules:done'', …)`, calling CWA''s module directly' }
+      - { id: c, text: '`useCwaEvents().on(''cwa:extend'', …)` in a plugin' }
+      - { id: d, text: '`defineNuxtPlugin`, with `$cwa.register()`' }
+    answer:
+      correct: a
+      explanation: >-
+        An extension's Nuxt module registers with CWA in the `cwa:build:extend` hook, and calls `register()`
+        once, with a name, a prefix and what it adds.
+      optionNotes:
+        c: 'Registering happens at build time, in the extension''s Nuxt module, not in a plugin.'
+    sources:
+      - { kind: docs, page: /extending-the-cwa/registering-an-extension, anchor: the-module-file, sectionHash: 'sha256:0c8a8d11e0e007cd', title: 'Registering an Extension › The Module File' }
+    author: llm-draft
