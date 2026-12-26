@@ -380,6 +380,16 @@
         }
       }
     },
+    "api.collaboration-states.for-version": {
+      "status": "live",
+      "version": 1,
+      "versions": {
+        "1": {
+          "fingerprint": "sha256:683b26cc74326f83",
+          "docsCommit": "a25a163ff4883ab5a4dd2eb1e67c642e943f892a"
+        }
+      }
+    },
     "api.components.endpoint-prefix": {
       "status": "live",
       "version": 3,
@@ -8440,6 +8450,56 @@
         }
       }
     },
+    "nuxt.events.form-submitted": {
+      "status": "live",
+      "version": 1,
+      "versions": {
+        "1": {
+          "fingerprint": "sha256:8bf3d04c36c55124",
+          "docsCommit": "a25a163ff4883ab5a4dd2eb1e67c642e943f892a"
+        }
+      }
+    },
+    "nuxt.events.handled-answer": {
+      "status": "live",
+      "version": 1,
+      "versions": {
+        "1": {
+          "fingerprint": "sha256:79842c85fb182eed",
+          "docsCommit": "a25a163ff4883ab5a4dd2eb1e67c642e943f892a"
+        }
+      }
+    },
+    "nuxt.events.next-refused": {
+      "status": "live",
+      "version": 1,
+      "versions": {
+        "1": {
+          "fingerprint": "sha256:19e154e9fdc47a90",
+          "docsCommit": "a25a163ff4883ab5a4dd2eb1e67c642e943f892a"
+        }
+      }
+    },
+    "nuxt.events.wrapper-own-window": {
+      "status": "live",
+      "version": 1,
+      "versions": {
+        "1": {
+          "fingerprint": "sha256:1f954a0e38672294",
+          "docsCommit": "a25a163ff4883ab5a4dd2eb1e67c642e943f892a"
+        }
+      }
+    },
+    "nuxt.events.wrapper-priority": {
+      "status": "live",
+      "version": 1,
+      "versions": {
+        "1": {
+          "fingerprint": "sha256:e06732231f87ab4e",
+          "docsCommit": "a25a163ff4883ab5a4dd2eb1e67c642e943f892a"
+        }
+      }
+    },
     "nuxt.extend.admin-area-path": {
       "status": "live",
       "version": 2,
@@ -8471,6 +8531,16 @@
         "1": {
           "fingerprint": "sha256:9bfc1b383feef743",
           "docsCommit": "3b7e4dfa56ba9d46cbf9ac307f6e135b55f63b45"
+        }
+      }
+    },
+    "nuxt.extend.build-hook": {
+      "status": "live",
+      "version": 1,
+      "versions": {
+        "1": {
+          "fingerprint": "sha256:84a3da4e53536dd3",
+          "docsCommit": "a25a163ff4883ab5a4dd2eb1e67c642e943f892a"
         }
       }
     },
