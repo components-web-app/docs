@@ -148,10 +148,13 @@ const pageUi = computed(() => page.value?.toc !== false
       @update:open="dismissPrereleaseNotice"
     >
       <template #title>
-        CWA 2 is in beta (2.0.0-beta), heading for 2.0.0. It runs production sites; configuration can still change between releases, always with upgrade notes. <NuxtLink
+        CWA 2 is in beta, and we’re proud of it: it already runs live websites. We’re polishing it for 2.0.0, so if something doesn’t work as you’d expect, report it on GitHub. <NuxtLink
+          to="https://github.com/components-web-app/components-web-app/issues"
+          class="underline underline-offset-[.22em] text-(--cwa-teal) decoration-(--cwa-link-line)"
+        >Report a bug</NuxtLink> · <NuxtLink
           :to="docsPath('/getting-started/releases#versions-and-support')"
           class="underline underline-offset-[.22em] text-(--cwa-teal) decoration-(--cwa-link-line)"
-        >View versions and support</NuxtLink>
+        >Versions and support</NuxtLink>
       </template>
     </UAlert>
 
