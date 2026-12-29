@@ -64,7 +64,7 @@ questions:
         d: Every pod reads the JWT key from the release's one Secret.
     sources:
       - { kind: docs, page: /deployment/kubernetes, anchor: php-stays-at-one-replica, sectionHash: 'sha256:38e8eeccf8b41925', title: 'Kubernetes & Helm › php stays at one replica' }
-      - { kind: docs, page: /deployment/scaled-mode, anchor: why-a-second-pod-needs-a-shared-cache, sectionHash: 'sha256:3b5738b33cfe1c68', title: 'Scaled Mode › Why a second pod needs a shared cache' }
+      - { kind: docs, page: /deployment/scaled-mode, anchor: why-a-second-pod-needs-a-shared-cache, sectionHash: 'sha256:4ad7047552a994b2', title: 'Scaled Mode › Why a second pod needs a shared cache' }
     author: llm-draft
 
   - id: deploy.cicd.purge-after-deploy

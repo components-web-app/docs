@@ -476,7 +476,7 @@ questions:
       optionNotes:
         d: The add dialog lists the components that exist. The type check fails before any editor looks.
     sources:
-      - { kind: docs, page: /nuxt-module/cwa-components/cwa-component-group, anchor: allowed-components, sectionHash: 'sha256:b2aa61bdf0371671', title: '<CwaComponentGroup /> › Allowed Components' }
+      - { kind: docs, page: /nuxt-module/cwa-components/cwa-component-group, anchor: allowed-components, sectionHash: 'sha256:af5029d2488476b8', title: '<CwaComponentGroup /> › Allowed Components' }
     author: llm-draft
 
   - id: nuxt.seam.client-navigation-old-page

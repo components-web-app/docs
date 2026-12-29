@@ -503,8 +503,8 @@ questions:
         change history with a pseudonym. Database backups keep deleted users until each backup is deleted, as do
         logs and the mail provider's records: those are left to whoever runs the site.
     sources:
-      - { kind: docs, page: /deployment/privacy-facts, anchor: retention-controls, sectionHash: 'sha256:ff66ef658e68d9b3', title: 'Privacy Facts › Retention Controls' }
-      - { kind: docs, page: /api/users/deleting-and-forgetting-users, anchor: what-forgetting-adds, sectionHash: 'sha256:1ec8def6aab3b280', title: 'Deleting and Forgetting Users › What Forgetting Adds' }
+      - { kind: docs, page: /deployment/privacy-facts, anchor: retention-controls, sectionHash: 'sha256:b70306b4540c5c20', title: 'Privacy Facts › Retention Controls' }
+      - { kind: docs, page: /api/users/deleting-and-forgetting-users, anchor: what-forgetting-adds, sectionHash: 'sha256:9d2e3d63cec503d1', title: 'Deleting and Forgetting Users › What Forgetting Adds' }
     author: llm-draft
 
   - id: api.privacy.change-history-over-limit
@@ -567,7 +567,7 @@ questions:
         c: The name is inside a sentence, so the value is left as it is.
         e: The address is inside a sentence, so the value is left as it is.
     sources:
-      - { kind: docs, page: /api/users/deleting-and-forgetting-users, anchor: what-forgetting-adds, sectionHash: 'sha256:1ec8def6aab3b280', title: 'Deleting and Forgetting Users › What Forgetting Adds' }
+      - { kind: docs, page: /api/users/deleting-and-forgetting-users, anchor: what-forgetting-adds, sectionHash: 'sha256:9d2e3d63cec503d1', title: 'Deleting and Forgetting Users › What Forgetting Adds' }
     author: llm-draft
 
   - id: api.privacy.pseudonym-secret
@@ -597,7 +597,7 @@ questions:
         `APP_SECRET`. After a change, the command computes a different label from the one older entries carry.
         The entries are still there, under the old label.
     sources:
-      - { kind: docs, page: /api/users/deleting-and-forgetting-users, anchor: the-pseudonym, sectionHash: 'sha256:1f4ef32fa665fc79', title: 'Deleting and Forgetting Users › The Pseudonym' }
+      - { kind: docs, page: /api/users/deleting-and-forgetting-users, anchor: the-pseudonym, sectionHash: 'sha256:9a4046a01427df20', title: 'Deleting and Forgetting Users › The Pseudonym' }
     author: llm-draft
 
   - id: api.real-time.live-topic-object

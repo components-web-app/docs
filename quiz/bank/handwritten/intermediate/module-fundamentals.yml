@@ -362,7 +362,7 @@ questions:
         b: '`fetch: true` does the opposite: it loads the CWA route at the page''s own path.'
         c: '`cwa.layout` names a CWA layout by its reference. Your page already gets `cwa-root-layout` as its Nuxt layout.'
     sources:
-      - { kind: docs, page: /nuxt-module/module-setup, anchor: mixing-your-own-pages-with-cwa, sectionHash: 'sha256:58b08fedf06f0790', title: 'Module Setup › Mixing Your Own Pages with CWA' }
+      - { kind: docs, page: /nuxt-module/module-setup, anchor: mixing-your-own-pages-with-cwa, sectionHash: 'sha256:d5194649a377bcc6', title: 'Module Setup › Mixing Your Own Pages with CWA' }
       - { kind: docs, page: /nuxt-module/configuration/nuxt-config, anchor: definepagemeta-cwa-options, sectionHash: 'sha256:54e1cec5b13068ec', title: 'Nuxt Config › definePageMeta CWA Options' }
     author: llm-draft
 
@@ -550,7 +550,7 @@ questions:
         once per field, and the plugin merge keeps both: `files.heroImage.contentUrl`,
         `files.thumbnail.contentUrl`.
     sources:
-      - { kind: docs, page: /nuxt-module/composables/component/use-cwa-component, anchor: multiple-file-fields, sectionHash: 'sha256:81679c681e508097', title: 'useCwaComponent › Multiple File Fields' }
+      - { kind: docs, page: /nuxt-module/composables/component/use-cwa-component, anchor: multiple-file-fields, sectionHash: 'sha256:46dc74b6b4cbf248', title: 'useCwaComponent › Multiple File Fields' }
     author: llm-draft
 
   - id: nuxt.group.allowed-hides-existing
@@ -580,7 +580,7 @@ questions:
         left out of the response. The Quote silently stops rendering, so the list must name every type already
         in the group.
     sources:
-      - { kind: docs, page: /nuxt-module/cwa-components/cwa-component-group, anchor: allowed-components, sectionHash: 'sha256:b2aa61bdf0371671', title: '<CwaComponentGroup /> › Allowed Components' }
+      - { kind: docs, page: /nuxt-module/cwa-components/cwa-component-group, anchor: allowed-components, sectionHash: 'sha256:af5029d2488476b8', title: '<CwaComponentGroup /> › Allowed Components' }
     author: llm-draft
 
   - id: nuxt.group.rename-reference

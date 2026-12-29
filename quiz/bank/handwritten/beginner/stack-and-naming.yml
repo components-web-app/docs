@@ -280,7 +280,7 @@ questions:
         properties. `#[ApiResource]` and `#[ORM\Entity]` make it an API resource and a database entity.
     sources:
       - { kind: docs, page: /api/components/creating-components, anchor: step-1-create-the-entity, sectionHash: 'sha256:7b077cae81ae0bb0', title: 'Creating Components › Step 1: Create the Entity', block: 0, blockHash: 'sha256:a97c3300c3ad2f8a' }
-      - { kind: docs, page: /api/components/creating-components, anchor: what-abstractcomponent-gives-you, sectionHash: 'sha256:0d66b1a463ed2bc6', title: 'Creating Components › What AbstractComponent Gives You' }
+      - { kind: docs, page: /api/components/creating-components, anchor: what-abstractcomponent-gives-you, sectionHash: 'sha256:c97c8d45ce08da94', title: 'Creating Components › What AbstractComponent Gives You' }
       - { kind: docs, page: /core-concepts/architecture, anchor: what-cwa-is-built-on, sectionHash: 'sha256:5a1b8352e317b360', title: 'How It All Works › What CWA Is Built On' }
     author: llm-draft
 

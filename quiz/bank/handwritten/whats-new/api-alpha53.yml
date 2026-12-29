@@ -484,6 +484,6 @@ questions:
         and clears the client address, browser and failed sign-in fingerprint. One person gets the same
         pseudonym on every entry.
     sources:
-      - { kind: docs, page: /api/users/deleting-and-forgetting-users, anchor: what-deleting-a-user-does, sectionHash: 'sha256:7dd56d79a7017384', title: 'Deleting and Forgetting Users › What Deleting a User Does' }
-      - { kind: docs, page: /api/users/deleting-and-forgetting-users, anchor: the-pseudonym, sectionHash: 'sha256:1f4ef32fa665fc79', title: 'Deleting and Forgetting Users › The Pseudonym' }
+      - { kind: docs, page: /api/users/deleting-and-forgetting-users, anchor: what-deleting-a-user-does, sectionHash: 'sha256:24034da20f5df57b', title: 'Deleting and Forgetting Users › What Deleting a User Does' }
+      - { kind: docs, page: /api/users/deleting-and-forgetting-users, anchor: the-pseudonym, sectionHash: 'sha256:9a4046a01427df20', title: 'Deleting and Forgetting Users › The Pseudonym' }
     author: llm-draft

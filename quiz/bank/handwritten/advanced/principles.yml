@@ -494,7 +494,7 @@ questions:
         generates one only when the release has none yet. To rotate, set a new value as the CI variable and
         deploy.
     sources:
-      - { kind: docs, page: /deployment/variables, anchor: secrets, sectionHash: 'sha256:ad0c8c15c28e4ba1', title: 'CI/CD Variables › Secrets' }
+      - { kind: docs, page: /deployment/variables, anchor: secrets, sectionHash: 'sha256:5c9f9292d61625b5', title: 'CI/CD Variables › Secrets' }
     author: llm-draft
 
   - id: deploy.cicd.staging-fixtures

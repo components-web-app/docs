@@ -194,5 +194,5 @@ questions:
         `hide-component-search` hides the search in this group's add component dialog. With the list focused,
         typing a name still jumps to that component. It's front end only: nothing is saved to the API.
     sources:
-      - { kind: docs, page: /nuxt-module/cwa-components/cwa-component-group, anchor: props, sectionHash: 'sha256:343b7de635e4164b', title: '<CwaComponentGroup /> › Props' }
+      - { kind: docs, page: /nuxt-module/cwa-components/cwa-component-group, anchor: props, sectionHash: 'sha256:5e965534682cc399', title: '<CwaComponentGroup /> › Props' }
     author: llm-draft

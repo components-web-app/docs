@@ -88,5 +88,5 @@ questions:
         A draft of a published component has its own state, separate from the published component's. Publishing
         the draft deletes the draft, and its state with it.
     sources:
-      - { kind: docs, page: /api/versions-and-conflicts, anchor: drafts-and-deletes, sectionHash: 'sha256:63cd048e4785e71e', title: 'Versions & Conflicts › Drafts and deletes' }
+      - { kind: docs, page: /api/versions-and-conflicts, anchor: drafts-and-deletes, sectionHash: 'sha256:45db3ada930833ba', title: 'Versions & Conflicts › Drafts and deletes' }
     author: llm-draft

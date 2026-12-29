@@ -330,7 +330,7 @@ questions:
         generates new ones only when there's none. An uninstall deletes the Secret, so tokens signed with the old
         key stop verifying. Set them as protected, masked CI variables to keep them through an uninstall.
     sources:
-      - { kind: docs, page: /deployment/variables, anchor: secrets, sectionHash: 'sha256:ad0c8c15c28e4ba1', title: 'CI/CD Variables › Secrets' }
+      - { kind: docs, page: /deployment/variables, anchor: secrets, sectionHash: 'sha256:5c9f9292d61625b5', title: 'CI/CD Variables › Secrets' }
     author: llm-draft
 
   - id: deploy.scaled.planned-spike
@@ -363,7 +363,7 @@ questions:
         d: The surge adds pods only for a deploy's flush and warm.
     sources:
       - { kind: docs, page: /deployment/scaled-mode, anchor: what-can-go-wrong, sectionHash: 'sha256:860b2ca0c08bce2e', title: 'Scaled Mode › What can go wrong' }
-      - { kind: docs, page: /deployment/scaled-mode, anchor: turning-it-on, sectionHash: 'sha256:061a15111fcb362a', title: 'Scaled Mode › Turning it on' }
+      - { kind: docs, page: /deployment/scaled-mode, anchor: turning-it-on, sectionHash: 'sha256:1a6c2bfd1aaa15cf', title: 'Scaled Mode › Turning it on' }
     author: llm-draft
 
   - id: deploy.oncall.frame-ancestors-empty

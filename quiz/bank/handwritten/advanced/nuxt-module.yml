@@ -142,7 +142,7 @@ questions:
       optionNotes:
         a: '`cwa.layout` loads a CWA layout around a page. It doesn''t change who can read the CWA page.'
     sources:
-      - { kind: docs, page: /nuxt-module/module-setup, anchor: load-a-cwa-page-by-iri, sectionHash: 'sha256:aca777ce426bdb22', title: 'Module Setup › Load a CWA Page by IRI' }
+      - { kind: docs, page: /nuxt-module/module-setup, anchor: load-a-cwa-page-by-iri, sectionHash: 'sha256:7bfc1a85c0e37128', title: 'Module Setup › Load a CWA Page by IRI' }
     author: llm-draft
 
   - id: nuxt.setup.own-pages-error

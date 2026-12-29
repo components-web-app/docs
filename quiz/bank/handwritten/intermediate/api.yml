@@ -397,7 +397,7 @@ questions:
         production. Deleting an account keeps its edits, under a pseudonym.
     sources:
       - { kind: docs, page: /api/console-commands, anchor: purge-change-history, sectionHash: 'sha256:3aafb69f087c96aa', title: 'Console Commands › purge-change-history' }
-      - { kind: docs, page: /deployment/privacy-facts, anchor: the-change-history, sectionHash: 'sha256:575f06578607853e', title: 'Privacy Facts › The Change History' }
+      - { kind: docs, page: /deployment/privacy-facts, anchor: the-change-history, sectionHash: 'sha256:9a8414691b60f9c2', title: 'Privacy Facts › The Change History' }
     author: llm-draft
 
   - id: api.privacy.deleted-user-change-history
@@ -426,7 +426,7 @@ questions:
         same pseudonym their audit log entries get, and the content stays restorable. Forgetting the user also
         clears values in the snapshots that equal one of their names.
     sources:
-      - { kind: docs, page: /api/users/deleting-and-forgetting-users, anchor: what-deleting-a-user-does, sectionHash: 'sha256:7dd56d79a7017384', title: 'Deleting and Forgetting Users › What Deleting a User Does' }
+      - { kind: docs, page: /api/users/deleting-and-forgetting-users, anchor: what-deleting-a-user-does, sectionHash: 'sha256:24034da20f5df57b', title: 'Deleting and Forgetting Users › What Deleting a User Does' }
     author: llm-draft
 
   - id: api.roles.assign-higher-role
