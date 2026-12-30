@@ -57,8 +57,8 @@ export const DOCS_CHANNELS: DocsChannel[] = [
     branch: '2.0',
     live: true,
     sources: {
-      template: '2.0.0-beta.1',
-      bundle: '2.0.0-beta.5',
+      template: '2.0.0-beta.2',
+      bundle: '2.0.0-beta.6',
       module: '2.0.0-beta.3'
     }
   }
