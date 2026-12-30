@@ -58,7 +58,7 @@ export const DOCS_CHANNELS: DocsChannel[] = [
     live: true,
     sources: {
       template: '2.0.0-beta.1',
-      bundle: '2.0.0-beta.4',
+      bundle: '2.0.0-beta.5',
       module: '2.0.0-beta.2'
     }
   }
