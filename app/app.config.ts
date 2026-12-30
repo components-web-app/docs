@@ -162,7 +162,7 @@ export default defineAppConfig({
     }
   },
   seo: {
-    siteName: 'CWA (Components Web App)'
+    siteName: 'Components Web App (CWA)'
   },
   footer: {
     credits: 'Copyright © 2026',

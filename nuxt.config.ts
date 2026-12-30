@@ -63,7 +63,7 @@ export default defineNuxtConfig({
   // structured data use the same origin, plus the version's path (shared/docs-versions.ts).
   site: {
     url: SITE_ORIGIN,
-    name: 'CWA (Components Web App)'
+    name: 'Components Web App (CWA)'
   },
 
   colorMode: {

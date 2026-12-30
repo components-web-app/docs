@@ -45,7 +45,8 @@ useSeoMeta({
   robots: () => indexed.value ? undefined : 'noindex, follow'
 })
 
-// Structured data for the home page: who publishes the site, and the site itself.
+// Structured data for the home page: who publishes the site, and the site itself, under the
+// full name with CWA as its alternate, so search engines tie both to cwa.rocks.
 useHead({
   script: computed(() => route.path === '/'
     ? [{
@@ -56,7 +57,8 @@ useHead({
             {
               '@type': 'Organization',
               '@id': `${SITE_URL}/#organization`,
-              'name': seo?.siteName,
+              'name': 'Components Web App',
+              'alternateName': 'CWA',
               'url': SITE_URL,
               'logo': `${SITE_URL}/icon.png`,
               'sameAs': [
@@ -68,13 +70,15 @@ useHead({
             {
               '@type': 'WebSite',
               '@id': `${SITE_URL}/#website`,
-              'name': seo?.siteName,
+              'name': 'Components Web App',
+              'alternateName': 'CWA',
               'url': SITE_URL,
               'publisher': { '@id': `${SITE_URL}/#organization` }
             },
             {
               '@type': 'SoftwareSourceCode',
-              'name': seo?.siteName,
+              'name': 'Components Web App',
+              'alternateName': 'CWA',
               'url': SITE_URL,
               'codeRepository': 'https://github.com/components-web-app/components-web-app',
               'programmingLanguage': ['PHP', 'TypeScript', 'Vue'],
