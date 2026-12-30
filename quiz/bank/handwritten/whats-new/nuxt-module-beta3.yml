@@ -1,0 +1,99 @@
+# Hand-written What's new questions about the Nuxt module: changes in 2.0.0-beta.3
+# (<CwaRootPage /> on a page of your own, Publish keeping the selection, a remote draft delete following to live).
+# Each one has a `since` naming the release that brought the change in.
+# Format: quiz/README.md. Run `pnpm quiz:stamp <id>` to fill in or refresh the hashes.
+
+questions:
+  - id: nuxt.pages.root-page-by-iri
+    version: 1
+    status: live
+    level: advanced
+    area: nuxt-module
+    tags: [layouts-and-pages, module-setup]
+    type: multiple-choice
+    difficulty: 2
+    prompt: >-
+      Your app has its own `pages/offers.vue`, with `definePageMeta` naming a CWA page by its IRI. What does
+      the file's template need for that CWA page to show?
+    why: >-
+      A page of your own replaces the module's route, so it also has to render the page the module fetched.
+    since: [{ repo: cwa-nuxt-module, version: '2.0.0-beta.3' }]
+    options:
+      - { id: a, text: '`<CwaRootPage />`, which is registered globally' }
+      - { id: b, text: '`<CwaPage />`, imported from `#cwa/templates/cwa-page.vue`' }
+      - { id: c, text: 'Nothing: the layout renders the CWA page around an empty template' }
+      - { id: d, text: '`<NuxtPage />`, so the module can render into it' }
+    answer:
+      correct: a
+      explanation: >-
+        `<CwaRootPage />` renders the fetched page from the top level down, with its title, description and
+        share image, as on the module's own routes. Without a template the page area is empty.
+      optionNotes:
+        b: '`<CwaPage />` is for the nested page inside a page template, and the `cwa-page.vue` path is gone.'
+        c: 'The layout renders only your page, so the CWA page loads but nothing shows it.'
+    sources:
+      - { kind: docs, page: /nuxt-module/module-setup, anchor: load-a-cwa-page-by-iri, sectionHash: 'sha256:7bfc1a85c0e37128', title: 'Module Setup › Load a CWA Page by IRI' }
+    author: llm-draft
+
+  - id: nuxt.admin.publish-keeps-selection
+    version: 1
+    status: live
+    level: intermediate
+    area: nuxt-module
+    tags: [admin, draft-and-publish]
+    type: multiple-choice
+    difficulty: 2
+    prompt: >-
+      An admin selects a component with a draft, opens the manager panel's **Publish** tab with **Schedule**
+      off, and clicks **Publish now**. What happens next in the admin?
+    why: >-
+      Knowing where the selection goes after a publish tells you whether you can carry on editing straight away.
+    since: [{ repo: cwa-nuxt-module, version: '2.0.0-beta.3' }]
+    options:
+      - { id: a, text: 'It stays selected, on its live version, with the panel open' }
+      - { id: b, text: 'The panel closes, and the component is no longer selected' }
+      - { id: c, text: 'The panel closes, and focus moves to the component itself' }
+      - { id: d, text: 'The draft stays selected, so the next save goes live too' }
+    answer:
+      correct: a
+      explanation: >-
+        Publishing straight away keeps the component selected on its live version, with focus on the panel's
+        first button. Scheduling is different: the panel closes and focus goes to the component.
+      optionNotes:
+        c: 'That is what **Schedule** does, with the toggle on.'
+        d: 'Publishing deletes the draft, so the selection moves to the live version.'
+    sources:
+      - { kind: docs, page: /core-concepts/admin-panel, anchor: scheduling-a-publish, sectionHash: 'sha256:add9b114070ee910', title: 'The Admin Panel › Scheduling a Publish' }
+    author: llm-draft
+
+  - id: nuxt.realtime.remote-draft-delete
+    version: 1
+    status: live
+    level: intermediate
+    area: nuxt-module
+    tags: [admin, real-time]
+    type: multiple-choice
+    difficulty: 3
+    prompt: >-
+      You have a component's draft selected, with unsaved changes. Another admin deletes that draft; the
+      published component stays. What does the module do?
+    why: >-
+      Co-editing means someone else can remove what you're working on, and you need to know whether your
+      work survives.
+    since: [{ repo: cwa-nuxt-module, version: '2.0.0-beta.3' }]
+    options:
+      - { id: a, text: 'Selects the live version and saves your changes to a new draft' }
+      - { id: b, text: 'Deselects the component, and your unsaved changes are dropped' }
+      - { id: c, text: 'Keeps the deleted draft selected until you reload the page' }
+      - { id: d, text: 'Brings the draft back, since you still had changes in it' }
+    answer:
+      correct: a
+      explanation: >-
+        A notice says **Draft deleted by someone else** and *You're now editing the live version.*, and adds
+        that your unsaved changes were saved to a new draft, or, as an error, that they could not be saved.
+        The component is deselected only when no live version of it is left.
+      optionNotes:
+        b: 'That happens only when the whole component is deleted.'
+    sources:
+      - { kind: docs, page: /nuxt-module/component-helpers/real-time-updates, anchor: when-someone-removes-what-youre-working-on, sectionHash: 'sha256:d4e4c568a4199fbc', title: "Real-Time Updates in Components › When Someone Removes What You're Working On" }
+    author: llm-draft

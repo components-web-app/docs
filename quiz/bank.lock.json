@@ -7810,6 +7810,16 @@
         }
       }
     },
+    "nuxt.admin.publish-keeps-selection": {
+      "status": "live",
+      "version": 1,
+      "versions": {
+        "1": {
+          "fingerprint": "sha256:86d76330e310d8be",
+          "docsCommit": "e5c2a7ff1eceadf5d9d1118101e18116d91ee9bb"
+        }
+      }
+    },
     "nuxt.admin.reorder-versions": {
       "status": "retired",
       "version": 1,
@@ -9492,6 +9502,16 @@
         }
       }
     },
+    "nuxt.pages.root-page-by-iri": {
+      "status": "live",
+      "version": 1,
+      "versions": {
+        "1": {
+          "fingerprint": "sha256:205d8a3d960d63d4",
+          "docsCommit": "e5c2a7ff1eceadf5d9d1118101e18116d91ee9bb"
+        }
+      }
+    },
     "nuxt.presence.live-editing-paused": {
       "status": "live",
       "version": 3,
@@ -9605,6 +9625,16 @@
         "3": {
           "fingerprint": "sha256:3064fee9d187bfdb",
           "docsCommit": "df523ac04c98b7901aa248004a9bbb7c3aa47af1"
+        }
+      }
+    },
+    "nuxt.realtime.remote-draft-delete": {
+      "status": "live",
+      "version": 1,
+      "versions": {
+        "1": {
+          "fingerprint": "sha256:cc13d9181d749657",
+          "docsCommit": "e5c2a7ff1eceadf5d9d1118101e18116d91ee9bb"
         }
       }
     },
